@@ -1,3 +1,13 @@
+## 当前实体记录（2026-10-16 23:58）：代理已软件恢复CAN，无需本次宿主手动重连
+
+- 基线3e8adc2，用户要求自行查资料先尝试。完整读取三skill及新commands参考，实际调用counter_probe/terminal_summary，保留33技能测试原证据、不重测未改工具。846项无关dirty/并行技能内容保留；没有生产源码/配置修改、构建或部署。
+- 当前初4秒if3/RX/TX0，USB1d50:606f、3-2:1.0、003/003，6.8.0-138/gs_usb srcversion8816C9DF18E27FB66F64D7D，sudo -n成功。VMware设备list rc0/0字节，无可精确用的USB设备名，不猜RPC/改VMX或宿主安全。设备GET_STATUS成功，端点0x81/02都EBUSY，halt未知，不误判false。
+- 官方LinuxUSB/gs_usb/USBFS与VMware资料核对后，唯一有限新实验：无控制owner/精确身份匹配，暂时只unbind gs_usb的3-2:1.0→端点读/仅确认halt才clear→finally bind→新DOWN can0固定1Mbps/.75/1000/UP。端点读返回EPIPE32/halt仍null，**未clear**；不能从控制请求EPIPE证明bulk halted。没有USBDEVFS_RESET、模块/Hub/xHCI重载、相机操作、CAN数据帧或机械臂命令。
+- 成功：driver重绑/三个固定激活动作均rc0，USB bus/dev未变、netdev if3→4；新接口4.027秒RX+9708/TX0/receiving=true。实际恢复窗口4.488秒含观察，不造整轮用时/提速。旧3/新4计数不相减。此前“必须宿主手动重连”本轮判断过早，现由新实测更新，人工请求解除；历史无效原件不删，也不推成所有新状态必失败。未装自动重连循环/默认恢复运动。
+- 原被动SDK6秒58fresh，末六轴true/速度0、q[-.049872396,1.652784112,-1.009274952,.044953188,.778944376,.088894624]rad、夹爪25.7mm/使能/无故障；聚合高速100Hz/关节200Hz不是每轴连续率。全窗静止rc2/2速度非零样本/q峰峰0照存，不重复采到通过。随后同if4离散快照RX再增446156/TX0，不能当全时连续/永久主动稳定。
+- 本轮无ROS/camera/driver/MoveIt/Servo、运动/开闭/使能/失能/机械臂复位，探针全退；原executor/launch/入口/任务/检测/adapter/driver/header/测试副本SHA一致，binary仍61c8e5d…。当前25.7距原25目标.7mm，不满足原EMPTY .3mm；未发新目标，不能报缓闭完全通过/物理抓取成功。下一从新鲜末态核原收尾，复用已有25.7mm悲观模型负例，不重开观测/SEARCH/标定、盲重开爪或继续重绑健康链；不直接改容差/零点/力，RGB候选未采用。
+- [can_endpoint_recovery01](evidence/piper_p4_real_20261016/can_endpoint_recovery01/README.md)：14原件121998bytes/逐字节SHA、初次只读/最终条件探针源码、逐动作真实rc/errno、原SDK、官方链接、生产未改审计。初计数仅为终端值转录已明示，ELF不入Git、home原件不删；root piper_can_recovery_review_20261016.cXdIhH。归档脚本供审阅，不能直接在Git证据目录运行覆盖原件。Git仅本地/原远端阻断保留，当前无须用户实机操作。
+
 ## 工具实现（2026-10-16 23:48）：通用终端先算助手，33项真实离线测试通过
 
 - 用户批准通用方案，使用skill-creator/surgical-change，仅扩同一个summary-first-diagnostics技能，不改原两技能/控制程序/门。实施初始5ca2072，期间独立实体工作提交994688c，其23:35断点不覆盖；本次授权仅技能工具，无CAN/SDK/ROS/相机/动作/开闭/恢复/部署调用。

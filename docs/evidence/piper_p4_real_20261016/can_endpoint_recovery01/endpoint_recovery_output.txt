@@ -1,0 +1,82 @@
+{
+  "USB_identity": {
+    "idVendor": "1d50",
+    "idProduct": "606f",
+    "busnum": "3",
+    "devnum": "3"
+  },
+  "active_control_owners": [],
+  "endpoint_probe": {
+    "scope": "standard_USB_GET_STATUS",
+    "allow_confirmed_halt_clear": true,
+    "sysfs": "3-2",
+    "vid_pid": "1d50:606f",
+    "device": "/dev/bus/usb/003/003",
+    "ioctl_struct_bytes": 24,
+    "queries": [
+      {
+        "endpoint": -1,
+        "bmRequestType": 128,
+        "rc": 2,
+        "errno": 0,
+        "error": "",
+        "elapsed_s": 0.001205,
+        "status": 0,
+        "endpoint_halted": null,
+        "clear_attempted": false
+      },
+      {
+        "endpoint": 129,
+        "bmRequestType": 130,
+        "rc": -1,
+        "errno": 32,
+        "error": "Broken pipe",
+        "elapsed_s": 0.00487,
+        "status": null,
+        "endpoint_halted": null,
+        "clear_attempted": false
+      },
+      {
+        "endpoint": 2,
+        "bmRequestType": 130,
+        "rc": -1,
+        "errno": 32,
+        "error": "Broken pipe",
+        "elapsed_s": 0.002514,
+        "status": null,
+        "endpoint_halted": null,
+        "clear_attempted": false
+      }
+    ]
+  },
+  "rebind_rc": 0,
+  "driver_rebound": true,
+  "new_netdev_names": [
+    "can0"
+  ],
+  "activation_failed": null,
+  "counter_probe": {
+    "status": "ok",
+    "scope": "counter_only",
+    "receiving": true,
+    "requested_s": 4.0,
+    "elapsed_s": 4.027455,
+    "samples": 17,
+    "deltas": {
+      "rx": 9708,
+      "tx": 0,
+      "rx_errors": 0,
+      "tx_errors": 0
+    },
+    "reason": "growth_observed",
+    "proves_joint_freshness_or_motion": false,
+    "identity": {
+      "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+      "ifindex": 4,
+      "interface": "can0",
+      "netns": "net:[4026531840]"
+    },
+    "observed_s": 4.001323
+  },
+  "exception": null
+}

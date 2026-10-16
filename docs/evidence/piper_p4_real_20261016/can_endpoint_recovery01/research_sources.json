@@ -1,0 +1,13 @@
+{
+  "accessed_date": "2026-10-16",
+  "primary_sources": [
+    {"url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/net/can/usb/gs_usb.c", "used_for": "gs_usb per-interface receive URBs, callback exits and channel start/close; upstream reference, not asserted byte-identical to Ubuntu module"},
+    {"url": "https://docs.kernel.org/6.8/driver-api/usb/usb.html", "used_for": "USB GET_STATUS and conditional clear-halt semantics; no claim that a halt was observed"},
+    {"url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/drivers/usb/core/devio.c", "used_for": "USBFS endpoint-recipient operations check interface ownership; EBUSY is not a halt bit"},
+    {"url": "https://github.com/vmware/open-vm-tools/blob/master/open-vm-tools/toolbox/toolbox-cmd.c", "used_for": "Official toolbox command dispatch; installed help/device-list result is authoritative for this guest"},
+    {"url": "https://knowledge.broadcom.com/external/article/343950/automatically-connecting-usb-devices-at.html", "used_for": "Host auto-connect configuration is not an available arbitrary guest USB-reconnect RPC"},
+    {"url": "https://knowledge.broadcom.com/external/article/315312/problems-using-some-usb-devices-in-a-vir.html", "used_for": "Host/guest separation and optional quirks/logging; not applied blindly, no VM reboot/config/host-security changes"}
+  ],
+  "not_a_vendor_prescribed_guaranteed_fix": true,
+  "no_firmware_upgrade_or_robot_reset": true
+}

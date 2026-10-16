@@ -1,4 +1,14 @@
-# 当前断点（2026-10-16 23:35）：缓闭推进到25.8mm后新CAN停流，等待宿主仅重连USB-CAN
+# 当前断点（2026-10-16 23:58）：CAN已由代理精确接口重绑恢复，无需本次人工重连；新鲜夹爪25.7mm
+
+用户要求先自行查资料/尝试，未执行宿主操作。三skill与新增命令参考完整读取；初始四秒counter helper确认if3/RX0。只读USB设备状态可读、端点EBUSY；核对官方USB/gs_usb/VMware资料后，只对精确3-2:1.0释放驱动、核端点、finally重绑并激活原1Mbps/.75/1000。没有USBDEVFS_RESET、模块/Hub/xHCI重载、相机改动或机械臂CAN数据帧。端点释放后GET_STATUS返回EPIPE，halt仍unknown/没有CLEAR_HALT，不能冒称证实端点暂停或根因。
+
+**恢复实测**：新if4四秒RX+9708/TX0，SDK6秒58fresh、最后六true/速度0、q[-.049872396,1.652784112,-1.009274952,.044953188,.778944376,.088894624]rad、夹爪25.7mm/使能/无故障，聚合高速100Hz/关节200Hz。SDK全窗rc2/2速度瞬态/q峰峰0，不改门/不偷换通过；后续同if4 RX继续增长/TX0。旧3/新4不可直接相减。恢复步骤4.488秒含4秒观察；不是永久主动稳定证明。
+
+**本次人工重连请求解除**，先前断定必须宿主重连过早；历史reset/重载失败保留，但不当所有新状态不可软件恢复。精确实验不装成自动循环、不重绑健康链或直接恢复动作。所有探针退，无driver/MoveIt/Servo/相机、无开闭/使能/失能/复位/新运动，生产源/配置/driver/adapter/缓闭header与原binary61c8e5d…全保持。
+
+14原件121998bytes/SHA、接口逐步骤、初次EBUSY/后EPIPE、原SDK/官方依据/复现限制见 [can_endpoint_recovery01](docs/evidence/piper_p4_real_20261016/can_endpoint_recovery01/README.md)。当前新鲜25.7mm距25mm约.7mm，原EMPTY需.3mm，不能补写缓闭完全通过/抓住。下一核新鲜末态的原收尾，不重走观测/SEARCH/标定、不盲重开爪/再次USB恢复；不直接放宽容差或改零点/力。RGB任务参考仍未实机采用，原默认靠近/门/TF冻结。Git仅本地/原分叉发布审查保留，不推送。
+
+# 历史断点（2026-10-16 23:35）：缓闭推进到25.8mm后新CAN停流，等待宿主仅重连USB-CAN
 
 **23:48工具更新（实体断点不变）：** 用户批准通用终端先算方案，现[summary-first-diagnostics](.agents/skills/summary-first-diagnostics/SKILL.md)已带两个可执行助手＋[命令速查](.agents/skills/summary-first-diagnostics/references/commands.md)：计数/身份变化、日志、JSON/JSONL/CSV、命令真实rc/超时/输出预算；ROS/视觉等复用既有语义分析，Git/进程/磁盘选原生小查询。33离线测试与格式校验，合成100001行→423B摘要且错误位置保留；非实机验证/提速保证。[实现与测试记录](docs/evidence/summary_first_diagnostics_20261016.md)。本轮无设备或生产操作，不恢复CAN/运动/扩大P4许可；下方994688c实体记录和后续现场步骤保持，Git仅本地。
 

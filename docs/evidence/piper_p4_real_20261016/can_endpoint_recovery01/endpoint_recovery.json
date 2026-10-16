@@ -1,0 +1,387 @@
+{
+  "start_epoch": 1792166053.0786712,
+  "scope": "single verified gs_usb interface only",
+  "no_CAN_frames_or_motion": true,
+  "no_USB_device_reset_or_module_reload": true,
+  "commands": [
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "can0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":3,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":582543136,\"packets\":72832932,\"errors\":0,\"dropped\":297,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":61475,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": "",
+      "elapsed_s": 0.042012947000330314
+    },
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "printf '%s' '3-2:1.0' > /sys/bus/usb/drivers/gs_usb/unbind"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s": 0.07248176199937006
+    },
+    {
+      "argv": [
+        "/home/johnwick/brain_robot_logs/piper_can_recovery_review_20261016.cXdIhH/probe_usb_endpoints",
+        "--clear-confirmed-halt"
+      ],
+      "rc": 0,
+      "stdout": "{\"scope\":\"standard_USB_GET_STATUS\",\"allow_confirmed_halt_clear\":true,\"sysfs\":\"3-2\",\"vid_pid\":\"1d50:606f\",\"device\":\"/dev/bus/usb/003/003\",\"ioctl_struct_bytes\":24,\"queries\":[{\"endpoint\":-1,\"bmRequestType\":128,\"rc\":2,\"errno\":0,\"error\":\"\",\"elapsed_s\":0.001205,\"status\":0,\"endpoint_halted\":null,\"clear_attempted\":false},{\"endpoint\":129,\"bmRequestType\":130,\"rc\":-1,\"errno\":32,\"error\":\"Broken pipe\",\"elapsed_s\":0.004870,\"status\":null,\"endpoint_halted\":null,\"clear_attempted\":false},{\"endpoint\":2,\"bmRequestType\":130,\"rc\":-1,\"errno\":32,\"error\":\"Broken pipe\",\"elapsed_s\":0.002514,\"status\":null,\"endpoint_halted\":null,\"clear_attempted\":false}]}\n",
+      "stderr": "",
+      "elapsed_s": 0.021673631999874488
+    },
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "printf '%s' '3-2:1.0' > /sys/bus/usb/drivers/gs_usb/bind"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s": 0.01611140499881003
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "can0",
+        "type",
+        "can",
+        "bitrate",
+        "1000000",
+        "sample-point",
+        "0.75"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s": 0.011377825001545716
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "can0",
+        "txqueuelen",
+        "1000"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s": 0.010963077998894732
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "can0",
+        "up"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s": 0.025839747999270912
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/.agents/skills/summary-first-diagnostics/scripts/counter_probe.py",
+        "--netdev",
+        "can0",
+        "--duration",
+        "4"
+      ],
+      "rc": 0,
+      "stdout": "{\"status\":\"ok\",\"scope\":\"counter_only\",\"receiving\":true,\"requested_s\":4.0,\"elapsed_s\":4.027455,\"samples\":17,\"deltas\":{\"rx\":9708,\"tx\":0,\"rx_errors\":0,\"tx_errors\":0},\"reason\":\"growth_observed\",\"proves_joint_freshness_or_motion\":false,\"identity\":{\"boot_id\":\"efdf87b5-a207-4b61-8a75-afc6f9337c97\",\"ifindex\":4,\"interface\":\"can0\",\"netns\":\"net:[4026531840]\"},\"observed_s\":4.001323}\n",
+      "stderr": "",
+      "elapsed_s": 4.230356265001319
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "can0"
+      ],
+      "rc": 0,
+      "stdout": "[{\"ifindex\":4,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":82808,\"packets\":10353,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": "",
+      "elapsed_s": 0.004501007002545521
+    }
+  ],
+  "USB_identity": {
+    "idVendor": "1d50",
+    "idProduct": "606f",
+    "busnum": "3",
+    "devnum": "3"
+  },
+  "can_before": {
+    "ifindex": 3,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "UP",
+      "LOWER_UP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "pfifo_fast",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 1000,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "ERROR-ACTIVE",
+        "restart_ms": 0,
+        "bittiming": {
+          "bitrate": 1000000,
+          "sample_point": 0.75,
+          "tq": 62,
+          "prop_seg": 5,
+          "phase_seg1": 6,
+          "phase_seg2": 4,
+          "sjw": 2
+        },
+        "bittiming_const": {
+          "name": "gs_usb",
+          "tseg1": {
+            "min": 1,
+            "max": 16
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 8
+          },
+          "sjw": {
+            "min": 1,
+            "max": 4
+          },
+          "brp": {
+            "min": 1,
+            "max": 1024
+          },
+          "brp_inc": 1
+        },
+        "clock": 48000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "usb",
+    "parentdev": "3-2:1.0",
+    "stats64": {
+      "rx": {
+        "bytes": 582543136,
+        "packets": 72832932,
+        "errors": 0,
+        "dropped": 297,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 61475,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "active_control_owners": [],
+  "endpoint_probe_rc": 0,
+  "endpoint_probe": {
+    "scope": "standard_USB_GET_STATUS",
+    "allow_confirmed_halt_clear": true,
+    "sysfs": "3-2",
+    "vid_pid": "1d50:606f",
+    "device": "/dev/bus/usb/003/003",
+    "ioctl_struct_bytes": 24,
+    "queries": [
+      {
+        "endpoint": -1,
+        "bmRequestType": 128,
+        "rc": 2,
+        "errno": 0,
+        "error": "",
+        "elapsed_s": 0.001205,
+        "status": 0,
+        "endpoint_halted": null,
+        "clear_attempted": false
+      },
+      {
+        "endpoint": 129,
+        "bmRequestType": 130,
+        "rc": -1,
+        "errno": 32,
+        "error": "Broken pipe",
+        "elapsed_s": 0.00487,
+        "status": null,
+        "endpoint_halted": null,
+        "clear_attempted": false
+      },
+      {
+        "endpoint": 2,
+        "bmRequestType": 130,
+        "rc": -1,
+        "errno": 32,
+        "error": "Broken pipe",
+        "elapsed_s": 0.002514,
+        "status": null,
+        "endpoint_halted": null,
+        "clear_attempted": false
+      }
+    ]
+  },
+  "rebind_rc": 0,
+  "driver_rebound": true,
+  "new_netdev_names": [
+    "can0"
+  ],
+  "counter_probe": {
+    "status": "ok",
+    "scope": "counter_only",
+    "receiving": true,
+    "requested_s": 4.0,
+    "elapsed_s": 4.027455,
+    "samples": 17,
+    "deltas": {
+      "rx": 9708,
+      "tx": 0,
+      "rx_errors": 0,
+      "tx_errors": 0
+    },
+    "reason": "growth_observed",
+    "proves_joint_freshness_or_motion": false,
+    "identity": {
+      "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+      "ifindex": 4,
+      "interface": "can0",
+      "netns": "net:[4026531840]"
+    },
+    "observed_s": 4.001323
+  },
+  "can_after": {
+    "ifindex": 4,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "UP",
+      "LOWER_UP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "pfifo_fast",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 1000,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "ERROR-ACTIVE",
+        "restart_ms": 0,
+        "bittiming": {
+          "bitrate": 1000000,
+          "sample_point": 0.75,
+          "tq": 62,
+          "prop_seg": 5,
+          "phase_seg1": 6,
+          "phase_seg2": 4,
+          "sjw": 2
+        },
+        "bittiming_const": {
+          "name": "gs_usb",
+          "tseg1": {
+            "min": 1,
+            "max": 16
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 8
+          },
+          "sjw": {
+            "min": 1,
+            "max": 4
+          },
+          "brp": {
+            "min": 1,
+            "max": 1024
+          },
+          "brp_inc": 1
+        },
+        "clock": 48000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "usb",
+    "parentdev": "3-2:1.0",
+    "stats64": {
+      "rx": {
+        "bytes": 82808,
+        "packets": 10353,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "end_epoch": 1792166057.5671375
+}
