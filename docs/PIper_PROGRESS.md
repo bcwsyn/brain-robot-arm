@@ -1,3 +1,11 @@
+# 当前记录（2026-10-17 00:50）：获准的一次xHCI重绑已完成；设备重枚举但收帧未恢复
+
+- 用户明确答“允许这一次控制器重建”。核PCI0000:03:00.0/15ad:077a/0c0330/xhci_hcd、无控制/采集owner、目标树无USB存储后，精确unbind一次＋finally bind一次；driver恢复，不碰其他PCI控制器/全局模块/宿主配置，不再等待同一批准或重复操作。
+- 原USB-CAN序列003F001E5246570520323934重新枚举3-2/can0/if7；只在DOWN时配置原1Mbps、sample-point .75、queue1000并UP。状态ERROR-ACTIVE，四秒同身份RX0/TX0/error0，重绑及计数共7.373秒，rc2表示未恢复接收，不是驱动未绑回。
+- 原collect_calibration_sdk.py六秒接收-only/piper_init=False，0fresh/rc2/error null，wrapper6.412秒且无超时。第一包装器只因root私有目录权限在启动子进程前失败，改同root上下文后仅实际采一次；不漏报此失败，不把SDK默认q0/enabledFalse/开口0当实体值。当前姿态和使能仍未知，无任何运动/使能失能/开闭/Reset。
+- 相机深度2bc5:0657及彩色2bc5:0557/CC1365304DG均重新枚举；未启动相机或验证流，枚举不等于图像恢复。内核时间窗采集rc0但空输出，不据此宣称排除全部内核问题。新A/棋盘格证据保留，缺同点B，不配旧B/拟合坏组/修改TF。8冻结源和原binary61c8e5d…再次SHA通过。
+- [checkpoint04证据](evidence/piper_calibration_resume_20261017/checkpoint04_xhci/README.md)：7原件/10,182B逐成员SHA回读，含真实命令、被动样本/未覆盖原失败、脚本和原状态。待后续外部USB-CAN重新附加或实体链路干预方可进一步验证；用户目前无法宿主操作，不反复同问，不循环已失败恢复/自动重启机械臂。根因未唯一确定。Git仅本地，840既有tracked dirty保留，标定/抓取未完成。
+
 ## 当前现场准备（2026-10-17）：用户到场；张爪未发，CAN新停流及单端口重建后未枚举
 
 - 用户已到场可配合，原手摆方式“托稳后手动切换失能摆位”；并未确认本次已失能/实际夹紧/方块未动。新B仍无。初原SDK6秒rc0/59fresh/六true/速度0/q零波动/25.7mm，实际q同checkpoint01；动作清单保存，不重查旧TF/限位或重采新A。

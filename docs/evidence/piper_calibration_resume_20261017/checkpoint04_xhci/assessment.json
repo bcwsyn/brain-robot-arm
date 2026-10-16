@@ -1,0 +1,105 @@
+{
+  "epoch": 1792169416.8934948,
+  "parent_commit": "783f07d",
+  "authorization_quote": "允许这一次控制器重建",
+  "one_exact_controller_rebind_performed": true,
+  "pci": "0000:03:00.0",
+  "driver_restored": true,
+  "CAN_reenumerated": true,
+  "CAN_serial": "003F001E5246570520323934",
+  "ifindex": 7,
+  "can_state": "ERROR-ACTIVE",
+  "counter_probe": {
+    "status": "ok",
+    "scope": "counter_only",
+    "receiving": false,
+    "requested_s": 4.0,
+    "elapsed_s": 4.004033,
+    "samples": 17,
+    "deltas": {
+      "rx": 0,
+      "tx": 0,
+      "rx_errors": 0,
+      "tx_errors": 0
+    },
+    "reason": "no_growth_in_window",
+    "proves_joint_freshness_or_motion": false,
+    "identity": {
+      "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+      "ifindex": 7,
+      "interface": "can0",
+      "netns": "net:[4026531840]"
+    },
+    "observed_s": 4.001255
+  },
+  "passive_sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 0,
+    "span_s": 0.0,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true
+  },
+  "passive_sdk_returncode": 2,
+  "passive_sdk_wrapper_elapsed_s": 6.412258,
+  "passive_sdk_timeout": false,
+  "passive_sdk_error": null,
+  "first_log_open_attempt_permission_error_before_child_spawn": true,
+  "permission_failure_resolved_by_same_root_context_no_device_retry": true,
+  "camera_depth_and_color_USB_identity_recovered": true,
+  "camera_streams_started_or_verified": false,
+  "current_q_enable_and_opening": null,
+  "SDK_default_zero_values_not_actual_pose": true,
+  "robot_commands_sent": false,
+  "motion_enable_disable_open_close_reset": false,
+  "B_collected": false,
+  "new_A_preserved_and_not_paired_with_old_B": true,
+  "calibration_fit_or_TF_deployment": false,
+  "physical_grasp_successes": 0,
+  "production_checks": [
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp",
+      "active": "/home/johnwick/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp",
+      "sha256": "81f38df96d4c4de2d1e800967021473ac3d4fa848eeeebf1a02c1853fed7a5dd"
+    },
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py",
+      "active": "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py",
+      "sha256": "5d4b191fc38539d145c7bdb46a11112ce15fe3843d1a447b2a53e2569af7d894"
+    },
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh",
+      "active": "/home/johnwick/start_brain_robot_cube_real.sh",
+      "sha256": "b13098f242b19873ebc2bfbfcb8d72f701345fdc50a9abb2e97e84afcebb2e73"
+    },
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml",
+      "active": "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml",
+      "sha256": "524f7c0ec64deba485c572c75739bdec936ee79304041c3dc3910f07835c52b9"
+    },
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml",
+      "active": "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml",
+      "sha256": "154938b0e22d22546cedceb56e2bb3484fd79988c5786d13aca5aa3bc48c6675"
+    },
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py",
+      "active": "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py",
+      "sha256": "5c1c1be24b4519705ae1e58a31e26085a9c1832cdd7626e93f6c6392b621a172"
+    },
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/include/brain_robot_pick_place/gentle_gripper.hpp",
+      "active": "/home/johnwick/piper_ws/src/brain_robot_pick_place/include/brain_robot_pick_place/gentle_gripper.hpp",
+      "sha256": "bcd2cc989297fffed555b88dc1133e91891a771ebd9329b4e57453571b16f391"
+    },
+    {
+      "canonical": "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/test_center_gentle.cpp",
+      "active": "/home/johnwick/piper_ws/src/brain_robot_pick_place/test/test_center_gentle.cpp",
+      "sha256": "0506b81ef7fba548031b872b32ec466301e8c7d4a4b3c304ab4b6ec79eb9c482"
+    }
+  ],
+  "active_binary_sha256": "61c8e5d185a0778960f591cd63dc35fa731db40e1f4989a6999db327d1996cf5",
+  "kernel_capture_rc": 0,
+  "elapsed_rebind_and_counter_s": 7.373349189758301,
+  "conclusion": "Guest controller and USB enumeration restored, but actual CAN receive not restored. No repeat rebind or automatic movement.",
+  "next": "Preserve A and scene; external USB-CAN reattachment/physical link intervention is needed to test next when available. Root cause not uniquely established; do not reboot arm or claim hardware failure."
+}

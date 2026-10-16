@@ -1,0 +1,685 @@
+{
+  "start_epoch": 1792169344.3892891,
+  "authorization": "\u5141\u8bb8\u8fd9\u4e00\u6b21\u63a7\u5236\u5668\u91cd\u5efa",
+  "target": "0000:03:00.0",
+  "robot_commands_sent": false,
+  "scope": "one PCI driver unbind/rebind; camera and virtual USB HID reconnect; no automatic motion",
+  "commands": [
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "printf '%s' '0000:03:00.0' > /sys/bus/pci/drivers/xhci_hcd/unbind"
+      ],
+      "start_epoch": 1792169344.5003278,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "printf '%s' '0000:03:00.0' > /sys/bus/pci/drivers/xhci_hcd/bind"
+      ],
+      "start_epoch": 1792169344.859323,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "dev",
+        "can0"
+      ],
+      "start_epoch": 1792169347.6247196,
+      "rc": 0,
+      "stdout": "[{\"ifindex\":7,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"noop\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":10,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"STOPPED\",\"restart_ms\":0,\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "dev",
+        "can0",
+        "type",
+        "can",
+        "bitrate",
+        "1000000",
+        "sample-point",
+        "0.75"
+      ],
+      "start_epoch": 1792169347.6592524,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "dev",
+        "can0",
+        "txqueuelen",
+        "1000"
+      ],
+      "start_epoch": 1792169347.6672175,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "dev",
+        "can0",
+        "up"
+      ],
+      "start_epoch": 1792169347.671774,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/.agents/skills/summary-first-diagnostics/scripts/counter_probe.py",
+        "--netdev",
+        "can0",
+        "--duration",
+        "4"
+      ],
+      "start_epoch": 1792169347.681083,
+      "rc": 0,
+      "stdout": "{\"status\":\"ok\",\"scope\":\"counter_only\",\"receiving\":false,\"requested_s\":4.0,\"elapsed_s\":4.004033,\"samples\":17,\"deltas\":{\"rx\":0,\"tx\":0,\"rx_errors\":0,\"tx_errors\":0},\"reason\":\"no_growth_in_window\",\"proves_joint_freshness_or_motion\":false,\"identity\":{\"boot_id\":\"efdf87b5-a207-4b61-8a75-afc6f9337c97\",\"ifindex\":7,\"interface\":\"can0\",\"netns\":\"net:[4026531840]\"},\"observed_s\":4.001255}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "dev",
+        "can0"
+      ],
+      "start_epoch": 1792169351.7479506,
+      "rc": 0,
+      "stdout": "[{\"ifindex\":7,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": ""
+    }
+  ],
+  "pci_identity": {
+    "vendor": "0x15ad",
+    "device": "0x077a",
+    "class": "0x0c0330"
+  },
+  "before_usb": [
+    {
+      "name": "3-1",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-1",
+      "idVendor": "0e0f",
+      "idProduct": "0003",
+      "serial": null,
+      "product": "VMware Virtual USB Mouse",
+      "busnum": "3",
+      "devnum": "2",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "03"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-3",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-3",
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "serial": null,
+      "product": "VMware Virtual USB Hub",
+      "busnum": "3",
+      "devnum": "4",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4",
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "serial": null,
+      "product": "VMware Virtual USB Hub",
+      "busnum": "3",
+      "devnum": "5",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4.1",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4/3-4.1",
+      "idVendor": "2bc5",
+      "idProduct": "0657",
+      "serial": null,
+      "product": "ORBBEC Depth Sensor",
+      "busnum": "3",
+      "devnum": "6",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "ff"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4.2",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4/3-4.2",
+      "idVendor": "2bc5",
+      "idProduct": "0557",
+      "serial": "CC1365304DG",
+      "product": "Dabai DC1",
+      "busnum": "3",
+      "devnum": "7",
+      "bDeviceClass": "ef",
+      "interface_classes": [
+        "0e"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "usb3",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3",
+      "idVendor": "1d6b",
+      "idProduct": "0002",
+      "serial": "0000:03:00.0",
+      "product": "xHCI Host Controller",
+      "busnum": "3",
+      "devnum": "1",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "usb4",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb4",
+      "idVendor": "1d6b",
+      "idProduct": "0003",
+      "serial": "0000:03:00.0",
+      "product": "xHCI Host Controller",
+      "busnum": "4",
+      "devnum": "1",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    }
+  ],
+  "active_owners": [],
+  "unbound": true,
+  "bind_rc": 0,
+  "driver_restored": true,
+  "after_usb": [
+    {
+      "name": "3-1",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-1",
+      "idVendor": "0e0f",
+      "idProduct": "0003",
+      "serial": null,
+      "product": "VMware Virtual USB Mouse",
+      "busnum": "3",
+      "devnum": "2",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "03"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-2",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-2",
+      "idVendor": "1d50",
+      "idProduct": "606f",
+      "serial": "003F001E5246570520323934",
+      "product": "candleLight USB to CAN adapter",
+      "busnum": "3",
+      "devnum": "3",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "fe",
+        "ff"
+      ],
+      "netdevs": [
+        "can0"
+      ]
+    },
+    {
+      "name": "3-3",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-3",
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "serial": null,
+      "product": "VMware Virtual USB Hub",
+      "busnum": "3",
+      "devnum": "4",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4",
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "serial": null,
+      "product": "VMware Virtual USB Hub",
+      "busnum": "3",
+      "devnum": "5",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4.1",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4/3-4.1",
+      "idVendor": "2bc5",
+      "idProduct": "0657",
+      "serial": null,
+      "product": "ORBBEC Depth Sensor",
+      "busnum": "3",
+      "devnum": "6",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "ff"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4.2",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4/3-4.2",
+      "idVendor": "2bc5",
+      "idProduct": "0557",
+      "serial": "CC1365304DG",
+      "product": "Dabai DC1",
+      "busnum": "3",
+      "devnum": "7",
+      "bDeviceClass": "ef",
+      "interface_classes": [
+        "0e"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "usb3",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3",
+      "idVendor": "1d6b",
+      "idProduct": "0002",
+      "serial": "0000:03:00.0",
+      "product": "xHCI Host Controller",
+      "busnum": "3",
+      "devnum": "1",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "usb4",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb4",
+      "idVendor": "1d6b",
+      "idProduct": "0003",
+      "serial": "0000:03:00.0",
+      "product": "xHCI Host Controller",
+      "busnum": "4",
+      "devnum": "1",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    }
+  ],
+  "netdev": "can0",
+  "can_before_activation": {
+    "ifindex": 7,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "noop",
+    "operstate": "DOWN",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 10,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "STOPPED",
+        "restart_ms": 0,
+        "bittiming_const": {
+          "name": "gs_usb",
+          "tseg1": {
+            "min": 1,
+            "max": 16
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 8
+          },
+          "sjw": {
+            "min": 1,
+            "max": 4
+          },
+          "brp": {
+            "min": 1,
+            "max": 1024
+          },
+          "brp_inc": 1
+        },
+        "clock": 48000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "usb",
+    "parentdev": "3-2:1.0",
+    "stats64": {
+      "rx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "counter_probe_rc": 0,
+  "counter_probe": {
+    "status": "ok",
+    "scope": "counter_only",
+    "receiving": false,
+    "requested_s": 4.0,
+    "elapsed_s": 4.004033,
+    "samples": 17,
+    "deltas": {
+      "rx": 0,
+      "tx": 0,
+      "rx_errors": 0,
+      "tx_errors": 0
+    },
+    "reason": "no_growth_in_window",
+    "proves_joint_freshness_or_motion": false,
+    "identity": {
+      "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+      "ifindex": 7,
+      "interface": "can0",
+      "netns": "net:[4026531840]"
+    },
+    "observed_s": 4.001255
+  },
+  "can_after": {
+    "ifindex": 7,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "UP",
+      "LOWER_UP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "pfifo_fast",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 1000,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "ERROR-ACTIVE",
+        "restart_ms": 0,
+        "bittiming": {
+          "bitrate": 1000000,
+          "sample_point": 0.75,
+          "tq": 62,
+          "prop_seg": 5,
+          "phase_seg1": 6,
+          "phase_seg2": 4,
+          "sjw": 2
+        },
+        "bittiming_const": {
+          "name": "gs_usb",
+          "tseg1": {
+            "min": 1,
+            "max": 16
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 8
+          },
+          "sjw": {
+            "min": 1,
+            "max": 4
+          },
+          "brp": {
+            "min": 1,
+            "max": 1024
+          },
+          "brp_inc": 1
+        },
+        "clock": 48000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "usb",
+    "parentdev": "3-2:1.0",
+    "stats64": {
+      "rx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "final_driver_restored": true,
+  "final_usb": [
+    {
+      "name": "3-1",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-1",
+      "idVendor": "0e0f",
+      "idProduct": "0003",
+      "serial": null,
+      "product": "VMware Virtual USB Mouse",
+      "busnum": "3",
+      "devnum": "2",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "03"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-2",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-2",
+      "idVendor": "1d50",
+      "idProduct": "606f",
+      "serial": "003F001E5246570520323934",
+      "product": "candleLight USB to CAN adapter",
+      "busnum": "3",
+      "devnum": "3",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "fe",
+        "ff"
+      ],
+      "netdevs": [
+        "can0"
+      ]
+    },
+    {
+      "name": "3-3",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-3",
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "serial": null,
+      "product": "VMware Virtual USB Hub",
+      "busnum": "3",
+      "devnum": "4",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4",
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "serial": null,
+      "product": "VMware Virtual USB Hub",
+      "busnum": "3",
+      "devnum": "5",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4.1",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4/3-4.1",
+      "idVendor": "2bc5",
+      "idProduct": "0657",
+      "serial": null,
+      "product": "ORBBEC Depth Sensor",
+      "busnum": "3",
+      "devnum": "6",
+      "bDeviceClass": "00",
+      "interface_classes": [
+        "ff"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "3-4.2",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3/3-4/3-4.2",
+      "idVendor": "2bc5",
+      "idProduct": "0557",
+      "serial": "CC1365304DG",
+      "product": "Dabai DC1",
+      "busnum": "3",
+      "devnum": "7",
+      "bDeviceClass": "ef",
+      "interface_classes": [
+        "0e"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "usb3",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb3",
+      "idVendor": "1d6b",
+      "idProduct": "0002",
+      "serial": "0000:03:00.0",
+      "product": "xHCI Host Controller",
+      "busnum": "3",
+      "devnum": "1",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    },
+    {
+      "name": "usb4",
+      "realpath": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0/usb4",
+      "idVendor": "1d6b",
+      "idProduct": "0003",
+      "serial": "0000:03:00.0",
+      "product": "xHCI Host Controller",
+      "busnum": "4",
+      "devnum": "1",
+      "bDeviceClass": "09",
+      "interface_classes": [
+        "09"
+      ],
+      "netdevs": []
+    }
+  ],
+  "end_epoch": 1792169351.7626383
+}
