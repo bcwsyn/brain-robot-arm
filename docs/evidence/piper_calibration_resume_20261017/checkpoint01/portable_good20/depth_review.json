@@ -1,0 +1,3267 @@
+{
+  "offline_only": true,
+  "motion_commands_sent": false,
+  "captures": [
+    "capture"
+  ],
+  "config_sha256": "154938b0e22d22546cedceb56e2bb3484fd79988c5786d13aca5aa3bc48c6675",
+  "depth_units": "uint16 millimetres; zero means missing, not a zero-distance sample",
+  "registration_mode": "Unchanged production pinhole D->C R/T, endpoint resize, no distortion correction",
+  "raw_samples_never_filled": true,
+  "target_reference": "visible surface, not cube center",
+  "joint_spread_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "temporal": {
+    "usable_frames": 20,
+    "requested_frames": 30,
+    "median_z_m": 0.155,
+    "temporal_mad_m": 0.0,
+    "p05_p95_z_m": [
+      0.155,
+      0.155
+    ],
+    "minimum_maximum_z_m": [
+      0.155,
+      0.155
+    ],
+    "peak_to_peak_m": 0.0,
+    "thirty_frame_requirement_met": false,
+    "accuracy_verified": false,
+    "warning": "Static precision is not absolute accuracy. No low-coverage frame is silently removed."
+  },
+  "high_support_temporal": {
+    "usable_frames": 20,
+    "requested_frames": 30,
+    "median_z_m": 0.155,
+    "temporal_mad_m": 0.0,
+    "p05_p95_z_m": [
+      0.155,
+      0.155
+    ],
+    "minimum_maximum_z_m": [
+      0.155,
+      0.155
+    ],
+    "peak_to_peak_m": 0.0,
+    "thirty_frame_requirement_met": false,
+    "accuracy_verified": false,
+    "warning": "Static precision is not absolute accuracy. No low-coverage frame is silently removed."
+  },
+  "high_support_definition": "Offline statistical stratum: >=50% color-mask projection coverage and >=10 measured depth points. All other frames remain in report.",
+  "frames": [
+    {
+      "snapshot": 1,
+      "stamps_ns": {
+        "rgb": "1792167372493941151",
+        "depth": "1792167372475948954",
+        "depth_info": "1792167372475948954",
+        "feedback": "1792167372475144704"
+      },
+      "stamp_span_s": 0.018796447,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6425,
+      "eroded_color_pixels": 2074,
+      "color_pixel_coverage": 0.8230472516875603,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02088169811752128,
+        0.005854210573740156,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 144,
+        "153": 929,
+        "154": 1570,
+        "155": 1686,
+        "156": 1395,
+        "157": 683,
+        "158": 6,
+        "184": 11,
+        "185": 1
+      },
+      "depth_info": {
+        "stamp_ns": "1792167372475948954",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167372.475949
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0001_rgb.png",
+          "stamp": 1792167372.4939413,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "00bb0b8151024cac123b505007e9ff02fc547b1c7bd4c6bce3c7072840cbd04b"
+        },
+        "depth": {
+          "path": "capture/evidence/0001_depth.png",
+          "stamp": 1792167372.475949,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "a3f6b875b73c28b8b3feb5eded26b2dddd472abfd229962dd80a3fb23888ad68"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 4,
+      "stamps_ns": {
+        "rgb": "1792167374493933161",
+        "depth": "1792167374470597799",
+        "depth_info": "1792167374470597799",
+        "feedback": "1792167374485342464"
+      },
+      "stamp_span_s": 0.023335362,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6572,
+      "eroded_color_pixels": 2064,
+      "color_pixel_coverage": 0.8401162790697675,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021016418750537547,
+        0.005602871771567282,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 122,
+        "153": 851,
+        "154": 1724,
+        "155": 1928,
+        "156": 1305,
+        "157": 634,
+        "184": 5,
+        "185": 3
+      },
+      "depth_info": {
+        "stamp_ns": "1792167374470597799",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167374.470598
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0004_rgb.png",
+          "stamp": 1792167374.493933,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "9455111cbf3d817a93c399dbc6cbe3e426e8504793f3fe31d42a2461df3f21a6"
+        },
+        "depth": {
+          "path": "capture/evidence/0004_depth.png",
+          "stamp": 1792167374.470598,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "c0a2f9ba2eb007b6c439da651028ebde0320b129c84e25cdae333fefcfa13a59"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 7,
+      "stamps_ns": {
+        "rgb": "1792167376694034477",
+        "depth": "1792167376670164608",
+        "depth_info": "1792167376670164608",
+        "feedback": "1792167376680302336"
+      },
+      "stamp_span_s": 0.023869869,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        88,
+        51,
+        51
+      ],
+      "native_depth_samples": 6508,
+      "eroded_color_pixels": 2064,
+      "color_pixel_coverage": 0.8406007751937985,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021016418750537547,
+        0.005531040082188214,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 180,
+        "153": 870,
+        "154": 1664,
+        "155": 1703,
+        "156": 1394,
+        "157": 674,
+        "158": 9,
+        "184": 13,
+        "185": 1
+      },
+      "depth_info": {
+        "stamp_ns": "1792167376670164608",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167376.6701646
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0007_rgb.png",
+          "stamp": 1792167376.6940343,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "907e6800e542fa6168a6b517cbd33e314923be893959edaf18c7693fc116f5b4"
+        },
+        "depth": {
+          "path": "capture/evidence/0007_depth.png",
+          "stamp": 1792167376.6701646,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "4c6da4e38d52a2a9dedb08c31b3d96444ff2eb0624c022ad0b1117a1ff8a680d"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 10,
+      "stamps_ns": {
+        "rgb": "1792167378693986156",
+        "depth": "1792167378666432633",
+        "depth_info": "1792167378666432633",
+        "feedback": "1792167378675148288"
+      },
+      "stamp_span_s": 0.027553523,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6472,
+      "eroded_color_pixels": 2068,
+      "color_pixel_coverage": 0.8307543520309478,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02088169811752128,
+        0.005854210573740156,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 156,
+        "153": 842,
+        "154": 1494,
+        "155": 1824,
+        "156": 1505,
+        "157": 615,
+        "184": 19,
+        "185": 17
+      },
+      "depth_info": {
+        "stamp_ns": "1792167378666432633",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167378.6664326
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0010_rgb.png",
+          "stamp": 1792167378.693986,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "1158c0954aa156d5fb06853883b11a02df2e942eca985157a322aaf8d6fc8fcc"
+        },
+        "depth": {
+          "path": "capture/evidence/0010_depth.png",
+          "stamp": 1792167378.6664326,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "fa95fcf41649052c99df65c1a3a57ebfd1b4a042a8fb05468096cd6e18c46fac"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 13,
+      "stamps_ns": {
+        "rgb": "1792167380494031016",
+        "depth": "1792167380471431302",
+        "depth_info": "1792167380471431302",
+        "feedback": "1792167380480123136"
+      },
+      "stamp_span_s": 0.022599714,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6403,
+      "eroded_color_pixels": 2067,
+      "color_pixel_coverage": 0.818577648766328,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02088169811752128,
+        0.006177381065292098,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 151,
+        "153": 808,
+        "154": 1578,
+        "155": 1635,
+        "156": 1570,
+        "157": 643,
+        "184": 14,
+        "185": 4
+      },
+      "depth_info": {
+        "stamp_ns": "1792167380471431302",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167380.4714315
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0013_rgb.png",
+          "stamp": 1792167380.4940312,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "0015d9280d58e5b100568900191fd091699004b14e41cf06d3f343dc96c49823"
+        },
+        "depth": {
+          "path": "capture/evidence/0013_depth.png",
+          "stamp": 1792167380.4714315,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "e26be6048fa38905585757e32ad620cb2c3bcb7e8a1753bc562bb0fa2282c995"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 17,
+      "stamps_ns": {
+        "rgb": "1792167383294241335",
+        "depth": "1792167383270736339",
+        "depth_info": "1792167383270736339",
+        "feedback": "1792167383280263424"
+      },
+      "stamp_span_s": 0.023504996,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6509,
+      "eroded_color_pixels": 2057,
+      "color_pixel_coverage": 0.8385999027710258,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021016418750537547,
+        0.005892224928115092,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 138,
+        "153": 783,
+        "154": 1518,
+        "155": 1735,
+        "156": 1681,
+        "157": 630,
+        "184": 14,
+        "185": 10
+      },
+      "depth_info": {
+        "stamp_ns": "1792167383270736339",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167383.2707365
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0017_rgb.png",
+          "stamp": 1792167383.2942412,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "c15a6f56ebb7ed2d5f0257cbb0d49900aa2945d4753a38de7f6efa1798d30033"
+        },
+        "depth": {
+          "path": "capture/evidence/0017_depth.png",
+          "stamp": 1792167383.2707365,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "f719c0609ac8408b7659c1f2372cff7a75919ec9da1123f221caf4e70d8c4359"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 20,
+      "stamps_ns": {
+        "rgb": "1792167385494068202",
+        "depth": "1792167385464026345",
+        "depth_info": "1792167385464026345",
+        "feedback": "1792167385485378816"
+      },
+      "stamp_span_s": 0.030041857,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        52,
+        50
+      ],
+      "native_depth_samples": 6401,
+      "eroded_color_pixels": 2070,
+      "color_pixel_coverage": 0.8246376811594203,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02088169811752128,
+        0.005930239282490028,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 167,
+        "153": 755,
+        "154": 1509,
+        "155": 1540,
+        "156": 1791,
+        "157": 627,
+        "184": 7,
+        "185": 5
+      },
+      "depth_info": {
+        "stamp_ns": "1792167385464026345",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167385.4640265
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0020_rgb.png",
+          "stamp": 1792167385.4940681,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "cce6c368f42c9f3542bfd02769618b7739280f43ad47b85363ad416d85091813"
+        },
+        "depth": {
+          "path": "capture/evidence/0020_depth.png",
+          "stamp": 1792167385.4640265,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "0de98ce8cf6cf80247ef0ec3883612dd453f41e2cf1b0ffe2fafe987f578daec"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 23,
+      "stamps_ns": {
+        "rgb": "1792167387694126266",
+        "depth": "1792167387663649192",
+        "depth_info": "1792167387663649192",
+        "feedback": "1792167387675144192"
+      },
+      "stamp_span_s": 0.030477074,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6451,
+      "eroded_color_pixels": 2077,
+      "color_pixel_coverage": 0.8266730861819933,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021016418750537547,
+        0.006217493929352437,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 135,
+        "153": 759,
+        "154": 1309,
+        "155": 1765,
+        "156": 1819,
+        "157": 653,
+        "158": 1,
+        "184": 8,
+        "185": 2
+      },
+      "depth_info": {
+        "stamp_ns": "1792167387663649192",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167387.6636493
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0023_rgb.png",
+          "stamp": 1792167387.6941264,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "93654a11ca5067b8bb15cfee276f17af34d8072a20a0e48cd9fca41292f11e36"
+        },
+        "depth": {
+          "path": "capture/evidence/0023_depth.png",
+          "stamp": 1792167387.6636493,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "d68c8a81a2e342766de88034789bb8d0cc22e388e952b4c0ef036f0acd269402"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 26,
+      "stamps_ns": {
+        "rgb": "1792167389694186733",
+        "depth": "1792167389667483645",
+        "depth_info": "1792167389667483645",
+        "feedback": "1792167389685350912"
+      },
+      "stamp_span_s": 0.026703088,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        90,
+        51,
+        49
+      ],
+      "native_depth_samples": 6442,
+      "eroded_color_pixels": 2061,
+      "color_pixel_coverage": 0.8272683163512858,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021206967118758625,
+        0.005892224928115092,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 160,
+        "153": 762,
+        "154": 1458,
+        "155": 1647,
+        "156": 1782,
+        "157": 617,
+        "184": 9,
+        "185": 7
+      },
+      "depth_info": {
+        "stamp_ns": "1792167389667483645",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167389.6674836
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0026_rgb.png",
+          "stamp": 1792167389.6941867,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "16ae14c4af14c6b8129275cbe9227e62f8ceef798e1355e9abf914d48cf2c838"
+        },
+        "depth": {
+          "path": "capture/evidence/0026_depth.png",
+          "stamp": 1792167389.6674836,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "75110d256defe346a38f7eb2f5ee1806bf9ed2f00f2b1a4b2278edeed23a882f"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 29,
+      "stamps_ns": {
+        "rgb": "1792167391494119574",
+        "depth": "1792167391463970031",
+        "depth_info": "1792167391463970031",
+        "feedback": "1792167391490133248"
+      },
+      "stamp_span_s": 0.030149543,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        52,
+        50
+      ],
+      "native_depth_samples": 6541,
+      "eroded_color_pixels": 2053,
+      "color_pixel_coverage": 0.8402338041889917,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.020689051239614804,
+        0.005602871771567282,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 159,
+        "153": 804,
+        "154": 1503,
+        "155": 1879,
+        "156": 1541,
+        "157": 604,
+        "183": 1,
+        "184": 44,
+        "185": 6
+      },
+      "depth_info": {
+        "stamp_ns": "1792167391463970031",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167391.46397
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0029_rgb.png",
+          "stamp": 1792167391.4941196,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "a519b5c47ed03ec363cb0bafb6915e6878197a9fa0b1d35295824f3176d5af90"
+        },
+        "depth": {
+          "path": "capture/evidence/0029_depth.png",
+          "stamp": 1792167391.46397,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "a9705b3f1c9fd591c7829b892f41ef781e5148506a91a1a5da66f836d24ab1d6"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 32,
+      "stamps_ns": {
+        "rgb": "1792167393294108507",
+        "depth": "1792167393262325761",
+        "depth_info": "1792167393262325761",
+        "feedback": "1792167393290372352"
+      },
+      "stamp_span_s": 0.031782746,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6408,
+      "eroded_color_pixels": 2075,
+      "color_pixel_coverage": 0.8207228915662651,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02055642911628394,
+        0.005930239282490028,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 175,
+        "153": 737,
+        "154": 1548,
+        "155": 1795,
+        "156": 1465,
+        "157": 666,
+        "184": 19,
+        "185": 3
+      },
+      "depth_info": {
+        "stamp_ns": "1792167393262325761",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167393.2623258
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0032_rgb.png",
+          "stamp": 1792167393.2941084,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "1b920c9d8668314d75d73d564e4f217ed34c0df8716c6c03d19b16fd8d9a512b"
+        },
+        "depth": {
+          "path": "capture/evidence/0032_depth.png",
+          "stamp": 1792167393.2623258,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "848101a50c2fa5bf7d9a8e2a39faf6c8e159fbbcc698493f6957000b89239cd9"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 35,
+      "stamps_ns": {
+        "rgb": "1792167395094190249",
+        "depth": "1792167395194869359",
+        "depth_info": "1792167395194869359",
+        "feedback": "1792167395175523584"
+      },
+      "stamp_span_s": 0.10067911,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6369,
+      "eroded_color_pixels": 2077,
+      "color_pixel_coverage": 0.8180067404910929,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02107014797605696,
+        0.005892224928115092,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 98,
+        "153": 862,
+        "154": 1532,
+        "155": 1796,
+        "156": 1384,
+        "157": 671,
+        "158": 2,
+        "184": 23,
+        "185": 1
+      },
+      "depth_info": {
+        "stamp_ns": "1792167395194869359",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167395.1948693
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0035_rgb.png",
+          "stamp": 1792167395.0941904,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "bdb6df830ac1728a1d3b0d769b58266b1162fb4cea1f3b10d28702fc9f9f5ac2"
+        },
+        "depth": {
+          "path": "capture/evidence/0035_depth.png",
+          "stamp": 1792167395.1948693,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "e93ff96dd10c3cb8d1569622cc2e55685cf9867bba4fa190adb3d015ea0e6f6f"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 38,
+      "stamps_ns": {
+        "rgb": "1792167396894160566",
+        "depth": "1792167396893609693",
+        "depth_info": "1792167396893609693",
+        "feedback": "1792167396880120320"
+      },
+      "stamp_span_s": 0.014040246,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        52,
+        50
+      ],
+      "native_depth_samples": 6400,
+      "eroded_color_pixels": 2078,
+      "color_pixel_coverage": 0.8152069297401348,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.020689051239614804,
+        0.005930239282490028,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 152,
+        "153": 752,
+        "154": 1461,
+        "155": 1708,
+        "156": 1670,
+        "157": 625,
+        "184": 5,
+        "185": 27
+      },
+      "depth_info": {
+        "stamp_ns": "1792167396893609693",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167396.8936098
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0038_rgb.png",
+          "stamp": 1792167396.8941607,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "e6381d37a579ad7bf76c10fadd0fa8e3e7c4589f6c9b5d308a5d1dce6aef2c06"
+        },
+        "depth": {
+          "path": "capture/evidence/0038_depth.png",
+          "stamp": 1792167396.8936098,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "5adb03a9de6b71c23e6bc4cdc714786d587051f5f247157d028a8dea960d17f3"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 41,
+      "stamps_ns": {
+        "rgb": "1792167398894226707",
+        "depth": "1792167398861188655",
+        "depth_info": "1792167398861188655",
+        "feedback": "1792167398879904512"
+      },
+      "stamp_span_s": 0.033038052,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6335,
+      "eroded_color_pixels": 2066,
+      "color_pixel_coverage": 0.814133591481123,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02088169811752128,
+        0.006177381065292098,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 157,
+        "153": 782,
+        "154": 1532,
+        "155": 1874,
+        "156": 1347,
+        "157": 629,
+        "184": 12,
+        "185": 2
+      },
+      "depth_info": {
+        "stamp_ns": "1792167398861188655",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167398.8611887
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0041_rgb.png",
+          "stamp": 1792167398.8942268,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "279705063a9b771a6910ce3d63b5370ed0d460a9619cb657da9bd8ff6ce0cfc1"
+        },
+        "depth": {
+          "path": "capture/evidence/0041_depth.png",
+          "stamp": 1792167398.8611887,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "eb8aec06c90ebe0dc37ef387c97334326448ae4a4267a785441d5b205d9dd43f"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 44,
+      "stamps_ns": {
+        "rgb": "1792167400695928388",
+        "depth": "1792167400624210125",
+        "depth_info": "1792167400624210125",
+        "feedback": "1792167400685209088"
+      },
+      "stamp_span_s": 0.071718263,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        122,
+        89,
+        52,
+        50
+      ],
+      "native_depth_samples": 6411,
+      "eroded_color_pixels": 2065,
+      "color_pixel_coverage": 0.8227602905569007,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.020689051239614804,
+        0.005892224928115092,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 161,
+        "153": 801,
+        "154": 1516,
+        "155": 1973,
+        "156": 1313,
+        "157": 605,
+        "184": 16,
+        "185": 26
+      },
+      "depth_info": {
+        "stamp_ns": "1792167400624210125",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167400.6242101
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0044_rgb.png",
+          "stamp": 1792167400.6959283,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "0ca2242c72ab4c58f6c6f67a51693e02394cff0843584ba221fc65a20ebadf50"
+        },
+        "depth": {
+          "path": "capture/evidence/0044_depth.png",
+          "stamp": 1792167400.6242101,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "f1208c3f1b16b25450903ec28f0f68f11d1ba18b508c4d7b1b37e70df3f9e724"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 48,
+      "stamps_ns": {
+        "rgb": "1792167404095002163",
+        "depth": "1792167404092826338",
+        "depth_info": "1792167404092826338",
+        "feedback": "1792167404090206976"
+      },
+      "stamp_span_s": 0.004795187,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6519,
+      "eroded_color_pixels": 2077,
+      "color_pixel_coverage": 0.8314877226769379,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.020746977484505016,
+        0.005930239282490028,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 159,
+        "153": 834,
+        "154": 1516,
+        "155": 1840,
+        "156": 1467,
+        "157": 647,
+        "183": 2,
+        "184": 21,
+        "185": 33
+      },
+      "depth_info": {
+        "stamp_ns": "1792167404092826338",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167404.0928264
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0048_rgb.png",
+          "stamp": 1792167404.0950022,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "db210f6e53151cb586230e5aeffc60cd027eb264c1b8a1915dc6568430c789bc"
+        },
+        "depth": {
+          "path": "capture/evidence/0048_depth.png",
+          "stamp": 1792167404.0928264,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "0eb28bdf78c4b7a2156ff738c15bdb2cadc47f95467630d681963e24a1ee5360"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 51,
+      "stamps_ns": {
+        "rgb": "1792167405894228334",
+        "depth": "1792167405890906003",
+        "depth_info": "1792167405890906003",
+        "feedback": "1792167405885328384"
+      },
+      "stamp_span_s": 0.00889995,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6338,
+      "eroded_color_pixels": 2066,
+      "color_pixel_coverage": 0.8199419167473379,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021343786261460294,
+        0.006217493929352437,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 121,
+        "153": 805,
+        "154": 1318,
+        "155": 1662,
+        "156": 1803,
+        "157": 611,
+        "184": 11,
+        "185": 7
+      },
+      "depth_info": {
+        "stamp_ns": "1792167405890906003",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167405.890906
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0051_rgb.png",
+          "stamp": 1792167405.8942282,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "856a7f3101d6a6e605a167f1d63d7c35e62b8a58230a7065bd11e9e8d86033b5"
+        },
+        "depth": {
+          "path": "capture/evidence/0051_depth.png",
+          "stamp": 1792167405.890906,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "5bbaf1ee41fe4a289289885979f9cd887ef480e93d0fbf98e48e9d2df77889ca"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 54,
+      "stamps_ns": {
+        "rgb": "1792167407694268240",
+        "depth": "1792167407618929242",
+        "depth_info": "1792167407618929242",
+        "feedback": "1792167407685494784"
+      },
+      "stamp_span_s": 0.075338998,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        90,
+        51,
+        49
+      ],
+      "native_depth_samples": 6374,
+      "eroded_color_pixels": 2063,
+      "color_pixel_coverage": 0.8245273873000485,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021016418750537547,
+        0.006053810173891063,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 154,
+        "153": 806,
+        "154": 1508,
+        "155": 1598,
+        "156": 1686,
+        "157": 600,
+        "184": 12,
+        "185": 10
+      },
+      "depth_info": {
+        "stamp_ns": "1792167407618929242",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167407.6189291
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0054_rgb.png",
+          "stamp": 1792167407.6942682,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "3c0c17901344ac1cc0c2ac25edcc8df83475fa53332fc602a607077cc99c2767"
+        },
+        "depth": {
+          "path": "capture/evidence/0054_depth.png",
+          "stamp": 1792167407.6189291,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "37ad7af29bc1be729f968c770de3bb68ce24e8fef9ad861d7e3a0bf6ffc7db6c"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 57,
+      "stamps_ns": {
+        "rgb": "1792167409694290241",
+        "depth": "1792167409656304995",
+        "depth_info": "1792167409656304995",
+        "feedback": "1792167409679987712"
+      },
+      "stamp_span_s": 0.037985246,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        52,
+        50
+      ],
+      "native_depth_samples": 6353,
+      "eroded_color_pixels": 2072,
+      "color_pixel_coverage": 0.8127413127413128,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.021016418750537547,
+        0.005930239282490028,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 180,
+        "153": 773,
+        "154": 1555,
+        "155": 1926,
+        "156": 1279,
+        "157": 598,
+        "183": 5,
+        "184": 30,
+        "185": 7
+      },
+      "depth_info": {
+        "stamp_ns": "1792167409656304995",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167409.6563048
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0057_rgb.png",
+          "stamp": 1792167409.6942902,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "b595c7e2c24be53d00e3866247c4c731922c59125ecd2bd7c7d93add33011ead"
+        },
+        "depth": {
+          "path": "capture/evidence/0057_depth.png",
+          "stamp": 1792167409.6563048,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "90cf82bb598ee5026f129f738f163e481cb12130e9b7e9722f53770726d38c87"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "snapshot": 60,
+      "stamps_ns": {
+        "rgb": "1792167411494213155",
+        "depth": "1792167411490455554",
+        "depth_info": "1792167411490455554",
+        "feedback": "1792167411475150336"
+      },
+      "stamp_span_s": 0.019062819,
+      "actual_q_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "rgb_bbox_xywh": [
+        123,
+        89,
+        51,
+        50
+      ],
+      "native_depth_samples": 6491,
+      "eroded_color_pixels": 2063,
+      "color_pixel_coverage": 0.8361609306834706,
+      "coverage_definition": "Unique RGB mask pixels hit by real depth projections / eroded RGB mask pixels; differs from production diagnostic coverage",
+      "surface_z_m": 0.155,
+      "surface_mad_m": 0.0010000000000000009,
+      "surface_componentwise_median_xyz_m": [
+        0.02088169811752128,
+        0.005892224928115092,
+        0.155
+      ],
+      "surface_not_cube_center": true,
+      "histogram_mm": {
+        "152": 160,
+        "153": 774,
+        "154": 1490,
+        "155": 1776,
+        "156": 1621,
+        "157": 638,
+        "184": 4,
+        "185": 26,
+        "187": 2
+      },
+      "depth_info": {
+        "stamp_ns": "1792167411490455554",
+        "frame": "camera_depth_optical_frame",
+        "size": [
+          640,
+          400
+        ],
+        "distortion_model": "plumb_bob",
+        "k": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "r": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "p": [
+          476.5286560058594,
+          0.0,
+          325.8017578125,
+          0.0,
+          0.0,
+          476.5286560058594,
+          199.88507080078125,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "binning_x": 0,
+        "binning_y": 0,
+        "roi": {
+          "x_offset": 0,
+          "y_offset": 0,
+          "height": 0,
+          "width": 0,
+          "do_rectify": false
+        },
+        "stamp": 1792167411.4904556
+      },
+      "images": {
+        "rgb": {
+          "path": "capture/evidence/0060_rgb.png",
+          "stamp": 1792167411.494213,
+          "frame": "camera_color_optical_frame",
+          "source_encoding": "bgr8",
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "140a65f0d12f947dda3f6d628a726f22aed57f1cba8b1f56e2660328e36ede96"
+        },
+        "depth": {
+          "path": "capture/evidence/0060_depth.png",
+          "stamp": 1792167411.4904556,
+          "frame": "camera_depth_optical_frame",
+          "source_encoding": "16UC1",
+          "size": [
+            640,
+            400
+          ],
+          "sha256": "eacfca3cbd06256017ee5098bbca3a0b476649cde174d25f77c235b9603bc5fe"
+        }
+      },
+      "capture_id": "capture",
+      "T_base_tool": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "common_reference": {
+    "desired": "cube geometric center",
+    "confirmed": false,
+    "camera_method": "Identify one face center and its outward normal; center = face_center - normal * edge/2",
+    "gripper_method": "Record verified cube-center coordinates in gripper_base, or jointly estimate a constant offset from multiple non-degenerate manual poses",
+    "do_not": "Do not add half an edge along the optical ray or assume the configured finger tip is the cube center",
+    "cube_edge_m": 0.029,
+    "cube_edge_is_approximate_user_measurement": true,
+    "camera_cube_center_m": null,
+    "gripper_base_cube_center_m": null,
+    "reason_pending": "No identified face center/normal or verified physical jaw-centered offset; no fabricated center used."
+  },
+  "urdf_sha256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "task_sha256": "524f7c0ec64deba485c572c75739bdec936ee79304041c3dc3910f07835c52b9",
+  "analysis_subset": {
+    "source_count": 60,
+    "selected_count": 20,
+    "fit_approved": false,
+    "B_pending": true
+  }
+}

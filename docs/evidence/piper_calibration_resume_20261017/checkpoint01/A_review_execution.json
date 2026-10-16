@@ -1,0 +1,64 @@
+[
+  {
+    "command": [
+      "collect_calibration_sdk.py",
+      "--duration-s",
+      "6",
+      "--output",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/sdk_after_A.json"
+    ],
+    "rc": 2,
+    "start_epoch": 1792167446.307038,
+    "end_epoch": 1792167452.59719
+  },
+  {
+    "command": [
+      "review_calibration_capture.py",
+      "--capture",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/calibration_A_candidate/capture",
+      "--config",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml",
+      "--output",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/A_depth_review.json"
+    ],
+    "rc": 0,
+    "start_epoch": 1792167452.5983574,
+    "end_epoch": 1792167456.0280807
+  },
+  {
+    "command": [
+      "export_calibration_bundle.py",
+      "--output",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/A_portable_all60",
+      "--capture",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/calibration_A_candidate/capture",
+      "--sample-id",
+      "new_pair03_replacement_A_candidate_20261017",
+      "--sdk",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/sdk_after_A.json",
+      "--camera-metadata",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/calibration_A_candidate/factory.json",
+      "--review",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/A_depth_review.json",
+      "--detector-config",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml",
+      "--cube-edge-mm",
+      "29"
+    ],
+    "rc": 0,
+    "start_epoch": 1792167456.028905,
+    "end_epoch": 1792167456.997926
+  },
+  {
+    "command": [
+      "calibration_p0_quality.py",
+      "--bundle",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/A_portable_all60",
+      "--output",
+      "/home/johnwick/brain_robot_logs/piper_gripper_finish_20261017.Yr6e5Y/A_quality"
+    ],
+    "rc": 0,
+    "start_epoch": 1792167456.9984114,
+    "end_epoch": 1792167499.3002279
+  }
+]
