@@ -1,0 +1,1254 @@
+{
+  "offline_only": true,
+  "previous_goal_turn_classification": "progress: completed qualified newA and exact rollback in f549f38",
+  "question": "Bind the new20 unchanged A frames to both optical frames and actual-q FK without inventing B or fitting.",
+  "parent_commit": "f549f38",
+  "selected_A_frames": 20,
+  "source_sha256": {
+    "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint01/A_assessment.json": "75b4004db14517bbd239a5d6995ea275a1c4637088fa85d71f51ecb18d04e579",
+    "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint01/quality_all60/report.json": "a12f84417339afc8f4a766bad71d902e94ed0052ab1cae4cb1da5f252a279855",
+    "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint01/portable_good20/manifest.json": "73209c172ddbad12ad00a90b85c2b8e2a72bd911d3536f582de2ba18b3d772bc",
+    "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint01/portable_good20/calibration.json": "34658a36c938ffd05d6938facff7b5b759631db56fb51f3ac86026d810233f87",
+    "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint01/portable_good20/sdk_review.json": "f3a8d9dbac04c6a49c2e61e36ce29bd78d70fbc2ae535d353ac3f87c72c37a58",
+    "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint01/portable_good20/capture/observer.jsonl": "01a0b61cfb13d68dc61e24b2e1da90118aaf91bc135c4a8eef4bde5adad16620",
+    "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/fit_paired_calibration.py": "3ac64239378770e0c714cbaa5008b324b2ff9e7b3ce9d0bda9dedb6c26fae3c1",
+    "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/export_calibration_bundle.py": "a3e860e7476bbbeb3759b6cc27eb6c50dbcdeed7d82a65c8fc3c2bcbdd5e3de4",
+    "/home/johnwick/piper_ws/install/brain_robot_ball_pick/share/brain_robot_ball_pick/config/cube_task_real.yaml": "524f7c0ec64deba485c572c75739bdec936ee79304041c3dc3910f07835c52b9"
+  },
+  "factory_D_to_C": {
+    "source_frame": "camera_depth_optical_frame",
+    "target_frame": "camera_color_optical_frame",
+    "equation": "p_color = R * p_depth + t",
+    "R_row_major": [
+      0.9998412728309631,
+      0.011080970056355,
+      0.01395333744585514,
+      -0.011040600016713142,
+      0.9999346137046814,
+      -0.0029670665971934795,
+      -0.013985303230583668,
+      0.0028125427197664976,
+      0.9998982548713684
+    ],
+    "t_m": [
+      -0.029824851989746094,
+      0.0002287428230047226,
+      0.0001407688856124878
+    ],
+    "t_raw_mm": [
+      -29.824851989746094,
+      0.2287428230047226,
+      0.1407688856124878
+    ],
+    "direction_source": "Unchanged configured D->C convention corroborated by archived factory extrinsic query; raw field names retained."
+  },
+  "factory_rotation_orthogonality_max_abs": 7.002132929034843e-08,
+  "factory_rotation_determinant": 1.0000000017974828,
+  "factory_rotation_not_silently_orthogonalized": true,
+  "maximum_forward_difference_m": 0.0,
+  "maximum_inverse_difference_m": 2.797157557069881e-17,
+  "maximum_same_q_archived_FK_component_difference": 0.0,
+  "generated_model_sha256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "fitter_existing_frame_contract": "camera_depth_optical_frame; use saved depth center exactly once. A future color-contract change requires approval.",
+  "unpaired_input_rejected_by_existing_check_pairs": "new_pair03_replacement_A_candidate_20261017: missing verified same-center/contact/unmoved evidence",
+  "missing_B": {
+    "T_base_tool_grip": null,
+    "physical_contact_confirmed": null,
+    "same_point_unchanged_confirmed": null
+  },
+  "production_modified": false,
+  "fitting_performed": false,
+  "heldout_used": false,
+  "hardware_or_ROS_node_started": false,
+  "absolute_accuracy_verified": false,
+  "remaining_training_ids": [
+    "new_pair03",
+    "new_pair04",
+    "new_pair05",
+    "new_pair06"
+  ],
+  "next_required_external_state": "User at site for supported same-point B capture, preserving newA cube/board position.",
+  "elapsed_s": 2.1497113704681396,
+  "points": [
+    {
+      "snapshot": 1,
+      "stamps_ns": {
+        "rgb": "1792167372493941151",
+        "depth": "1792167372475948954",
+        "depth_info": "1792167372475948954",
+        "feedback": "1792167372475144704"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022544995065624573,
+        0.0031246697877230466,
+        0.16908014785802522
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004889578696552373,
+        0.002602625968289842,
+        0.16889720333718322
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 8.673617379884035e-19,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 4,
+      "stamps_ns": {
+        "rgb": "1792167374493933161",
+        "depth": "1792167374470597799",
+        "depth_info": "1792167374470597799",
+        "feedback": "1792167374485342464"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022570276470243313,
+        0.00321401357359425,
+        0.16907004388126762
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004863452273160703,
+        0.0026917147695975584,
+        0.16888699810356084
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 7,
+      "stamps_ns": {
+        "rgb": "1792167376694034477",
+        "depth": "1792167376670164608",
+        "depth_info": "1792167376670164608",
+        "feedback": "1792167376680302336"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022427231994585517,
+        0.0031911902359935533,
+        0.16910505573299395
+      ],
+      "camera_center_color_candidate_m": [
+        -0.005006238416312626,
+        0.002670368338674929,
+        0.16892394272175734
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 4.336808689942018e-19,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 10,
+      "stamps_ns": {
+        "rgb": "1792167378693986156",
+        "depth": "1792167378666432633",
+        "depth_info": "1792167378666432633",
+        "feedback": "1792167378675148288"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022721222384987114,
+        0.003384126049413363,
+        0.16909026527526616
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004710363150449773,
+        0.002860089590700565,
+        0.16890558486434734
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 13,
+      "stamps_ns": {
+        "rgb": "1792167380494031016",
+        "depth": "1792167380471431302",
+        "depth_info": "1792167380471431302",
+        "feedback": "1792167380480123136"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.02245931387590754,
+        0.003521619899404419,
+        0.16913213753440365
+      ],
+      "camera_center_color_candidate_m": [
+        -0.0049701222645371045,
+        0.0030003418397864267,
+        0.1689515024404314
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.797157557069881e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 17,
+      "stamps_ns": {
+        "rgb": "1792167383294241335",
+        "depth": "1792167383270736339",
+        "depth_info": "1792167383270736339",
+        "feedback": "1792167383280263424"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022443391232440286,
+        0.00344260299154548,
+        0.16918004705303524
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004986249466957835,
+        0.0029213637433556715,
+        0.16899940752907103
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 20,
+      "stamps_ns": {
+        "rgb": "1792167385494068202",
+        "depth": "1792167385464026345",
+        "depth_info": "1792167385464026345",
+        "feedback": "1792167385485378816"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022589990888694154,
+        0.003406557252758459,
+        0.16916042247974958
+      ],
+      "camera_center_color_candidate_m": [
+        -0.00484034633009783,
+        0.0028837600407145645,
+        0.16897763333166368
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7755575615628914e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 23,
+      "stamps_ns": {
+        "rgb": "1792167387694126266",
+        "depth": "1792167387663649192",
+        "depth_info": "1792167387663649192",
+        "feedback": "1792167387675144192"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.02236014378133312,
+        0.0033847247091866274,
+        0.16921505429367614
+      ],
+      "camera_center_color_candidate_m": [
+        -0.005069636584104781,
+        0.0028643044784390005,
+        0.16903541266360095
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 26,
+      "stamps_ns": {
+        "rgb": "1792167389694186733",
+        "depth": "1792167389667483645",
+        "depth_info": "1792167389667483645",
+        "feedback": "1792167389685350912"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022781770388678596,
+        0.003307588239491564,
+        0.16914923867758286
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004649849994768578,
+        0.0027827133209999033,
+        0.1689634902183559
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 29,
+      "stamps_ns": {
+        "rgb": "1792167391494119574",
+        "depth": "1792167391463970031",
+        "depth_info": "1792167391463970031",
+        "feedback": "1792167391490133248"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.02232739698573561,
+        0.0034252622671645467,
+        0.16915295555793994
+      ],
+      "camera_center_color_candidate_m": [
+        -0.0051027954710447035,
+        0.0029053851811727347,
+        0.16897389223358844
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 32,
+      "stamps_ns": {
+        "rgb": "1792167393294108507",
+        "depth": "1792167393262325761",
+        "depth_info": "1792167393262325761",
+        "feedback": "1792167393290372352"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.02262570725661956,
+        0.0032454236327225565,
+        0.1690854313656506
+      ],
+      "camera_center_color_candidate_m": [
+        -0.0048074675244695435,
+        0.0027224651301065426,
+        0.1689016971481196
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 0.0,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 35,
+      "stamps_ns": {
+        "rgb": "1792167395094190249",
+        "depth": "1792167395194869359",
+        "depth_info": "1792167395194869359",
+        "feedback": "1792167395175523584"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022627981242743407,
+        0.003320587116110337,
+        0.16911583327016763
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004803936806947608,
+        0.002797508388185981,
+        0.16893227555751344
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7755575615628914e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 38,
+      "stamps_ns": {
+        "rgb": "1792167396894160566",
+        "depth": "1792167396893609693",
+        "depth_info": "1792167396893609693",
+        "feedback": "1792167396880120320"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022778550930432226,
+        0.003309241812494941,
+        0.16911573256502452
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004653518140901543,
+        0.00278450174550041,
+        0.16893003719072586
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 0.0,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 41,
+      "stamps_ns": {
+        "rgb": "1792167398894226707",
+        "depth": "1792167398861188655",
+        "depth_info": "1792167398861188655",
+        "feedback": "1792167398879904512"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022767514102937304,
+        0.00333075434661197,
+        0.16906690426091497
+      ],
+      "camera_center_color_candidate_m": [
+        -0.00466499615460984,
+        0.002806279603020476,
+        0.16888142871295883
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 0.0,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 44,
+      "stamps_ns": {
+        "rgb": "1792167400695928388",
+        "depth": "1792167400624210125",
+        "depth_info": "1792167400624210125",
+        "feedback": "1792167400685209088"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.02280786762412351,
+        0.0033883298163028775,
+        0.16904792594352183
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004624275857434933,
+        0.0028634620909096446,
+        0.16886204990375492
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 48,
+      "stamps_ns": {
+        "rgb": "1792167404095002163",
+        "depth": "1792167404092826338",
+        "depth_info": "1792167404092826338",
+        "feedback": "1792167404090206976"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022618266468934486,
+        0.003337439354456809,
+        0.16908707661944666
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004813864550860806,
+        0.0028145521044566977,
+        0.1689037050943394
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 4.336808689942018e-19,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 51,
+      "stamps_ns": {
+        "rgb": "1792167405894228334",
+        "depth": "1792167405890906003",
+        "depth_info": "1792167405890906003",
+        "feedback": "1792167405885328384"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.02284595490338823,
+        0.0033374686592571724,
+        0.16914510681319064
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004585402217146709,
+        0.002811895410958207,
+        0.16895854517441694
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 0.0,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 54,
+      "stamps_ns": {
+        "rgb": "1792167407694268240",
+        "depth": "1792167407618929242",
+        "depth_info": "1792167407618929242",
+        "feedback": "1792167407685494784"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022550771837097583,
+        0.0033726074419789635,
+        0.1691234807497706
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004880450813826265,
+        0.002850355060222199,
+        0.16894114836536162
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 57,
+      "stamps_ns": {
+        "rgb": "1792167409694290241",
+        "depth": "1792167409656304995",
+        "depth_info": "1792167409656304995",
+        "feedback": "1792167409679987712"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.022437610637350423,
+        0.003700187209536833,
+        0.16911386325515249
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004990098346368956,
+        0.003179191311843496,
+        0.16893403577505953
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 3.496446946337351e-18,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    },
+    {
+      "snapshot": 60,
+      "stamps_ns": {
+        "rgb": "1792167411494213155",
+        "depth": "1792167411490455554",
+        "depth_info": "1792167411490455554",
+        "feedback": "1792167411475150336"
+      },
+      "q_driver_rad": [
+        -0.049872396000000006,
+        1.6527841120000002,
+        -1.009274952,
+        0.044953188000000005,
+        0.7789443760000001,
+        0.088894624
+      ],
+      "T_base_tool_observe_from_actual_q": [
+        [
+          -0.958851035443125,
+          0.15926253313612193,
+          0.2350322049607496,
+          0.30710941953138
+        ],
+        [
+          0.168557798326243,
+          0.9854914893786931,
+          0.01986939821872992,
+          -0.012451527685663903
+        ],
+        [
+          -0.22845778702652195,
+          0.05866830405960723,
+          -0.9717844769524323,
+          0.19909783189848723
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_center_depth_candidate_m": [
+        0.0227151930834814,
+        0.003420665609806144,
+        0.16913689617449648
+      ],
+      "camera_center_color_candidate_m": [
+        -0.004715335944494581,
+        0.0028965549720296603,
+        0.1689523981097952
+      ],
+      "D_to_C_forward_difference_m": 0.0,
+      "C_to_D_inverse_difference_m": 2.7758963540648015e-17,
+      "same_q_archived_FK_max_component_difference": 0.0,
+      "archived_FK_is_arithmetic_witness_not_a_time_synchronized_measurement": true,
+      "B_present": false,
+      "T_base_tool_grip": null
+    }
+  ]
+}
