@@ -1,0 +1,228 @@
+{
+  "start_epoch": 1792168795.2572677,
+  "scope": "only verified usb3-port2; peer has no device; camera rootport4 untouched",
+  "official_reference": "https://docs.kernel.org/6.0/admin-guide/abi-testing.html",
+  "no_robot_CAN_frames_or_power_reset_or_camera_or_USB_controller_reset": true,
+  "commands": [
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "can0"
+      ],
+      "start_epoch": 1792168795.2634284,
+      "rc": 0,
+      "stdout": "[{\"ifindex\":6,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "can0"
+      ],
+      "start_epoch": 1792168795.5685124,
+      "rc": 0,
+      "stdout": "[{\"ifindex\":6,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "printf '%s' '1' > /sys/bus/usb/devices/usb3/3-0:1.0/usb3-port2/disable"
+      ],
+      "start_epoch": 1792168795.597016,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sh",
+        "-c",
+        "printf '%s' '0' > /sys/bus/usb/devices/usb3/3-0:1.0/usb3-port2/disable"
+      ],
+      "start_epoch": 1792168796.1709888,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "before_identity": {
+    "idVendor": "1d50",
+    "idProduct": "606f",
+    "busnum": "3",
+    "devnum": "3",
+    "serial": "003F001E5246570520323934",
+    "bDeviceClass": "00"
+  },
+  "other_USB_before": {
+    "3-4": {
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "devnum": "5"
+    },
+    "3-4.2": {
+      "idVendor": "2bc5",
+      "idProduct": "0557",
+      "devnum": "7"
+    },
+    "3-3": {
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "devnum": "4"
+    },
+    "3-1": {
+      "idVendor": "0e0f",
+      "idProduct": "0003",
+      "devnum": "2"
+    },
+    "3-4.1": {
+      "idVendor": "2bc5",
+      "idProduct": "0657",
+      "devnum": "6"
+    },
+    "1-2": {
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "devnum": "2"
+    }
+  },
+  "before_can": {
+    "ifindex": 6,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "UP",
+      "LOWER_UP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "pfifo_fast",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 1000,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "ERROR-ACTIVE",
+        "restart_ms": 0,
+        "bittiming": {
+          "bitrate": 1000000,
+          "sample_point": 0.75,
+          "tq": 62,
+          "prop_seg": 5,
+          "phase_seg1": 6,
+          "phase_seg2": 4,
+          "sjw": 2
+        },
+        "bittiming_const": {
+          "name": "gs_usb",
+          "tseg1": {
+            "min": 1,
+            "max": 16
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 8
+          },
+          "sjw": {
+            "min": 1,
+            "max": 4
+          },
+          "brp": {
+            "min": 1,
+            "max": 1024
+          },
+          "brp_inc": 1
+        },
+        "clock": 48000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "usb",
+    "parentdev": "3-2:1.0",
+    "stats64": {
+      "rx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "active_control_owners": [],
+  "disable_readback": "0",
+  "device_absent_while_disabled": true,
+  "port_restored_enabled": true,
+  "exception": "AssertionError('Target did not reenumerate; do not touch other ports')",
+  "other_USB_after": {
+    "3-4": {
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "devnum": "5"
+    },
+    "3-4.2": {
+      "idVendor": "2bc5",
+      "idProduct": "0557",
+      "devnum": "7"
+    },
+    "3-3": {
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "devnum": "4"
+    },
+    "3-1": {
+      "idVendor": "0e0f",
+      "idProduct": "0003",
+      "devnum": "2"
+    },
+    "3-4.1": {
+      "idVendor": "2bc5",
+      "idProduct": "0657",
+      "devnum": "6"
+    },
+    "1-2": {
+      "idVendor": "0e0f",
+      "idProduct": "0002",
+      "devnum": "2"
+    }
+  },
+  "other_USB_unchanged": true,
+  "end_epoch": 1792168806.2410448
+}

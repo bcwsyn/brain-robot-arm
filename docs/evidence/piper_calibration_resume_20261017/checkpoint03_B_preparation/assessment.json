@@ -1,0 +1,154 @@
+{
+  "epoch": 1792169085.4353502,
+  "parent_commit": "49b1ce1",
+  "scope": "Preparation for new_pair03 same-point B; B not captured",
+  "operator_onsite_quote": "已到现场，可以配合",
+  "operator_prior_manual_method_quote": "托稳后手动切换失能摆位",
+  "operator_host_reconnect_quote": "你自己解决，我无法操作",
+  "quotes_do_not_verify_same_point_or_current_grip_or_actual_disablement": true,
+  "initial_current_SDK_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.82448673248291,
+    "static_three_seconds_and_thirty_samples": true,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "open_attempt_started_original_driver_adapter": true,
+  "original_enable_srv_true_response": false,
+  "software_enable_request_was_not_an_arm_displacement_or_DisableArm": true,
+  "gripper_100mm_request_published": false,
+  "bag_message_counts": {
+    "/brain_robot_grasp/gripper_command": 0,
+    "/joint_commands": 0,
+    "/joint_states_feedback": 0
+  },
+  "arm_joint_and_gripper_commands": 0,
+  "driver_cleanup_returncode": -9,
+  "driver_cleanup_forced_KILL_after_original2s_grace": true,
+  "initial_feedback_before_failed_handoff": {
+    "epoch": 1792168367.535135,
+    "sdk_receipt_stamps": {
+      "joint": "1792168367.5347803",
+      "high": "1792168367.5306463",
+      "low": "1792168367.5306132",
+      "gripper": "1792168367.5347857"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -2859,
+      94748,
+      -57858,
+      2577,
+      44654,
+      5096
+    ],
+    "q_driver_rad": [
+      -0.049872396000000006,
+      1.6527841120000002,
+      -1.009274952,
+      0.044953188000000005,
+      0.7789443760000001,
+      0.088894624
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 25700,
+    "gripper_mm": 25.7,
+    "gripper_effort_raw": -138,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "current_q_enable_and_gripper_after_stall_unknown": true,
+  "no_zero_SDK_defaults_promoted": true,
+  "CAN_recovery_attempts": [
+    {
+      "kind": "single_gs_usb_interface_rebind",
+      "ifindex_before": 4,
+      "ifindex_after": 5,
+      "receive_recovered": false
+    },
+    {
+      "kind": "exact_USB_device_authorization0_1",
+      "authorized_restored": true,
+      "ifindex_after": 6,
+      "receive_recovered": false
+    },
+    {
+      "kind": "exact_CAN_port2_disable_enable",
+      "port_enabled_restored": true,
+      "device_reenumerated_in_window": false,
+      "other_USB_unchanged": true
+    }
+  ],
+  "new_readonly_port_evidence": {
+    "scope": "read-only GET_PORT_STATUS on port2 only; no hub reset/port write",
+    "epoch": 1792168902.0484383,
+    "request_type": 163,
+    "request": 0,
+    "index": 2,
+    "expected_length": 4,
+    "root_hub_identity": {
+      "idVendor": "1d6b",
+      "idProduct": "0002",
+      "bDeviceClass": "09",
+      "busnum": "3",
+      "devnum": "1"
+    },
+    "actual_length": 4,
+    "raw_hex": "03010000",
+    "port_status": 259,
+    "port_change": 0,
+    "connected": true,
+    "enabled": true,
+    "suspended": false,
+    "overcurrent": false,
+    "reset": false,
+    "power": true,
+    "sysfs_port_disabled": "0",
+    "target_device_present": false
+  },
+  "no_USB_controller_or_hub_reset_performed": true,
+  "plain_port_reset_not_attempted_because_v68_port_event_only_C_RESET_does_not_set_connect_change": true,
+  "next_scope_request": "One exact VMware xHCI0000:03:00.0 driver rebind; camera and virtual USB input would temporarily reconnect. Pending explicit user approval, not performed.",
+  "old_open_only_driver_P4_flag_default_false": true,
+  "no_gripper_command_so_legacy_zero_handshake_not_triggered": true,
+  "future_open_retry_must_use_existing_original_p4_gentle_gripper_true_parameter": true,
+  "P4_flag_not_proven_CAN_stall_root_cause": true,
+  "production_source_and_binary_unchanged": true,
+  "newA_and_old_heldout_not_replaced_or_repaired": true,
+  "B_present": false,
+  "calibration_fitting_performed": false,
+  "physical_grasp_successes": 0,
+  "sources": [
+    "https://cdn.kernel.org/doc/html/latest/usb/authorization.html",
+    "https://docs.kernel.org/6.0/admin-guide/abi-testing.html",
+    "https://github.com/torvalds/linux/blob/v6.8/drivers/usb/core/port.c",
+    "https://github.com/torvalds/linux/blob/v6.8/drivers/usb/core/hub.c"
+  ]
+}

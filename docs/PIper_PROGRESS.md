@@ -1,3 +1,13 @@
+## 当前现场准备（2026-10-17）：用户到场；张爪未发，CAN新停流及单端口重建后未枚举
+
+- 用户已到场可配合，原手摆方式“托稳后手动切换失能摆位”；并未确认本次已失能/实际夹紧/方块未动。新B仍无。初原SDK6秒rc0/59fresh/六true/速度0/q零波动/25.7mm，实际q同checkpoint01；动作清单保存，不重查旧TF/限位或重采新A。
+- 复用已验证open-only原driver/adapter流程，仅更新当前SHA/路径/授权描述，未改生产。10秒SDK整窗rc2但原3秒静止子窗通过；driver启动后feedback lost，enable_srv true返回False，未arm/未发100mm。独立SQLite计数关节/夹爪请求/臂轨迹均0，所有自有源退出，driver旧2秒宽限后−9不是优雅退出。使能服务和driver初始化可含CAN协议帧，不宣称全轮无TX或零物理位移证明；停流后实际使能未知，未发DisableArm/Reset/闭爪/六轴轨迹。
+- if4新4秒counter RX/TX0（终端值明确非另存原件）；原driver日志证实反馈丢失。一次复用精确gs_usb接口重绑if4→5/原配置激活成功但RX0，旧94056a7恢复成功保留、不泛化本次必成功；新内核一次unused echo id0保留、不唯一断言根因。宿主请求用户回“你自己解决，我无法操作”，不当已重连。
+- 查官方Linux接口并读当前身份后，新增不同恢复：仅设备3-2 authorized0→1，if5→6/授权恢复/固定配置UP，但4秒RX0；再只CAN的usb3-port2 disable1→0（peer4-2空、相机port4），内核移除device3-2，10秒未重新枚举，port恢复启用、其余USB身份不变。后续复核同一目标而非超时即重启：device/can0仍缺、内核无待进行枚举。设备消失发生在本轮动作后，不能归责用户未插；disable写成功读回0，不保证真实Vbus掉电。
+- 只读根Hub端口状态请求rc0/4bytes/raw03010000，connected/enabled/power true/change0、Linux无子设备。v6.8 port_event源码显示普通C_RESET本身不触发connect_change，未盲做普通port RESET；没有模块/Hub/xHCI/相机重载或VMX/宿主安全修改。已有只读来源和失败均保存，当前无新鲜q/使能，不用SDK默认值续动。
+- 已提出唯一后续扩大范围：对VMware虚拟xHCI0000:03:00.0做一次精确驱动重绑，会短暂重连相机及虚拟USB HID；只读核对roots3/4/未见USB存储，**尚待明确批准、未执行**。用户到场并不等于同意影响相机，未答前不扩大。未来open-only应复用原入口已有p4_gentle_gripper=true，旧工具默认false；本次无夹爪目标、未触发零目标握手，不将此遗漏当CAN根因，未改driver源码。
+- [checkpoint03_B_preparation](evidence/piper_calibration_resume_20261017/checkpoint03_B_preparation/README.md)：32成员31,623B逐成员SHA/SQLite/所有原失败与源码；完整ps参数仅一个字段脱敏并留原SHA/私有文件，不能称该成员无损。ELF/完整下载内核参考只留home，未删除原件。冻结8源/活动binary61c8e5d…再核不变；新A/旧02、07/六组计数不改、标定和抓取未完成。Git仅本地，保留840项既有tracked改动。
+
 ## 离线后续（2026-10-17）：新A20帧坐标/FK接线核验，未配对输入被原拟合器拒绝
 
 - 上一目标轮次分类为进展（f549f38新A及回退已入库）；本轮实查HEAD/日志/四规范，仍同HEAD、840既有tracked dirty、无新B或现场确认，不把对话/状态文件当活采集器。三skill完整读取，摘要命令参考已读，仅分析存档，不开CAN/相机/ROS节点、不改任何生产或工具源码。
