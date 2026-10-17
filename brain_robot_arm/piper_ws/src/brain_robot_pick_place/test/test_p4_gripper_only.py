@@ -66,3 +66,38 @@ def test_gripper_only_cleanup_skips_visual_stop_hold_trajectory():
     body=function('cleanup')
     assert 'if [[ "$P4_GRIPPER_TEST_ONLY" != "1" ]]; then' in body
     assert '/piper_jog_adapter/disarm' in body
+
+
+@pytest.mark.parametrize('stop_rc,reply,expected,enabled', [
+    (0, 'success=True', 0, True),
+    (0, 'success=False rejected', 1, False),
+    (124, 'partial output success=True', 1, False),
+    (1, 'service call failed', 1, False),
+])
+def test_stop_ack_budget_preserves_output_and_failure(tmp_path, stop_rc, reply, expected, enabled):
+    trace = tmp_path/'trace'
+    mock = '''
+wait_for() { return 0; }
+enable_physical_motion() { echo ORIGINAL_ENABLE_HANDOFF >> "$TRACE"; return 0; }
+timeout() {
+  echo "timeout $*" >> "$TRACE"
+  if [[ "$*" == *"/servo_node/stop_servo"* ]]; then
+    echo "$STOP_REPLY"; return "$STOP_RC"
+  fi
+  shift 3; "$@"
+}
+ros2() {
+  if [[ "$1" == service ]]; then echo 'success=True';
+  else echo 'data: P4_GRIPPER_TEST_EMPTY_NO_LIFT'; fi
+}
+'''
+    result = subprocess.run(['bash', '-c', mock+function('run_p4_gripper_test')+'\nrun_p4_gripper_test'],
+        capture_output=True, text=True, timeout=4,
+        env={**os.environ, 'TRACE':str(trace), 'STOP_RC':str(stop_rc), 'STOP_REPLY':reply})
+    assert result.returncode == expected, result.stderr
+    assert f'stop_servo_cli_rc={stop_rc}' in result.stdout
+    assert reply in result.stdout
+    calls = trace.read_text()
+    assert 'timeout -k 2s 18s ros2 service call /servo_node/stop_servo' in calls
+    assert ('ORIGINAL_ENABLE_HANDOFF' in calls) is enabled
+    assert ('/grasp_lift_executor/test_gentle_gripper' in calls) is enabled

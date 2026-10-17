@@ -1,5 +1,11 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**2026-10-17最高新断点：用户已实际夹紧/仍贴桌/始终原位，本组new_pair03新A+B原数据已齐。** 用户批准仅首stop_servo CLI应答6→18秒及真实返回输出，已最小实施/部署，同一入口SHA65ce1c37…，27定向测试/语法通过。原执行器内部3秒、反馈/限位/碰撞、.5Nm缓闭、TF/TCP/靠近/门和binary61c8e5d…未改；旧8源冻结仅该获准脚本例外，其余保持。实机应答rc0/success=True，原分支实际缓闭99.4→36.6mm、CONTACT_CANDIDATE_NO_LIFT；脚本按原CONTACT候选逻辑rc1/108.969秒，不是无闭合，也不是自主抓取成功。无搜索/新六轴轨迹/抬升/Disable/Reset。
+
+用户明确答“已实际夹紧，仍贴桌且始终原位”。随后原五帧B只读采集rc0/26.274秒，相机17.636秒；5原RGB-D/同帧Info/原戳/实际q/FK/工厂GET齐，B窗口TX0。完整SDK rc2/59fresh保持，原连续48fresh/4.716秒静止通过、5帧q一致；末36.6mm是接口读数非卡尺29mm。B照片已看但接触事实来自用户，工具内方块中心c_G仍null，未拟合/改TF/宣称10mm。
+
+数据入口`docs/evidence/piper_calibration_resume_20261017/checkpoint08_confirmed_pair03/README.md`：B便携19资产、新A50资产原verify通过、相同工厂/URDF0b41516e…、实际A/B各自FK及D/C中心明确绑定；150原件2,390,436B/SHA保留全CAN/失败/回退。**合格训练A2/5（02+本次03），heldout07 1/1，尚缺04/05/06三个训练位置。** 旧失败不回写、旧B不用、heldout不择参，整批标定未验收/自主抓取成功0。当前所有源退出，保持夹紧，不自动释放/回位；已请求下一仅张爪＋原MoveIt/适配器规划返回本次合格A实际姿态（非擅改默认观测），未获回复前不执行。以下“未夹紧/等待18秒修改批准/拟blocked”均已历史。
+
 **2026-10-17 09:35最高断点：用户已摆好但未夹紧，新实q已记录；原入口到7/7后在首stop_servo CLI应答处退出，未闭爪。** 旧三轮手摆blocked已因新回复解除，未调用update_goal(blocked)，目标active。新q_mdeg[1872,98829,-43430,-2772,9987,5235]，末被动SDK59fresh/原静止通过rc0/六true99.4mm，未新六轴轨迹/失能/Reset；99.4mm不算实际夹紧B。新A/heldout保留，不要求重摆/重连/重采A。
 
 首原入口调用因代理PYTHONNOUSERSITE漏既有python-can路径而driver导入失败rc1/75.524秒，非硬件故障；原脚本还对累计5个未处理echo执行can0 down/up，未USB重绑。已保留首失败并仅修调用PYTHONPATH（系统包优先/既有用户site追加，未装包/改DDS），同链marker复用不重复处理旧echo。第二次原入口真实到7/7/TF及原图首帧就绪，在run_p4_gripper_test首个stop_servo CLI6秒应答处退出rc1/73.766秒；服务器记录failed to send response(timeout)/client will not receive，未到enable/arm/test调用。不能说CAN停流或已经缓闭；超时根因未唯一确定。原CAN日志114089行中150—157/159均0（仅该记录窗口），driver没有GripperCtrl日志。3秒RGB见证恰在清理窗口0图，不当相机/目标故障。

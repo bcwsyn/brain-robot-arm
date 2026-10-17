@@ -1,0 +1,1238 @@
+{
+  "subscription_only": true,
+  "hardware_synchronized": false,
+  "camera_calibration": false,
+  "topics": [
+    "/camera/color/image_raw",
+    "/camera/depth/image_raw",
+    "/camera/depth/camera_info",
+    "/joint_states_feedback"
+  ],
+  "message_filters_file": "/opt/ros/humble/local/lib/python3.10/dist-packages/message_filters/__init__.py",
+  "slop_s": 0.12,
+  "max_age_s": 0.5,
+  "requested_frames": 5,
+  "saved_frames": 5,
+  "static_window_s": 3.0,
+  "full_same_frame_depth_info": true,
+  "received": {
+    "/camera/color/image_raw": 32,
+    "/joint_states_feedback": 274,
+    "/camera/depth/image_raw": 102,
+    "/camera/depth/camera_info": 114
+  },
+  "rejected": {
+    "feedback not settled for 3s": 10,
+    "depth info is not from the same frame": 1
+  },
+  "matched_packets": 24,
+  "stop_on_feedback_loss": true,
+  "image_byte_limit": 4194304,
+  "image_bytes": 410236,
+  "stop_reason": null,
+  "elapsed_s": 7.6646653579955455,
+  "start_q_rad": [
+    0.032655168000000005,
+    1.737579396,
+    -0.751278192,
+    -0.048354768,
+    0.17853934,
+    0.09131934000000001
+  ],
+  "receipt_diagnostics": {
+    "timestamp_scope": "Original message header and local receipt clocks; not hardware synchronization",
+    "latest_by_topic": {
+      "/camera/color/image_raw": {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201231233510844",
+        "receipt_wall_ns": "1792201231233523431",
+        "receipt_monotonic_ns": "67150220764246",
+        "source_stamp_ns": "1792201231232843931",
+        "source_age_at_receipt_ns": 666913,
+        "local_interarrival_ns": 199962826
+      },
+      "/joint_states_feedback": {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231226138629",
+        "receipt_wall_ns": "1792201231226150864",
+        "receipt_monotonic_ns": "67150213391738",
+        "source_stamp_ns": "1792201231225344000",
+        "source_age_at_receipt_ns": 794629,
+        "local_interarrival_ns": 20356603
+      },
+      "/camera/depth/image_raw": {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201231223171959",
+        "receipt_wall_ns": "1792201231223192487",
+        "receipt_monotonic_ns": "67150210433779",
+        "source_stamp_ns": "1792201231221928156",
+        "source_age_at_receipt_ns": 1243803,
+        "local_interarrival_ns": 35072535
+      },
+      "/camera/depth/camera_info": {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231223551711",
+        "receipt_wall_ns": "1792201231223558922",
+        "receipt_monotonic_ns": "67150210799393",
+        "source_stamp_ns": "1792201231221928156",
+        "source_age_at_receipt_ns": 1623555,
+        "local_interarrival_ns": 35143988
+      }
+    },
+    "recent_receipts": [
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201229902913807",
+        "receipt_wall_ns": "1792201229902930455",
+        "receipt_monotonic_ns": "67148890171325",
+        "source_stamp_ns": "1792201229900645376",
+        "source_age_at_receipt_ns": 2268431,
+        "local_interarrival_ns": 21745416
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201229919054453",
+        "receipt_wall_ns": "1792201229919075327",
+        "receipt_monotonic_ns": "67148906317185",
+        "source_stamp_ns": "1792201229917653866",
+        "source_age_at_receipt_ns": 1400587,
+        "local_interarrival_ns": 26619275
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201229919411528",
+        "receipt_wall_ns": "1792201229919418725",
+        "receipt_monotonic_ns": "67148906659178",
+        "source_stamp_ns": "1792201229917653866",
+        "source_age_at_receipt_ns": 1757662,
+        "local_interarrival_ns": 26670701
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201229923758879",
+        "receipt_wall_ns": "1792201229923800988",
+        "receipt_monotonic_ns": "67148911042363",
+        "source_stamp_ns": "1792201229920664832",
+        "source_age_at_receipt_ns": 3094047,
+        "local_interarrival_ns": 20871038
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201229944374031",
+        "receipt_wall_ns": "1792201229944390315",
+        "receipt_monotonic_ns": "67148931631232",
+        "source_stamp_ns": "1792201229940586240",
+        "source_age_at_receipt_ns": 3787791,
+        "local_interarrival_ns": 20588869
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201229955198052",
+        "receipt_wall_ns": "1792201229955222479",
+        "receipt_monotonic_ns": "67148942464172",
+        "source_stamp_ns": "1792201229953444932",
+        "source_age_at_receipt_ns": 1753120,
+        "local_interarrival_ns": 36146987
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201229956090646",
+        "receipt_wall_ns": "1792201229956102528",
+        "receipt_monotonic_ns": "67148943343182",
+        "source_stamp_ns": "1792201229953444932",
+        "source_age_at_receipt_ns": 2645714,
+        "local_interarrival_ns": 36684004
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201229965375417",
+        "receipt_wall_ns": "1792201229965392501",
+        "receipt_monotonic_ns": "67148952633701",
+        "source_stamp_ns": "1792201229960576512",
+        "source_age_at_receipt_ns": 4798905,
+        "local_interarrival_ns": 21002469
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201229985912358",
+        "receipt_wall_ns": "1792201229985930170",
+        "receipt_monotonic_ns": "67148973171215",
+        "source_stamp_ns": "1792201229980808448",
+        "source_age_at_receipt_ns": 5103910,
+        "local_interarrival_ns": 20537514
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201229989348251",
+        "receipt_wall_ns": "1792201229989371023",
+        "receipt_monotonic_ns": "67148976612624",
+        "source_stamp_ns": "1792201229988120176",
+        "source_age_at_receipt_ns": 1228075,
+        "local_interarrival_ns": 34148452
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201229989648718",
+        "receipt_wall_ns": "1792201229989653675",
+        "receipt_monotonic_ns": "67148976894067",
+        "source_stamp_ns": "1792201229988120176",
+        "source_age_at_receipt_ns": 1528542,
+        "local_interarrival_ns": 33550885
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230006604577",
+        "receipt_wall_ns": "1792201230006620606",
+        "receipt_monotonic_ns": "67148993861577",
+        "source_stamp_ns": "1792201230005553920",
+        "source_age_at_receipt_ns": 1050657,
+        "local_interarrival_ns": 20690362
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230024553883",
+        "receipt_wall_ns": "1792201230024574844",
+        "receipt_monotonic_ns": "67149011816419",
+        "source_stamp_ns": "1792201230022930260",
+        "source_age_at_receipt_ns": 1623623,
+        "local_interarrival_ns": 35203795
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230025313411",
+        "receipt_wall_ns": "1792201230025324356",
+        "receipt_monotonic_ns": "67149012565303",
+        "source_stamp_ns": "1792201230022930260",
+        "source_age_at_receipt_ns": 2383151,
+        "local_interarrival_ns": 35671236
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230027099045",
+        "receipt_wall_ns": "1792201230027112293",
+        "receipt_monotonic_ns": "67149014353093",
+        "source_stamp_ns": "1792201230025593088",
+        "source_age_at_receipt_ns": 1505957,
+        "local_interarrival_ns": 20491516
+      },
+      {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201230033679862",
+        "receipt_wall_ns": "1792201230033697452",
+        "receipt_monotonic_ns": "67149020938721",
+        "source_stamp_ns": "1792201230032799892",
+        "source_age_at_receipt_ns": 879970,
+        "local_interarrival_ns": 199979748
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230048055117",
+        "receipt_wall_ns": "1792201230048071266",
+        "receipt_monotonic_ns": "67149035312337",
+        "source_stamp_ns": "1792201230045549568",
+        "source_age_at_receipt_ns": 2505549,
+        "local_interarrival_ns": 20959244
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230053265071",
+        "receipt_wall_ns": "1792201230053283856",
+        "receipt_monotonic_ns": "67149040525403",
+        "source_stamp_ns": "1792201230052241835",
+        "source_age_at_receipt_ns": 1023236,
+        "local_interarrival_ns": 28708984
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230053560529",
+        "receipt_wall_ns": "1792201230053565665",
+        "receipt_monotonic_ns": "67149040806141",
+        "source_stamp_ns": "1792201230052241835",
+        "source_age_at_receipt_ns": 1318694,
+        "local_interarrival_ns": 28240838
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230068628785",
+        "receipt_wall_ns": "1792201230068645673",
+        "receipt_monotonic_ns": "67149055886754",
+        "source_stamp_ns": "1792201230065550080",
+        "source_age_at_receipt_ns": 3078705,
+        "local_interarrival_ns": 20574417
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230088328786",
+        "receipt_wall_ns": "1792201230088348976",
+        "receipt_monotonic_ns": "67149075590512",
+        "source_stamp_ns": "1792201230086957898",
+        "source_age_at_receipt_ns": 1370888,
+        "local_interarrival_ns": 35065109
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230088617343",
+        "receipt_wall_ns": "1792201230088623329",
+        "receipt_monotonic_ns": "67149075863763",
+        "source_stamp_ns": "1792201230086957898",
+        "source_age_at_receipt_ns": 1659445,
+        "local_interarrival_ns": 35057622
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230088963689",
+        "receipt_wall_ns": "1792201230089026830",
+        "receipt_monotonic_ns": "67149076267501",
+        "source_stamp_ns": "1792201230085577728",
+        "source_age_at_receipt_ns": 3385961,
+        "local_interarrival_ns": 20380747
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230109743962",
+        "receipt_wall_ns": "1792201230109759862",
+        "receipt_monotonic_ns": "67149097033705",
+        "source_stamp_ns": "1792201230105561856",
+        "source_age_at_receipt_ns": 4182106,
+        "local_interarrival_ns": 20766204
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230123319924",
+        "receipt_wall_ns": "1792201230123340578",
+        "receipt_monotonic_ns": "67149110582233",
+        "source_stamp_ns": "1792201230122052458",
+        "source_age_at_receipt_ns": 1267466,
+        "local_interarrival_ns": 34991721
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230123809944",
+        "receipt_wall_ns": "1792201230123816729",
+        "receipt_monotonic_ns": "67149111057376",
+        "source_stamp_ns": "1792201230122052458",
+        "source_age_at_receipt_ns": 1757486,
+        "local_interarrival_ns": 35193613
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230130430098",
+        "receipt_wall_ns": "1792201230130445930",
+        "receipt_monotonic_ns": "67149117687075",
+        "source_stamp_ns": "1792201230120567040",
+        "source_age_at_receipt_ns": 9863058,
+        "local_interarrival_ns": 20653370
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230152274555",
+        "receipt_wall_ns": "1792201230152295301",
+        "receipt_monotonic_ns": "67149139536503",
+        "source_stamp_ns": "1792201230146704896",
+        "source_age_at_receipt_ns": 5569659,
+        "local_interarrival_ns": 21849428
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230172953329",
+        "receipt_wall_ns": "1792201230172969734",
+        "receipt_monotonic_ns": "67149160211064",
+        "source_stamp_ns": "1792201230170609408",
+        "source_age_at_receipt_ns": 2343921,
+        "local_interarrival_ns": 20674561
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230188004594",
+        "receipt_wall_ns": "1792201230188024536",
+        "receipt_monotonic_ns": "67149175265804",
+        "source_stamp_ns": "1792201230186165674",
+        "source_age_at_receipt_ns": 1838920,
+        "local_interarrival_ns": 64683571
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230188490165",
+        "receipt_wall_ns": "1792201230188496920",
+        "receipt_monotonic_ns": "67149175737483",
+        "source_stamp_ns": "1792201230186165674",
+        "source_age_at_receipt_ns": 2324491,
+        "local_interarrival_ns": 64680107
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230193568770",
+        "receipt_wall_ns": "1792201230193584758",
+        "receipt_monotonic_ns": "67149180825875",
+        "source_stamp_ns": "1792201230190795520",
+        "source_age_at_receipt_ns": 2773250,
+        "local_interarrival_ns": 20614811
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230214100765",
+        "receipt_wall_ns": "1792201230214190711",
+        "receipt_monotonic_ns": "67149201431844",
+        "source_stamp_ns": "1792201230210661376",
+        "source_age_at_receipt_ns": 3439389,
+        "local_interarrival_ns": 20605969
+      },
+      {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201230233993557",
+        "receipt_wall_ns": "1792201230234010689",
+        "receipt_monotonic_ns": "67149221252046",
+        "source_stamp_ns": "1792201230232857321",
+        "source_age_at_receipt_ns": 1136236,
+        "local_interarrival_ns": 200313325
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230236152344",
+        "receipt_wall_ns": "1792201230236161369",
+        "receipt_monotonic_ns": "67149223402000",
+        "source_stamp_ns": "1792201230230554880",
+        "source_age_at_receipt_ns": 5597464,
+        "local_interarrival_ns": 21970156
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230255875929",
+        "receipt_wall_ns": "1792201230255894008",
+        "receipt_monotonic_ns": "67149243135244",
+        "source_stamp_ns": "1792201230250598144",
+        "source_age_at_receipt_ns": 5277785,
+        "local_interarrival_ns": 19733244
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230275911381",
+        "receipt_wall_ns": "1792201230275927109",
+        "receipt_monotonic_ns": "67149263168202",
+        "source_stamp_ns": "1792201230270654720",
+        "source_age_at_receipt_ns": 5256661,
+        "local_interarrival_ns": 20032958
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230296649883",
+        "receipt_wall_ns": "1792201230296665808",
+        "receipt_monotonic_ns": "67149283906757",
+        "source_stamp_ns": "1792201230290585344",
+        "source_age_at_receipt_ns": 6064539,
+        "local_interarrival_ns": 20738555
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230317346626",
+        "receipt_wall_ns": "1792201230317362727",
+        "receipt_monotonic_ns": "67149304603667",
+        "source_stamp_ns": "1792201230315722496",
+        "source_age_at_receipt_ns": 1624130,
+        "local_interarrival_ns": 20696910
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230337932734",
+        "receipt_wall_ns": "1792201230337948128",
+        "receipt_monotonic_ns": "67149325189201",
+        "source_stamp_ns": "1792201230335802112",
+        "source_age_at_receipt_ns": 2130622,
+        "local_interarrival_ns": 20585534
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230358479652",
+        "receipt_wall_ns": "1792201230358516065",
+        "receipt_monotonic_ns": "67149345757135",
+        "source_stamp_ns": "1792201230355660032",
+        "source_age_at_receipt_ns": 2819620,
+        "local_interarrival_ns": 20567934
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230379032842",
+        "receipt_wall_ns": "1792201230379047711",
+        "receipt_monotonic_ns": "67149366288822",
+        "source_stamp_ns": "1792201230375716096",
+        "source_age_at_receipt_ns": 3316746,
+        "local_interarrival_ns": 20531687
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230399716686",
+        "receipt_wall_ns": "1792201230399731762",
+        "receipt_monotonic_ns": "67149386972939",
+        "source_stamp_ns": "1792201230395728384",
+        "source_age_at_receipt_ns": 3988302,
+        "local_interarrival_ns": 20684117
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230420719955",
+        "receipt_wall_ns": "1792201230420746661",
+        "receipt_monotonic_ns": "67149407988063",
+        "source_stamp_ns": "1792201230416104704",
+        "source_age_at_receipt_ns": 4615251,
+        "local_interarrival_ns": 21015124
+      },
+      {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201230433676850",
+        "receipt_wall_ns": "1792201230433693912",
+        "receipt_monotonic_ns": "67149420935558",
+        "source_stamp_ns": "1792201230432827517",
+        "source_age_at_receipt_ns": 849333,
+        "local_interarrival_ns": 199683512
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230441563059",
+        "receipt_wall_ns": "1792201230441579251",
+        "receipt_monotonic_ns": "67149428820352",
+        "source_stamp_ns": "1792201230435728896",
+        "source_age_at_receipt_ns": 5834163,
+        "local_interarrival_ns": 20832289
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230462162021",
+        "receipt_wall_ns": "1792201230462177626",
+        "receipt_monotonic_ns": "67149449418739",
+        "source_stamp_ns": "1792201230460578048",
+        "source_age_at_receipt_ns": 1583973,
+        "local_interarrival_ns": 20598387
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230482755413",
+        "receipt_wall_ns": "1792201230482807242",
+        "receipt_monotonic_ns": "67149470048416",
+        "source_stamp_ns": "1792201230480588800",
+        "source_age_at_receipt_ns": 2166613,
+        "local_interarrival_ns": 20629677
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230503375613",
+        "receipt_wall_ns": "1792201230503391267",
+        "receipt_monotonic_ns": "67149490632326",
+        "source_stamp_ns": "1792201230500609536",
+        "source_age_at_receipt_ns": 2766077,
+        "local_interarrival_ns": 20583910
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230524516274",
+        "receipt_wall_ns": "1792201230524535501",
+        "receipt_monotonic_ns": "67149511776725",
+        "source_stamp_ns": "1792201230523653982",
+        "source_age_at_receipt_ns": 862292,
+        "local_interarrival_ns": 336510921
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230525812075",
+        "receipt_wall_ns": "1792201230525819834",
+        "receipt_monotonic_ns": "67149513060551",
+        "source_stamp_ns": "1792201230520558080",
+        "source_age_at_receipt_ns": 5253995,
+        "local_interarrival_ns": 22428225
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230526502342",
+        "receipt_wall_ns": "1792201230526509185",
+        "receipt_monotonic_ns": "67149513749875",
+        "source_stamp_ns": "1792201230523653982",
+        "source_age_at_receipt_ns": 2848360,
+        "local_interarrival_ns": 338012392
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230544504840",
+        "receipt_wall_ns": "1792201230544520090",
+        "receipt_monotonic_ns": "67149531761138",
+        "source_stamp_ns": "1792201230540607488",
+        "source_age_at_receipt_ns": 3897352,
+        "local_interarrival_ns": 18700587
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230553571687",
+        "receipt_wall_ns": "1792201230553588839",
+        "receipt_monotonic_ns": "67149540830243",
+        "source_stamp_ns": "1792201230552693340",
+        "source_age_at_receipt_ns": 878347,
+        "local_interarrival_ns": 29053518
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230553868355",
+        "receipt_wall_ns": "1792201230553874192",
+        "receipt_monotonic_ns": "67149541114647",
+        "source_stamp_ns": "1792201230552693340",
+        "source_age_at_receipt_ns": 1175015,
+        "local_interarrival_ns": 27364772
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230565368049",
+        "receipt_wall_ns": "1792201230565438561",
+        "receipt_monotonic_ns": "67149552679709",
+        "source_stamp_ns": "1792201230560659200",
+        "source_age_at_receipt_ns": 4708849,
+        "local_interarrival_ns": 20918571
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230586108741",
+        "receipt_wall_ns": "1792201230586124794",
+        "receipt_monotonic_ns": "67149573365836",
+        "source_stamp_ns": "1792201230580601856",
+        "source_age_at_receipt_ns": 5506885,
+        "local_interarrival_ns": 20686127
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230589482220",
+        "receipt_wall_ns": "1792201230589508557",
+        "receipt_monotonic_ns": "67149576750473",
+        "source_stamp_ns": "1792201230587680242",
+        "source_age_at_receipt_ns": 1801978,
+        "local_interarrival_ns": 35920230
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230591459310",
+        "receipt_wall_ns": "1792201230591718233",
+        "receipt_monotonic_ns": "67149578959112",
+        "source_stamp_ns": "1792201230587680242",
+        "source_age_at_receipt_ns": 3779068,
+        "local_interarrival_ns": 37844465
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230606483538",
+        "receipt_wall_ns": "1792201230606498043",
+        "receipt_monotonic_ns": "67149593738945",
+        "source_stamp_ns": "1792201230605472000",
+        "source_age_at_receipt_ns": 1011538,
+        "local_interarrival_ns": 20373109
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230623823256",
+        "receipt_wall_ns": "1792201230623842806",
+        "receipt_monotonic_ns": "67149611084212",
+        "source_stamp_ns": "1792201230622402284",
+        "source_age_at_receipt_ns": 1420972,
+        "local_interarrival_ns": 34333739
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230624121595",
+        "receipt_wall_ns": "1792201230624125971",
+        "receipt_monotonic_ns": "67149611366451",
+        "source_stamp_ns": "1792201230622402284",
+        "source_age_at_receipt_ns": 1719311,
+        "local_interarrival_ns": 32407339
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230626979043",
+        "receipt_wall_ns": "1792201230626993069",
+        "receipt_monotonic_ns": "67149614233970",
+        "source_stamp_ns": "1792201230625606656",
+        "source_age_at_receipt_ns": 1372387,
+        "local_interarrival_ns": 20495025
+      },
+      {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201230633678341",
+        "receipt_wall_ns": "1792201230633695235",
+        "receipt_monotonic_ns": "67149620936608",
+        "source_stamp_ns": "1792201230632808693",
+        "source_age_at_receipt_ns": 869648,
+        "local_interarrival_ns": 200001050
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230647929199",
+        "receipt_wall_ns": "1792201230647952544",
+        "receipt_monotonic_ns": "67149635193874",
+        "source_stamp_ns": "1792201230645603072",
+        "source_age_at_receipt_ns": 2326127,
+        "local_interarrival_ns": 20959904
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230652833155",
+        "receipt_wall_ns": "1792201230652851983",
+        "receipt_monotonic_ns": "67149640093521",
+        "source_stamp_ns": "1792201230651852396",
+        "source_age_at_receipt_ns": 980759,
+        "local_interarrival_ns": 29009309
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230653112361",
+        "receipt_wall_ns": "1792201230653117316",
+        "receipt_monotonic_ns": "67149640357698",
+        "source_stamp_ns": "1792201230651852396",
+        "source_age_at_receipt_ns": 1259965,
+        "local_interarrival_ns": 28991247
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230668386005",
+        "receipt_wall_ns": "1792201230668401398",
+        "receipt_monotonic_ns": "67149655642419",
+        "source_stamp_ns": "1792201230665574400",
+        "source_age_at_receipt_ns": 2811605,
+        "local_interarrival_ns": 20448545
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230688229862",
+        "receipt_wall_ns": "1792201230688248111",
+        "receipt_monotonic_ns": "67149675489749",
+        "source_stamp_ns": "1792201230686616088",
+        "source_age_at_receipt_ns": 1613774,
+        "local_interarrival_ns": 35396228
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230688505116",
+        "receipt_wall_ns": "1792201230688509232",
+        "receipt_monotonic_ns": "67149675749629",
+        "source_stamp_ns": "1792201230686616088",
+        "source_age_at_receipt_ns": 1889028,
+        "local_interarrival_ns": 35391931
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230688897440",
+        "receipt_wall_ns": "1792201230688903610",
+        "receipt_monotonic_ns": "67149676144207",
+        "source_stamp_ns": "1792201230685662976",
+        "source_age_at_receipt_ns": 3234464,
+        "local_interarrival_ns": 20501788
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230709410614",
+        "receipt_wall_ns": "1792201230709425928",
+        "receipt_monotonic_ns": "67149696666934",
+        "source_stamp_ns": "1792201230705558272",
+        "source_age_at_receipt_ns": 3852342,
+        "local_interarrival_ns": 20522727
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230722669579",
+        "receipt_wall_ns": "1792201230722696541",
+        "receipt_monotonic_ns": "67149709937992",
+        "source_stamp_ns": "1792201230721301911",
+        "source_age_at_receipt_ns": 1367668,
+        "local_interarrival_ns": 34448243
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230723087455",
+        "receipt_wall_ns": "1792201230723095183",
+        "receipt_monotonic_ns": "67149710335614",
+        "source_stamp_ns": "1792201230721301911",
+        "source_age_at_receipt_ns": 1785544,
+        "local_interarrival_ns": 34585985
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230730730755",
+        "receipt_wall_ns": "1792201230730757320",
+        "receipt_monotonic_ns": "67149717998895",
+        "source_stamp_ns": "1792201230725573888",
+        "source_age_at_receipt_ns": 5156867,
+        "local_interarrival_ns": 21331961
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230751736213",
+        "receipt_wall_ns": "1792201230751751616",
+        "receipt_monotonic_ns": "67149738992656",
+        "source_stamp_ns": "1792201230745594624",
+        "source_age_at_receipt_ns": 6141589,
+        "local_interarrival_ns": 20993761
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230757629045",
+        "receipt_wall_ns": "1792201230757646155",
+        "receipt_monotonic_ns": "67149744887649",
+        "source_stamp_ns": "1792201230756519247",
+        "source_age_at_receipt_ns": 1109798,
+        "local_interarrival_ns": 34552035
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230772418812",
+        "receipt_wall_ns": "1792201230772434550",
+        "receipt_monotonic_ns": "67149759675563",
+        "source_stamp_ns": "1792201230770680832",
+        "source_age_at_receipt_ns": 1737980,
+        "local_interarrival_ns": 20682907
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230786956642",
+        "receipt_wall_ns": "1792201230786976658",
+        "receipt_monotonic_ns": "67149774217915",
+        "source_stamp_ns": "1792201230785629978",
+        "source_age_at_receipt_ns": 1326664,
+        "local_interarrival_ns": 64279923
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230787254199",
+        "receipt_wall_ns": "1792201230787259373",
+        "receipt_monotonic_ns": "67149774499769",
+        "source_stamp_ns": "1792201230785629978",
+        "source_age_at_receipt_ns": 1624221,
+        "local_interarrival_ns": 29612120
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230792940412",
+        "receipt_wall_ns": "1792201230792957734",
+        "receipt_monotonic_ns": "67149780198950",
+        "source_stamp_ns": "1792201230790588160",
+        "source_age_at_receipt_ns": 2352252,
+        "local_interarrival_ns": 20523387
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230813564828",
+        "receipt_wall_ns": "1792201230813578610",
+        "receipt_monotonic_ns": "67149800819560",
+        "source_stamp_ns": "1792201230810562304",
+        "source_age_at_receipt_ns": 3002524,
+        "local_interarrival_ns": 20620610
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230822478122",
+        "receipt_wall_ns": "1792201230822497536",
+        "receipt_monotonic_ns": "67149809738896",
+        "source_stamp_ns": "1792201230820698674",
+        "source_age_at_receipt_ns": 1779448,
+        "local_interarrival_ns": 35520981
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230822839892",
+        "receipt_wall_ns": "1792201230822846913",
+        "receipt_monotonic_ns": "67149810087367",
+        "source_stamp_ns": "1792201230820698674",
+        "source_age_at_receipt_ns": 2141218,
+        "local_interarrival_ns": 35587598
+      },
+      {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201230833726835",
+        "receipt_wall_ns": "1792201230833827925",
+        "receipt_monotonic_ns": "67149821069017",
+        "source_stamp_ns": "1792201230832884572",
+        "source_age_at_receipt_ns": 842263,
+        "local_interarrival_ns": 200132409
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230835234021",
+        "receipt_wall_ns": "1792201230835240103",
+        "receipt_monotonic_ns": "67149822480672",
+        "source_stamp_ns": "1792201230830565376",
+        "source_age_at_receipt_ns": 4668645,
+        "local_interarrival_ns": 21661112
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230854583671",
+        "receipt_wall_ns": "1792201230854598410",
+        "receipt_monotonic_ns": "67149841839429",
+        "source_stamp_ns": "1792201230850575872",
+        "source_age_at_receipt_ns": 4007799,
+        "local_interarrival_ns": 19358757
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230856473619",
+        "receipt_wall_ns": "1792201230856489244",
+        "receipt_monotonic_ns": "67149843730132",
+        "source_stamp_ns": "1792201230855692197",
+        "source_age_at_receipt_ns": 781422,
+        "local_interarrival_ns": 33991236
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230856744126",
+        "receipt_wall_ns": "1792201230856748950",
+        "receipt_monotonic_ns": "67149843989408",
+        "source_stamp_ns": "1792201230855692197",
+        "source_age_at_receipt_ns": 1051929,
+        "local_interarrival_ns": 33902041
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230875180793",
+        "receipt_wall_ns": "1792201230875194850",
+        "receipt_monotonic_ns": "67149862435830",
+        "source_stamp_ns": "1792201230870591488",
+        "source_age_at_receipt_ns": 4589305,
+        "local_interarrival_ns": 20596401
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230891516455",
+        "receipt_wall_ns": "1792201230891552549",
+        "receipt_monotonic_ns": "67149878794069",
+        "source_stamp_ns": "1792201230890099774",
+        "source_age_at_receipt_ns": 1416681,
+        "local_interarrival_ns": 35063937
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230892175317",
+        "receipt_wall_ns": "1792201230892182568",
+        "receipt_monotonic_ns": "67149879423282",
+        "source_stamp_ns": "1792201230890099774",
+        "source_age_at_receipt_ns": 2075543,
+        "local_interarrival_ns": 35433874
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230895889315",
+        "receipt_wall_ns": "1792201230895902693",
+        "receipt_monotonic_ns": "67149883143561",
+        "source_stamp_ns": "1792201230891798272",
+        "source_age_at_receipt_ns": 4091043,
+        "local_interarrival_ns": 20707731
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230916558758",
+        "receipt_wall_ns": "1792201230916573416",
+        "receipt_monotonic_ns": "67149903814390",
+        "source_stamp_ns": "1792201230910599424",
+        "source_age_at_receipt_ns": 5959334,
+        "local_interarrival_ns": 20670829
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230920535667",
+        "receipt_wall_ns": "1792201230920553729",
+        "receipt_monotonic_ns": "67149907794802",
+        "source_stamp_ns": "1792201230919405151",
+        "source_age_at_receipt_ns": 1130516,
+        "local_interarrival_ns": 29000733
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230920852456",
+        "receipt_wall_ns": "1792201230920858155",
+        "receipt_monotonic_ns": "67149908098615",
+        "source_stamp_ns": "1792201230919405151",
+        "source_age_at_receipt_ns": 1447305,
+        "local_interarrival_ns": 28675333
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230937168285",
+        "receipt_wall_ns": "1792201230937183341",
+        "receipt_monotonic_ns": "67149924424473",
+        "source_stamp_ns": "1792201230935747584",
+        "source_age_at_receipt_ns": 1420701,
+        "local_interarrival_ns": 20610083
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201230955429313",
+        "receipt_wall_ns": "1792201230955450560",
+        "receipt_monotonic_ns": "67149942691871",
+        "source_stamp_ns": "1792201230954169340",
+        "source_age_at_receipt_ns": 1259973,
+        "local_interarrival_ns": 34897069
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201230956209323",
+        "receipt_wall_ns": "1792201230956224075",
+        "receipt_monotonic_ns": "67149943465008",
+        "source_stamp_ns": "1792201230954169340",
+        "source_age_at_receipt_ns": 2039983,
+        "local_interarrival_ns": 35366393
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230957739474",
+        "receipt_wall_ns": "1792201230957751278",
+        "receipt_monotonic_ns": "67149944992207",
+        "source_stamp_ns": "1792201230955651072",
+        "source_age_at_receipt_ns": 2088402,
+        "local_interarrival_ns": 20567734
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230978425729",
+        "receipt_wall_ns": "1792201230978441843",
+        "receipt_monotonic_ns": "67149965682797",
+        "source_stamp_ns": "1792201230975638272",
+        "source_age_at_receipt_ns": 2787457,
+        "local_interarrival_ns": 20690590
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201230999001954",
+        "receipt_wall_ns": "1792201230999016682",
+        "receipt_monotonic_ns": "67149986257576",
+        "source_stamp_ns": "1792201230995652608",
+        "source_age_at_receipt_ns": 3349346,
+        "local_interarrival_ns": 20574779
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231019331299",
+        "receipt_wall_ns": "1792201231019347009",
+        "receipt_monotonic_ns": "67150006587933",
+        "source_stamp_ns": "1792201231018488893",
+        "source_age_at_receipt_ns": 842406,
+        "local_interarrival_ns": 63122925
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231019959835",
+        "receipt_wall_ns": "1792201231019972007",
+        "receipt_monotonic_ns": "67150007212892",
+        "source_stamp_ns": "1792201231015711744",
+        "source_age_at_receipt_ns": 4248091,
+        "local_interarrival_ns": 20955316
+      },
+      {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201231033543461",
+        "receipt_wall_ns": "1792201231033560018",
+        "receipt_monotonic_ns": "67150020801420",
+        "source_stamp_ns": "1792201231032825678",
+        "source_age_at_receipt_ns": 717783,
+        "local_interarrival_ns": 199732403
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231040075630",
+        "receipt_wall_ns": "1792201231040090970",
+        "receipt_monotonic_ns": "67150027332122",
+        "source_stamp_ns": "1792201231035605248",
+        "source_age_at_receipt_ns": 4470382,
+        "local_interarrival_ns": 20119230
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201231054276340",
+        "receipt_wall_ns": "1792201231054296319",
+        "receipt_monotonic_ns": "67150041537808",
+        "source_stamp_ns": "1792201231053272943",
+        "source_age_at_receipt_ns": 1003397,
+        "local_interarrival_ns": 98845937
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231054576190",
+        "receipt_wall_ns": "1792201231054581212",
+        "receipt_monotonic_ns": "67150041821652",
+        "source_stamp_ns": "1792201231053272943",
+        "source_age_at_receipt_ns": 1303247,
+        "local_interarrival_ns": 35233719
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231061291698",
+        "receipt_wall_ns": "1792201231061308650",
+        "receipt_monotonic_ns": "67150048549984",
+        "source_stamp_ns": "1792201231055755776",
+        "source_age_at_receipt_ns": 5535922,
+        "local_interarrival_ns": 21217862
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231082034374",
+        "receipt_wall_ns": "1792201231082050356",
+        "receipt_monotonic_ns": "67150069291411",
+        "source_stamp_ns": "1792201231080782336",
+        "source_age_at_receipt_ns": 1252038,
+        "local_interarrival_ns": 20741427
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201231089233338",
+        "receipt_wall_ns": "1792201231089254029",
+        "receipt_monotonic_ns": "67150076495317",
+        "source_stamp_ns": "1792201231087984083",
+        "source_age_at_receipt_ns": 1249255,
+        "local_interarrival_ns": 34957509
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231089553461",
+        "receipt_wall_ns": "1792201231089559447",
+        "receipt_monotonic_ns": "67150076799879",
+        "source_stamp_ns": "1792201231087984083",
+        "source_age_at_receipt_ns": 1569378,
+        "local_interarrival_ns": 34978227
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231102562866",
+        "receipt_wall_ns": "1792201231102578330",
+        "receipt_monotonic_ns": "67150089819266",
+        "source_stamp_ns": "1792201231100626944",
+        "source_age_at_receipt_ns": 1935922,
+        "local_interarrival_ns": 20527855
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231123280308",
+        "receipt_wall_ns": "1792201231123298182",
+        "receipt_monotonic_ns": "67150110539502",
+        "source_stamp_ns": "1792201231120720896",
+        "source_age_at_receipt_ns": 2559412,
+        "local_interarrival_ns": 20720236
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201231124574245",
+        "receipt_wall_ns": "1792201231124588594",
+        "receipt_monotonic_ns": "67150111829800",
+        "source_stamp_ns": "1792201231123246075",
+        "source_age_at_receipt_ns": 1328170,
+        "local_interarrival_ns": 35334483
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231124937352",
+        "receipt_wall_ns": "1792201231124944753",
+        "receipt_monotonic_ns": "67150112185287",
+        "source_stamp_ns": "1792201231123246075",
+        "source_age_at_receipt_ns": 1691277,
+        "local_interarrival_ns": 35385408
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231143992103",
+        "receipt_wall_ns": "1792201231144012247",
+        "receipt_monotonic_ns": "67150131253499",
+        "source_stamp_ns": "1792201231140557568",
+        "source_age_at_receipt_ns": 3434535,
+        "local_interarrival_ns": 20713997
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201231153488070",
+        "receipt_wall_ns": "1792201231153508486",
+        "receipt_monotonic_ns": "67150140750267",
+        "source_stamp_ns": "1792201231152139472",
+        "source_age_at_receipt_ns": 1348598,
+        "local_interarrival_ns": 28920467
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231153833341",
+        "receipt_wall_ns": "1792201231153839777",
+        "receipt_monotonic_ns": "67150141080252",
+        "source_stamp_ns": "1792201231152139472",
+        "source_age_at_receipt_ns": 1693869,
+        "local_interarrival_ns": 28894965
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231164586513",
+        "receipt_wall_ns": "1792201231164601742",
+        "receipt_monotonic_ns": "67150151842830",
+        "source_stamp_ns": "1792201231160581888",
+        "source_age_at_receipt_ns": 4004625,
+        "local_interarrival_ns": 20589331
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231185094232",
+        "receipt_wall_ns": "1792201231185108725",
+        "receipt_monotonic_ns": "67150172349769",
+        "source_stamp_ns": "1792201231180815360",
+        "source_age_at_receipt_ns": 4278872,
+        "local_interarrival_ns": 20506939
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201231188101723",
+        "receipt_wall_ns": "1792201231188119718",
+        "receipt_monotonic_ns": "67150175361244",
+        "source_stamp_ns": "1792201231186890145",
+        "source_age_at_receipt_ns": 1211578,
+        "local_interarrival_ns": 34610977
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231188409106",
+        "receipt_wall_ns": "1792201231188414962",
+        "receipt_monotonic_ns": "67150175655405",
+        "source_stamp_ns": "1792201231186890145",
+        "source_age_at_receipt_ns": 1518961,
+        "local_interarrival_ns": 34575153
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231205753819",
+        "receipt_wall_ns": "1792201231205793884",
+        "receipt_monotonic_ns": "67150193035135",
+        "source_stamp_ns": "1792201231200576256",
+        "source_age_at_receipt_ns": 5177563,
+        "local_interarrival_ns": 20685366
+      },
+      {
+        "topic": "/camera/depth/image_raw",
+        "receipt_ros_ns": "1792201231223171959",
+        "receipt_wall_ns": "1792201231223192487",
+        "receipt_monotonic_ns": "67150210433779",
+        "source_stamp_ns": "1792201231221928156",
+        "source_age_at_receipt_ns": 1243803,
+        "local_interarrival_ns": 35072535
+      },
+      {
+        "topic": "/camera/depth/camera_info",
+        "receipt_ros_ns": "1792201231223551711",
+        "receipt_wall_ns": "1792201231223558922",
+        "receipt_monotonic_ns": "67150210799393",
+        "source_stamp_ns": "1792201231221928156",
+        "source_age_at_receipt_ns": 1623555,
+        "local_interarrival_ns": 35143988
+      },
+      {
+        "topic": "/joint_states_feedback",
+        "receipt_ros_ns": "1792201231226138629",
+        "receipt_wall_ns": "1792201231226150864",
+        "receipt_monotonic_ns": "67150213391738",
+        "source_stamp_ns": "1792201231225344000",
+        "source_age_at_receipt_ns": 794629,
+        "local_interarrival_ns": 20356603
+      },
+      {
+        "topic": "/camera/color/image_raw",
+        "receipt_ros_ns": "1792201231233510844",
+        "receipt_wall_ns": "1792201231233523431",
+        "receipt_monotonic_ns": "67150220764246",
+        "source_stamp_ns": "1792201231232843931",
+        "source_age_at_receipt_ns": 666913,
+        "local_interarrival_ns": 199962826
+      }
+    ],
+    "recent_limit": 128
+  }
+}

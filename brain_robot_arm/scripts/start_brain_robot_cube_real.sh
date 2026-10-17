@@ -886,13 +886,22 @@ wait_for_grasp_release_and_finalize() {
 }
 
 run_p4_gripper_test() {
-  local result status service deadline
+  local result status service deadline servo_stop_rc
   echo "[P4仅夹爪] 原位张开100mm→原缓闭策略；不观测、不搜索、不发六轴轨迹、不抬升。"
   wait_for service /grasp_lift_executor/test_gentle_gripper
   # The new driver process has its own enable latch, independent of measured
   # motor-enable bits. Reuse the original true-enable/adapter handoff; this
   # does not request a joint displacement, visual/start, reset or pose.
-  result=$(timeout -k 2s 6s ros2 service call /servo_node/stop_servo std_srvs/srv/Trigger '{}' 2>&1) || result=""
+  # CLI discovery/initialization needs its own acknowledgement budget. This
+  # does not change the executor's internal stop or physical-feedback checks.
+  if result=$(timeout -k 2s 18s ros2 service call /servo_node/stop_servo std_srvs/srv/Trigger '{}' 2>&1); then
+    servo_stop_rc=0
+  else
+    servo_stop_rc=$?
+  fi
+  echo "[P4仅夹爪] stop_servo_cli_rc=$servo_stop_rc"
+  printf '%s\n' "$result"
+  (( servo_stop_rc == 0 )) || return 1
   grep -Eq 'success=True' <<<"$result" || return 1
   enable_physical_motion || return 1
   result=$(timeout -k 2s 10s ros2 service call /grasp_lift_executor/test_gentle_gripper std_srvs/srv/Trigger '{}' 2>&1) || result=""
