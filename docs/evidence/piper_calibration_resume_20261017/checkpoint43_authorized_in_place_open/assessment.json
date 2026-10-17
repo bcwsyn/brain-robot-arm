@@ -1,0 +1,411 @@
+{
+  "schema": "piper_authorized_in_place_open_result_v1",
+  "baseline": "a3c7009",
+  "user_authorization": "同意 (original enable sync, current six-axis hold,100mm0.5Nm open only)",
+  "operator_after_open_quote": "是",
+  "operator_after_open_meaning": "cube remains on table at original location and was not dragged",
+  "opened": true,
+  "opening_before_mm": 25.3,
+  "opening_final_mm": 99.4,
+  "target_mm": 100,
+  "original_target_tolerance_mm": 3,
+  "meets_original_opening_tolerance": true,
+  "full_actual_feedback_joint_delta_max_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_q_delta_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_enabled": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "final_speed_millirad_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "final_q_driver_rad": [
+    -0.25225768400000004,
+    2.0181138040000004,
+    -1.307724348,
+    0.11989261200000001,
+    0.48049498000000007,
+    -0.11521762000000002
+  ],
+  "final_feedback_time_local": "2026-10-17T20:12:40.550658+08:00",
+  "control_session_start_local": "2026-10-17T20:12:00.027503+08:00",
+  "control_session_end_local": "2026-10-17T20:12:43.095972+08:00",
+  "elapsed_s": 43.06846833229065,
+  "sdk_windows": [
+    {
+      "label": "sdk_before",
+      "returncode": 2,
+      "quality": {
+        "samples": 100,
+        "fresh_samples": 99,
+        "span_s": 9.833527565002441,
+        "static_three_seconds_and_thirty_samples": false,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nonzero_speed_fresh_samples": 2,
+      "last": {
+        "epoch": 1792239130.4522479,
+        "sdk_receipt_stamps": {
+          "joint": "1792239130.450647",
+          "high": "1792239130.4467256",
+          "low": "1792239130.4467459",
+          "gripper": "1792239130.4507859"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 103.333,
+        "joint_hz": 200.0,
+        "q_mdeg": [
+          -14461,
+          115691,
+          -74967,
+          6873,
+          27545,
+          -6605
+        ],
+        "q_driver_rad": [
+          -0.25225768400000004,
+          2.0181138040000004,
+          -1.307724348,
+          0.11989261200000001,
+          0.48049498000000007,
+          -0.11521762000000002
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 25300,
+        "gripper_mm": 25.3,
+        "gripper_effort_raw": -121,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      }
+    },
+    {
+      "label": "sdk_before_enable",
+      "returncode": 0,
+      "quality": {
+        "samples": 60,
+        "fresh_samples": 59,
+        "span_s": 5.834802627563477,
+        "static_three_seconds_and_thirty_samples": true,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nonzero_speed_fresh_samples": 0,
+      "last": {
+        "epoch": 1792239145.6131225,
+        "sdk_receipt_stamps": {
+          "joint": "1792239145.6108096",
+          "high": "1792239145.6067517",
+          "low": "1792239145.606631",
+          "gripper": "1792239145.6109245"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 100.0,
+        "joint_hz": 200.0,
+        "q_mdeg": [
+          -14461,
+          115691,
+          -74967,
+          6873,
+          27545,
+          -6605
+        ],
+        "q_driver_rad": [
+          -0.25225768400000004,
+          2.0181138040000004,
+          -1.307724348,
+          0.11989261200000001,
+          0.48049498000000007,
+          -0.11521762000000002
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 25300,
+        "gripper_mm": 25.3,
+        "gripper_effort_raw": -11,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      }
+    },
+    {
+      "label": "sdk_after_enable",
+      "returncode": 2,
+      "quality": {
+        "samples": 60,
+        "fresh_samples": 59,
+        "span_s": 5.818133354187012,
+        "static_three_seconds_and_thirty_samples": false,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nonzero_speed_fresh_samples": 1,
+      "last": {
+        "epoch": 1792239152.4470365,
+        "sdk_receipt_stamps": {
+          "joint": "1792239152.4438603",
+          "high": "1792239152.4399307",
+          "low": "1792239152.4399621",
+          "gripper": "1792239152.4439952"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 100.0,
+        "joint_hz": 200.0,
+        "q_mdeg": [
+          -14461,
+          115691,
+          -74967,
+          6873,
+          27545,
+          -6605
+        ],
+        "q_driver_rad": [
+          -0.25225768400000004,
+          2.0181138040000004,
+          -1.307724348,
+          0.11989261200000001,
+          0.48049498000000007,
+          -0.11521762000000002
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 25300,
+        "gripper_mm": 25.3,
+        "gripper_effort_raw": -10,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      }
+    },
+    {
+      "label": "sdk_after_open",
+      "returncode": 2,
+      "quality": {
+        "samples": 60,
+        "fresh_samples": 59,
+        "span_s": 5.820356130599976,
+        "static_three_seconds_and_thirty_samples": false,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "nonzero_speed_fresh_samples": 7,
+      "last": {
+        "epoch": 1792239160.550658,
+        "sdk_receipt_stamps": {
+          "joint": "1792239160.5469284",
+          "high": "1792239160.5429456",
+          "low": "1792239160.5429075",
+          "gripper": "1792239160.5470736"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 100.0,
+        "joint_hz": 196.667,
+        "q_mdeg": [
+          -14461,
+          115691,
+          -74967,
+          6873,
+          27545,
+          -6605
+        ],
+        "q_driver_rad": [
+          -0.25225768400000004,
+          2.0181138040000004,
+          -1.307724348,
+          0.11989261200000001,
+          0.48049498000000007,
+          -0.11521762000000002
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 99400,
+        "gripper_mm": 99.4,
+        "gripper_effort_raw": 132,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      }
+    }
+  ],
+  "driver_feedback_samples_recorded": 4799,
+  "commands_recorded": 86,
+  "gripper_CAN_calls_logged": 81,
+  "all_gripper_calls_effort_raw500_and_set_zero00": true,
+  "rosbag_topic_counts": [
+    {
+      "topic": "/brain_robot_grasp/gripper_command",
+      "messages": 1
+    },
+    {
+      "topic": "/joint_commands",
+      "messages": 86
+    },
+    {
+      "topic": "/joint_states_feedback",
+      "messages": 4800
+    }
+  ],
+  "CAN_after_minus_pre_driver": {
+    "RX": 76882,
+    "TX": 352,
+    "state": "ERROR-ACTIVE"
+  },
+  "all_owned_sources_exited": true,
+  "owned_process_exit_codes": {
+    "sdk_after_open": 2,
+    "sdk_after_enable": 2,
+    "sdk_before_enable": 0,
+    "bag": 0,
+    "adapter": 0,
+    "driver": -9,
+    "sdk_before": 2
+  },
+  "production_8_SHA_unchanged": true,
+  "motion_scope": {
+    "six_axis_current_position_hold": true,
+    "new_arm_trajectory": false,
+    "lift": false,
+    "return_to_observe": false,
+    "automatic_grasp": false,
+    "arm_disable": false,
+    "reset_or_zero_write": false,
+    "restore_disabled_axes": false
+  },
+  "formal_calibration_pair": false,
+  "actual_capture_reference_accepted": false,
+  "training_pairs_qualified": 2,
+  "training_pairs_required": 5,
+  "heldout07_kept_independent": true,
+  "environment_failures_preserved": [
+    {
+      "attempt": "open_only",
+      "returncode": 1,
+      "phase": "import before rclpy.init/CAN",
+      "reason": "NumPy2.2.6 versus system cv2 ABI; no device constructor reached",
+      "raw_stderr_source": "tool session11621 transcript; copied excerpt in environment_failure.json"
+    },
+    {
+      "attempt": "import_preflight",
+      "returncode": 1,
+      "phase": "imports only",
+      "reason": "audit command named nonexistent PiperCtrlNode; corrected to import module without constructing it",
+      "raw_log": "import_preflight_log.txt"
+    }
+  ],
+  "isolated_import_preflight_returncode": 0,
+  "production_changes": 0,
+  "error": null
+}
