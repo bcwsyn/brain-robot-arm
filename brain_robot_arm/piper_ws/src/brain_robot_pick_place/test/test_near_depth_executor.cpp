@@ -73,6 +73,10 @@ struct NearDepthReplayAccess
   static bool RetryAttitude(GraspLiftExecutor & n, const std::string & stage, bool segment) {
     return n.CanRetryVisualOrientation(stage, segment);
   }
+  static auto LocalAttitude(const geometry_msgs::msg::PoseStamped & p,
+    const Eigen::Vector3d & axis, double angle, double tip = .1358) {
+    return GraspLiftExecutor::LocalVisualAttitudeAtSameTip(p, tip, axis, angle);
+  }
   static auto TranslationPrefix(const geometry_msgs::msg::PoseStamped & p,
     const Eigen::Isometry3d & current, double fraction) {
     return GraspLiftExecutor::VisualTranslationPrefix(p, current, .1358, fraction);
@@ -600,6 +604,49 @@ TEST_F(NearDepthExecutor, ReverseVisualAttitudesPreserveTipAndStayWithinRequeste
     EXPECT_EQ(p.header.frame_id, target.header.frame_id);
     EXPECT_EQ(p.header.stamp, target.header.stamp);
   }
+}
+
+TEST_F(NearDepthExecutor, LocalVisualAttitudesPreserveRequestedTipAndRotateInToolAxes)
+{
+  geometry_msgs::msg::PoseStamped target;
+  target.header.frame_id = "base_link"; target.header.stamp = node->now();
+  target.pose.position.x = .319855060228; target.pose.position.y = -.045030765375;
+  target.pose.position.z = .193140246351;
+  target.pose.orientation.x = .155607547437; target.pose.orientation.y = .918469992250;
+  target.pose.orientation.z = -.066800372132; target.pose.orientation.w = .357402958578;
+  const Eigen::Quaterniond desired = Eigen::Quaterniond(target.pose.orientation.w,
+    target.pose.orientation.x, target.pose.orientation.y, target.pose.orientation.z).normalized();
+  const Eigen::Vector3d origin(target.pose.position.x, target.pose.position.y, target.pose.position.z);
+  const Eigen::Vector3d local_tip(0, 0, .1358);
+  for (const Eigen::Vector3d axis : {Eigen::Vector3d(1, 0, 0), Eigen::Vector3d(0, 1, 0)}) {
+    for (const double degrees : {-2., 2., -5., 5.}) {
+      const double angle = degrees * std::acos(-1.) / 180.;
+      const auto p = NearDepthReplayAccess::LocalAttitude(target, axis, angle);
+      const Eigen::Quaterniond q(p.pose.orientation.w, p.pose.orientation.x,
+        p.pose.orientation.y, p.pose.orientation.z);
+      const Eigen::Vector3d point(p.pose.position.x, p.pose.position.y, p.pose.position.z);
+      EXPECT_LT((point + q * local_tip - origin - desired * local_tip).norm(), 1e-12);
+      const Eigen::Quaterniond expected = desired * Eigen::Quaterniond(Eigen::AngleAxisd(angle, axis));
+      EXPECT_LT(q.angularDistance(expected), 1e-12);
+      EXPECT_NEAR(desired.angularDistance(q), std::abs(angle), 1e-12);
+      EXPECT_EQ(p.header, target.header);
+    }
+  }
+}
+
+TEST_F(NearDepthExecutor, LocalVisualAttitudeRejectsInvalidGeometry)
+{
+  geometry_msgs::msg::PoseStamped p; p.pose.orientation.w = 1;
+  const Eigen::Vector3d axis(1, 0, 0);
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  EXPECT_THROW(NearDepthReplayAccess::LocalAttitude(p, axis, nan), std::invalid_argument);
+  EXPECT_THROW(NearDepthReplayAccess::LocalAttitude(p, Eigen::Vector3d::Zero(), .03), std::invalid_argument);
+  EXPECT_THROW(NearDepthReplayAccess::LocalAttitude(p, Eigen::Vector3d(nan, 0, 0), .03), std::invalid_argument);
+  EXPECT_THROW(NearDepthReplayAccess::LocalAttitude(p, axis, .03, 0), std::invalid_argument);
+  p.pose.position.z = nan;
+  EXPECT_THROW(NearDepthReplayAccess::LocalAttitude(p, axis, .03), std::invalid_argument);
+  p.pose.position.z = 0; p.pose.orientation.w = 0;
+  EXPECT_THROW(NearDepthReplayAccess::LocalAttitude(p, axis, .03), std::invalid_argument);
 }
 
 TEST_F(NearDepthExecutor, ReducedAttitudeRetryIsOnlyAutomaticApproachPlanning)

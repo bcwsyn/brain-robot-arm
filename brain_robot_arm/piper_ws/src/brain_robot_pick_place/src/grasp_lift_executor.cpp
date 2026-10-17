@@ -2150,6 +2150,30 @@ private:
     return result;
   }
 
+  static geometry_msgs::msg::PoseStamped LocalVisualAttitudeAtSameTip(
+    const geometry_msgs::msg::PoseStamped & target, double tip_offset,
+    const Eigen::Vector3d & local_axis, double angle)
+  {
+    const Eigen::Quaterniond desired(target.pose.orientation.w, target.pose.orientation.x,
+      target.pose.orientation.y, target.pose.orientation.z);
+    const Eigen::Vector3d origin(target.pose.position.x, target.pose.position.y, target.pose.position.z);
+    if (!std::isfinite(angle) || !std::isfinite(tip_offset) || tip_offset <= 0 ||
+      !local_axis.allFinite() || local_axis.norm() < 1e-12 || !origin.allFinite() ||
+      !desired.coeffs().allFinite() || desired.norm() < 1e-12)
+    {throw std::invalid_argument("Invalid local visual attitude");}
+    const Eigen::Vector3d local_tip(0, 0, tip_offset);
+    const Eigen::Vector3d fixed_tip = origin + desired.normalized() * local_tip;
+    const Eigen::Quaterniond orientation = (desired.normalized() *
+      Eigen::Quaterniond(Eigen::AngleAxisd(angle, local_axis.normalized()))).normalized();
+    const Eigen::Vector3d shifted_origin = fixed_tip - orientation * local_tip;
+    auto result = target;
+    result.pose.position.x = shifted_origin.x(); result.pose.position.y = shifted_origin.y();
+    result.pose.position.z = shifted_origin.z();
+    result.pose.orientation.x = orientation.x(); result.pose.orientation.y = orientation.y();
+    result.pose.orientation.z = orientation.z(); result.pose.orientation.w = orientation.w();
+    return result;
+  }
+
   bool CanRetryVisualOrientation(const std::string & stage, bool automatic_segment) const
   {
     return automatic_rgb_approach_enabled_ && automatic_segment &&
@@ -2269,6 +2293,39 @@ private:
         RCLCPP_INFO(get_logger(), "%s REACHABLE_VISUAL_ATTITUDE fraction=%.2f "
           "SAME_TIP_FULL_PATH_ORIGINAL_LIMITS", stage.c_str(), fraction);
         break;
+      }
+    }
+    // Only frozen fine RGB approach, not coarse depth tracking or preview.
+    // Independent local axes can avoid a joint-bound branch that scaling the
+    // original turn cannot. Full plans still pass all unchanged prefix checks.
+    if (!planned && CanRetryVisualTranslation(stage, completed != nullptr)) {
+      for (const double degrees : {-2., 2., -5., 5.}) {
+        for (const int axis : {0, 1}) {
+          const Eigen::Vector3d local_axis = axis == 0 ?
+            Eigen::Vector3d::UnitX().eval() : Eigen::Vector3d::UnitY().eval();
+          const auto candidate = LocalVisualAttitudeAtSameTip(
+            target, gripper_tip_offset_m_, local_axis, degrees * std::acos(-1.) / 180.);
+          const auto candidate_stage = stage + "_LOCAL_" + (axis == 0 ? "X_" : "Y_") +
+            std::to_string(static_cast<int>(degrees));
+          target_pose_publisher_->publish(candidate);
+          RCLCPP_INFO(get_logger(),
+            "%s POSE_REQUEST frame=%s xyz=(%.12f,%.12f,%.12f) "
+            "q=(%.12f,%.12f,%.12f,%.12f) SAME_TIP_LOCAL_AXIS_FULL_PLAN",
+            candidate_stage.c_str(), candidate.header.frame_id.c_str(), candidate.pose.position.x,
+            candidate.pose.position.y, candidate.pose.position.z, candidate.pose.orientation.x,
+            candidate.pose.orientation.y, candidate.pose.orientation.z, candidate.pose.orientation.w);
+          moveit_msgs::msg::RobotTrajectory candidate_plan;
+          if (!PlanArmCartesianFromState(candidate, candidate_stage, state, candidate_plan)) {continue;}
+          if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, rejection)) {
+            PublishDiagnostic(candidate_stage + ":" + rejection); continue;
+          }
+          plan = std::move(candidate_plan); planned_goal = candidate; planned = true;
+          used_reachable_attitude = true;
+          RCLCPP_INFO(get_logger(), "%s REACHABLE_VISUAL_LOCAL_ATTITUDE axis=%s degrees=%.1f "
+            "SAME_TIP_FULL_PATH_ORIGINAL_LIMITS", stage.c_str(), axis == 0 ? "X" : "Y", degrees);
+          break;
+        }
+        if (planned) {break;}
       }
     }
     if (!planned && CanRetryVisualTranslation(stage, completed != nullptr)) {

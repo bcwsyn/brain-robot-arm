@@ -1,4 +1,10 @@
-# 当前断点：恢复后已真实靠近到RGB预抓取48/72；当前分支J4负界阻断，不是CAN停流
+# 当前断点：checkpoint20获批RGB候选已部署，本次原入口卡在更早ALIGN保持轨迹交接
+
+用户“同意”所批RGB候选已完成：54+22测试/14源码对照、构建rc0/205.752秒；源0a42e182…/活动ELFf287e312…，原脚本/launch/YAML/TF/TCP/限位/门保持。原入口[7/7]→OBSERVE_POSE_REACHED→SEARCH→ALIGN，未GRASP_READY/靠近/闭爪，候选触发0，不能称验证完成。4秒80条非零Jog但199条固定绝对命令、776条新鲜反馈；原适配器保持轨迹1e-4rad到位条件与最大.001657rad残差导致不交还Jog的链有源码/原callback离线支持，非直接读取内部变量或原轨迹逐bit回放。
+
+[checkpoint20](docs/evidence/piper_calibration_resume_20261017/checkpoint20_rgb_axis_candidates/README.md)记录全部限制/证据。仅TERM核实主76013，原cleanup保持使能、未Reset Disable，rc143/326.179秒为主动停止非FAULT/CAN超时；控制/采集源均退，真实状态仅最后快照。记录器图片预算结束268425976B/1210RGB/285.977秒，3阶段原图、完整索引与31原件SHA归档；私有回退4af45d6/旧ELF133a12cc…在/home/johnwick/brain_robot_logs/rgb_axis_candidates_20261017.JdMXG6。训练2/5+独立07 1/1、自主0。下一先获批只修原适配器已完成停车保持→新鲜Jog交接（复用原0.01rad/真实反馈，普通运动轨迹不变），未经批准不改/重跑，不让用户再做无证据CAN重连。
+
+# 前一断点：恢复后已真实靠近到RGB预抓取48/72；当前分支J4负界阻断，不是CAN停流
 
 - [checkpoint19](docs/evidence/piper_calibration_resume_20261017/checkpoint19_run02/README.md)：用户恢复if9→10/同boot，继承核验的旧marker5后原入口AUTO1/GENTLE1全启动。15粗段.487787→.385005m，原预抓取64/下降8完整预检，下降候选0次（不能归功新候选）。真实RGB30次请求，到step77/cursor48/72仍PREGRASP；原比例/反向/位移10种请求全不通，未闭爪抬升。
 - 新精确请求/真实起点已保存，当前J4=-.777758rad，原目标连续数值需-.858111<原-.8，连25%位移需-.801814；隔离原模型/12边界、执行关闭，原碰撞开/关均fraction0；同指尖X-2/-5、Y+2/+5°均完整/原界内，均有原1°/8mm/.08rad非零4点前缀。仅模型/步长子集，不是真桌面/新鲜反馈/视觉行程通过。下一先获批原ExecuteVisualPose RGB单步失败局部候选，不扩关节/TF/门或擅用仅下降预检的旧授权。
