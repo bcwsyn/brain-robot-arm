@@ -1,5 +1,17 @@
 # 用户新请求：粗定位对齐后重采，再靠近夹取
 
+## 最新完整核对更正：下方新采集模式提案已撤回、未实施
+
+进一步读取原执行器发现，`TargetDirectedPointGraspAndLift`约3030已先调用`DepthApproachAndFreezeTerminal`约2953：沿实测射线微步粗靠近、真实反馈停稳、新鲜同物体RGB-D、保留3可靠同帧模型；质量下降或到预抓取几何时，`FreezeReliableDepthModel`→`CommitTerminalDepthLock`冻结可靠数据，再按已有同步转向/RGB末段继续。活动binary61c8e5d确有`COARSE_DEPTH_STEP`、`COARSE_RGBD_QUALITY_HANDOFF`、`DEPTH_QUALITY_DECLINED`。用户建议的粗细策略已经有，不需要另加模式。下方仅查GRASP_READY而提出独立采集模式的初步方案保留作历史，**不能照它实施**。
+
+真正未衔接的是普通视觉路径与已实测温和夹爪：执行器约3493只有P4调用`GentleCloseGripper`，普通直接`CommandRealGripper(false)`闭到0；约357只有P4订阅真实夹爪状态，脚本普通gentle_driver=false，launch普通effort1.0/反馈聚合话题。温和policy需要实际帧`/piper/gripper_feedback`、状态与.5Nm，不能仅替换一个函数遗漏接口。
+
+**更正后的待用户批准范围**：原启动脚本+原launch+原执行器三处局部接线及定向测试，让普通视觉试跑显式复用既有gentle驱动握手/真实反馈与状态/.5Nm/温和闭爪，温和分支不走旧闭到0等待。原P4、粗细靠近、相机TF/TCP、目标/限位/碰撞不改，不新写算法或入口。批准后先定向验证再沿原一键试跑；当前无代码修改/部署/新SDK、ROS或实机动作。标定/夹持参考仍未验收，不承诺重采自动消除偏差。
+
+---
+
+## 以下为初步提案历史（4652453），后续已撤回
+
 本轮是现有代码/配置检查与待批准的最小实现方案，**没有代码修改、部署、SDK/ROS/相机启动或机械臂运动**。18生产源/活动/二进制SHA仍与[checkpoint13](../checkpoint13_lift100_correct_observe/actual_production_SHA_after.json)相同；60个历史粗中心候选不等于60个合格标定帧，也不是此刻新鲜任务目标。
 
 ## 两套判定不能混用

@@ -1,5 +1,9 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**本轮完整执行器核对后的最新更正：不新增对齐采集模式，现有粗靠近/重测/RGB末段链已经实现并编入活动二进制。** 原`TargetDirectedPointGraspAndLift`先调用`DepthApproachAndFreezeTerminal`，收同物体/同帧质量及新鲜反馈，在质量下降或到几何预抓取处通过`FreezeReliableDepthModel/CommitTerminalDepthLock`冻结可靠测量，再末段RGB纠偏。活动二进制确含COARSE_DEPTH_STEP、COARSE_RGBD_QUALITY_HANDOFF、DEPTH_QUALITY_DECLINED。前面只查GRASP_READY自动接抓而提出新独立采集模式的方案**撤回、未实施**，不让接手者照旧提案新增不必要入口/暂停。
+
+真正待衔接的是普通视觉路径的夹爪收尾：当前普通分支`CommandRealGripper(false)`闭到0，只有P4分支`GentleCloseGripper`、真实夹爪帧/状态、.5Nm及温和握手。下一向用户请求最小3处代码衔接（原脚本、launch、原执行器）：普通视觉试跑也可显式复用该已验证缓闭/实际状态/effort，不改原粗细靠近、标定/任务门、TF/TCP、限位碰撞或新写抓取算法。构造时接通原真实夹爪话题/状态订阅和同一温和policy，温和分支不再附加旧闭到0等待；原P4保持。仍须先获同意，当前没有代码修改/部署/新实机动作。下方2处新“对齐采集模式”仅为被后续证据取代的历史提案。
+
 **2026-10-17最新用户路线：先用粗定位完成原视觉对齐，停稳采更详细数据，再推进精准靠近/夹取。** 用户明确不希望桌面参考环筛帧失败阻断任务；本次请求优先于下方“只离线、不动臂”的旧下一步。800点/20帧/桌面环是标定采集审阅，不是原视觉对齐的运行门，不能混用；未合格A仍不得计六组标定通过或擅改生产TF/TCP。原反馈/限位/碰撞及禁止Reset/刷写保持，改代码前先说明并获同意仍有效。
 
 已核对原代码：正常入口默认AUTO_START1，GRASP_READY后auto_execute=true会立即抓；auto_execute只在执行器构造读入，未发现动态回调，事后ros2 param set不足以可靠分阶段。原仅目标有效即停止模式停在ALIGN之前，不能冒称对齐；P4仅夹爪/仅规划也不是对齐后采集。普通驱动p4_gentle=false，已验证温和夹爪只由P4路径显式启用，不能直接默认整栈启动而忽略既定温和控制。
