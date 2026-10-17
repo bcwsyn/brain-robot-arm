@@ -68,10 +68,10 @@ cleanup() {
     # A fault/timeout must not create an unexpected long trajectory.  The
     # explicit 0 command remains the only zero-reset entry point.
     if [[ "$P4_GRIPPER_TEST_ONLY" != "1" ]]; then
-      timeout 5s ros2 service call /visual_search_controller/stop std_srvs/srv/Trigger "{}" >/dev/null 2>&1 || true
+      timeout -k 2s 5s ros2 service call /visual_search_controller/stop std_srvs/srv/Trigger "{}" >/dev/null 2>&1 || true
     fi
-    timeout 5s ros2 service call /servo_node/stop_servo std_srvs/srv/Trigger "{}" >/dev/null 2>&1 || true
-    timeout 5s ros2 service call /piper_jog_adapter/disarm std_srvs/srv/Trigger "{}" >/dev/null 2>&1 || true
+    timeout -k 2s 5s ros2 service call /servo_node/stop_servo std_srvs/srv/Trigger "{}" >/dev/null 2>&1 || true
+    timeout -k 2s 5s ros2 service call /piper_jog_adapter/disarm std_srvs/srv/Trigger "{}" >/dev/null 2>&1 || true
     echo "[保护] 未发送 DisableArm；PiPER 保持使能，等待操作者确认。"
   else
     echo; echo "[保持] 未收到 Ctrl+C；不发送 PiPER 失能命令。"
@@ -697,15 +697,16 @@ enable_physical_motion() {
 
 start_visual_sequence() {
   echo "[启动] 从当前反馈姿态移动到观测姿态..."
-  local result
+  local result call_status=0
   # CLI discovery can consume most of an 8-second deadline while the startup
   # executor is busy. A request may then launch PREPARE just before its client
   # is killed. This acknowledgement deadline does not relax fresh-feedback or
   # asynchronous trajectory-completion gates, and the request is not retried.
-  result=$(timeout 30s ros2 service call /visual_search_controller/start \
-    std_srvs/srv/Trigger '{}' 2>&1) || result=""
-  if ! grep -Eq 'success=True' <<<"$result"; then
-    echo "[错误] 视觉复位/搜索启动失败。"
+  result=$(timeout -k 2s 30s ros2 service call /visual_search_controller/start \
+    std_srvs/srv/Trigger '{}' 2>&1) || call_status=$?
+  if (( call_status != 0 )) || ! grep -Eq 'success=True' <<<"$result"; then
+    echo "[错误] 视觉启动确认失败（调用返回码 ${call_status}）；不能据此认定机械臂未启动。" >&2
+    echo "$result" >&2
     return 1
   fi
   local deadline=$((SECONDS + ${BRAIN_ROBOT_PREPARE_WAIT_SECONDS:-320})) status
@@ -722,7 +723,7 @@ start_visual_sequence() {
       fi
       return 0
     fi
-    if grep -Eq 'PREPARE_(EXECUTION_FAILED|JOINT_STATE_MISSING|CANCELLED)|SERVO_START_FAILED' <<<"$status"; then
+    if grep -Eq 'START_ACK_FAILED|PREPARE_(EXECUTION_FAILED|JOINT_STATE_MISSING|CANCELLED)|SERVO_START_FAILED' <<<"$status"; then
       echo "[错误] 观测姿态执行失败：${status//$'\n'/ }" >&2
       return 1
     fi
@@ -1103,7 +1104,9 @@ while true; do
     case "$key" in
       1)
         if ! restart_visual_sequence; then
-          echo "[保持] 搜索启动失败；PiPER 保持当前使能状态。"
+          DISABLE_REQUESTED=1
+          echo "[保护] 搜索启动失败；立即停止本轮输出并保持使能退出，不重试。" >&2
+          exit 1
         fi
         ;;
       2)

@@ -1,4 +1,14 @@
-# checkpoint52最新：恢复后一次实机准备段运动，启动服务响应超时中止，未进入中心靠近
+# checkpoint53最新：启动确认/失败取消已局部修复，28离线通过，原入口已更新，未实机
+
+用户确认只处理52启动确认与失败取消。原~/start采用Humble deferred-response：HandleStart一次/原准入保持，先同请求ID响应，TIMEOUT最多3次只重发响应，响应发送成功才启动一次原prepare worker；仍失败则原StopLocked/MoveGroup stop、START_ACK_FAILED。Humble原Service::send_response对TIMEOUT仅警告返回、rcl文档说明reader未ready，支持顺序缺口但不证明52底层未ready原因；没有DDS/QoS/TF/反馈阈值调整，不把状态或诊断当成功。resume原行为不变。
+
+原入口保留30秒确认和实际到位门，记录真实调用返回码/文本；手动键1失败现在退出并执行原stop/stop_servo/disarm+自有组清理，保持使能、不重试/回零/失能。启动与三个cleanup CLI加2秒KILL宽限。中心抓取执行器/指尖中点/配置/TF/限位/速度力矩不改，43其他shell函数逐字保持，控制器原PrepareWorker和后续运动方法不改。
+
+21 shell回归+7共用C++策略故障注入=28项零失败，规范重跑21不重复计总数；隔离O3配置rc0、仅controller+ack测试定向构建rc0/88.624293秒。无ROS节点/设备/运动。核控制进程0、备份后更新原运行四文件（script/CPP/header/controller ELF），SHA9f56f39a…/320985da…，安装链接与依赖解析通过；抓取ELF仍6dd5afc4…，用户脏测试cf1b8767…保持。home旧startup测试fe44a876…差异已保留，没覆盖测试/CMake。
+
+详[53](docs/evidence/piper_calibration_resume_20261017/checkpoint53_start_ack_fix/README.md)，私有start_ack_fix_20261017.DWpAgp含before_runtime回退；本轮未实测，不称根治/抓取/标定通过。下一收到一次实机批准后，只核当时新鲜反馈及原图/安全门，再同原入口试一次，不重复部署/编译、不重开CAN根因。仅本地提交、历史推送审查未完成，不push。
+
+# checkpoint52历史：恢复后一次实机准备段运动，启动服务响应超时中止，未进入中心靠近
 
 用户“我已恢复，尽快进行实机测试”。新can0 ifindex19初始DOWN，仅正常配置1Mbps/.75/txqueue1000并up，之后6秒60fresh；没有重绑/USB复位/旧接口down/up，断流根因仍搁置。原部署ELF6dd5afc4…与入口30e24f40…保持，AUTO_START=0看当前RGB/debug后仅键1一次。22:34:03.664+08 PREPARE/16点57.700391秒轨迹被接受且真实运动；22:34:03.764服务端发送start响应timeout，入口没有success报启动失败。这不是中心门拒绝，也不能称未运动；底层响应超时原因未定。
 

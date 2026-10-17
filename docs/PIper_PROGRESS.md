@@ -1,4 +1,12 @@
-# 2026-10-17 checkpoint52：恢复后唯一实机在准备段启动确认超时停止
+# 2026-10-17 checkpoint53：启动确认与失败取消局部修复，28离线通过并更新原入口
+
+- 用户确认离线修启动确认与失败取消；基线2b915e5。ros2-piper-debug核原HandleStart、Humble Service::send_response及rcl TIMEOUT语义；surgical-change只改原start回调/默认延迟worker选项、脚本失败退出与有界cleanup、两个测试及测试登记，summary-first复用52证据并只定向构建，不重采设备/分析CAN。明确的缺口是响应发送失败但已运动；reader当时为何未ready仍未证明，不归因中心/CAN，也不把57.7秒轨迹和CLI30秒混为原因。
+- 原start请求仅HandleStart一次，deferred-response显式发送原ID同响应，TIMEOUT最多3次；确认发送成功才启动原prepare一次，否则原cancel/StopLocked/MoveGroup stop、START_ACK_FAILED。非TIMEOUT不重试、拒绝请求不取消其他活动序列；原配置/使能/新鲜反馈/状态门及resume行为保持。脚本保存调用rc/文本，不把失败当未动；手动键1失败非零退出走原stop/stop_servo/disarm及自有进程清理，保持使能，无重试/回零/失能。CLI30秒及原到位门保持，启动和三个cleanup CLI新增2秒强制退出宽限。
+- `bash -n`rc0；pytest test_startup_script.py最终21项全过/原件startup_tests_final.xml；共用策略C++测试7项全过/ack_tests.xml，总28不将重复运行计新增。mock执行原shell函数/手动分支，不ROS/CAN；故障注入覆盖reader晚到/消失、调用非零但含success、拒绝/异常、取消/cleanup。隔离CMake Release -O3 -DNDEBUG配置rc0、build controller+start_acknowledgement_test rc0/88.624293秒，无全量重编。43其他shell函数逐字保持，原PrepareWorker/后续运动、中心抓取/TF/YAML/限位/速度力矩不改。
+- 无活动控制进程，备份后仅原运行script/CPP/header/controller ELF四文件更新；入口9f56f39a…、控制器320985da…，安装链接保持、ldd无缺失、bash-n通过。抓取ELF仍6dd5afc4…、用户脏测试cf1b8767…保持；home旧startup测试fe44a876…与规范差异已发现并保留，没覆盖home测试/CMake。未启动ROS节点、SDK、相机或驱动，无设备/运动/使能失能/CAN恢复。本次部署不等于实机验收。
+- [53证据](evidence/piper_calibration_resume_20261017/checkpoint53_start_ack_fix/README.md)，私有start_ack_fix_20261017.DWpAgp含build/测试XML、diff与before_runtime回退。下一另获一次实机批准后，核当前反馈/画面及原安全清单，同原入口测试；不重部署旧版/重编译/重开根因。完整抓取及正式标定未完成。仅本地提交；origin/main积压历史敏感/大文件审查未完成，未push，不把缓存远程状态当同步。
+
+# 2026-10-17 checkpoint52历史：恢复后唯一实机在准备段启动确认超时停止
 
 - 用户恢复后要求尽快实机，仅一轮原入口键1，生产0改、不P4。can0 ifindex19新重连初始DOWN，正常配置1Mbps/.75/txqueue1000并up后SDK60/60fresh；此前0fresh/default零不当实际姿态。就绪原静止false/rc2保留，执行器6dd5afc4…、入口30e24f40…与用户脏测试cf1b8767…保持，复用50部署与回归，不重编译/标定/根因调查。
 - 先AUTO_START=0看原RGB/debug。22:34:03.664+08 START_AUTHORIZED，原适配器接收16点57.700391s准备轨迹，确有六轴运动；.764服务端`failed to send response to /visual_search_controller/start (timeout)`，入口未得success而报启动失败。原因定位到确认响应失败，底层原因未定，不称中心门失败/未运动，也不直接断言运动长于CLI30s就是原因。

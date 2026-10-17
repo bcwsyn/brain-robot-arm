@@ -19,22 +19,27 @@ def function(name):
     return source[start:source.index("\n}\n", start) + 3]
 
 
-@pytest.mark.parametrize("ack,reason,expected", [
-    ("True", "OBSERVE_POSE_REACHED", 0),
-    ("False", "OBSERVE_POSE_REACHED", 1),
-    ("True", "PREPARE_EXECUTION_FAILED", 1),
+@pytest.mark.parametrize("ack,reason,call_rc,expected", [
+    ("True", "OBSERVE_POSE_REACHED", 0, 0),
+    ("False", "OBSERVE_POSE_REACHED", 0, 1),
+    ("True", "PREPARE_EXECUTION_FAILED", 0, 1),
+    ("True", "START_ACK_FAILED", 0, 1),
+    ("True", "OBSERVE_POSE_REACHED", 124, 1),
+    ("False", "OBSERVE_POSE_REACHED", 137, 1),
 ])
-def test_start_ack_is_separate_from_feedback_completion(tmp_path, ack, reason, expected):
+def test_start_ack_is_separate_from_feedback_completion(tmp_path, ack, reason, call_rc, expected):
     trace = tmp_path / "trace"
     mock = r'''
 timeout() {
   printf '%s\n' "$*" >> "$TRACE"
+  if [[ "$1" == -k ]]; then shift 2; fi
   shift
   "$@"
 }
 ros2() {
   if [[ "$1" == service ]]; then
     printf 'success=%s\n' "$ACK"
+    return "$CALL_RC"
   else
     printf 'data: %s\n' "$REASON"
   fi
@@ -43,12 +48,91 @@ ros2() {
     result = subprocess.run(["bash", "-c", mock + function("start_visual_sequence") +
                              "\nstart_visual_sequence"], capture_output=True,
                             env={**os.environ, "TRACE": str(trace), "ACK": ack,
-                                 "REASON": reason}, timeout=5)
+                                 "REASON": reason, "CALL_RC": str(call_rc)}, timeout=5)
     assert result.returncode == expected
     calls = trace.read_text().splitlines()
-    assert calls[0].startswith("30s ros2 service call /visual_search_controller/start ")
+    assert calls[0].startswith("-k 2s 30s ros2 service call /visual_search_controller/start ")
     assert sum("service call" in call for call in calls) == 1
-    assert len(calls) == (1 if ack == "False" else 2)
+    assert len(calls) == (1 if ack == "False" or call_rc else 2)
+    if call_rc:
+        assert str(call_rc).encode() in result.stderr
+
+
+def test_manual_start_failure_exits_through_original_stop_cleanup(tmp_path):
+    """Execute the actual key-1 branch and cleanup with every side effect mocked."""
+    source = SOURCE.read_text()
+    branch = source.split('      1)\n', 1)[1].split('        ;;', 1)[0]
+    trace = tmp_path / 'trace'
+    mock = r'''
+SUCCESSFUL_CYCLE_COMPLETE=0
+DISABLE_REQUESTED=0
+MOTION_ARMED=1
+CAMERA_HEALTH_PID=""
+CAN_HEALTH_PID=""
+CAMERA_STARTED_BY_SCRIPT=0
+LOG_GUARD_PID=""
+PIDS=(987654)
+P4_GRIPPER_TEST_ONLY=0
+restart_visual_sequence() { printf 'START_ONCE\n' >> "$TRACE"; return 1; }
+timeout() { if [[ "$1" == -k ]]; then shift 2; fi; shift; "$@"; }
+ros2() { printf '%s\n' "$*" >> "$TRACE"; }
+kill() { printf 'kill %s\n' "$*" >> "$TRACE"; }
+sleep() { :; }
+'''
+    result = subprocess.run(
+        ['bash', '-c', mock + function('cleanup') + '\ntrap cleanup EXIT\n' + branch],
+        capture_output=True, env={**os.environ, 'TRACE': str(trace)}, timeout=5)
+    assert result.returncode == 1
+    calls = trace.read_text().splitlines()
+    assert calls[:4] == [
+        'START_ONCE',
+        'service call /visual_search_controller/stop std_srvs/srv/Trigger {}',
+        'service call /servo_node/stop_servo std_srvs/srv/Trigger {}',
+        'service call /piper_jog_adapter/disarm std_srvs/srv/Trigger {}',
+    ]
+    assert calls.count('START_ONCE') == 1
+    assert 'kill -TERM -- -987654' in calls
+    assert 'kill -KILL -- -987654' in calls
+    assert not any('/reset ' in c or '/enable_srv ' in c or 'disable_motion' in c for c in calls)
+
+
+def test_prepare_timeout_remains_failure_without_repeating_start(tmp_path):
+    trace = tmp_path / 'trace'
+    mock = r'''
+timeout() {
+  printf '%s\n' "$*" >> "$TRACE"
+  shift 3
+  "$@"
+}
+ros2() { printf 'success=True\n'; }
+'''
+    result = subprocess.run(
+        ['bash', '-c', mock + function('start_visual_sequence') + '\nstart_visual_sequence'],
+        capture_output=True, env={**os.environ, 'TRACE': str(trace),
+                                  'BRAIN_ROBOT_PREPARE_WAIT_SECONDS':'0'}, timeout=5)
+    assert result.returncode == 1
+    assert len(trace.read_text().splitlines()) == 1
+    assert '等待观测姿态完成超时'.encode() in result.stderr
+
+
+def test_controller_owns_same_request_response_before_prepare_worker():
+    controller = (Path(__file__).parents[1] / 'src/visual_search_controller.cpp').read_text()
+    start = controller.split('    start_service_ = create_service', 1)[1].split(
+        '    resume_service_ =', 1)[0]
+    assert start.count('HandleStart(response, false, true);') == 1
+    assert 'startup::AcknowledgeStart(' in start
+    assert 'auto response_header = *request_header;' in start
+    assert 'rcl_send_response(' in start
+    assert '&response_header, response.get()' in start
+    assert start.count('LaunchPrepareWorker();') == 1
+    assert start.index('rcl_send_response(') < start.index('LaunchPrepareWorker();')
+    assert 'ret == RCL_RET_TIMEOUT' in start and 'rcl_reset_error();' in start
+    assert 'StopLocked(ControlState::FAULT, "START_ACK_FAILED")' in start
+    handler = controller.split('  void HandleStart(', 1)[1].split(
+        '  void LaunchPrepareWorker()', 1)[0]
+    assert 'if (!defer_prepare_until_ack)' in handler
+    assert '!JointStateFreshLocked()' in handler
+    assert '!real_motion_enabled_ || !observe_pose_calibrated_' in handler
 
 
 def test_log_writer_stays_append_after_guard_truncation(tmp_path):
@@ -157,7 +241,7 @@ CAN_HEALTH_PID=""
 CAMERA_STARTED_BY_SCRIPT=1
 LOG_GUARD_PID=""
 PIDS=(987654)
-timeout() { shift; "$@"; }
+timeout() { if [[ "$1" == -k ]]; then shift 2; fi; shift; "$@"; }
 ros2() { printf 'ros2 %s\n' "$*" >> "$TRACE"; }
 kill() { printf 'kill %s\n' "$*" >> "$TRACE"; }
 sleep() { :; }

@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "brain_robot_pick_place/center_search.hpp"
+#include "brain_robot_pick_place/start_acknowledgement.hpp"
 
 #include <builtin_interfaces/msg/duration.hpp>
 #include <control_msgs/msg/joint_jog.hpp>
@@ -26,6 +27,7 @@
 #include <moveit/move_group_interface/move_group_interface.h>
 #include <moveit_msgs/msg/constraints.hpp>
 #include <moveit_msgs/msg/joint_constraint.hpp>
+#include <rcl/service.h>
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
@@ -562,10 +564,44 @@ private:
     start_service_ = create_service<std_srvs::srv::Trigger>(
       "~/start",
       [this](
-        const std_srvs::srv::Trigger::Request::SharedPtr,
-        std_srvs::srv::Trigger::Response::SharedPtr response)
+        const std::shared_ptr<rclcpp::Service<std_srvs::srv::Trigger>> service,
+        const std::shared_ptr<rmw_request_id_t> request_header,
+        const std_srvs::srv::Trigger::Request::SharedPtr)
       {
-        HandleStart(response);
+        // Humble's default Service::send_response logs TIMEOUT and returns
+        // without cancelling the accepted request. Own this one response so
+        // PREPARE cannot start before its response reader is ready.
+        auto response = std::make_shared<std_srvs::srv::Trigger::Response>();
+        HandleStart(response, false, true);
+        brain_robot_pick_place::startup::AcknowledgeStart(
+          response->success,
+          [&]() {
+            auto response_header = *request_header;
+            const auto ret = rcl_send_response(
+              service->get_service_handle().get(), &response_header, response.get());
+            if (ret == RCL_RET_OK) {
+              return brain_robot_pick_place::startup::ReplyStatus::SENT;
+            }
+            RCLCPP_WARN(get_logger(), "START_REPLY_FAILED code=%d: %s",
+              static_cast<int>(ret), rcl_get_error_string().str);
+            rcl_reset_error();
+            return ret == RCL_RET_TIMEOUT ?
+              brain_robot_pick_place::startup::ReplyStatus::READER_NOT_READY :
+              brain_robot_pick_place::startup::ReplyStatus::ERROR;
+          },
+          [this]() {LaunchPrepareWorker();},
+          [this]() {
+            cancel_requested_ = true;
+            {
+              std::lock_guard<std::mutex> lock(mutex_);
+              reset_requested_ = false;
+              resume_prepare_requested_ = false;
+              StopLocked(ControlState::FAULT, "START_ACK_FAILED");
+            }
+            if (move_group_) {
+              move_group_->stop();
+            }
+          });
       });
     resume_service_ = create_service<std_srvs::srv::Trigger>(
       "~/resume_current_pose",
@@ -726,7 +762,7 @@ private:
 
   void HandleStart(
     const std_srvs::srv::Trigger::Response::SharedPtr & response,
-    bool resume_current_pose = false)
+    bool resume_current_pose = false, bool defer_prepare_until_ack = false)
   {
     JoinCompletedSearchPlanThread();
     {
@@ -783,7 +819,9 @@ private:
         resume_current_pose ? "CURRENT_POSE_RESUME_AUTHORIZED" : "START_AUTHORIZED");
     }
 
-    LaunchPrepareWorker();
+    if (!defer_prepare_until_ack) {
+      LaunchPrepareWorker();
+    }
     response->success = true;
     response->message = resume_current_pose ?
       "Current pose accepted for existing visual flow; no observation trajectory requested." :
