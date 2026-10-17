@@ -63,6 +63,14 @@ struct NearDepthReplayAccess
     return n.ObserveLockedTarget(p, stamp, predicted);
   }
   static bool Capture(GraspLiftExecutor & n) {return n.FreshFaceInsideJaws();}
+  static void SetCaptureReference(GraspLiftExecutor & n, double u, double v) {
+    n.final_capture_reference_uv_ = {u, v};
+  }
+  static void CaptureReferenceEvidence(GraspLiftExecutor & n, double u, double v, bool covered) {
+    auto & s = n.rgbd_observations_.at(rclcpp::Time(n.target_point_camera_.header.stamp).nanoseconds()).first;
+    s.capture_reference_present = true; s.capture_reference_u = u;
+    s.capture_reference_v = v; s.capture_reference_covered = covered;
+  }
   static bool Correction(GraspLiftExecutor & n, Eigen::Vector3d & delta) {
     return n.LockedRgbCorrection(delta);
   }
@@ -1128,6 +1136,24 @@ TEST_F(NearDepthExecutor, FinalCenterRequiresExactFrameRatherThanAnOlderTrueFlag
   NearDepthReplayAccess::Inputs(*node, false);  // The bounded wait expired the previous RGB frame.
   NearDepthReplayAccess::AtomicObservation(*node, false, .1238, .5, .9, true);
   EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));  // RGB works without new depth.
+}
+
+TEST_F(NearDepthExecutor, SeparateFinalCaptureReferenceDoesNotRequireImageCentre)
+{
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  NearDepthReplayAccess::SetCaptureReference(*node, .5375, .825);
+  NearDepthReplayAccess::AtomicObservation(*node, true, .1238, .5, .9, false);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));  // Legacy centre flag cannot certify new point.
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .5375, .825, true);
+  EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .5, .5, true);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));  // Producer/consumer mismatch rejected.
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .5375, .825, false);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .5375, .825, true);
+  NearDepthReplayAccess::BadOpening(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));  // Geometry/opening checks remain.
 }
 
 TEST_F(NearDepthExecutor, FactoryCalibrationReadThroughStandardROSParameterService)

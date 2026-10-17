@@ -6,6 +6,7 @@
 #include <map>
 #include <sstream>
 #include <iomanip>
+#include <stdexcept>
 #include <string>
 #include <vector>
 #include <diagnostic_msgs/msg/diagnostic_array.hpp>
@@ -14,6 +15,14 @@
 
 namespace brain_robot_pick_place::rgbd_observation
 {
+inline std::array<int, 2> ColorReferencePixel(double u, double v, int width, int height)
+{
+  if (!std::isfinite(u) || !std::isfinite(v) || u < 0 || u > 1 || v < 0 || v > 1 ||
+    width <= 0 || height <= 0) {throw std::invalid_argument("Invalid color capture reference");}
+  return {std::min(width-1, static_cast<int>(u*width)),
+    std::min(height-1, static_cast<int>(v*height))};
+}
+
 // A single stamped standard diagnostic carries the observation AND its quality.
 // Existing raw point, Bool and SEARCH interfaces remain unchanged.
 struct Snapshot
@@ -21,6 +30,9 @@ struct Snapshot
   std_msgs::msg::Header header;
   bool qualified{false};
   bool color_center_covered{false};  // Original RGB contour; independent of depth quality.
+  bool capture_reference_present{false};
+  bool capture_reference_covered{false};
+  double capture_reference_u{.5}, capture_reference_v{.5};
   geometry_msgs::msg::Point point;
   geometry_msgs::msg::Vector3 size;
   double samples{0}, coverage{0}, span{0}, mad_m{0};
@@ -44,6 +56,16 @@ inline diagnostic_msgs::msg::DiagnosticArray Encode(const Snapshot & s)
     value.key = entry.first;
     std::ostringstream text; text << std::setprecision(17) << entry.second;
     value.value = text.str(); status.values.push_back(value);
+  }
+  if (s.capture_reference_present) {
+    for (const auto & entry : std::vector<std::pair<std::string, double>>{
+      {"capture_reference_u", s.capture_reference_u}, {"capture_reference_v", s.capture_reference_v},
+      {"capture_reference_covered", s.capture_reference_covered ? 1. : 0.}})
+    {
+      diagnostic_msgs::msg::KeyValue value; value.key = entry.first;
+      std::ostringstream text; text << std::setprecision(17) << entry.second;
+      value.value = text.str(); status.values.push_back(value);
+    }
   }
   message.status.push_back(status);
   return message;
@@ -69,6 +91,18 @@ inline bool Decode(const diagnostic_msgs::msg::DiagnosticArray & m, Snapshot & o
     const double center = values.at("color_center_covered");
     if (center != 0 && center != 1) {return false;}
     s.color_center_covered = center == 1;
+    const auto reference_fields = values.count("capture_reference_u") +
+      values.count("capture_reference_v") + values.count("capture_reference_covered");
+    if (reference_fields != 0 && reference_fields != 3) {return false;}
+    if (reference_fields == 3) {
+      s.capture_reference_u = values.at("capture_reference_u");
+      s.capture_reference_v = values.at("capture_reference_v");
+      const double covered = values.at("capture_reference_covered");
+      if (s.capture_reference_u < 0 || s.capture_reference_u > 1 ||
+        s.capture_reference_v < 0 || s.capture_reference_v > 1 ||
+        (covered != 0 && covered != 1)) {return false;}
+      s.capture_reference_present = true; s.capture_reference_covered = covered == 1;
+    }
     if (m.status[0].level != (s.qualified ? m.status[0].OK : m.status[0].WARN)) {return false;}
     s.point.x = values.at("x"); s.point.y = values.at("y"); s.point.z = values.at("z");
     s.size.x = values.at("size_x"); s.size.y = values.at("size_y"); s.size.z = values.at("size_z");

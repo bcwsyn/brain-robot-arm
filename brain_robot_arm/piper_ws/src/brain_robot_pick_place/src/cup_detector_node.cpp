@@ -95,6 +95,8 @@ public:
     hue_low_2_ = declare_parameter<int>("hue_low_2", 168);
     hue_high_2_ = declare_parameter<int>("hue_high_2", 179);
     saturation_min_ = declare_parameter<int>("saturation_min", 90);
+    final_capture_reference_uv_ = declare_parameter<std::vector<double>>(
+      "final_capture_reference_uv", std::vector<double>{.5, .5});
     value_min_ = declare_parameter<int>("value_min", 70);
     min_area_px_ = declare_parameter<double>("min_area_px", 350.0);
     candidate_min_area_px_ = declare_parameter<double>("candidate_min_area_px", 40.0);
@@ -189,6 +191,11 @@ public:
 private:
   void clamp_parameters()
   {
+    if (final_capture_reference_uv_.size() != 2) {
+      throw std::invalid_argument("final_capture_reference_uv requires two ratios");
+    }
+    brain_robot_pick_place::rgbd_observation::ColorReferencePixel(
+      final_capture_reference_uv_[0], final_capture_reference_uv_[1], 320, 240);
     hue_low_1_ = std::clamp(hue_low_1_, 0, 179);
     hue_high_1_ = std::clamp(hue_high_1_, hue_low_1_, 179);
     hue_low_2_ = std::clamp(hue_low_2_, 0, 179);
@@ -789,6 +796,14 @@ private:
     // in the selected cube contour, not merely its enclosing rectangle.
     observation.color_center_covered =
       full_color_mask.at<std::uint8_t>(full_color_mask.rows / 2, full_color_mask.cols / 2) != 0;
+    const auto capture_pixel = brain_robot_pick_place::rgbd_observation::ColorReferencePixel(
+      final_capture_reference_uv_[0], final_capture_reference_uv_[1],
+      full_color_mask.cols, full_color_mask.rows);
+    observation.capture_reference_present = true;
+    observation.capture_reference_u = final_capture_reference_uv_[0];
+    observation.capture_reference_v = final_capture_reference_uv_[1];
+    observation.capture_reference_covered =
+      full_color_mask.at<std::uint8_t>(capture_pixel[1], capture_pixel[0]) != 0;
     cv::Rect depth_box = target_box;
     if (software_registration_enabled_) {
       selected_mask = brain_robot_pick_place::associate_color_mask(selected_mask, source_pixels);
@@ -1060,6 +1075,13 @@ private:
     }
     cv::putText(debug, "RAW COLOUR ONLY - NOT GRASP VALIDATION", cv::Point(4, 14),
       cv::FONT_HERSHEY_SIMPLEX, .3, cv::Scalar(0, 255, 255), 1);
+    // Draw in the ORIGINAL RGB grid, not in the registered depth debug grid.
+    const auto capture_pixel = brain_robot_pick_place::rgbd_observation::ColorReferencePixel(
+      final_capture_reference_uv_[0], final_capture_reference_uv_[1], image.cols, image.rows);
+    cv::drawMarker(debug, cv::Point(capture_pixel[0], capture_pixel[1]),
+      cv::Scalar(255, 0, 255), cv::MARKER_CROSS, 10, 1);
+    cv::putText(debug, "CAPTURE REF", cv::Point(capture_pixel[0]+5, capture_pixel[1]-5),
+      cv::FONT_HERSHEY_SIMPLEX, .3, cv::Scalar(255, 0, 255), 1);
     raw_bbox_publisher_->publish(observation);  // Empty polygon explicitly invalidates old colour.
     raw_debug_publisher_->publish(*cv_bridge::CvImage(header, "bgr8", debug).toImageMsg());
 
@@ -1158,6 +1180,7 @@ private:
   int hue_low_2_;
   int hue_high_2_;
   int saturation_min_;
+  std::vector<double> final_capture_reference_uv_;
   int value_min_;
   int morphology_kernel_;
   double min_area_px_;

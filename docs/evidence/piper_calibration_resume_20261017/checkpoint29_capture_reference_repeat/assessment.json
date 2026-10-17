@@ -1,0 +1,3262 @@
+{
+  "phase": "running",
+  "archive_is_running_snapshot_not_final": true,
+  "private_root": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH",
+  "operator_authorization": "确认，自动推进；闭爪另定新中心，其他同意",
+  "final_capture_reference_uv": [
+    0.5375,
+    0.825
+  ],
+  "example_pixel_at_320x240": [
+    172,
+    198
+  ],
+  "observation_center_or_ALIGN_changed": false,
+  "approach_geometry_changed": false,
+  "TF_TCP_joint_limits_collision_changed": false,
+  "reference_is_not_new_TCP_calibration": true,
+  "formal_calibration_not_accepted": true,
+  "new_autonomous_grasp_success_confirmed": false,
+  "diagnostic_total_elapsed_s": null,
+  "claim_speedup": false,
+  "scope": {
+    "unchanged_original_owners": {
+      "GuardApproachView": true,
+      "AutomaticRgbApproach": true,
+      "ObserveLockedTarget": true,
+      "FinishGraspAndLift": true,
+      "GentleCloseGripper": true,
+      "RealTrajectoryWithinLimits": true,
+      "EnsureRealTopDownLanding": true
+    },
+    "prior_query_correction": "First check queried nonexistent ExecuteAutomaticRgbApproach; corrected to actual AutomaticRgbApproach. No source difference was found."
+  },
+  "deployment": {
+    "production_SHA_before": {
+      "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+      "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+      "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+    },
+    "production_SHA_after": {
+      "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+      "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+      "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "a5c6b35c4b5ecb5e05dad1ebfdfbb32c4b0bbbca530542a622011b186cb541fa"
+    },
+    "extra_detector_ELF_SHA256": "343bf1502333068d809ffd24b7d9149dcdc7620f98999f0b3a95d8060c712992",
+    "canonical_deployed_sources": {
+      "brain_robot_pick_place/src/cup_detector_node.cpp": "151f10db2e2ce9a17d7a9ac5d38b357215e155435da2ac97ff1ec8e0eff065ec",
+      "brain_robot_pick_place/src/grasp_lift_executor.cpp": "a7cb8c01c29502ecbac661baabb439bfd7d0f2121988e8e158f41bfc4d762ab7",
+      "brain_robot_pick_place/include/brain_robot_pick_place/rgbd_observation.hpp": "d3b04d9f5c55fed952f786ab4792f190a804f20cae68e589408bc755a172f374",
+      "brain_robot_pick_place/test/test_rgbd_observation.cpp": "16d673e85049cdf087472f9e8742348bf47c8a0ad78333f166487d619fbb6501",
+      "brain_robot_pick_place/test/test_near_depth_executor.cpp": "fc910b4bf2fddd2a74e0306c6ad758190c4c9de9bb0a0edc45a0e611ad6e2f14",
+      "brain_robot_ball_pick/config/cube_detector.yaml": "947a28564618b58f58b60de86beace27fd4b56832a6acaec23f3aaba97878cdc",
+      "brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e"
+    },
+    "rollback_source_commit": "cc78653",
+    "old_ELFs_private": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/rollback",
+    "build_returncode": 0,
+    "build_elapsed_s": 355.26751,
+    "unit_tests_returncode": 0,
+    "unit_tests_elapsed_s": 5.568411,
+    "unit_tests": [
+      {
+        "file": "rgbd_observation_test.gtest.xml",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "time": "0.007"
+      },
+      {
+        "file": "near_depth_executor_test.gtest.xml",
+        "tests": "55",
+        "failures": "0",
+        "errors": "0",
+        "time": "3.868"
+      }
+    ]
+  },
+  "rgb_review": {
+    "offline_only": true,
+    "device_opened": false,
+    "ROS_initialized": false,
+    "production_changed": false,
+    "operator_confirmed_success": "已离桌并稳定夹住",
+    "detector_config_sha256": "154938b0e22d22546cedceb56e2bb3484fd79988c5786d13aca5aa3bc48c6675",
+    "records": [
+      {
+        "image": "before_close_good_pose.png",
+        "sha256": "e22276485372b3585facc3830691ab41e53edcc4c16815966ed6005b7faf7275",
+        "size_wh": [
+          320,
+          240
+        ],
+        "image_center_xy": [
+          160.0,
+          120.0
+        ],
+        "largest_purple_bbox_xywh": [
+          138,
+          159,
+          68,
+          79
+        ],
+        "image_center_in_bbox": false,
+        "image_center_in_contour": false,
+        "image_center_HSV": [
+          114,
+          8,
+          169
+        ]
+      },
+      {
+        "image": "after_close.png",
+        "sha256": "37265ab92cd0469e4d53618b7bd20b8b903aea83ff04643659bd9059e212e14d",
+        "size_wh": [
+          320,
+          240
+        ],
+        "image_center_xy": [
+          160.0,
+          120.0
+        ],
+        "largest_purple_bbox_xywh": [
+          140,
+          159,
+          62,
+          47
+        ],
+        "image_center_in_bbox": false,
+        "image_center_in_contour": false,
+        "image_center_HSV": [
+          126,
+          7,
+          181
+        ]
+      },
+      {
+        "image": "after_lift.png",
+        "sha256": "39d31ae25f0382fa56e756566d1134a230d9c6b19aacbc0f1e54755cd6f3e84b",
+        "size_wh": [
+          320,
+          240
+        ],
+        "image_center_xy": [
+          160.0,
+          120.0
+        ],
+        "largest_purple_bbox_xywh": [
+          140,
+          159,
+          62,
+          49
+        ],
+        "image_center_in_bbox": false,
+        "image_center_in_contour": false,
+        "image_center_HSV": [
+          126,
+          7,
+          182
+        ]
+      }
+    ],
+    "conclusion": "Observed successful grasp is incompatible with using raw image-center inclusion as a universal physical jaw-capture criterion.",
+    "limitations": [
+      "HSV replay alone is not the full deployed detector or exact-frame diagnostic replay.",
+      "This proves a necessary-center condition mismatch; it does not validate any replacement TCP, transformed center or generic capture region.",
+      "Historical locked 3D point is not reused: earlier closing moved the cube."
+    ]
+  },
+  "initial_down": {
+    "error": "TimeoutError('three original pre-move RGB frames')",
+    "actual_start": {
+      "epoch": 1792221527.8702831,
+      "stamp_ns": 1792221527869743838,
+      "q": [
+        -0.183214332,
+        2.039482704,
+        -1.394421028,
+        -0.14848332800000003,
+        0.58411234,
+        0.18488895600000002
+      ],
+      "gap_m": 0.0368
+    },
+    "all_owned_sources_exited": true,
+    "events": [
+      {
+        "launch": "driver",
+        "pid": 103449,
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import sys;sys.path.append('/home/johnwick/.local/lib/python3.10/site-packages');from piper.piper_ctrl_single_node import main;main()",
+          "--ros-args",
+          "--log-level",
+          "WARN",
+          "-p",
+          "can_port:=can0",
+          "-p",
+          "auto_enable:=false",
+          "-p",
+          "p4_gentle_gripper:=true",
+          "-p",
+          "gripper_exist:=true",
+          "-r",
+          "joint_states_single:=/joint_states",
+          "-r",
+          "joint_ctrl_single:=/joint_commands"
+        ],
+        "epoch": 1792221522.8990648
+      },
+      {
+        "launch": "original_nodes",
+        "pid": 103450,
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/docs/evidence/piper_board_handeye_20261016/attempt01/run03/executed_launch.py"
+        ],
+        "epoch": 1792221522.9024024
+      },
+      {
+        "service": "/move_group/get_parameters",
+        "epoch": 1792221530.943194
+      },
+      {
+        "service": "/check_state_validity",
+        "epoch": 1792221531.1040878
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792221531.1119585
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792221531.11718
+      },
+      {
+        "service": "/compute_cartesian_path",
+        "epoch": 1792221531.1304944
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792221531.1448898
+      },
+      {
+        "service": "/check_state_validity",
+        "epoch": 1792221531.1473305
+      },
+      {
+        "launch": "depth",
+        "pid": 103522,
+        "argv": [
+          "ros2",
+          "launch",
+          "astra_camera",
+          "astra.launch.py"
+        ],
+        "epoch": 1792221531.1576803
+      },
+      {
+        "launch": "color",
+        "pid": 103558,
+        "argv": [
+          "/opt/ros/humble/lib/image_tools/cam2image",
+          "--ros-args",
+          "-p",
+          "burger_mode:=false",
+          "-p",
+          "device_id:=0",
+          "-p",
+          "frequency:=5.0",
+          "-p",
+          "width:=320",
+          "-p",
+          "height:=240",
+          "-p",
+          "frame_id:=camera_color_optical_frame",
+          "-r",
+          "image:=/camera/color/image_raw"
+        ],
+        "epoch": 1792221534.4779577
+      },
+      {
+        "source": "color",
+        "exit_code": -9
+      },
+      {
+        "source": "depth",
+        "exit_code": 0
+      },
+      {
+        "source": "original_nodes",
+        "exit_code": 0
+      },
+      {
+        "source": "driver",
+        "exit_code": -9
+      }
+    ],
+    "elapsed_s": 34.25411252299091
+  },
+  "returned_down": {
+    "error": null,
+    "actual_FK_delta_base_m": [
+      0.00021359657893516015,
+      -3.274292991788108e-05,
+      -0.018715844000033344
+    ],
+    "actual_start": {
+      "epoch": 1792221589.675865,
+      "stamp_ns": 1792221589675238476,
+      "q": [
+        -0.183214332,
+        2.039482704,
+        -1.394421028,
+        -0.14848332800000003,
+        0.58411234,
+        0.18488895600000002
+      ],
+      "gap_m": 0.0368
+    },
+    "arrived_feedback": {
+      "epoch": 1792221620.436523,
+      "stamp_ns": 1792221620436011263,
+      "q": [
+        -0.183214332,
+        2.071527332,
+        -1.365394212,
+        -0.16423526,
+        0.5217674840000001,
+        0.202298068
+      ],
+      "gap_m": 0.0368
+    },
+    "all_owned_sources_exited": true,
+    "events": [
+      {
+        "launch": "driver",
+        "pid": 103719,
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import sys;sys.path.append('/home/johnwick/.local/lib/python3.10/site-packages');from piper.piper_ctrl_single_node import main;main()",
+          "--ros-args",
+          "--log-level",
+          "WARN",
+          "-p",
+          "can_port:=can0",
+          "-p",
+          "auto_enable:=false",
+          "-p",
+          "p4_gentle_gripper:=true",
+          "-p",
+          "gripper_exist:=true",
+          "-r",
+          "joint_states_single:=/joint_states",
+          "-r",
+          "joint_ctrl_single:=/joint_commands"
+        ],
+        "epoch": 1792221585.4970698
+      },
+      {
+        "launch": "original_nodes",
+        "pid": 103720,
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/docs/evidence/piper_board_handeye_20261016/attempt01/run03/executed_launch.py"
+        ],
+        "epoch": 1792221585.5014336
+      },
+      {
+        "service": "/move_group/get_parameters",
+        "epoch": 1792221589.6821709
+      },
+      {
+        "service": "/check_state_validity",
+        "epoch": 1792221589.741246
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792221589.7444327
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792221589.747228
+      },
+      {
+        "service": "/compute_cartesian_path",
+        "epoch": 1792221589.7511642
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792221589.8363516
+      },
+      {
+        "service": "/check_state_validity",
+        "epoch": 1792221589.9202921
+      },
+      {
+        "launch": "depth",
+        "pid": 103792,
+        "argv": [
+          "ros2",
+          "launch",
+          "astra_camera",
+          "astra.launch.py"
+        ],
+        "epoch": 1792221589.9295542
+      },
+      {
+        "launch": "color",
+        "pid": 103828,
+        "argv": [
+          "/opt/ros/humble/lib/image_tools/cam2image",
+          "--ros-args",
+          "-p",
+          "burger_mode:=false",
+          "-p",
+          "device_id:=0",
+          "-p",
+          "frequency:=5.0",
+          "-p",
+          "width:=320",
+          "-p",
+          "height:=240",
+          "-p",
+          "frame_id:=camera_color_optical_frame",
+          "-r",
+          "image:=/camera/color/image_raw"
+        ],
+        "epoch": 1792221591.669871
+      },
+      {
+        "service": "/enable_srv",
+        "epoch": 1792221593.160014
+      },
+      {
+        "service": "/piper_jog_adapter/enable_motion",
+        "epoch": 1792221593.1696641
+      },
+      {
+        "service": "/piper_jog_adapter/arm",
+        "epoch": 1792221593.1798136
+      },
+      {
+        "trajectory_published": "return_to_verified_lift_start",
+        "epoch": 1792221593.1839106
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792221620.4415078
+      },
+      {
+        "service": "/piper_jog_adapter/disarm",
+        "epoch": 1792221620.853066
+      },
+      {
+        "source": "color",
+        "exit_code": 0
+      },
+      {
+        "source": "depth",
+        "exit_code": 0
+      },
+      {
+        "source": "original_nodes",
+        "exit_code": 0
+      },
+      {
+        "source": "driver",
+        "exit_code": -9
+      }
+    ],
+    "elapsed_s": 40.174902425002074
+  },
+  "initial_open": {
+    "error": "RuntimeError('No original3s/30-sample static interval; no driver/adapter started')",
+    "opened": false,
+    "all_owned_sources_exited": true,
+    "events": [
+      {
+        "started": "sdk_before",
+        "pid": 103948,
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/collect_calibration_sdk.py",
+          "--output",
+          "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/open_only/sdk_before.json",
+          "--duration-s",
+          "10"
+        ],
+        "epoch": 1792221637.0352392
+      },
+      {
+        "sdk": "sdk_before",
+        "returncode": 2,
+        "quality": {
+          "samples": 100,
+          "fresh_samples": 99,
+          "span_s": 9.832023620605469,
+          "static_three_seconds_and_thirty_samples": false,
+          "freshness_not_per_motor_verified": true,
+          "q_spread_mdeg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "exited": "sdk_before",
+        "returncode": 2,
+        "epoch": 1792221647.4320939
+      }
+    ]
+  },
+  "opened": {
+    "error": null,
+    "opened": true,
+    "opened_feedback": {
+      "epoch": 1792221786.2127435,
+      "q": [
+        -0.183214332,
+        2.071527332,
+        -1.365394212,
+        -0.16423526,
+        0.5217674840000001,
+        0.20392036
+      ],
+      "gap_m": 0.0994,
+      "source_stamp_ns": "1792221786212201284"
+    },
+    "final_q_delta_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "all_owned_sources_exited": true,
+    "events": [
+      {
+        "started": "sdk_before",
+        "pid": 104468,
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/collect_calibration_sdk.py",
+          "--output",
+          "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/open_original_feedback/sdk_before.json",
+          "--duration-s",
+          "10"
+        ],
+        "epoch": 1792221763.0836997
+      },
+      {
+        "sdk": "sdk_before",
+        "returncode": 2,
+        "quality": {
+          "samples": 100,
+          "fresh_samples": 99,
+          "span_s": 9.836881637573242,
+          "static_three_seconds_and_thirty_samples": false,
+          "freshness_not_per_motor_verified": true,
+          "q_spread_mdeg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "started": "driver",
+        "pid": 104474,
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import sys;sys.path.append('/home/johnwick/.local/lib/python3.10/site-packages');from piper.piper_ctrl_single_node import main;main()",
+          "--ros-args",
+          "--log-level",
+          "WARN",
+          "-p",
+          "can_port:=can0",
+          "-p",
+          "auto_enable:=false",
+          "-p",
+          "p4_gentle_gripper:=true",
+          "-p",
+          "gripper_exist:=true",
+          "-r",
+          "joint_states_single:=/joint_states",
+          "-r",
+          "joint_ctrl_single:=/joint_commands"
+        ],
+        "epoch": 1792221773.7327905
+      },
+      {
+        "started": "adapter",
+        "pid": 104475,
+        "argv": [
+          "/usr/bin/python3",
+          "/home/johnwick/brain_robot_logs/calibration_pair03_B_20261017.39g606/original_adapter_only_launch.py"
+        ],
+        "epoch": 1792221773.737222
+      },
+      {
+        "started": "bag",
+        "pid": 104476,
+        "argv": [
+          "ros2",
+          "bag",
+          "record",
+          "-o",
+          "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/open_original_feedback/open_witness_bag",
+          "/joint_states_feedback",
+          "/joint_commands",
+          "/brain_robot_grasp/gripper_command",
+          "/brain_robot_grasp/arm_trajectory"
+        ],
+        "epoch": 1792221773.740813
+      },
+      {
+        "service": "/enable_srv",
+        "response": "piper_msgs.srv.Enable_Response(enable_response=True)",
+        "epoch": 1792221778.2044435
+      },
+      {
+        "started": "sdk_after_enable",
+        "pid": 104518,
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/collect_calibration_sdk.py",
+          "--output",
+          "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/open_original_feedback/sdk_after_enable.json",
+          "--duration-s",
+          "6"
+        ],
+        "epoch": 1792221778.210059
+      },
+      {
+        "sdk": "sdk_after_enable",
+        "returncode": 2,
+        "quality": {
+          "samples": 60,
+          "fresh_samples": 59,
+          "span_s": 5.818407297134399,
+          "static_three_seconds_and_thirty_samples": false,
+          "freshness_not_per_motor_verified": true,
+          "q_spread_mdeg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "service": "/piper_jog_adapter/enable_motion",
+        "response": "std_srvs.srv.Trigger_Response(success=True, message='Motion gate enabled; call /piper_jog_adapter/arm to start output.')",
+        "epoch": 1792221784.5008035
+      },
+      {
+        "service": "/piper_jog_adapter/arm",
+        "response": "std_srvs.srv.Trigger_Response(success=True, message='Adapter armed; only clamped low-speed JointJog commands are forwarded.')",
+        "epoch": 1792221784.504359
+      },
+      {
+        "published": "/brain_robot_grasp/gripper_command",
+        "position_m": 0.1,
+        "epoch": 1792221784.512786
+      },
+      {
+        "service": "/piper_jog_adapter/disarm",
+        "response": "std_srvs.srv.Trigger_Response(success=True, message='Adapter disarmed; command output is held at feedback.')",
+        "epoch": 1792221786.220419
+      },
+      {
+        "started": "sdk_after_open",
+        "pid": 104553,
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/collect_calibration_sdk.py",
+          "--output",
+          "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/open_original_feedback/sdk_after_open.json",
+          "--duration-s",
+          "6"
+        ],
+        "epoch": 1792221786.223614
+      },
+      {
+        "sdk": "sdk_after_open",
+        "returncode": 2,
+        "quality": {
+          "samples": 60,
+          "fresh_samples": 59,
+          "span_s": 5.816931962966919,
+          "static_three_seconds_and_thirty_samples": false,
+          "freshness_not_per_motor_verified": true,
+          "q_spread_mdeg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "exited": "sdk_after_open",
+        "returncode": 2,
+        "epoch": 1792221792.4737175
+      },
+      {
+        "exited": "sdk_after_enable",
+        "returncode": 2,
+        "epoch": 1792221792.4737227
+      },
+      {
+        "exited": "bag",
+        "returncode": 0,
+        "epoch": 1792221792.738463
+      },
+      {
+        "exited": "adapter",
+        "returncode": 0,
+        "epoch": 1792221793.0033424
+      },
+      {
+        "exited": "driver",
+        "returncode": -9,
+        "epoch": 1792221795.011882
+      },
+      {
+        "exited": "sdk_before",
+        "returncode": 2,
+        "epoch": 1792221795.0119066
+      }
+    ]
+  },
+  "first_replay": {
+    "isolated_domain": 78,
+    "hardware_opened": false,
+    "robot_interfaces_used": false,
+    "depth_input": "SYNTHETIC zero image 640x400; not a retained/measured depth frame",
+    "intrinsics_input": "SYNTHETIC positive K used only with zero depth; no metric claim",
+    "actual_RGB_sources": [
+      "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/before_close_good_pose.png"
+    ],
+    "observations": [],
+    "error": "KeyError('capture_reference_covered')",
+    "detector_exitcode": 0
+  },
+  "second_replay": {
+    "isolated_domain": 78,
+    "hardware_opened": false,
+    "robot_interfaces_used": false,
+    "depth_input": "SYNTHETIC uniform 500mm image 640x400; not a retained/measured depth frame. Zero-depth attempt hit existing registration early-return.",
+    "intrinsics_input": "SYNTHETIC positive K used only to exercise the color-mask branch; no metric claim",
+    "actual_RGB_sources": [
+      "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/before_close_good_pose.png",
+      "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/after_close.png"
+    ],
+    "observations": [
+      {
+        "RGB": "before_close_good_pose.png",
+        "message_count": 6,
+        "last_atomic_observation": {
+          "header": {
+            "stamp": {
+              "sec": 1792222207,
+              "nanosec": 178412090
+            },
+            "frame_id": "camera_depth_optical_frame"
+          },
+          "status": [
+            {
+              "level": "\u0001",
+              "name": "purple_cube_rgbd_observation/v2",
+              "message": "RGBD_NOT_QUALIFIED",
+              "hardware_id": "",
+              "values": [
+                {
+                  "key": "qualified",
+                  "value": "0"
+                },
+                {
+                  "key": "x",
+                  "value": "0.047952629759079567"
+                },
+                {
+                  "key": "y",
+                  "value": "0.18805955793086232"
+                },
+                {
+                  "key": "z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "color_center_covered",
+                  "value": "0"
+                },
+                {
+                  "key": "size_x",
+                  "value": "0.14136613330948544"
+                },
+                {
+                  "key": "size_y",
+                  "value": "0.16193876285438114"
+                },
+                {
+                  "key": "size_z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "samples",
+                  "value": "11375"
+                },
+                {
+                  "key": "coverage",
+                  "value": "0.87592592592592589"
+                },
+                {
+                  "key": "span",
+                  "value": "0.86039258851586864"
+                },
+                {
+                  "key": "mad_m",
+                  "value": "0"
+                },
+                {
+                  "key": "capture_reference_u",
+                  "value": "0.53749999999999998"
+                },
+                {
+                  "key": "capture_reference_v",
+                  "value": "0.82499999999999996"
+                },
+                {
+                  "key": "capture_reference_covered",
+                  "value": "1"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "error": "AssertionError()",
+    "detector_exitcode": 0
+  },
+  "final_replay": {
+    "isolated_domain": 78,
+    "hardware_opened": false,
+    "robot_interfaces_used": false,
+    "depth_input": "SYNTHETIC uniform 500mm image 640x400; not a retained/measured depth frame. Zero-depth attempt hit existing registration early-return.",
+    "intrinsics_input": "SYNTHETIC positive K used only to exercise the color-mask branch; no metric claim",
+    "actual_RGB_sources": [
+      "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/before_close_good_pose.png",
+      "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/after_close.png",
+      "/mnt/hgfs/ub/docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/after_lift.png"
+    ],
+    "observations": [
+      {
+        "RGB": "before_close_good_pose.png",
+        "message_count": 6,
+        "last_atomic_observation": {
+          "header": {
+            "stamp": {
+              "sec": 1792222253,
+              "nanosec": 59208787
+            },
+            "frame_id": "camera_depth_optical_frame"
+          },
+          "status": [
+            {
+              "level": "\u0001",
+              "name": "purple_cube_rgbd_observation/v2",
+              "message": "RGBD_NOT_QUALIFIED",
+              "hardware_id": "",
+              "values": [
+                {
+                  "key": "qualified",
+                  "value": "0"
+                },
+                {
+                  "key": "x",
+                  "value": "0.047952629759079567"
+                },
+                {
+                  "key": "y",
+                  "value": "0.18805955793086232"
+                },
+                {
+                  "key": "z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "color_center_covered",
+                  "value": "0"
+                },
+                {
+                  "key": "size_x",
+                  "value": "0.14136613330948544"
+                },
+                {
+                  "key": "size_y",
+                  "value": "0.16193876285438114"
+                },
+                {
+                  "key": "size_z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "samples",
+                  "value": "11375"
+                },
+                {
+                  "key": "coverage",
+                  "value": "0.87592592592592589"
+                },
+                {
+                  "key": "span",
+                  "value": "0.86039258851586864"
+                },
+                {
+                  "key": "mad_m",
+                  "value": "0"
+                },
+                {
+                  "key": "capture_reference_u",
+                  "value": "0.53749999999999998"
+                },
+                {
+                  "key": "capture_reference_v",
+                  "value": "0.82499999999999996"
+                },
+                {
+                  "key": "capture_reference_covered",
+                  "value": "1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "RGB": "after_close.png",
+        "message_count": 6,
+        "last_atomic_observation": {
+          "header": {
+            "stamp": {
+              "sec": 1792222255,
+              "nanosec": 241798242
+            },
+            "frame_id": "camera_depth_optical_frame"
+          },
+          "status": [
+            {
+              "level": "\u0001",
+              "name": "purple_cube_rgbd_observation/v2",
+              "message": "RGBD_NOT_QUALIFIED",
+              "hardware_id": "",
+              "values": [
+                {
+                  "key": "qualified",
+                  "value": "0"
+                },
+                {
+                  "key": "x",
+                  "value": "0.039592268309181562"
+                },
+                {
+                  "key": "y",
+                  "value": "0.1459500232509385"
+                },
+                {
+                  "key": "z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "color_center_covered",
+                  "value": "0"
+                },
+                {
+                  "key": "size_x",
+                  "value": "0.13112181387415703"
+                },
+                {
+                  "key": "size_y",
+                  "value": "0.10044272621801646"
+                },
+                {
+                  "key": "size_z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "samples",
+                  "value": "4997"
+                },
+                {
+                  "key": "coverage",
+                  "value": "0.96008084891359269"
+                },
+                {
+                  "key": "span",
+                  "value": "0.94897959183673475"
+                },
+                {
+                  "key": "mad_m",
+                  "value": "0"
+                },
+                {
+                  "key": "capture_reference_u",
+                  "value": "0.53749999999999998"
+                },
+                {
+                  "key": "capture_reference_v",
+                  "value": "0.82499999999999996"
+                },
+                {
+                  "key": "capture_reference_covered",
+                  "value": "0"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "RGB": "after_lift.png",
+        "message_count": 6,
+        "last_atomic_observation": {
+          "header": {
+            "stamp": {
+              "sec": 1792222257,
+              "nanosec": 412920938
+            },
+            "frame_id": "camera_depth_optical_frame"
+          },
+          "status": [
+            {
+              "level": "\u0001",
+              "name": "purple_cube_rgbd_observation/v2",
+              "message": "RGBD_NOT_QUALIFIED",
+              "hardware_id": "",
+              "values": [
+                {
+                  "key": "qualified",
+                  "value": "0"
+                },
+                {
+                  "key": "x",
+                  "value": "0.03908233532524992"
+                },
+                {
+                  "key": "y",
+                  "value": "0.14662257913080001"
+                },
+                {
+                  "key": "z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "color_center_covered",
+                  "value": "0"
+                },
+                {
+                  "key": "size_x",
+                  "value": "0.13112418039263063"
+                },
+                {
+                  "key": "size_y",
+                  "value": "0.10249442758452479"
+                },
+                {
+                  "key": "size_z",
+                  "value": "0.5"
+                },
+                {
+                  "key": "samples",
+                  "value": "5040"
+                },
+                {
+                  "key": "coverage",
+                  "value": "0.96283274736313407"
+                },
+                {
+                  "key": "span",
+                  "value": "0.96468750000000003"
+                },
+                {
+                  "key": "mad_m",
+                  "value": "0"
+                },
+                {
+                  "key": "capture_reference_u",
+                  "value": "0.53749999999999998"
+                },
+                {
+                  "key": "capture_reference_v",
+                  "value": "0.82499999999999996"
+                },
+                {
+                  "key": "capture_reference_covered",
+                  "value": "0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "error": null,
+    "detector_exitcode": 0,
+    "all_atomic_observations": [
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222251,
+            "nanosec": 227461499
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.047952629759079567"
+              },
+              {
+                "key": "y",
+                "value": "0.18805955793086232"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.14136613330948544"
+              },
+              {
+                "key": "size_y",
+                "value": "0.16193876285438114"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "11375"
+              },
+              {
+                "key": "coverage",
+                "value": "0.87592592592592589"
+              },
+              {
+                "key": "span",
+                "value": "0.86039258851586864"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222251,
+            "nanosec": 598277574
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.047952629759079567"
+              },
+              {
+                "key": "y",
+                "value": "0.18805955793086232"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.14136613330948544"
+              },
+              {
+                "key": "size_y",
+                "value": "0.16193876285438114"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "11375"
+              },
+              {
+                "key": "coverage",
+                "value": "0.87592592592592589"
+              },
+              {
+                "key": "span",
+                "value": "0.86039258851586864"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222251,
+            "nanosec": 962935492
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.047952629759079567"
+              },
+              {
+                "key": "y",
+                "value": "0.18805955793086232"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.14136613330948544"
+              },
+              {
+                "key": "size_y",
+                "value": "0.16193876285438114"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "11375"
+              },
+              {
+                "key": "coverage",
+                "value": "0.87592592592592589"
+              },
+              {
+                "key": "span",
+                "value": "0.86039258851586864"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222252,
+            "nanosec": 329973274
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.047952629759079567"
+              },
+              {
+                "key": "y",
+                "value": "0.18805955793086232"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.14136613330948544"
+              },
+              {
+                "key": "size_y",
+                "value": "0.16193876285438114"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "11375"
+              },
+              {
+                "key": "coverage",
+                "value": "0.87592592592592589"
+              },
+              {
+                "key": "span",
+                "value": "0.86039258851586864"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222252,
+            "nanosec": 693999294
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.047952629759079567"
+              },
+              {
+                "key": "y",
+                "value": "0.18805955793086232"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.14136613330948544"
+              },
+              {
+                "key": "size_y",
+                "value": "0.16193876285438114"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "11375"
+              },
+              {
+                "key": "coverage",
+                "value": "0.87592592592592589"
+              },
+              {
+                "key": "span",
+                "value": "0.86039258851586864"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222253,
+            "nanosec": 59208787
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.047952629759079567"
+              },
+              {
+                "key": "y",
+                "value": "0.18805955793086232"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.14136613330948544"
+              },
+              {
+                "key": "size_y",
+                "value": "0.16193876285438114"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "11375"
+              },
+              {
+                "key": "coverage",
+                "value": "0.87592592592592589"
+              },
+              {
+                "key": "span",
+                "value": "0.86039258851586864"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222253,
+            "nanosec": 435075549
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.039592268309181562"
+              },
+              {
+                "key": "y",
+                "value": "0.1459500232509385"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112181387415703"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10044272621801646"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "4997"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96008084891359269"
+              },
+              {
+                "key": "span",
+                "value": "0.94897959183673475"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222253,
+            "nanosec": 797435294
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.039592268309181562"
+              },
+              {
+                "key": "y",
+                "value": "0.1459500232509385"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112181387415703"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10044272621801646"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "4997"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96008084891359269"
+              },
+              {
+                "key": "span",
+                "value": "0.94897959183673475"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222254,
+            "nanosec": 161020962
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.039592268309181562"
+              },
+              {
+                "key": "y",
+                "value": "0.1459500232509385"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112181387415703"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10044272621801646"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "4997"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96008084891359269"
+              },
+              {
+                "key": "span",
+                "value": "0.94897959183673475"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222254,
+            "nanosec": 516237207
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.039592268309181562"
+              },
+              {
+                "key": "y",
+                "value": "0.1459500232509385"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112181387415703"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10044272621801646"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "4997"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96008084891359269"
+              },
+              {
+                "key": "span",
+                "value": "0.94897959183673475"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222254,
+            "nanosec": 879684499
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.039592268309181562"
+              },
+              {
+                "key": "y",
+                "value": "0.1459500232509385"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112181387415703"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10044272621801646"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "4997"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96008084891359269"
+              },
+              {
+                "key": "span",
+                "value": "0.94897959183673475"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222255,
+            "nanosec": 241798242
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.039592268309181562"
+              },
+              {
+                "key": "y",
+                "value": "0.1459500232509385"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112181387415703"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10044272621801646"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "4997"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96008084891359269"
+              },
+              {
+                "key": "span",
+                "value": "0.94897959183673475"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222255,
+            "nanosec": 607369260
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.03908233532524992"
+              },
+              {
+                "key": "y",
+                "value": "0.14662257913080001"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112418039263063"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10249442758452479"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "5040"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96283274736313407"
+              },
+              {
+                "key": "span",
+                "value": "0.96468750000000003"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222255,
+            "nanosec": 970759295
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.03908233532524992"
+              },
+              {
+                "key": "y",
+                "value": "0.14662257913080001"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112418039263063"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10249442758452479"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "5040"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96283274736313407"
+              },
+              {
+                "key": "span",
+                "value": "0.96468750000000003"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222256,
+            "nanosec": 335045469
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.03908233532524992"
+              },
+              {
+                "key": "y",
+                "value": "0.14662257913080001"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112418039263063"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10249442758452479"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "5040"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96283274736313407"
+              },
+              {
+                "key": "span",
+                "value": "0.96468750000000003"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222256,
+            "nanosec": 697959511
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.03908233532524992"
+              },
+              {
+                "key": "y",
+                "value": "0.14662257913080001"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112418039263063"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10249442758452479"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "5040"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96283274736313407"
+              },
+              {
+                "key": "span",
+                "value": "0.96468750000000003"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222257,
+            "nanosec": 50020256
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.03908233532524992"
+              },
+              {
+                "key": "y",
+                "value": "0.14662257913080001"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112418039263063"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10249442758452479"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "5040"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96283274736313407"
+              },
+              {
+                "key": "span",
+                "value": "0.96468750000000003"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1792222257,
+            "nanosec": 412920938
+          },
+          "frame_id": "camera_depth_optical_frame"
+        },
+        "status": [
+          {
+            "level": "\u0001",
+            "name": "purple_cube_rgbd_observation/v2",
+            "message": "RGBD_NOT_QUALIFIED",
+            "hardware_id": "",
+            "values": [
+              {
+                "key": "qualified",
+                "value": "0"
+              },
+              {
+                "key": "x",
+                "value": "0.03908233532524992"
+              },
+              {
+                "key": "y",
+                "value": "0.14662257913080001"
+              },
+              {
+                "key": "z",
+                "value": "0.5"
+              },
+              {
+                "key": "color_center_covered",
+                "value": "0"
+              },
+              {
+                "key": "size_x",
+                "value": "0.13112418039263063"
+              },
+              {
+                "key": "size_y",
+                "value": "0.10249442758452479"
+              },
+              {
+                "key": "size_z",
+                "value": "0.5"
+              },
+              {
+                "key": "samples",
+                "value": "5040"
+              },
+              {
+                "key": "coverage",
+                "value": "0.96283274736313407"
+              },
+              {
+                "key": "span",
+                "value": "0.96468750000000003"
+              },
+              {
+                "key": "mad_m",
+                "value": "0"
+              },
+              {
+                "key": "capture_reference_u",
+                "value": "0.53749999999999998"
+              },
+              {
+                "key": "capture_reference_v",
+                "value": "0.82499999999999996"
+              },
+              {
+                "key": "capture_reference_covered",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "entry_preflight": {
+    "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+    "prior_handled_marker": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/original_close/gs_usb_echo_errors.handled",
+    "handled": 13,
+    "current_cumulative_echo_count": 13,
+    "new_unhandled_events_not_suppressed": 0,
+    "production_SHA_before": {
+      "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+      "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+      "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "a5c6b35c4b5ecb5e05dad1ebfdfbb32c4b0bbbca530542a622011b186cb541fa"
+    },
+    "entry": "/home/johnwick/start_brain_robot_cube_real.sh",
+    "run_kind": "same original visual automatic entry with approved separate final capture-reference point; approach geometry/TF/limits unchanged",
+    "not_replaying_old_forward15_motion": true
+  },
+  "measured_command_results": {
+    "current_sdk": {
+      "returncode": 2,
+      "elapsed_s": 6.569502
+    },
+    "initial_down": {
+      "returncode": 2,
+      "elapsed_s": 39.804813
+    },
+    "rgb_prime": {
+      "returncode": 124,
+      "elapsed_s": 8.122298,
+      "continuous_stream_recovery_not_proved": true
+    },
+    "returned_down": {
+      "returncode": 0,
+      "elapsed_s": 41.582051
+    },
+    "initial_open": {
+      "returncode": 2,
+      "elapsed_s": 11.609771,
+      "no_driver_or_adapter_started": true
+    },
+    "opened": {
+      "returncode": 0,
+      "elapsed_s": 33.659672
+    },
+    "build": {
+      "returncode": 0,
+      "elapsed_s": 355.26751
+    },
+    "unit_tests": {
+      "returncode": 0,
+      "elapsed_s": 5.568411,
+      "cases": 63
+    },
+    "first_replay": {
+      "returncode": 2,
+      "elapsed_s": 9.305279
+    },
+    "second_replay": {
+      "returncode": 2,
+      "elapsed_s": 11.156453
+    },
+    "final_replay": {
+      "returncode": 0,
+      "elapsed_s": 10.50567
+    }
+  },
+  "run01_states": [
+    {
+      "kind": "state",
+      "epoch": 1792222405.9973235,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    }
+  ],
+  "run01_rgb_count": 160,
+  "run01_last_rgb_row": {
+    "kind": "rgb",
+    "stamp_ns": 1792222433180792873,
+    "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222433180792873_rgb.png",
+    "epoch": 1792222433.1902575,
+    "latest_feedback_not_image_time": {
+      "stamp_ns": 1792222433178330162,
+      "positions": {
+        "joint1": -0.183214332,
+        "joint2": 2.071527332,
+        "joint3": -1.365394212,
+        "joint4": -0.16423526,
+        "joint5": 0.5217674840000001,
+        "joint6": 0.20392036,
+        "gripper": 0.0996
+      }
+    },
+    "state": "WAITING_FOR_LEVEL_ALIGN"
+  },
+  "original_images": [
+    {
+      "public": "returned_before_release.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/return_down_retry/after_02.png",
+      "sha256": "47344c6ed7149079d638a1abaf8a296bf6471e6356f1cea6f577abd224836237"
+    },
+    {
+      "public": "run01_first_raw.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222401492457595_rgb.png",
+      "sha256": "12aadf9860bbe4d4ef2dedf934dbdd5993261e0120a88c15902e6d66617c3820"
+    },
+    {
+      "public": "run01_last_raw.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222433180792873_rgb.png",
+      "sha256": "65d22fd4aa7181451649de59ebf0a67d20efc91ed5837b6de49575a9f8a482e7"
+    },
+    {
+      "public": "run01_last_color_reference_debug.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222433180792873_raw_color_debug.png",
+      "sha256": "b8bf0ec61168ceb84d0405ebc4cdaae93ff4ff6d816630b75f03713faffce617"
+    }
+  ],
+  "archive_members": [
+    {
+      "path": "build_capture_reference.log",
+      "bytes": 2013,
+      "sha256": "ee10de38627f73e7d54806e10c8a4f75a37d25c27d300690724062df76dcea90"
+    },
+    {
+      "path": "capture_reference_tests.log",
+      "bytes": 509,
+      "sha256": "5151ac9fbb625f44280bf75fe8a285caf2916e43dbe3e8f4d5c4a8e7791a6405"
+    },
+    {
+      "path": "capture_repeat_frames.py",
+      "bytes": 5500,
+      "sha256": "e1beaa81ceb5582222f7169980e97eda05354cc23775806db5f7fd749af30a54"
+    },
+    {
+      "path": "current_sdk.json",
+      "bytes": 86214,
+      "sha256": "653c88e9095770f7e13077e196296fac4ef302e9431b696a3b1f68f538f6b173"
+    },
+    {
+      "path": "current_sdk.log",
+      "bytes": 316,
+      "sha256": "644a6a422340c8f50883973c2a975cccb16d892394210039fbc0498bea705a40"
+    },
+    {
+      "path": "deployment_verified.json",
+      "bytes": 3212,
+      "sha256": "1305177d4d23919bc0171dd01e20d92d6756356f8089e022620df05f7cf59b57"
+    },
+    {
+      "path": "isolated_reference_replay/assessment.json",
+      "bytes": 524,
+      "sha256": "7418e114206e1c0bc8772f0333a283a6bd950cecaf450e52fc841193e3f7fddd"
+    },
+    {
+      "path": "isolated_reference_replay/detector.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "isolated_reference_replay_final/assessment.json",
+      "bytes": 41849,
+      "sha256": "babf26d415526f033276e2f62a1e332ff40aabe9f16ab1cbf13c73b98718e7b9"
+    },
+    {
+      "path": "isolated_reference_replay_final/detector.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "isolated_reference_replay_uniform/assessment.json",
+      "bytes": 2893,
+      "sha256": "db21b575c37da1e87fd31865c817f153218653f0f838444823253de25e4297f2"
+    },
+    {
+      "path": "isolated_reference_replay_uniform/detector.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "near_depth_executor_test.gtest.xml",
+      "bytes": 11872,
+      "sha256": "1517b901f7140b793b0886984fdd8a988a8a860722bdc6cde5d3f7ff577f8298"
+    },
+    {
+      "path": "open_only/can_after.json",
+      "bytes": 75,
+      "sha256": "92e07fb771b88d8b5c6a9f36cf167ac9389cc97ae505639eed0a21f76bb87e41"
+    },
+    {
+      "path": "open_only/execution.json",
+      "bytes": 3080,
+      "sha256": "6bb7aae1ab6657a78f00cc194bb5170d3ab44df81b1a57f262c2758bc4d6cb75"
+    },
+    {
+      "path": "open_only/production_SHA_after.json",
+      "bytes": 751,
+      "sha256": "32f2e25a76f572120793a51d77d259ff080fef167cea0712bd080c7cace3d64b"
+    },
+    {
+      "path": "open_only/production_SHA_before.json",
+      "bytes": 751,
+      "sha256": "32f2e25a76f572120793a51d77d259ff080fef167cea0712bd080c7cace3d64b"
+    },
+    {
+      "path": "open_only/sdk_before.json",
+      "bytes": 142238,
+      "sha256": "3b404fd03999446fcb8485ac24b7e1f82d7eef931ce1f8a4027f04b3323a90dd"
+    },
+    {
+      "path": "open_only/sdk_before.log",
+      "bytes": 326,
+      "sha256": "2ee26918d4d2cc45fe3dee1917477551b08e02cd62b33ebcc14914ccffb914da"
+    },
+    {
+      "path": "open_only_wrapper.log",
+      "bytes": 389,
+      "sha256": "536fbf18103292d58beba9e4202cd39d559437217882077e321586ef2afe3570"
+    },
+    {
+      "path": "open_original_feedback/adapter.log",
+      "bytes": 15668,
+      "sha256": "d683c385d21b8c6d9cc39ba18f8ae0347cfa1f7e97ade9954bc2ab2141167382"
+    },
+    {
+      "path": "open_original_feedback/bag.log",
+      "bytes": 1126,
+      "sha256": "cb45b2a9907e9fa8d8e8e8f5475847e43ca0f5f48a97d23fe7c55272361b03ce"
+    },
+    {
+      "path": "open_original_feedback/can_after.json",
+      "bytes": 76,
+      "sha256": "f1f7bda42dcd9d6cc011f99f9d9d93adb6b7400e8a93be67b2f6869b32746ed7"
+    },
+    {
+      "path": "open_original_feedback/can_before.json",
+      "bytes": 220,
+      "sha256": "d326251849f9a473380c3c803b70ec8c62ace6dcb25f352b70a84e7bfda365cc"
+    },
+    {
+      "path": "open_original_feedback/driver.log",
+      "bytes": 22230,
+      "sha256": "5738a1be03a4bb67129910b4a27f92fd0b550cd72668e9f2d414548beeb2d6de"
+    },
+    {
+      "path": "open_original_feedback/execution.json",
+      "bytes": 976992,
+      "sha256": "c8b7bf079a7d0b60c46447aa733cf0b9b1655493729a9ada25e760209f343443"
+    },
+    {
+      "path": "open_original_feedback/open_witness_bag/metadata.yaml",
+      "bytes": 2001,
+      "sha256": "ae295f3be9e6db316ade90e6e70d7c4c300b3af396bf41e58418934f255ad395"
+    },
+    {
+      "path": "open_original_feedback/production_SHA_after.json",
+      "bytes": 751,
+      "sha256": "32f2e25a76f572120793a51d77d259ff080fef167cea0712bd080c7cace3d64b"
+    },
+    {
+      "path": "open_original_feedback/production_SHA_before.json",
+      "bytes": 751,
+      "sha256": "32f2e25a76f572120793a51d77d259ff080fef167cea0712bd080c7cace3d64b"
+    },
+    {
+      "path": "open_original_feedback/sdk_after_enable.json",
+      "bytes": 85464,
+      "sha256": "a8f4992d455a2cc7ba8815f160a02e2f13301476d197c5e559a13e0c41f05694"
+    },
+    {
+      "path": "open_original_feedback/sdk_after_enable.log",
+      "bytes": 344,
+      "sha256": "f32cd1ce371a07a3ce47a4e38f1e16f4f0f21cf4861f4feef130934e279ad585"
+    },
+    {
+      "path": "open_original_feedback/sdk_after_open.json",
+      "bytes": 85438,
+      "sha256": "0b95476055ecf4c85abb1f400a4ca54d6d40f82718c049cd7f02e1a13f941c3d"
+    },
+    {
+      "path": "open_original_feedback/sdk_after_open.log",
+      "bytes": 342,
+      "sha256": "fb7380a83cf368dfb5266d975febce9f139e761c485703b8fd274ef0499a4e3c"
+    },
+    {
+      "path": "open_original_feedback/sdk_before.json",
+      "bytes": 142237,
+      "sha256": "82c301b71fe1de8a5b97b6cfe4ed0a5cc50debc32e0aa42dfea0cb666d3cdc26"
+    },
+    {
+      "path": "open_original_feedback/sdk_before.log",
+      "bytes": 339,
+      "sha256": "dcab2bbfe9caa8886a1265d009e4afff71bd95669f3fd1298563fc1a70b603e4"
+    },
+    {
+      "path": "open_original_feedback_wrapper.log",
+      "bytes": 261,
+      "sha256": "57032d0c9a91b77fb6b694e9d2f507d17f4327f52939f9c3374bbd4342f3822c"
+    },
+    {
+      "path": "original_entry_preflight.json",
+      "bytes": 1340,
+      "sha256": "f664682b48dd27a7508378193d459fb9e247426d963afe8ee4a7496427cf1f5a"
+    },
+    {
+      "path": "original_run01/astra_camera.log",
+      "bytes": 3815,
+      "sha256": "20c0d1a686efe4ebbcc45ac24b08176c6512b5f34f561d8ab7797d4c9178a23b"
+    },
+    {
+      "path": "original_run01/camera_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/can_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/cube_detector.log",
+      "bytes": 782,
+      "sha256": "e74feaa64570cf994bc175d581da65584388e7f914bda3be1ecd07cca1394a47"
+    },
+    {
+      "path": "original_run01/debug_image_view.log",
+      "bytes": 71,
+      "sha256": "2e97c70cea19b7b219aa188a82aabf327b3433e5d43f4a8f3ba1df494c558ab0"
+    },
+    {
+      "path": "original_run01/piper_driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/rgb_camera.log",
+      "bytes": 10422,
+      "sha256": "bb0f07531ca92b5a22a019ee99b0ad033f1b72992437b9603d36eb33cba40cb8"
+    },
+    {
+      "path": "original_run01/ros/2026-10-17-15-33-17-244576-johnwick-virtual-machine-106055/launch.log",
+      "bytes": 807,
+      "sha256": "88425168e23ae6ebce835d66834eca1e2fadc8a4a4d24409c7e66998a5153d4f"
+    },
+    {
+      "path": "original_run01/ros/2026-10-17-15-33-22-483961-johnwick-virtual-machine-106163/launch.log",
+      "bytes": 370,
+      "sha256": "7e89708530c91b366816e9ef0e4055f1d85c567a0b0097ae53c084d58699a544"
+    },
+    {
+      "path": "original_run01/ros/2026-10-17-15-33-23-044604-johnwick-virtual-machine-106190/launch.log",
+      "bytes": 1142,
+      "sha256": "1b8f7aa6711a2cac96464670344645f56c19c39a9eb194a0ecbe3e9ce34a109e"
+    },
+    {
+      "path": "original_run01/ros/active_scan_supervisor_106215_1792222404079.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/cam2image_106113_1792222399906.log",
+      "bytes": 9252,
+      "sha256": "4bd65031edcab5715b4abf599b61c1166ec15c1c241e45362277c7813cc608e7"
+    },
+    {
+      "path": "original_run01/ros/component_container_106074_1792222397553.log",
+      "bytes": 2436,
+      "sha256": "2532b2173b90fffffa6b18a43eb3c6a90318e9a09f26899a5a61b8a9b82d0d30"
+    },
+    {
+      "path": "original_run01/ros/cup_detector_node_106174_1792222402663.log",
+      "bytes": 403,
+      "sha256": "5bbab19c8baf89a5fcac40b0902b32d2bbe4608faeb06bd84a37e518b52e1a5a"
+    },
+    {
+      "path": "original_run01/ros/grasp_lift_executor_106211_1792222404398.log",
+      "bytes": 424,
+      "sha256": "e141c1dd2bfe1e2ca2e20f9324d4a0491e8fa7868b51f823243b3e5d09ea2576"
+    },
+    {
+      "path": "original_run01/ros/image_view_106602_1792222428396.log",
+      "bytes": 71,
+      "sha256": "2e97c70cea19b7b219aa188a82aabf327b3433e5d43f4a8f3ba1df494c558ab0"
+    },
+    {
+      "path": "original_run01/ros/move_group_106203_1792222404716.log",
+      "bytes": 9626,
+      "sha256": "f71fabcd0f71590de9cd245a51580683891286a6c7e086b4c5b4e61d0330da4a"
+    },
+    {
+      "path": "original_run01/ros/pointcloud_tf_gate_106201_1792222403815.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_105964_1792222386169.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_105991_1792222387372.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106005_1792222391302.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106019_1792222394276.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106035_1792222395663.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106055_1792222397411.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106063_1792222398030.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106121_1792222401027.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106189_1792222403940.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106207_1792222408161.log",
+      "bytes": 178,
+      "sha256": "074977500f80e65192e445ea17d4c52a474bb0a93812c55393d16f1c0837e76b"
+    },
+    {
+      "path": "original_run01/ros/python3_106213_1792222407439.log",
+      "bytes": 4640,
+      "sha256": "540b57f0e4fc87f89c3caeeb016b296fa23c058b9f5a1f7f054c067e465366ed"
+    },
+    {
+      "path": "original_run01/ros/python3_106302_1792222406602.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106407_1792222413656.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106449_1792222415414.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106489_1792222418930.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106511_1792222421813.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106522_1792222422546.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106539_1792222423292.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106559_1792222425010.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106582_1792222427068.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106601_1792222428412.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106662_1792222431084.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106665_1792222431508.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106686_1792222432613.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/robot_state_publisher_106197_1792222403782.log",
+      "bytes": 814,
+      "sha256": "2be28b8e3afa542fbc7e0579470d5734c8e3f454153c249f6f1d904f90a0f9ec"
+    },
+    {
+      "path": "original_run01/ros/servo_node_main_106205_1792222404708.log",
+      "bytes": 2019,
+      "sha256": "a1c73727872d2ff02f612f2cff27746e5c6259549ca521efaeab7c729acfc86d"
+    },
+    {
+      "path": "original_run01/ros/static_transform_publisher_106199_1792222403764.log",
+      "bytes": 355,
+      "sha256": "7fb64b773469cff84b665916342ac936e765c86ad155880d9127ecb0501a97f0"
+    },
+    {
+      "path": "original_run01/ros/visual_search_controller_106209_1792222404666.log",
+      "bytes": 568,
+      "sha256": "415805e688b12d1c4b6c45ff128b0eb60f5c20d7407c52b3554be38661dc4e69"
+    },
+    {
+      "path": "original_run01/visual_stack.log",
+      "bytes": 24309,
+      "sha256": "d10dced2399ead47bd78183f85a61fc14f9a7bbbcf7fbf3bb73eaa15238da1e7"
+    },
+    {
+      "path": "original_run01_entry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "package_checkpoint29.py",
+      "bytes": 5657,
+      "sha256": "04bd0d2cad416f628596dcbba4ea1e680742eda6e1e32b2407159c89dea6c71b"
+    },
+    {
+      "path": "prepare_original_entry.py",
+      "bytes": 2037,
+      "sha256": "3669616cd08b1c1b37b146de2bfe913f083b7c40090421b4671084e74d6e4b55"
+    },
+    {
+      "path": "reference_replay_final_wrapper.log",
+      "bytes": 64,
+      "sha256": "4425c66b284582c9834c69056d6e7ba99727df41f50c1f4709949f5c593ec0da"
+    },
+    {
+      "path": "reference_replay_uniform_wrapper.log",
+      "bytes": 78,
+      "sha256": "563351f4cab0196b971b480bc0b81339a5d9241ae79c8f5b0f66b828cee61dcd"
+    },
+    {
+      "path": "reference_replay_wrapper.log",
+      "bytes": 99,
+      "sha256": "dfb550b5af2f71a86736c15ef36389c4a543e9ec4a20bdcb7e46bef054b06ecf"
+    },
+    {
+      "path": "replay_capture_reference.py",
+      "bytes": 4706,
+      "sha256": "09edbd9f4a3e7ef3172c43f5ee6e1b6a4204267cd7928187f4338fa0f8e2bffc"
+    },
+    {
+      "path": "return_down/color.log",
+      "bytes": 183,
+      "sha256": "999113211c987dbc735828ff5889ab292dc7f116067a6b80c1c9671eb8b09001"
+    },
+    {
+      "path": "return_down/depth.log",
+      "bytes": 8742,
+      "sha256": "abe7ab67c6b80ca6de2ac9ce89753c89d0eddcf1c19d3bc9a91e41d8033c1128"
+    },
+    {
+      "path": "return_down/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "return_down/execution.json",
+      "bytes": 14742,
+      "sha256": "eaf9168b3cfbbf7c95392a79125e670e07a0e3bc9733f27a22082668893fd592"
+    },
+    {
+      "path": "return_down/original_cartesian_response.json",
+      "bytes": 7332,
+      "sha256": "a3c647b7d022f746f75ed7c9e6addecac86413adfaf6e6a1fb656f7d98a35d86"
+    },
+    {
+      "path": "return_down/original_nodes.log",
+      "bytes": 18808,
+      "sha256": "1c01a6f997b93f3046840880fcf6b656b167a5990a409abdf83fbd18febbd13d"
+    },
+    {
+      "path": "return_down/planning_before_motion.json",
+      "bytes": 12612,
+      "sha256": "b907f8a25e64d42da875394dacf6e8503823edd8f49d9539ffb4b587f283459b"
+    },
+    {
+      "path": "return_down_retry/color.log",
+      "bytes": 9323,
+      "sha256": "b41f08aaf7dec43ebfd602efeb965bf184090698d4c693526bc9b0e44ba4f887"
+    },
+    {
+      "path": "return_down_retry/depth.log",
+      "bytes": 8642,
+      "sha256": "fac409c473e2b51de5f1a5c4fd6bc604034bfe182c56e917e8e5cab1d17b66b1"
+    },
+    {
+      "path": "return_down_retry/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "return_down_retry/execution.json",
+      "bytes": 20696,
+      "sha256": "f85d32adebec7d36d5a36e794ec8b49db0d111566cb303ae5724e4f5d08e243f"
+    },
+    {
+      "path": "return_down_retry/original_cartesian_response.json",
+      "bytes": 7332,
+      "sha256": "a3c647b7d022f746f75ed7c9e6addecac86413adfaf6e6a1fb656f7d98a35d86"
+    },
+    {
+      "path": "return_down_retry/original_nodes.log",
+      "bytes": 19271,
+      "sha256": "ffc2ea3f4449469a3b95cb3368ac49b0bc7346333a87d29fe37771dd8affdc7e"
+    },
+    {
+      "path": "return_down_retry/planning_before_motion.json",
+      "bytes": 12612,
+      "sha256": "f391e0917d4102f19f426ff7359df59c460526a8516364f6bdaadc2abde624ac"
+    },
+    {
+      "path": "return_down_retry_wrapper.log",
+      "bytes": 285,
+      "sha256": "5a1414ed754e3735b4f79654ac8ffac98f80398f0b7b0d7d92dc67cd3a8db296"
+    },
+    {
+      "path": "return_down_wrapper.log",
+      "bytes": 403,
+      "sha256": "65d17d158826d3bac72ef28d9aef0e811f1c322b2a7c24e217fbdd592b03413c"
+    },
+    {
+      "path": "return_rgb_prime.log",
+      "bytes": 1,
+      "sha256": "dabd3aff769f07eb2965401eb029974ebba3407afd02b26ddb564ea5f8efae72"
+    },
+    {
+      "path": "review_success_rgb.py",
+      "bytes": 2460,
+      "sha256": "e891a1cbe022796bb801336677e6e4f96713b82590dd5335d4ce13d4bb77711a"
+    },
+    {
+      "path": "rgbd_observation_test.gtest.xml",
+      "bytes": 1960,
+      "sha256": "4fcb66349edd4f24eaca0550f7715e8579a3fca15a20eba79fa376d04c30d966"
+    },
+    {
+      "path": "run01_capture/frames.jsonl",
+      "bytes": 204987,
+      "sha256": "361fa5f96d0fc105badb8501d2470b5fa74ee3ae0ff4f6656a2cae4255acafeb"
+    },
+    {
+      "path": "run01_capture_wrapper.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run_open_original_feedback.py",
+      "bytes": 10118,
+      "sha256": "adb465b169a5a38bfa7663a3aff6a1c631568d48f219009780f2126cf3c885bb"
+    },
+    {
+      "path": "run_return_down.py",
+      "bytes": 12255,
+      "sha256": "f26af9be1f7623bd39907c74de6d90b77256773cc38e4701a87250bf7d01b65d"
+    },
+    {
+      "path": "source_scope_check.json",
+      "bytes": 446,
+      "sha256": "f534308e81f8dc037f2a1608541e210ad9f267250deac56f1d9f00fcca72e960"
+    },
+    {
+      "path": "success_rgb_review.json",
+      "bytes": 2285,
+      "sha256": "c76266ee4882278336592ef35f6695bc7afefc9fd8b4ebe394b53888cc0e5826"
+    },
+    {
+      "path": "unit_test_summary.json",
+      "bytes": 275,
+      "sha256": "a1cab57ca58875cc2a69920132552721dc7188d4d65e6bced1fa06e2021b4ab2"
+    }
+  ],
+  "large_streams_private": [
+    {
+      "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/original_run01/gripper_can.log",
+      "bytes": 4108708,
+      "sha256": "1f2ded6f938a79d0d5ad68b31bdb318760941524a3519833640ddc70f5376eb8",
+      "private_retained": true
+    }
+  ]
+}

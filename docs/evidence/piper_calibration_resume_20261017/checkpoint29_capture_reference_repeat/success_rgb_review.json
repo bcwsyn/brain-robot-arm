@@ -1,0 +1,91 @@
+{
+  "offline_only": true,
+  "device_opened": false,
+  "ROS_initialized": false,
+  "production_changed": false,
+  "operator_confirmed_success": "\u5df2\u79bb\u684c\u5e76\u7a33\u5b9a\u5939\u4f4f",
+  "detector_config_sha256": "154938b0e22d22546cedceb56e2bb3484fd79988c5786d13aca5aa3bc48c6675",
+  "records": [
+    {
+      "image": "before_close_good_pose.png",
+      "sha256": "e22276485372b3585facc3830691ab41e53edcc4c16815966ed6005b7faf7275",
+      "size_wh": [
+        320,
+        240
+      ],
+      "image_center_xy": [
+        160.0,
+        120.0
+      ],
+      "largest_purple_bbox_xywh": [
+        138,
+        159,
+        68,
+        79
+      ],
+      "image_center_in_bbox": false,
+      "image_center_in_contour": false,
+      "image_center_HSV": [
+        114,
+        8,
+        169
+      ]
+    },
+    {
+      "image": "after_close.png",
+      "sha256": "37265ab92cd0469e4d53618b7bd20b8b903aea83ff04643659bd9059e212e14d",
+      "size_wh": [
+        320,
+        240
+      ],
+      "image_center_xy": [
+        160.0,
+        120.0
+      ],
+      "largest_purple_bbox_xywh": [
+        140,
+        159,
+        62,
+        47
+      ],
+      "image_center_in_bbox": false,
+      "image_center_in_contour": false,
+      "image_center_HSV": [
+        126,
+        7,
+        181
+      ]
+    },
+    {
+      "image": "after_lift.png",
+      "sha256": "39d31ae25f0382fa56e756566d1134a230d9c6b19aacbc0f1e54755cd6f3e84b",
+      "size_wh": [
+        320,
+        240
+      ],
+      "image_center_xy": [
+        160.0,
+        120.0
+      ],
+      "largest_purple_bbox_xywh": [
+        140,
+        159,
+        62,
+        49
+      ],
+      "image_center_in_bbox": false,
+      "image_center_in_contour": false,
+      "image_center_HSV": [
+        126,
+        7,
+        182
+      ]
+    }
+  ],
+  "conclusion": "Observed successful grasp is incompatible with using raw image-center inclusion as a universal physical jaw-capture criterion.",
+  "limitations": [
+    "HSV replay alone is not the full deployed detector or exact-frame diagnostic replay.",
+    "This proves a necessary-center condition mismatch; it does not validate any replacement TCP, transformed center or generic capture region.",
+    "Historical locked 3D point is not reused: earlier closing moved the cube."
+  ]
+}

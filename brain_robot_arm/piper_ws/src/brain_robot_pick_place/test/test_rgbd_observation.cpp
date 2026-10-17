@@ -26,6 +26,34 @@ TEST(RgbdObservation, InvalidDepthCannotBecomeQualifiedBecauseRawPointStillExist
   EXPECT_TRUE(ro::Declined(parsed, {Good(), Good(), Good()}));
 }
 
+TEST(RgbdObservation, SeparateCaptureReferenceKeepsOriginalImageCentreMeaning)
+{
+  auto s = Good(); s.color_center_covered = false;
+  s.capture_reference_present = true; s.capture_reference_covered = true;
+  s.capture_reference_u = .5375; s.capture_reference_v = .825;
+  ro::Snapshot parsed; ASSERT_TRUE(ro::Decode(ro::Encode(s), parsed));
+  EXPECT_FALSE(parsed.color_center_covered); EXPECT_TRUE(parsed.capture_reference_covered);
+  EXPECT_TRUE(parsed.capture_reference_present);
+  EXPECT_DOUBLE_EQ(parsed.capture_reference_u, .5375);
+  EXPECT_DOUBLE_EQ(parsed.capture_reference_v, .825);
+  EXPECT_EQ(ro::ColorReferencePixel(.5375, .825, 320, 240), (std::array<int, 2>{172,198}));
+  EXPECT_EQ(ro::ColorReferencePixel(.5, .5, 320, 240), (std::array<int, 2>{160,120}));
+  EXPECT_EQ(ro::ColorReferencePixel(1., 1., 320, 240), (std::array<int, 2>{319,239}));
+  EXPECT_THROW(ro::ColorReferencePixel(-.1, .5, 320, 240), std::invalid_argument);
+}
+
+TEST(RgbdObservation, ReferenceMetadataMustBeCompleteFiniteAndWithinImage)
+{
+  auto s = Good(); s.capture_reference_present = true;
+  ro::Snapshot parsed; auto m = ro::Encode(s);
+  m.status[0].values.pop_back(); EXPECT_FALSE(ro::Decode(m, parsed));
+  s.capture_reference_u = 1.01; EXPECT_FALSE(ro::Decode(ro::Encode(s), parsed));
+  s.capture_reference_u = .5; m = ro::Encode(s);
+  m.status[0].values.back().value = "2"; EXPECT_FALSE(ro::Decode(m, parsed));
+  s.capture_reference_present = false;
+  ASSERT_TRUE(ro::Decode(ro::Encode(s), parsed)); EXPECT_FALSE(parsed.capture_reference_present);
+}
+
 TEST(RgbdObservation, OriginalColourCentreEvidenceIsIndependentOfDepthQualification)
 {
   auto s = Good(); s.qualified = false; s.color_center_covered = true;

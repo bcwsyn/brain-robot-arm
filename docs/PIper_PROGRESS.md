@@ -1,3 +1,13 @@
+# checkpoint29进行中：分离最终闭爪参考，准备原一键复测
+
+- **构建/验证完成**：定向4target构建rc0/355.26751秒，ctest两项8+55用例0失败rc0/5.568411秒；7实际源/配置home与canonical字节一致，安装两ELF symlink均指向build。原GuardApproachView/AutomaticRgbApproach/ObserveLockedTarget/FinishGraspAndLift/GentleCloseGripper/RealTrajectoryWithinLimits/EnsureRealTopDownLanding逐函数未变，首次检查误用不存在方法名已纠正，非发现代码改变。新task SHA f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e，executor a5c6b35c4b5ecb5e05dad1ebfdfbb32c4b0bbbca530542a622011b186cb541fa。
+- **隔离真实检测器回放**：三张成功RGB+明确合成深度/内参（不作米制标定），闭前新点covered1/旧点0；闭后/抬后新点0，原同帧判定只在闭前使用。首轮全零深度触发原配准早退，rc2/9.305279秒；第二轮已过闭前却错误要求闭后仍覆盖，rc2/11.156453秒；纠正回放断言并完整保存实际字段后rc0/10.50567秒，未改生产来迎合测试。原失败保留，不能把合成深度当原始实测。当前已原位释放准备，同原一键AUTO1正常视觉实测待运行；不新增入口、不扩大为普适TCP/自动成功。
+
+- 用户确认自动推进，后明确观测中心只为采集，闭爪另定新中心、其他同意。成功28原图用当前HSV重放，闭前bbox(138,159,68,79)，三张成功图旧(160,120)均不在方块内；不是完整检测器/TF证明。经验新参考(172,198)/uv(.5375,.825)，只替换最终必要覆盖条件，保留同目标关联/三维夹持/真实反馈，不改观测十字/ALIGN、靠近几何/TF/限位。
+- 实际准备：新SDK59fresh/36.8mm/六true、全窗rc2/6.569502秒，J4较28末微变.001605rad；原范围内从新鲜driver反馈重规划。首次下放预RGB超时rc2/39.804813秒、未发动作；V4L2有限采流rc124/8.122298秒/未证明连续恢复，不夸成功；其后原Astra→RGB重新启动/完整路径实际下放rc0/41.582051秒、FK下降18.715844mm/XY .216mm、开口36.8mm不变，全源退出。
+- 原私有张爪调用器被SDK速度非零/q峰峰0误停，rc2/11.609771秒、未启动driver/adapter/未张爪。仅私有调用器改用原driver的settled_feedback(3s)，原生产门不变；实际张爪到99.4mm，六q变化0、rc0/33.659672秒，全源退出。没有Reset/Disable/重新前移/闭爪。
+- 七生产源/配置/测试路径已同步，旧ELF私有备份，定向构建中；不声称最终新参考已促成实际靠近或闭爪。下一离线单元/同帧回放通过后同原入口AUTO1复测；其余dirty不纳入提交，详情[29](evidence/piper_calibration_resume_20261017/checkpoint29_capture_reference_repeat/README.md)。
+
 # checkpoint28最终：先存好位置，再原缓闭/抬升，用户确认已离桌夹稳
 
 - **用户要求和顺序**：先不闭爪、记录“非常好、适合闭爪”的当前位置，再闭爪抬升。SDK60/60新鲜、原RGB五帧完成后，先独立提交5d18e83，再执行原/home/johnwick/start_brain_robot_cube_real.sh既有P4_GRIPPER_TEST_ONLY/AUTO1/GENTLE1分支。不是新增启动脚本或正常自主最终门通过。

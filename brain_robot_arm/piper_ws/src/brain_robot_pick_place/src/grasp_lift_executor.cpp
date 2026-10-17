@@ -578,6 +578,8 @@ private:
     gripper_close_value_ = ParameterOr<int>("gripper_close_value", 40000);
     gripper_settle_s_ = ParameterOr<double>("gripper_settle_s", 2.0);
     fresh_jaw_capture_required_ = ParameterOr<bool>("fresh_jaw_capture_required", false);
+    final_capture_reference_uv_ = ParameterOr<std::vector<double>>(
+      "final_capture_reference_uv", {.5, .5});
     near_depth_rgb_tracking_enabled_ = ParameterOr<bool>("near_depth_rgb_tracking_enabled", false);
     automatic_rgb_approach_enabled_ = ParameterOr<bool>("automatic_rgb_approach_enabled", false);
     terminal_depth_stage_enabled_ = ParameterOr<bool>("terminal_depth_stage_enabled", true);
@@ -734,6 +736,9 @@ private:
       target_directed_downward_fraction_ > 0.0 && target_directed_downward_fraction_ <= 1.0)) &&
       gripper_tip_offset_m_ > 0.0 && top_down_pregrasp_clearance_m_ > 0.0 &&
       grasp_center_offset_m_ > 0.0 && grasp_contact_tolerance_m_ > 0.0 &&
+      final_capture_reference_uv_.size() == 2 &&
+      std::all_of(final_capture_reference_uv_.begin(), final_capture_reference_uv_.end(),
+        [](double v) {return std::isfinite(v) && v >= 0 && v <= 1;}) &&
       top_down_grasp_clearance_m_ >= 0.0 &&
       (!top_down_surface_grasp_enabled_ ||
       (top_down_grasp_enabled_ && !candidate_grasp_enabled_ &&
@@ -4587,7 +4592,7 @@ private:
     return JointPosition(latest_gripper_feedback_, "gripper");
   }
 
-  bool FreshColorCenterCovered(const rclcpp::Time & image_stamp)
+  bool FreshColorCaptureReferenceCovered(const rclcpp::Time & image_stamp)
   {
     const auto deadline = std::chrono::steady_clock::now() +
       std::chrono::duration<double>(target_timeout_s_);
@@ -4600,9 +4605,16 @@ private:
         if (found != rgbd_observations_.end() &&
           std::chrono::duration<double>(std::chrono::steady_clock::now()-found->second.second).count() <=
           target_timeout_s_) {
-          const bool covered = found->second.first.color_center_covered;
-          PublishDiagnostic(covered ? "JAW_CAPTURE_ORIGINAL_RGB_CENTER_COVERED" :
-            "JAW_CAPTURE_ORIGINAL_RGB_CENTER_OUTSIDE_CUBE_NO_CLOSE");
+          const auto & evidence = found->second.first;
+          const bool legacy_center = !evidence.capture_reference_present &&
+            final_capture_reference_uv_[0] == .5 && final_capture_reference_uv_[1] == .5;
+          const bool matched = evidence.capture_reference_present &&
+            std::abs(evidence.capture_reference_u-final_capture_reference_uv_[0]) < 1e-9 &&
+            std::abs(evidence.capture_reference_v-final_capture_reference_uv_[1]) < 1e-9;
+          const bool covered = matched ? evidence.capture_reference_covered :
+            legacy_center && evidence.color_center_covered;
+          PublishDiagnostic(covered ? "JAW_CAPTURE_COLOR_REFERENCE_COVERED" :
+            "JAW_CAPTURE_COLOR_REFERENCE_OUTSIDE_OR_MISMATCH_NO_CLOSE");
           return covered;
         }
       }
@@ -4610,7 +4622,7 @@ private:
       // Wait only for THIS frame within the original freshness allowance.
       std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
-    PublishDiagnostic("JAW_CAPTURE_SAME_FRAME_CENTER_UNAVAILABLE_NO_CLOSE");
+    PublishDiagnostic("JAW_CAPTURE_SAME_FRAME_REFERENCE_UNAVAILABLE_NO_CLOSE");
     return false;
   }
 
@@ -4646,7 +4658,7 @@ private:
         PublishDiagnostic("JAW_CAPTURE_LOCKED_OBJECT_UNCONFIRMED_NO_CLOSE");
         return false;
       }
-      if (!FreshColorCenterCovered(capture_stamp)) {return false;}
+      if (!FreshColorCaptureReferenceCovered(capture_stamp)) {return false;}
       std::lock_guard<std::mutex> lock(target_mutex_);
       size = locked_object_size_m_;
     } else if (!fresh_rgbd) {
@@ -5380,6 +5392,7 @@ private:
   bool static_target_lock_{false};
   double grasp_height_offset_m_{0.0};
   double gripper_tip_offset_m_{0.1358};
+  std::vector<double> final_capture_reference_uv_{.5, .5};
   double grasp_center_offset_m_{0.1358};
   double grasp_contact_tolerance_m_{0.025};
   int gripper_open_value_{50000};

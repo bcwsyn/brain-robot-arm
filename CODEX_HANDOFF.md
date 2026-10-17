@@ -1,5 +1,9 @@
 # 当前checkpoint28：先保存认可的夹持位置，再原缓闭及小抬升
 
+- **29验证通过待原入口实测**：新点(.5375,.825)已构建，8+55单元通过；实际检测器成功闭前图回放covered=1/旧中心0，闭后/抬后covered=0只是遮挡后的实际字段，不是要求保持覆盖。源7路径同步、安装ELF直接指向build。原entry/launch/adapter不改，task f49a71f8…/executor a5c6b35c…。正常AUTO1实测尚未运行，当前已张开99.4mm；详见29验证记录。GuardApproachView/关联/两指3D/缓闭等7方法逐函数未变；后续失败按新日志定位，不预报已解决末段。
+
+- **29接管优先（执行中）**：自动复测获用户批准，已下放18.716mm后张爪99.4mm，六q开爪不变，全源退出。新闭爪参考与观测十字分离，用户已明确同意；经验点uv(.5375,.825)来自28成功原图，不是新TCP标定。仅detector/observation/executor及两原YAML/两个测试共7路径，靠近几何/TF/原界/碰撞不变；定向构建测试中、原一键复测尚未运行。私有one_key_repeat_20261017.GGJNvH，旧两ELF有私有备份，源码回退cc78653。[29记录](docs/evidence/piper_calibration_resume_20261017/checkpoint29_capture_reference_repeat/README.md)，下方28终态夹住已被本次获批下放释放替代。
+
 - **最终接力优先**：用户已确认“已离桌并稳定夹住”。好位置闭前SDK/原RGB独立提交5d18e83；随后原入口P4夹爪-only0.5N·m闭到36.8mm、六轴无变化，原7点完整20mm上抬已执行，反馈FK Z+19.699mm/XY .064mm。末q(rad)=[-.183214332,2.039482704,-1.394421028,-.150088176,.584112340,.184888956]、开口36.8mm、六true；这是最后新鲜快照，不是无限期实时保证。全部源退，未放开/回观测/Reset/Disable，无下一运动许可。原entry rc1为接触候选合同，抬升rc0；SDK三个全窗rc2、driver清理-9/MoveGroup析构-11如实留原件。正式标定未验收、完整一键周期未完成，不能用本次当前姿态真实夹起代替。生产五SHA均不变。[记录](docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/README.md)含好位置/闭后/抬前后原图、原件归档与哈希。下方进行中为历史。
 
 - 用户最新明确先记录、随后允许闭爪抬升。新鲜SDK60/60，q与27终点相同，六true/99.5mm；全窗rc2（SDK速度非零而q恒定）保留，不伪称全窗静止合格。独立相机原图5帧已保存，无机器人命令；参考图SHA e2227648…，用户认可适合闭爪是现场意见，不是相机标定结论。接下来仅原P4夹爪-only0.5N·m，再原MoveIt/adapter20mm竖直小抬升，不新增前移或生产修改。私有close_lift_good_pose_20261017.50Xgjq；[记录](docs/evidence/piper_calibration_resume_20261017/checkpoint28_good_pose_close_lift/README.md)，实体结果待本轮收尾。下方27停车等授权已属历史。
