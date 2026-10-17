@@ -1,5 +1,5 @@
 {
-  "phase": "prepared",
+  "phase": "final",
   "rollback": "e0dc6de",
   "private_root": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE",
   "approval": "对，就这样修改（实测微小越界向内接管、原目标限位/候选重规划）",
@@ -109,8 +109,30 @@
       "first_attempt_error": "read-only verifier mistakenly listed the intentionally changed RealTrajectoryWithinLimits as unchanged; corrected verifier only"
     },
     "original_entry": {
-      "status": "not_started"
+      "status": "FAULT_then_agent_TERM",
+      "returncode": 143,
+      "elapsed_s": 356.533817,
+      "wrapper_timeout": false,
+      "wrapper_cleanup_signals": [],
+      "agent_signal": "TERM verified main121159 after recorded budget FAULT"
     },
+    "recorder": {
+      "returncode": 0,
+      "elapsed_s": 455.43922,
+      "stop": "agent SIGINT own121077 after physical sources exited, not natural budget end"
+    },
+    "final_sdk": {
+      "returncode": 2,
+      "elapsed_s": 7.124433,
+      "samples": 60,
+      "fresh_samples": 59,
+      "last_six_enabled": true,
+      "last_speed_zero": true,
+      "gap_mm": 99.6,
+      "whole_window_static_quality_passed": false
+    },
+    "pretest_commit": "5dd85aa",
+    "diagnostic_poll": "one outer tool call yielded while pending; same cell1974 re-polled to terminal, command reported0.000624s; outer delay not attributed to device/CAN and diagnostic total unknown",
     "diagnostic_total_elapsed_s": null,
     "speedup_claim": false
   },
@@ -183,7 +205,1761 @@
       "physical_contact_verified_by_sdk": false
     }
   },
-  "images": [],
+  "final_sdk.json": {
+    "error": null,
+    "quality": {
+      "samples": 60,
+      "fresh_samples": 59,
+      "span_s": 5.823714733123779,
+      "static_three_seconds_and_thirty_samples": false,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "last": {
+      "epoch": 1792226303.8407946,
+      "sdk_receipt_stamps": {
+        "joint": "1792226303.838051",
+        "high": "1792226303.8390148",
+        "low": "1792226303.8390932",
+        "gripper": "1792226303.8383636"
+      },
+      "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+      "high_hz": 100.0,
+      "joint_hz": 200.0,
+      "q_mdeg": [
+        7724,
+        126045,
+        -57435,
+        64950,
+        -53363,
+        -18423
+      ],
+      "q_driver_rad": [
+        0.134737456,
+        2.1987289800000003,
+        -1.0018961400000002,
+        1.1329878000000002,
+        -0.930864172,
+        -0.321370812
+      ],
+      "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "gripper_raw_micrometers": 99600,
+      "gripper_mm": 99.6,
+      "gripper_effort_raw": 75,
+      "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+      "fresh_after_passive_connection": true,
+      "physical_contact_verified_by_sdk": false
+    }
+  },
+  "run_result.json": {
+    "scope": "inward-start fix offline+original-entry trial, not a full grasp success",
+    "source_commit": "5dd85aa",
+    "rollback": "e0dc6de",
+    "actual_observe_recovery": {
+      "published_trajectory": {
+        "kind": "arm_trajectory",
+        "epoch": 1792225988.0334458,
+        "stamp_ns": 0,
+        "names": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5",
+          "joint6"
+        ],
+        "points": [
+          {
+            "positions": [
+              -0.17520753600000002,
+              1.7212518120000002,
+              -0.8633733360000001,
+              -0.8002260560000001,
+              0.052907652,
+              0.906878672
+            ],
+            "time_ns": 0
+          },
+          {
+            "positions": [
+              -0.17298982213333336,
+              1.6693326533333335,
+              -0.8904313058666667,
+              -0.7518398888000001,
+              0.13078580853333333,
+              0.8523824530666667
+            ],
+            "time_ns": 3893907827
+          },
+          {
+            "positions": [
+              -0.1707721082666667,
+              1.617413494666667,
+              -0.9174892757333334,
+              -0.7034537216000001,
+              0.20866396506666665,
+              0.7978862341333334
+            ],
+            "time_ns": 7787815653
+          },
+          {
+            "positions": [
+              -0.16855439440000003,
+              1.5654943360000002,
+              -0.9445472456000001,
+              -0.6550675544000001,
+              0.28654212160000003,
+              0.7433900152
+            ],
+            "time_ns": 11681723480
+          },
+          {
+            "positions": [
+              -0.16633668053333334,
+              1.5135751773333335,
+              -0.9716052154666668,
+              -0.6066813872000001,
+              0.36442027813333333,
+              0.6888937962666667
+            ],
+            "time_ns": 15575631307
+          },
+          {
+            "positions": [
+              -0.16411896666666667,
+              1.461656018666667,
+              -0.9986631853333334,
+              -0.5582952200000001,
+              0.44229843466666663,
+              0.6343975773333334
+            ],
+            "time_ns": 19469539133
+          },
+          {
+            "positions": [
+              -0.1619012528,
+              1.4097368600000002,
+              -1.0257211552,
+              -0.5099090528000001,
+              0.5201765912,
+              0.5799013584
+            ],
+            "time_ns": 23363446960
+          },
+          {
+            "positions": [
+              -0.15968353893333334,
+              1.3578177013333335,
+              -1.0527791250666667,
+              -0.46152288560000004,
+              0.5980547477333333,
+              0.5254051394666667
+            ],
+            "time_ns": 27257354787
+          },
+          {
+            "positions": [
+              -0.15746582506666668,
+              1.3058985426666667,
+              -1.0798370949333334,
+              -0.41313671840000005,
+              0.6759329042666666,
+              0.47090892053333333
+            ],
+            "time_ns": 31151262613
+          },
+          {
+            "positions": [
+              -0.1552481112,
+              1.253979384,
+              -1.1068950648,
+              -0.36475055120000005,
+              0.7538110607999999,
+              0.4164127016
+            ],
+            "time_ns": 35045170440
+          },
+          {
+            "positions": [
+              -0.15303039733333335,
+              1.2020602253333335,
+              -1.1339530346666669,
+              -0.31636438400000005,
+              0.8316892173333332,
+              0.36191648266666665
+            ],
+            "time_ns": 38939078267
+          },
+          {
+            "positions": [
+              -0.15081268346666668,
+              1.1501410666666667,
+              -1.1610110045333335,
+              -0.2679782168000001,
+              0.9095673738666665,
+              0.3074202637333333
+            ],
+            "time_ns": 42832986093
+          },
+          {
+            "positions": [
+              -0.1485949696,
+              1.098221908,
+              -1.1880689744000001,
+              -0.2195920496,
+              0.9874455304,
+              0.25292404479999997
+            ],
+            "time_ns": 46726893920
+          },
+          {
+            "positions": [
+              -0.14637725573333332,
+              1.0463027493333334,
+              -1.2151269442666668,
+              -0.1712058824,
+              1.0653236869333333,
+              0.19842782586666663
+            ],
+            "time_ns": 50620801747
+          },
+          {
+            "positions": [
+              -0.14415954186666666,
+              0.9943835906666666,
+              -1.2421849141333334,
+              -0.12281971520000001,
+              1.1432018434666666,
+              0.1439316069333333
+            ],
+            "time_ns": 54514709573
+          },
+          {
+            "positions": [
+              -0.141941828,
+              0.942464432,
+              -1.269242884,
+              -0.07443354800000002,
+              1.22108,
+              0.08943538799999995
+            ],
+            "time_ns": 58408617400
+          }
+        ]
+      },
+      "j4_rad": [
+        -0.8002260560000001,
+        -0.7518398888000001,
+        -0.7034537216000001,
+        -0.6550675544000001,
+        -0.6066813872000001,
+        -0.5582952200000001,
+        -0.5099090528000001,
+        -0.46152288560000004,
+        -0.41313671840000005,
+        -0.36475055120000005,
+        -0.31636438400000005,
+        -0.2679782168000001,
+        -0.2195920496,
+        -0.1712058824,
+        -0.12281971520000001,
+        -0.07443354800000002
+      ],
+      "adapter_accepted_16_point_plan": true,
+      "real_observe_reached_event": true
+    },
+    "unexecuted_or_initial_hold_messages_not_counted_as_recovery": true,
+    "fine_waypoints_reached": 64,
+    "fine_waypoint_count": 70,
+    "last_reached_zero_based_index": 63,
+    "stopped_cursor": 64,
+    "commands_at_stopped_cursor": 54,
+    "recovery_mode_commands_at_stopped_cursor": 51,
+    "last12_steps": [
+      {
+        "cycle": 193,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226190578246470,
+        "box": [
+          0.412,
+          0.667,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 194,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226191178810066,
+        "box": [
+          0.416,
+          0.663,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 195,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226192178368931,
+        "box": [
+          0.419,
+          0.667,
+          0.709,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 196,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226192978355669,
+        "box": [
+          0.419,
+          0.663,
+          0.712,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 197,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226193778597006,
+        "box": [
+          0.416,
+          0.663,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 198,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226194578271987,
+        "box": [
+          0.416,
+          0.663,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 199,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226195578432323,
+        "box": [
+          0.412,
+          0.663,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 200,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226196378306514,
+        "box": [
+          0.412,
+          0.663,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 201,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226197178405507,
+        "box": [
+          0.412,
+          0.667,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 202,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226197978400240,
+        "box": [
+          0.422,
+          0.663,
+          0.712,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 203,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226198778380101,
+        "box": [
+          0.416,
+          0.667,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      },
+      {
+        "cycle": 204,
+        "cursor": 64,
+        "count": 70,
+        "correction_m": 0.0541,
+        "image_stamp_ns": 1792226199578341456,
+        "box": [
+          0.419,
+          0.663,
+          0.706,
+          1.0
+        ],
+        "gaze": "true",
+        "recovery": "true"
+      }
+    ],
+    "last_reference_uv": [
+      0.534783,
+      0.801449
+    ],
+    "post_waypoint_capture_continuation_reached": false,
+    "motion_budget_log": "AUTOMATIC_RGB_MOTION_BUDGET commands=141/141 cycle=204/211 WAYPOINT_CHECKS_NOT_MOTION",
+    "fault": "FAULT_AUTOMATIC_RGB_CHECKED_MOTION_BUDGET_EXHAUSTED_NO_CLOSE",
+    "interpretation": "Observed repeated clipped-view recovery at the same descent waypoint; no unique geometry/root-cause proof or new production fix claimed",
+    "new_close_or_lift": false,
+    "guardian_log_bytes": 0,
+    "final_feedback": {
+      "epoch": 1792226303.8407946,
+      "sdk_receipt_stamps": {
+        "joint": "1792226303.838051",
+        "high": "1792226303.8390148",
+        "low": "1792226303.8390932",
+        "gripper": "1792226303.8383636"
+      },
+      "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+      "high_hz": 100.0,
+      "joint_hz": 200.0,
+      "q_mdeg": [
+        7724,
+        126045,
+        -57435,
+        64950,
+        -53363,
+        -18423
+      ],
+      "q_driver_rad": [
+        0.134737456,
+        2.1987289800000003,
+        -1.0018961400000002,
+        1.1329878000000002,
+        -0.930864172,
+        -0.321370812
+      ],
+      "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "gripper_raw_micrometers": 99600,
+      "gripper_mm": 99.6,
+      "gripper_effort_raw": 75,
+      "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+      "fresh_after_passive_connection": true,
+      "physical_contact_verified_by_sdk": false
+    },
+    "final_sdk_quality": {
+      "samples": 60,
+      "fresh_samples": 59,
+      "span_s": 5.823714733123779,
+      "static_three_seconds_and_thirty_samples": false,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "all_owned_sources_exited_verified": true,
+    "entry_stop": "TERM only verified main121159 after recorded FAULT, original enable-hold cleanup",
+    "recorder_stop": "SIGINT only own recorder121077 after physical sources exited; not duration/size end",
+    "next_production_scope_approved": false,
+    "formal_calibration_accepted": false,
+    "full_automatic_grasp_acceptance_proved": false,
+    "diagnostic_total_elapsed_s": null,
+    "speedup_claim": false
+  },
+  "row_counts": {
+    "rgb": 269,
+    "raw_color_debug": 260,
+    "qualified_box": 977,
+    "raw_point": 924,
+    "rgbd_observation": 1056,
+    "debug": 211,
+    "state": 146,
+    "grasp_diagnostic": 754,
+    "arm_trajectory": 163
+  },
+  "states": [
+    {
+      "kind": "state",
+      "epoch": 1792225952.6726975,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226049.1284285,
+      "state": "WAITING_FOR_FRESH_TARGET_TF"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226051.2600904,
+      "state": "DEPTH_GUIDED_COARSE_APPROACH"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226068.1374762,
+      "state": "TARGET_DIRECTED_PREGRASP_PLANNING"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226068.2286322,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226069.087633,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226070.0341923,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226071.0350318,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226071.988928,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226072.9727914,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226073.9164708,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226074.8995893,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226075.9877155,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226077.084836,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226078.170113,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226079.2089524,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226080.320293,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226081.4246016,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226082.5348902,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226083.4710274,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226084.5760505,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226085.728623,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226086.9050138,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226088.0588114,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226089.2833426,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226090.2848155,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226091.5427482,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226092.7542732,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226093.9559174,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226095.1650596,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226096.511475,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226097.6926084,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226098.7757537,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226099.689134,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226100.6251795,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226101.7043278,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226102.6334255,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226103.5412617,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226104.5158942,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226105.6495113,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226106.7260165,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226107.7206495,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226108.8497226,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226109.9336333,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226111.0136683,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226112.089796,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226113.243299,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226114.290784,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226115.250381,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226116.275015,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226117.3121083,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226118.2739437,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226119.2987301,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226120.3821197,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226121.4785988,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226122.436334,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226123.38429,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226124.4442484,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226125.3978066,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226126.3656106,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226127.3360562,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226128.1765075,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226129.0716655,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226129.9532025,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226130.8843493,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226131.7577066,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226132.6611395,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226133.547615,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226134.4722304,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226135.376332,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226136.253053,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226137.1406398,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226138.188732,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226139.051117,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226139.9685948,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226140.957053,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226142.1385825,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226143.0804074,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226143.9837344,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226144.9703798,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226145.8266983,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226146.7714024,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226147.6672957,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226148.5741286,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226149.4290721,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226150.2801628,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226151.1230776,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226151.9567316,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226152.822274,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226153.6747344,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226154.560047,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226155.5079007,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226156.3997831,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226157.3193185,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226158.2714424,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226159.093517,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226159.92442,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226160.6959863,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226161.5093148,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226162.5484116,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226163.3994102,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226164.280538,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226164.9928918,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226165.8216643,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226166.6328025,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226167.436543,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226168.1336098,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226169.0201566,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226170.116803,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226170.949057,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226171.780746,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226172.5447447,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226173.4400396,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226174.3675718,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226175.1949399,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226176.0965931,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226176.9503481,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226177.7656605,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226178.5709238,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226179.4079125,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226180.2782595,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226181.0755038,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226181.8626738,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226182.6417794,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226183.4336128,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226184.263452,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226185.203604,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226186.0207283,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226186.6742141,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226187.5022712,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226188.2637045,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226189.0551271,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226189.8565924,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226190.6485362,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226191.407854,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226192.2436914,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226193.064759,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226193.9403753,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226194.774146,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226195.658084,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226196.4732277,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226197.2934158,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226198.093871,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226198.931218,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226199.775701,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792226200.6087518,
+      "state": "FAULT_AUTOMATIC_RGB_CHECKED_MOTION_BUDGET_EXHAUSTED_NO_CLOSE"
+    }
+  ],
+  "grasp_diagnostic_counts": {
+    "NEAR_RGB_FACTORY_CALIBRATION_FROM_RUNNING_DETECTOR": 1,
+    "WAITING_FOR_FRESH_TARGET_TF_HOLDING": 1,
+    "GRASP_TARGET_MODEL_LOCKED_BASE_FRAME": 1,
+    "GRIPPER_COMMAND_OPEN_100000": 1,
+    "GRIPPER_OPEN_FEEDBACK_CONFIRMED before_m=0.099600 current_m=0.099600 target_m=0.100000": 1,
+    "REAL_ARM_TRAJECTORY_PUBLISHED": 158,
+    "NEAR_RGB_LOCKED_3D_PREDICTION_NOT_MEASURED_DEPTH": 24,
+    "NEAR_RGB_MEASURED_DEPTH_RESTORED_STATIC_TARGET_UNCHANGED": 22,
+    "REAL_ARM_TRAJECTORY_FEEDBACK_CONFIRMED": 158,
+    "AUTOMATIC_RGB_STEP_COARSE_0_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_1_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_2_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_3_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_4_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_5_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_6_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_7_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_8_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_9_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_10_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_11_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_12_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_13_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_14_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_15_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_16_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_COARSE_17_MEASURED_SETTLING_CONFIRMED": 1,
+    "TERMINAL_RGBD_TARGET_FROZEN_RGB_CORRECTION_ONLY": 1,
+    "QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN:DEPTH_QUALITY_DECLINED": 1,
+    "AUTOMATIC_RGB_STEP_2_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_3_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_6_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_9_MEASURED_SETTLING_CONFIRMED": 1,
+    "RGB_CENTER_TIP_PATH_PRESERVED": 189,
+    "AUTOMATIC_RGB_STEP_12_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_14_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_15_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_19_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_22_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_24_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_24_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_26_CHECKED_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_26_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_29_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_29_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_32_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_32_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_34_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_34_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_35_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_35_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_36_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_36_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_37_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_37_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_38_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_38_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_39_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_39_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_40_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_40_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_41_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_41_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_42_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_42_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_43_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_43_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_44_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_44_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_45_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_45_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_46_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_46_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_47_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_47_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_49_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_49_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_50_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_50_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_51_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_51_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_52_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_52_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_53_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_53_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_54_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_54_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_55_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_55_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_56_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_56_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_57_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_57_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_58_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_59_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_59_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_60_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_60_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_62_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_62_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_65_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_68_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_71_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_73_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_76_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+    "AUTOMATIC_RGB_STEP_76_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_79_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_82_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_85_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_88_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_91_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_94_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_97_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_101_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_104_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_107_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_108_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_110_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_111_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_113_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_115_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_116_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_118_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_119_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_120_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_122_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_123_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_124_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_126_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_127_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_128_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_130_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_131_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_132_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_133_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_134_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_135_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_137_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_138_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_139_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_140_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_141_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_142_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_143_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_145_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_147_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_148_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_149_MEASURED_SETTLING_CONFIRMED": 1,
+    "RGB_CENTER_JOINT_POSITION_ATTITUDE_RECOVERY": 6,
+    "AUTOMATIC_RGB_STEP_151_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_152_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_153_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_154_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_155_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_156_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_157_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_158_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_159_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_160_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_161_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_162_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_163_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_164_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_165_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_166_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_167_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_168_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_169_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_170_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_171_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_172_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_173_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_174_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_175_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_176_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_177_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_178_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_179_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_180_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_181_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_182_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_183_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_184_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_185_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_186_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_187_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_188_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_189_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_190_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_191_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_192_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_193_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_194_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_195_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_196_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_197_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_198_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_199_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_200_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_201_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_202_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_203_MEASURED_SETTLING_CONFIRMED": 1,
+    "AUTOMATIC_RGB_STEP_204_MEASURED_SETTLING_CONFIRMED": 1
+  },
+  "last_grasp_diagnostics": [
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226198.10142,
+      "diagnostic": "REAL_ARM_TRAJECTORY_PUBLISHED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226198.385908,
+      "diagnostic": "REAL_ARM_TRAJECTORY_FEEDBACK_CONFIRMED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226198.9306376,
+      "diagnostic": "AUTOMATIC_RGB_STEP_202_MEASURED_SETTLING_CONFIRMED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226198.9311247,
+      "diagnostic": "RGB_CENTER_TIP_PATH_PRESERVED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226198.932896,
+      "diagnostic": "REAL_ARM_TRAJECTORY_PUBLISHED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226199.2696652,
+      "diagnostic": "REAL_ARM_TRAJECTORY_FEEDBACK_CONFIRMED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226199.7754824,
+      "diagnostic": "AUTOMATIC_RGB_STEP_203_MEASURED_SETTLING_CONFIRMED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226199.7761261,
+      "diagnostic": "RGB_CENTER_TIP_PATH_PRESERVED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226199.7806273,
+      "diagnostic": "REAL_ARM_TRAJECTORY_PUBLISHED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226200.0769358,
+      "diagnostic": "REAL_ARM_TRAJECTORY_FEEDBACK_CONFIRMED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226200.6074095,
+      "diagnostic": "AUTOMATIC_RGB_STEP_204_MEASURED_SETTLING_CONFIRMED"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792226200.608399,
+      "diagnostic": "RGB_CENTER_TIP_PATH_PRESERVED"
+    }
+  ],
+  "last_rgb_row": {
+    "kind": "rgb",
+    "stamp_ns": 1792226242379124227,
+    "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226242379124227_rgb.png",
+    "epoch": 1792226242.3914332,
+    "latest_feedback_not_image_time": {
+      "stamp_ns": 1792226242374900190,
+      "positions": {
+        "joint1": 0.134737456,
+        "joint2": 2.1987289800000003,
+        "joint3": -1.0018961400000002,
+        "joint4": 1.1329878000000002,
+        "joint5": -0.930864172,
+        "joint6": -0.321370812,
+        "gripper": 0.0996
+      }
+    },
+    "state": "FAULT_AUTOMATIC_RGB_CHECKED_MOTION_BUDGET_EXHAUSTED_NO_CLOSE",
+    "depth_path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226242352696414_depth_raw.png",
+    "depth_stamp_ns": 1792226242352696414
+  },
+  "images": [
+    {
+      "public": "first_raw.png",
+      "source": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792225941507247969_rgb.png",
+      "sha256": "13b1c725ad4ba48d85ee232c57c136ae93da337041eccdda2689954f68c150ee",
+      "metadata": {
+        "kind": "rgb",
+        "stamp_ns": 1792225941507247969,
+        "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792225941507247969_rgb.png",
+        "epoch": 1792225941.6465423,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792225941524907370,
+          "positions": {
+            "joint1": -0.17520753600000002,
+            "joint2": 1.7212518120000002,
+            "joint3": -0.8633733360000001,
+            "joint4": -0.8002260560000001,
+            "joint5": 0.052907652,
+            "joint6": 0.906878672,
+            "gripper": 0.0996
+          }
+        },
+        "state": null,
+        "depth_path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792225941517745033_depth_raw.png",
+        "depth_stamp_ns": 1792225941517745033
+      }
+    },
+    {
+      "public": "last_raw.png",
+      "source": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226242379124227_rgb.png",
+      "sha256": "724657761a2921b7b7d35ac491ac3a9bc31fe87731331b805b634468f3d6615d",
+      "metadata": {
+        "kind": "rgb",
+        "stamp_ns": 1792226242379124227,
+        "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226242379124227_rgb.png",
+        "epoch": 1792226242.3914332,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792226242374900190,
+          "positions": {
+            "joint1": 0.134737456,
+            "joint2": 2.1987289800000003,
+            "joint3": -1.0018961400000002,
+            "joint4": 1.1329878000000002,
+            "joint5": -0.930864172,
+            "joint6": -0.321370812,
+            "gripper": 0.0996
+          }
+        },
+        "state": "FAULT_AUTOMATIC_RGB_CHECKED_MOTION_BUDGET_EXHAUSTED_NO_CLOSE",
+        "depth_path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226242352696414_depth_raw.png",
+        "depth_stamp_ns": 1792226242352696414
+      }
+    },
+    {
+      "public": "automatic_rgb_pregrasp_first.png",
+      "source": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226069376698303_rgb.png",
+      "sha256": "44780d56468cdc7447686e437fa0a09687f8c90a22e3cda33e28354910b4a4c0",
+      "metadata": {
+        "kind": "rgb",
+        "stamp_ns": 1792226069376698303,
+        "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226069376698303_rgb.png",
+        "epoch": 1792226069.3832645,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792226069374939910,
+          "positions": {
+            "joint1": -0.314899088,
+            "joint2": 1.111584012,
+            "joint3": -0.843103408,
+            "joint4": 0.043644888,
+            "joint5": 0.49223479200000003,
+            "joint6": -0.056099904000000006,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_PREGRASP",
+        "depth_path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226069358806336_depth_raw.png",
+        "depth_stamp_ns": 1792226069358806336
+      }
+    },
+    {
+      "public": "automatic_rgb_pregrasp_last.png",
+      "source": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226151177661488_rgb.png",
+      "sha256": "0f8e5ba9a8d86b1f4aaed23ca96d68a368b55ce70f69a67d16da567daaf97c77",
+      "metadata": {
+        "kind": "rgb",
+        "stamp_ns": 1792226151177661488,
+        "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226151177661488_rgb.png",
+        "epoch": 1792226151.1831913,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792226151174880578,
+          "positions": {
+            "joint1": 0.19361095600000003,
+            "joint2": 2.195833276,
+            "joint3": -0.92130486,
+            "joint4": 1.105112288,
+            "joint5": -1.0708348280000002,
+            "joint6": -0.157466988,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_PREGRASP"
+      }
+    },
+    {
+      "public": "automatic_rgb_descent_first.png",
+      "source": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226152177733712_rgb.png",
+      "sha256": "5d8f86f149237972fe432a2f54aa031882182601a36959d00eda37c0445b749e",
+      "metadata": {
+        "kind": "rgb",
+        "stamp_ns": 1792226152177733712,
+        "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226152177733712_rgb.png",
+        "epoch": 1792226152.183471,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792226152174683900,
+          "positions": {
+            "joint1": 0.20337959600000002,
+            "joint2": 2.220673532,
+            "joint3": -0.9457962360000001,
+            "joint4": 1.136982476,
+            "joint5": -1.0909303160000001,
+            "joint6": -0.17238160800000002,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_DESCENT",
+        "depth_path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226152156692815_depth_raw.png",
+        "depth_stamp_ns": 1792226152156692815
+      }
+    },
+    {
+      "public": "automatic_rgb_descent_last.png",
+      "source": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226200178586091_rgb.png",
+      "sha256": "96e64cfd6588daa6744de683c3d733c71466c86776d6ae7ad03d0b4b6cf45518",
+      "metadata": {
+        "kind": "rgb",
+        "stamp_ns": 1792226200178586091,
+        "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226200178586091_rgb.png",
+        "epoch": 1792226200.1902652,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792226200178666548,
+          "positions": {
+            "joint1": 0.134737456,
+            "joint2": 2.1987289800000003,
+            "joint3": -1.0018961400000002,
+            "joint4": 1.1314352840000002,
+            "joint5": -0.930864172,
+            "joint6": -0.321370812,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_DESCENT"
+      }
+    },
+    {
+      "public": "last_raw_color_debug.png",
+      "source": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226241778973651_raw_color_debug.png",
+      "sha256": "ff488f048b1135f367294f71767811375ab78c8cdcbb81436d8a069b90143f84",
+      "metadata": {
+        "kind": "raw_color_debug",
+        "stamp_ns": 1792226241778973651,
+        "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/capture/1792226241778973651_raw_color_debug.png"
+      }
+    }
+  ],
   "archive_members": [
     {
       "path": "adapter_before.py",
@@ -196,14 +1972,29 @@
       "sha256": "962b43b526ae4d940c1ccd7a0d1f9377339564e9fed9d31dc771aeba2432b1c4"
     },
     {
+      "path": "analyze_run.py",
+      "bytes": 3522,
+      "sha256": "82df727801aab72876251dbf4039c86f81c9450b0bda073571f920c728029a78"
+    },
+    {
       "path": "build.log",
       "bytes": 1519,
       "sha256": "3fb7299e3b69a273a123d4303e025067b6eb6632238b8692d83ea98beba5fcec"
     },
     {
+      "path": "capture/frames.jsonl",
+      "bytes": 1416497,
+      "sha256": "b95dab39ab047b3a57a684e46a8b3c197fff5ba22fd470080181a4a19a987115"
+    },
+    {
       "path": "capture_repeat_frames.py",
       "bytes": 6570,
       "sha256": "110fa7ec2b7e07ffc6a3062b484f6f707791592c5ecf013315ef4e9d73168eb7"
+    },
+    {
+      "path": "capture_wrapper.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "check_scope.json",
@@ -217,8 +2008,8 @@
     },
     {
       "path": "command_results.json",
-      "bytes": 727,
-      "sha256": "397a5e10fd9b04748ce8d7d6fbe3e3652678e45f40e85ee8c7db23d5713c0c78"
+      "bytes": 1492,
+      "sha256": "28c595e1778f9adb5f79e0d0123075cf029a5f4b580e0d27e5b1f2fab8c9249f"
     },
     {
       "path": "current_sdk.json",
@@ -241,9 +2032,1119 @@
       "sha256": "9e1772207ddda2522040b7a5a0385cdd23a0ec0245256b23aec5bc312811f9bd"
     },
     {
+      "path": "final_sdk.json",
+      "bytes": 86425,
+      "sha256": "a0597db5d9a8c69481c4195df62ec2e45ab49132676fd72a909566a7aa9bd6bc"
+    },
+    {
+      "path": "final_sdk.log",
+      "bytes": 321,
+      "sha256": "4a89c447b92e2da3f0755215a15fa069716f480d5a3a12bbce8fb96a251e2c22"
+    },
+    {
       "path": "near_depth_executor_test.gtest.xml",
       "bytes": 12925,
       "sha256": "96e9db08f2fc5e7819da88bfefbdaf4553bec3dd0fb46b7577a97528d8de817b"
+    },
+    {
+      "path": "original_entry_wrapper.log",
+      "bytes": 4368,
+      "sha256": "0bc7978640ee01090a2b5f9eaef5c091da6fbf5deb5a41e8c24da7bbfe3a0a19"
+    },
+    {
+      "path": "original_run01/astra_camera.log",
+      "bytes": 3922,
+      "sha256": "62defbd17dd0d91709cea8f45a9b3b2a2b324266d3c91395d2e3b34528efb587"
+    },
+    {
+      "path": "original_run01/camera_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/can_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/cube_detector.log",
+      "bytes": 4020,
+      "sha256": "3d753082f90976b010dc613ba3ca265af40cefbb9dd0193cf59b572b73eab61b"
+    },
+    {
+      "path": "original_run01/debug_image_view.log",
+      "bytes": 142,
+      "sha256": "216de1666ef121e1525afb8331f0757eedbbe9c67e3c82e710ab59cf8afb8c95"
+    },
+    {
+      "path": "original_run01/piper_driver.log",
+      "bytes": 13890,
+      "sha256": "90bf8729a7956d508ad800857d79779f61f4243fefc070fe2ce90fc999510262"
+    },
+    {
+      "path": "original_run01/rgb_camera.log",
+      "bytes": 98426,
+      "sha256": "f3665b2313f6b0297a47355158b62c562f12298b18433ab037a8d2465e9ec5c8"
+    },
+    {
+      "path": "original_run01/ros/2026-10-17-16-32-17-184937-johnwick-virtual-machine-121408/launch.log",
+      "bytes": 814,
+      "sha256": "1aa0057a908c4b3311d597a2a4c14cc864505fc0201bef9c835134d7f3ff088b"
+    },
+    {
+      "path": "original_run01/ros/2026-10-17-16-32-28-085436-johnwick-virtual-machine-121540/launch.log",
+      "bytes": 377,
+      "sha256": "4018a51c4fa67cd6b91a073276df8fcf52106a71f91b749b315845b739950c15"
+    },
+    {
+      "path": "original_run01/ros/2026-10-17-16-32-28-821158-johnwick-virtual-machine-121553/launch.log",
+      "bytes": 1149,
+      "sha256": "25fb39e2fa6a80501f1efcb2f8bdd1a2f2df08ebede16592006de579d15b8585"
+    },
+    {
+      "path": "original_run01/ros/active_scan_supervisor_121620_1792225949949.log",
+      "bytes": 71,
+      "sha256": "13c26bdfdfe0551f291a1d24ee46b949eb958bef5825d27cbe5e3683fa773e4b"
+    },
+    {
+      "path": "original_run01/ros/cam2image_121466_1792225939746.log",
+      "bytes": 98426,
+      "sha256": "f3665b2313f6b0297a47355158b62c562f12298b18433ab037a8d2465e9ec5c8"
+    },
+    {
+      "path": "original_run01/ros/component_container_121424_1792225937373.log",
+      "bytes": 2583,
+      "sha256": "53d4ec8919c657c028f127897ecddcc381b60a00f447976b99c6025134b187e9"
+    },
+    {
+      "path": "original_run01/ros/cup_detector_node_121547_1792225948471.log",
+      "bytes": 2957,
+      "sha256": "d2edc850af238006d3d67a097e4655ce7ff3ed28dc3aebe8dacc0600b1822403"
+    },
+    {
+      "path": "original_run01/ros/grasp_lift_executor_121615_1792225950539.log",
+      "bytes": 407982,
+      "sha256": "628d2b934bd97efdf4233965368745a1a604d7b9b4b8b4e64aa3683f6908db54"
+    },
+    {
+      "path": "original_run01/ros/image_view_121977_1792225975568.log",
+      "bytes": 142,
+      "sha256": "216de1666ef121e1525afb8331f0757eedbbe9c67e3c82e710ab59cf8afb8c95"
+    },
+    {
+      "path": "original_run01/ros/move_group_121586_1792225950424.log",
+      "bytes": 158721,
+      "sha256": "0a835c316a764a2d321bc6a32d1904af7a90b21bfcf5d662f8c78f571d86e2ce"
+    },
+    {
+      "path": "original_run01/ros/pointcloud_tf_gate_121584_1792225949513.log",
+      "bytes": 71,
+      "sha256": "3b33c82c329b3b75e75314dcca77564d9c683a70ffbb07b0a0f540ec18d4d1db"
+    },
+    {
+      "path": "original_run01/ros/python3_121325_1792225928263.log",
+      "bytes": 13890,
+      "sha256": "90bf8729a7956d508ad800857d79779f61f4243fefc070fe2ce90fc999510262"
+    },
+    {
+      "path": "original_run01/ros/python3_121344_1792225929469.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121358_1792225931586.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121372_1792225933687.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121388_1792225935720.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121408_1792225937264.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121413_1792225937446.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121470_1792225941355.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121516_1792225946297.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121552_1792225949148.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121592_1792225953560.log",
+      "bytes": 25848,
+      "sha256": "519a3a8a7b4a1c5b08532e3353fa0e33651347f4d1569f1e07dd37da6342b14f"
+    },
+    {
+      "path": "original_run01/ros/python3_121618_1792225954277.log",
+      "bytes": 156422,
+      "sha256": "945d615d7f0767d782904b166cfaca47a655c41ce3e56ede1589055f8d21fbb6"
+    },
+    {
+      "path": "original_run01/ros/python3_121639_1792225951839.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121782_1792225959932.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121805_1792225961828.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121867_1792225967796.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121884_1792225968515.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121904_1792225970470.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121917_1792225971218.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121934_1792225972810.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121961_1792225974445.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_121976_1792225975693.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122019_1792225977054.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122040_1792225978679.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122042_1792225979029.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122063_1792225980102.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122100_1792225983946.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122115_1792225985165.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122130_1792225985885.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122143_1792225986703.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122147_1792225986917.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122181_1792225988182.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122202_1792225988725.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122223_1792225990902.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122249_1792225994599.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122263_1792225995537.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122268_1792225996131.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122296_1792225998129.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122321_1792226000423.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122344_1792226002903.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122361_1792226003916.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122378_1792226005211.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122380_1792226005683.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122410_1792226007524.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122437_1792226010478.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122454_1792226012258.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122472_1792226013572.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122474_1792226013801.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122506_1792226015782.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122531_1792226017969.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122569_1792226020106.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122585_1792226021603.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122602_1792226022774.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122604_1792226023084.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122637_1792226025013.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122657_1792226027237.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122678_1792226029470.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122686_1792226030031.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122707_1792226030770.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122725_1792226032231.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122752_1792226034528.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122772_1792226036726.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122781_1792226037269.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122804_1792226039113.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122821_1792226040416.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122842_1792226041812.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122862_1792226044094.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122886_1792226046251.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122896_1792226046790.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122915_1792226048428.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122939_1792226049111.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122973_1792226051717.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_122996_1792226054353.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123006_1792226054955.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123029_1792226056286.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123043_1792226057025.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123064_1792226059260.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123088_1792226061431.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123101_1792226062861.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123117_1792226064123.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123121_1792226064135.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123159_1792226067497.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123179_1792226069695.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123196_1792226070533.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123218_1792226071826.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123221_1792226072102.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123250_1792226074360.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123277_1792226077011.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123290_1792226078144.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123307_1792226079354.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123313_1792226080047.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123362_1792226081966.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123391_1792226085527.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123408_1792226086571.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123425_1792226087800.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123427_1792226088095.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123459_1792226090079.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123483_1792226092663.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123505_1792226094356.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123516_1792226094905.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123532_1792226095916.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123558_1792226097276.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123580_1792226099606.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123608_1792226103014.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123622_1792226103581.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123635_1792226104386.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123653_1792226105904.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123677_1792226108063.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123700_1792226110249.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123710_1792226111015.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123748_1792226112560.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123750_1792226112806.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123778_1792226114765.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123809_1792226118500.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123831_1792226120653.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123834_1792226120833.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123860_1792226121917.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123877_1792226123025.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123902_1792226125288.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123934_1792226127893.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123950_1792226129560.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123964_1792226130563.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_123969_1792226130914.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124006_1792226132814.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124026_1792226135207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124052_1792226137492.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124054_1792226137684.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124081_1792226139314.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124095_1792226140210.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124135_1792226142425.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124155_1792226144651.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124168_1792226145952.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124191_1792226147219.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124202_1792226147823.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124223_1792226150048.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124252_1792226153724.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124266_1792226154554.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124276_1792226155146.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124297_1792226157171.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124325_1792226159295.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124346_1792226161475.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124348_1792226161806.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124376_1792226163360.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124382_1792226163779.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124417_1792226166017.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124441_1792226168176.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124466_1792226169724.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124477_1792226170443.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124490_1792226171374.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124527_1792226172880.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124549_1792226175060.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124569_1792226177298.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124586_1792226178302.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124606_1792226180108.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124619_1792226181002.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124636_1792226182364.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124661_1792226184543.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124681_1792226186744.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124694_1792226187941.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124715_1792226189109.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124720_1792226189279.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124749_1792226191207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124773_1792226193369.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124793_1792226195522.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124803_1792226196013.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124822_1792226197296.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124833_1792226197932.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124861_1792226200084.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124884_1792226202343.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124918_1792226203715.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124932_1792226204542.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124941_1792226205170.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124963_1792226206903.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_124991_1792226209544.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125011_1792226211390.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125017_1792226211894.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125043_1792226212744.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125066_1792226214100.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125086_1792226216311.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125112_1792226218507.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125124_1792226219050.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125143_1792226220605.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125146_1792226220966.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125175_1792226223532.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125204_1792226226599.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125209_1792226227129.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125241_1792226229266.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125243_1792226229802.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125275_1792226231569.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125308_1792226233819.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125335_1792226236189.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125338_1792226236709.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125371_1792226238042.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125373_1792226237829.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125394_1792226238541.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_125415_1792226240159.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/robot_state_publisher_121580_1792225949495.log",
+      "bytes": 885,
+      "sha256": "f7a9d579223cc830315f9e8eec7fe573eb995c7e51b3817db283d315c1a3bc14"
+    },
+    {
+      "path": "original_run01/ros/servo_node_main_121590_1792225950227.log",
+      "bytes": 2294,
+      "sha256": "b27d7112b986d8e6caa1819f6342d8781d12dfe634250379b380c5bfb5876940"
+    },
+    {
+      "path": "original_run01/ros/static_transform_publisher_121582_1792225949519.log",
+      "bytes": 426,
+      "sha256": "c4a4274b78c9aa6cd787b4e8f3d413654f8336c7baa448a730b235a86b798509"
+    },
+    {
+      "path": "original_run01/ros/visual_search_controller_121613_1792225950885.log",
+      "bytes": 1701,
+      "sha256": "d051385132deb589f00216329c5cba4cd23f67847258142c0f99e5cd389df955"
+    },
+    {
+      "path": "original_run01/visual_stack.log",
+      "bytes": 853423,
+      "sha256": "f12881948b032b72646a084ff17d8165287e219ddfaf50347ea13b9363aa29db"
     },
     {
       "path": "package_checkpoint31.py",
@@ -254,7 +3155,19 @@
       "path": "prepare_original_entry.py",
       "bytes": 2743,
       "sha256": "546fdadd54b4616e3d66d9a9518e58a0c036fc552d49049493c66f3b363d61e2"
+    },
+    {
+      "path": "run_result.json",
+      "bytes": 11658,
+      "sha256": "22208a23a98b3eb04cc09d1c5609500221cef68dabbb4dddd7b060c6e279fcbb"
     }
   ],
-  "large_private_streams": []
+  "large_private_streams": [
+    {
+      "path": "/home/johnwick/brain_robot_logs/inward_start_recovery_20261017.SHbcjE/original_run01/gripper_can.log",
+      "bytes": 11643600,
+      "sha256": "8cb2ed48f3457c801990691b64a10a8dd37fdf328a6e3893554aa2b2a84674e6",
+      "retained_private": true
+    }
+  ]
 }

@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint31最终优先**：代码5dd85aa、177离线回归/构建部署通过后原AUTO1实测。原adapter实际接受真实J4-.800226056起点的16点向内观测轨迹并实际到位→SEARCH→ALIGN→GRASP_READY，继续下降并完成64/70细路点；原起点问题已通过该实体接管验证。新停在cursor64视野恢复，54命令中51次recovery=true、末框bottom1.0，141/141原预算耗尽，未闭爪抬升。并非本轮CAN守护/新增限位。原主FAULT后主动TERM保持使能退出rc143，记录器主动INT，源全退、末六true/99.6mm，未Reset Disable。下一仅离线核对恢复视野几何/实际图像方向，新的RGB策略修改须另说明获批，不增加预算/盲重跑或让用户重采已批准板标定；[31完整证据](docs/evidence/piper_calibration_resume_20261017/checkpoint31_inward_start_recovery/README.md)。下方待实测/旧blocked为历史，完整目标未完成。
+
 **31离线已过、准备同原入口实测**：177项回归0失败，两target构建rc0/244.330451秒；四源部署一致，adapter运行符号链接仍指活动源。原entry/launch/YAML/TF/TCP/限位数值/候选几何/夹持/力矩不改，原接管输出速率等AST保持。echo18已处理/累计18，无新事件，复用链路。先提交再原AUTO1实测，不重置机械臂或重做相机标定；实体回界/抓取结果尚待，正式总目标未完成。
 
 **checkpoint31新批准优先**：用户“对，就这样修改”，仅解冻实测微小越界向内接管及原入口续测。保留真实起点，复用原反馈/起点容差，接管前缀只向界内、终点界内/入界后不重越；原限位值/碰撞/候选/TF/TCP/最终夹持/闭爪力矩不变。原执行器细RGB上下文+原adapter准入/两测试已改，117适配器回归通过，C++定向构建中；先离线/部署/提交后原AUTO1实测。回退e0dc6de，详[31](docs/evidence/piper_calibration_resume_20261017/checkpoint31_inward_start_recovery/README.md)。旧blocked与J4未批准对该局部范围已被本次明确批准替代，不扩大成其他生产变更/标定通过。
