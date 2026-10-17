@@ -1,4 +1,14 @@
-# checkpoint53最新：启动确认/失败取消已局部修复，28离线通过，原入口已更新，未实机
+# checkpoint54最新：唯一实机完成67路点，最终彩色闭爪参考拒绝；已停止、未闭爪
+
+用户“现在开始实机测试”，4b1fc44后同原入口9f56f39a…/controller320985da…/grasp6dd5afc4…，AUTO_START=0看原RGB/debug后仅键1一次，不P4/代码修改/恢复/重试。can0 if19原配置复用，预检59fresh/静止true/rc0。23:00:01.117+08 PREPARE、23:00:19.930 OBSERVE_POSE_REACHED→SEARCH/ALIGN/GRASP_READY，START_REPLY_FAILED/START_ACK_FAILED均0，越过52阻断。中心配对52次恢复26.666–272.456ms；另1次CENTER_CACHE_MISSING过原.6秒边界拒绝后原流程继续，未放宽门。23:01:57.457原67路点0–66全到达。
+
+23:02:09.281 FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE；末诊断JAW_CAPTURE_COLOR_REFERENCE_OUTSIDE_OR_MISMATCH_NO_CLOSE，最后故障前同帧1792249329172258726报告uv(.5375,.825)/covered0、depthsamples0。FreshFaceInsideJaws先在彩色门返回，最终三维两指门未执行，不能称3D已合格或因中心不可用失败。无闭爪/抬升/释放，末原图紫块仍桌面、张爪。
+
+原三stop服务success、精确本轮进程清理，记录器SIGINT rc0，全源退出，无Reset/Disable/回位；入口rc1为代理故障后清理，不冒称入口自身完整监督通过。末SDK59fresh/q范围0/末六true速度0/99.6mm，但全窗静止false/rc2保留；23:03:04.475末q=[-.188953408,1.992418792,-1.185267468,.044272872,.359503396,.030527000]rad，仅历史不据此继续。原CAN/相机守护未触发不当根治，删0PNG/journal0B。
+
+详[54](docs/evidence/piper_calibration_resume_20261017/checkpoint54_start_ack_real_once/README.md)，私有start_ack_real_once_20261017.7kTT7K；源码/ELF/用户脏测试保持，仅本地未push。下一最小项只离线核原固定彩色参考(.5375,.825)与当前中心/指尖中点链路是否相容；未批准改门/参考/新实机，不恢复CAN/量尺标定支线。完整抓取/正式标定未完成。
+
+# checkpoint53历史：启动确认/失败取消已局部修复，28离线通过，原入口已更新
 
 用户确认只处理52启动确认与失败取消。原~/start采用Humble deferred-response：HandleStart一次/原准入保持，先同请求ID响应，TIMEOUT最多3次只重发响应，响应发送成功才启动一次原prepare worker；仍失败则原StopLocked/MoveGroup stop、START_ACK_FAILED。Humble原Service::send_response对TIMEOUT仅警告返回、rcl文档说明reader未ready，支持顺序缺口但不证明52底层未ready原因；没有DDS/QoS/TF/反馈阈值调整，不把状态或诊断当成功。resume原行为不变。
 

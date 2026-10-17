@@ -1,4 +1,12 @@
-# 2026-10-17 checkpoint53：启动确认与失败取消局部修复，28离线通过并更新原入口
+# 2026-10-17 checkpoint54：启动修复后唯一实机完成67路点，彩色夹持参考未通过
+
+- 用户“现在开始实机测试”，基线4b1fc44，不改生产/构建/参数，不P4，原入口9f56f39a…、controller320985da…、grasp6dd5afc4…复用。单控制源，can0 if19 UP/1Mbps/.75原配置复用，无恢复命令；被动6秒60样本/59fresh/静止true/rc0、六true/速度0/99.6mm，当前q先核后动作。原AUTO_START=0看当前RGB/debug后只键1一次。
+- 23:00:01.117+08 PREPARE/3点计划20s轨迹实际执行；23:00:19.930 OBSERVE_POSE_REACHED/SEARCH→ALIGN→23:00:20.830 GRASP_READY。新START_REPLY_FAILED及START_ACK_FAILED均0，52阻断未重现，不称全部DDS根因已根治。配对READY52次、26.666–272.456ms；1次CENTER_CACHE_MISSING于.600923s图龄拒绝后原流程继续，CHECK_REJECT0，未改预算/新鲜度。23:01:57.457路点0–66全到达。
+- 23:02:09.281原FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE。末同帧1792249329172258726诊断uv(.5375,.825)/covered0，实际JAW_CAPTURE_COLOR_REFERENCE_OUTSIDE_OR_MISMATCH_NO_CLOSE；同条深度samples0为并存现象，不倒推中心失败。源FreshFaceInsideJaws先在FreshColorCaptureReferenceCovered返回false，最终3D两指门未执行，不能声称其已过。无闭爪/抬升/释放，末原图紫块桌面、两指张开。
+- 原stop/stop_servo/disarm三success、23:02:37.940 STOPPED；精确本轮ROS_LOG_DIR清理TERM/必要KILL，全控制/记录源最终0，记录器PID176083 SIGINT rc0。入口rc1来自代理故障后清理，其日志未出现观测到位打印，不冒称入口自身已完整捕获末段故障。未Reset/Disable/回位/重试。末SDK60/59fresh、q范围0、末六true速度0/99.6mm、全窗静止false/rc2/errornull保留；23:03:04.475末q=[-.188953408,1.992418792,-1.185267468,.044272872,.359503396,.030527000]rad，不作未来动作依据。
+- [54证据](evidence/piper_calibration_resume_20261017/checkpoint54_start_ack_real_once/README.md)，私有start_ack_real_once_20261017.7kTT7K含原图/深度/JSONL/SDK/CAN/全部日志；218RGB/170debug/815中心等不是人工逐帧查看计数。原图片保留临时16384MiB/删0PNG/journal0B，无生产变更。调试技能用于准确区分启动/反馈到位/彩色门/三维门，摘要技能只有限采集、复用验证，不展开CAN根因。下一仅离线核旧固定彩色参考与中心/指尖中点路线一致性，未批准改门或新实机。完整目标未完成，仅本地提交；历史推送审查未完成，不push。
+
+# 2026-10-17 checkpoint53历史：启动确认与失败取消局部修复，28离线通过并更新原入口
 
 - 用户确认离线修启动确认与失败取消；基线2b915e5。ros2-piper-debug核原HandleStart、Humble Service::send_response及rcl TIMEOUT语义；surgical-change只改原start回调/默认延迟worker选项、脚本失败退出与有界cleanup、两个测试及测试登记，summary-first复用52证据并只定向构建，不重采设备/分析CAN。明确的缺口是响应发送失败但已运动；reader当时为何未ready仍未证明，不归因中心/CAN，也不把57.7秒轨迹和CLI30秒混为原因。
 - 原start请求仅HandleStart一次，deferred-response显式发送原ID同响应，TIMEOUT最多3次；确认发送成功才启动原prepare一次，否则原cancel/StopLocked/MoveGroup stop、START_ACK_FAILED。非TIMEOUT不重试、拒绝请求不取消其他活动序列；原配置/使能/新鲜反馈/状态门及resume行为保持。脚本保存调用rc/文本，不把失败当未动；手动键1失败非零退出走原stop/stop_servo/disarm及自有进程清理，保持使能，无重试/回零/失能。CLI30秒及原到位门保持，启动和三个cleanup CLI新增2秒强制退出宽限。
