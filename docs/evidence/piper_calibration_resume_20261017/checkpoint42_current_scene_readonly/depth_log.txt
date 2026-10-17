@@ -1,0 +1,36 @@
+[INFO] [launch]: All log files can be found below /home/johnwick/.ros/log/2026-10-17-20-04-09-204249-johnwick-virtual-machine-150652
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [component_container-1]: process started with pid [150663]
+[component_container-1] [INFO] [1792238649.738928994] [astra_camera_container]: Load Library: /home/johnwick/ros2_ws/install/astra_camera/lib/libastra_camera.so
+[component_container-1] [INFO] [1792238649.928176431] [astra_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<astra_camera::OBCameraNodeFactory>
+[component_container-1] [INFO] [1792238649.928258176] [astra_camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<astra_camera::OBCameraNodeFactory>
+[component_container-1] [INFO] [1792238649.959001493] [camera.camera]: init done.
+[component_container-1] [INFO] [1792238649.959230265] [camera.camera]: Waiting for device connection...
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera/camera' in container '/astra_camera_container'
+[component_container-1] [INFO] [1792238649.962037568] [device_listener]: Found 1 devices
+[component_container-1] [INFO] [1792238649.962339725] [camera.camera]: Trying to open device: 2bc5/0657@3/6
+[component_container-1] [INFO] [1792238649.970206415] [astra_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<astra_camera::OBCameraNodeFactory>
+[component_container-1] [INFO] [1792238649.970240452] [astra_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<astra_camera::PointCloudXyzNode>
+[component_container-1] [INFO] [1792238649.970249863] [astra_camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<astra_camera::PointCloudXyzNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera/point_cloud_xyz' in container '/astra_camera_container'
+[component_container-1] [INFO] [1792238650.007172201] [astra_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<astra_camera::OBCameraNodeFactory>
+[component_container-1] [INFO] [1792238650.007234226] [astra_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<astra_camera::PointCloudXyzNode>
+[component_container-1] [INFO] [1792238650.007243784] [astra_camera_container]: Found class: rclcpp_components::NodeFactoryTemplate<astra_camera::PointCloudXyzrgbNode>
+[component_container-1] [INFO] [1792238650.007252141] [astra_camera_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<astra_camera::PointCloudXyzrgbNode>
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/camera/point_cloud_xyzrgb' in container '/astra_camera_container'
+[component_container-1] [INFO] [1792238650.660814463] [camera.camera]: Device connected: Astra serial number: CC1365304DG
+[component_container-1] [INFO] [1792238650.661153300] [camera.camera]: starting device 
+[component_container-1] [INFO] [1792238650.958063312] [camera.camera]: wait for device  connect... 
+[component_container-1] [INFO] [1792238651.101442288] [camera.camera]: ir is not enable
+[component_container-1] [INFO] [1792238651.101508710] [camera.camera]: color is not enable
+[component_container-1] [INFO] [1792238651.140190186] [camera.camera]: set depth video mode Resolution :640x400@30Hz
+[component_container-1] format PIXEL_FORMAT_DEPTH_1_MM
+[component_container-1] [INFO] [1792238651.395318751] [camera.camera]: set depth video mode Resolution :640x400@30Hz
+[component_container-1] format PIXEL_FORMAT_DEPTH_1_MM
+[component_container-1] [WARN] [1792238651.396517918] [camera.camera]: Publishing dynamic camera transforms (/tf) at 10 Hz
+[component_container-1] [INFO] [1792238651.734428157] [camera.camera]: SENSOR_DEPTH is started
+[component_container-1] Warning: USB events thread - failed to set priority. This might cause loss of data...
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[component_container-1] [INFO] [1792238673.956013698] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [component_container-1]: sending signal 'SIGINT' to process[component_container-1]
+[component_container-1] [INFO] [1792238674.076418401] [rclcpp]: signal_handler(SIGINT/SIGTERM)

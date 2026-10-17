@@ -1,0 +1,195 @@
+{
+  "schema": "piper_passive_current_scene_check_v1",
+  "source_commit": "59cb514",
+  "authorization": "\u5728\u73b0\u573a\uff0c\u540c\u610f\u5148\u53ea\u8bfb\u6838\u9a8c",
+  "elapsed_including_cleanup_s": 26.768118546999176,
+  "within_30s": true,
+  "all_owned_sources_exited": true,
+  "start_time_local": "2026-10-17T20:04:08.406268+08:00",
+  "end_time_local": "2026-10-17T20:04:35.174388+08:00",
+  "CAN": {
+    "ifindex_before": 17,
+    "ifindex_after": 17,
+    "RX_delta_packets": 62575,
+    "TX_delta_packets": 0
+  },
+  "sdk_original_returncode": 2,
+  "sdk_quality_full_window": {
+    "samples": 100,
+    "fresh_samples": 99,
+    "span_s": 9.945827960968018,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "SDK_aggregate_freshness_not_per_motor": true,
+  "last_fresh_sample": {
+    "epoch": 1792238667.9064054,
+    "sdk_receipt_stamps": {
+      "joint": "1792238667.9043932",
+      "high": "1792238667.9003553",
+      "low": "1792238667.9002283",
+      "gripper": "1792238667.9045067"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -14461,
+      115691,
+      -74967,
+      6873,
+      27545,
+      -6605
+    ],
+    "q_driver_rad": [
+      -0.25225768400000004,
+      2.0181138040000004,
+      -1.307724348,
+      0.11989261200000001,
+      0.48049498000000007,
+      -0.11521762000000002
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 25300,
+    "gripper_mm": 25.3,
+    "gripper_effort_raw": -4,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "nonzero_speed_fresh_samples": [
+    {
+      "epoch": 1792238658.6636546,
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        -134
+      ]
+    },
+    {
+      "epoch": 1792238660.8791318,
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        -19,
+        0
+      ]
+    },
+    {
+      "epoch": 1792238664.4923198,
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        -17,
+        0
+      ]
+    },
+    {
+      "epoch": 1792238665.295638,
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "epoch": 1792238665.9978602,
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        -99,
+        0
+      ]
+    }
+  ],
+  "original_static_slice": {
+    "slice_start_inclusive": 30,
+    "slice_end_exclusive": 65,
+    "quality": {
+      "samples": 35,
+      "fresh_samples": 35,
+      "span_s": 3.4125609397888184,
+      "static_three_seconds_and_thirty_samples": true,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "images": {
+    "rgb_saved": 15,
+    "depth_within_40ms_saved": 10,
+    "first_RGB_stamp_ns": 1792238658622792822,
+    "last_RGB_stamp_ns": 1792238673808427096,
+    "viewed_original_frames": [
+      "capture/1792238666408241793_rgb.png",
+      "capture/1792238673808427096_rgb.png"
+    ],
+    "camera_info_captured": false,
+    "exact_image_time_q_or_TF_captured": false
+  },
+  "production_SHA_match_checkpoint39": true,
+  "production_SHA_after": {
+    "/home/johnwick/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml": "947a28564618b58f58b60de86beace27fd4b56832a6acaec23f3aaba97878cdc",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "7c25ddcc4df8baa227953e39e4b7765e5bc377e56ab852c9f0148e8ff8298bec",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp": "c009c80e26085a45e2b388e792377fe85bd0a0293d03456532016b67aa560399",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/test/test_near_depth_executor.cpp": "5ddf2886457c077c8a14f568ae8bbcb664f92023190d15b33139897caee5feba",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "5b435ecb37664baef50ee0a3e1cf425bf30edeefc652f346ab8d317cee71ef43"
+  },
+  "calibration_pair_accepted": false,
+  "actual_capture_reference_accepted": false,
+  "motion_or_gripper_or_enable_disable_commands": 0,
+  "operator_support_and_static_confirmation": "requested; not yet answered",
+  "scene_visual_observation": "Purple cube visible between finger tips over checkerboard; support/contact/lift not provable from single view.",
+  "scope_limits": [
+    "No original AUTO1 or robot controller started",
+    "No deployment, CAN recovery, USB reconnect/reset or extra camera service setters",
+    "No automatic second acquisition",
+    "No fresh paired A/B calibration data",
+    "Full-window static false retained; narrower subset is not an acceptance override"
+  ]
+}
