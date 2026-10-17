@@ -54,6 +54,61 @@ struct NearDepthReplayAccess
     center_observation::Snapshot s;
     return n.CenterForSurfaceLocked(n.locked_target_reference_, s);
   }
+  static std::string CenterReason(GraspLiftExecutor & n) {
+    center_observation::Snapshot s; std::string reason;
+    n.CenterForSurfaceLocked(n.locked_target_reference_, s, &reason); return reason;
+  }
+  static void PairMode(GraspLiftExecutor & n, double timeout = .15) {
+    QualityStage(n); CoarseMotion(n);
+    AtomicObservation(n, true, n.target_point_camera_.point.z);
+    CenterInput(n); n.target_timeout_s_ = timeout;
+  }
+  static auto TakePairCenter(GraspLiftExecutor & n) {
+    auto entry = *n.center_observations_.begin(); n.center_observations_.clear();
+    return std::make_pair(entry.first, entry.second);
+  }
+  template<class Entry> static void DeliverPairCenter(GraspLiftExecutor & n, const Entry & entry) {
+    std::lock_guard<std::mutex> lock(n.target_mutex_);
+    n.center_observations_[entry.first] = {entry.second.first, std::chrono::steady_clock::now()};
+  }
+  static auto TakePairRgbd(GraspLiftExecutor & n) {
+    auto entry = *n.rgbd_observations_.begin(); n.rgbd_observations_.clear();
+    return std::make_pair(entry.first, entry.second);
+  }
+  template<class Entry> static void DeliverPairRgbd(GraspLiftExecutor & n, const Entry & entry) {
+    std::lock_guard<std::mutex> lock(n.target_mutex_);
+    n.rgbd_observations_[entry.first] = {entry.second.first, std::chrono::steady_clock::now()};
+  }
+  static bool ObservePair(GraspLiftExecutor & n, int64_t & stamp_ns) {
+    geometry_msgs::msg::PointStamped p; bool predicted = false;
+    rclcpp::Time stamp(0, 0, n.get_clock()->get_clock_type());
+    GraspLiftExecutor::LockedRgbView view;
+    const bool ok = n.ObserveLockedTarget(p, stamp, predicted, nullptr, nullptr, nullptr, &view, true);
+    stamp_ns = stamp.nanoseconds();
+    return ok && !predicted && view.geometric_center_valid;
+  }
+  static void AdvancePairBox(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.visual_mutex_);
+    const auto stamp = rclcpp::Time(n.qualified_box_message_.header.stamp)+
+      rclcpp::Duration::from_seconds(.001);
+    n.qualified_box_message_.header.stamp = stamp;
+  }
+  static void ExpirePairImage(GraspLiftExecutor & n) {
+    const auto original = rclcpp::Time(n.qualified_box_message_.header.stamp);
+    const auto stamp = original-rclcpp::Duration::from_seconds(.13);
+    auto rgbd = n.rgbd_observations_.extract(original.nanoseconds());
+    rgbd.key() = stamp.nanoseconds(); rgbd.mapped().first.header.stamp = stamp;
+    n.rgbd_observations_.insert(std::move(rgbd));
+    auto center = n.center_observations_.extract(original.nanoseconds());
+    center.key() = stamp.nanoseconds(); center.mapped().first.source.header.stamp = stamp;
+    n.center_observations_.insert(std::move(center));
+    n.qualified_box_message_.header.stamp = stamp;
+  }
+  static void StalePairFeedback(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.feedback_mutex_);
+    n.joint_state_received_time_ -= std::chrono::seconds(2);
+  }
+  static void CancelPair(GraspLiftExecutor & n) {n.cancel_requested_ = true;}
   static void CenterCacheStampMismatch(GraspLiftExecutor & n) {
     auto entry = *n.center_observations_.begin();
     n.center_observations_.clear();
@@ -1617,6 +1672,147 @@ TEST_F(NearDepthExecutor, CenterInputRequiresExactSameFrameSameObjectAndFreshRec
   NearDepthReplayAccess::CenterInput(*node);
   NearDepthReplayAccess::CenterCacheStale(*node);
   EXPECT_FALSE(NearDepthReplayAccess::CenterForSurface(*node));
+}
+
+TEST_F(NearDepthExecutor, PairWaitAcceptsDelayedCenterForPinnedImageWithoutFrameHop)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  const auto entry = NearDepthReplayAccess::TakePairCenter(*node);
+  const auto future = std::async(std::launch::async, [&]() {
+      std::this_thread::sleep_for(std::chrono::milliseconds(30));
+      NearDepthReplayAccess::AdvancePairBox(*node);
+      NearDepthReplayAccess::DeliverPairCenter(*node, entry);
+    });
+  int64_t stamp = 0;
+  EXPECT_TRUE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(stamp, entry.first);
+  future.wait();
+}
+
+TEST_F(NearDepthExecutor, PairWaitAcceptsDelayedRgbdWhenCenterArrivesFirst)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  const auto entry = NearDepthReplayAccess::TakePairRgbd(*node);
+  const auto future = std::async(std::launch::async, [&]() {
+      std::this_thread::sleep_for(std::chrono::milliseconds(30));
+      NearDepthReplayAccess::DeliverPairRgbd(*node, entry);
+    });
+  int64_t stamp = 0;
+  EXPECT_TRUE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(stamp, entry.first);
+  future.wait();
+}
+
+TEST_F(NearDepthExecutor, PairWaitRejectsMissingCenterWithoutMutatingLockOrSeed)
+{
+  NearDepthReplayAccess::PairMode(*node, .06);
+  NearDepthReplayAccess::TakePairCenter(*node);
+  const auto locked = NearDepthReplayAccess::Lock(*node);
+  const auto started = std::chrono::steady_clock::now();
+  int64_t stamp = 0;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  const double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();
+  EXPECT_GE(elapsed, .04); EXPECT_LT(elapsed, .14);
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), locked);
+  EXPECT_FALSE(NearDepthReplayAccess::Seed(*node).valid);
+}
+
+TEST_F(NearDepthExecutor, PairWaitNeverBorrowsAdjacentCenterOrFollowsNewerBox)
+{
+  NearDepthReplayAccess::PairMode(*node, .06);
+  const auto old = NearDepthReplayAccess::TakePairCenter(*node);
+  auto adjacent = old;
+  adjacent.first += 1000000;
+  adjacent.second.first.source.header.stamp = rclcpp::Time(adjacent.first);
+  NearDepthReplayAccess::DeliverPairCenter(*node, adjacent);
+  const auto future = std::async(std::launch::async, [&]() {
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      NearDepthReplayAccess::AdvancePairBox(*node);
+    });
+  int64_t stamp = 0;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(stamp, old.first);
+  future.wait();
+}
+
+TEST_F(NearDepthExecutor, PairWaitUsesRemainingImageAgeNotANewTimeout)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  NearDepthReplayAccess::ExpirePairImage(*node);
+  const auto entry = NearDepthReplayAccess::TakePairCenter(*node);
+  const auto future = std::async(std::launch::async, [&]() {
+      std::this_thread::sleep_for(std::chrono::milliseconds(50));
+      NearDepthReplayAccess::DeliverPairCenter(*node, entry);
+    });
+  int64_t stamp = 0;
+  const auto started = std::chrono::steady_clock::now();
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_LT(std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count(), .08);
+  future.wait();
+}
+
+TEST_F(NearDepthExecutor, PairWaitStopsWhenActualFeedbackExpires)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  NearDepthReplayAccess::TakePairCenter(*node);
+  const auto future = std::async(std::launch::async, [&]() {
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      NearDepthReplayAccess::StalePairFeedback(*node);
+    });
+  int64_t stamp = 0;
+  const auto started = std::chrono::steady_clock::now();
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_LT(std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count(), .10);
+  future.wait();
+}
+
+TEST_F(NearDepthExecutor, PairWaitHonorsCancellationWithoutMotion)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  NearDepthReplayAccess::TakePairCenter(*node);
+  const auto future = std::async(std::launch::async, [&]() {
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      NearDepthReplayAccess::CancelPair(*node);
+    });
+  int64_t stamp = 0;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  future.wait();
+}
+
+TEST_F(NearDepthExecutor, PairWaitRetainsSourceIdentityRejectionAfterPairing)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  NearDepthReplayAccess::CenterCacheWrongObject(*node);
+  int64_t stamp = 0;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(NearDepthReplayAccess::CenterReason(*node), "CENTER_SOURCE_POINT_MISMATCH");
+}
+
+TEST_F(NearDepthExecutor, PairWaitRetainsCenterReceiptAgeRejection)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  NearDepthReplayAccess::CenterCacheStale(*node);
+  int64_t stamp = 0;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(NearDepthReplayAccess::CenterReason(*node), "CENTER_RECEIPT_AGE");
+}
+
+TEST_F(NearDepthExecutor, PairWaitRetainsExactTfRejectionAndReportsItsBranch)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  NearDepthReplayAccess::CenterCacheMissingTf(*node);
+  int64_t stamp = 0;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(NearDepthReplayAccess::CenterReason(*node).find("CENTER_EXACT_TF_UNAVAILABLE:"), 0u);
+}
+
+TEST_F(NearDepthExecutor, PairWaitRetainsExistingCaptureReferenceGate)
+{
+  NearDepthReplayAccess::PairMode(*node);
+  NearDepthReplayAccess::Reference(*node, "unknown_mode");
+  int64_t stamp = 0;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(NearDepthReplayAccess::CenterReason(*node), "CAPTURE_REFERENCE_NOT_READY");
 }
 
 TEST_F(NearDepthExecutor, CenterTerminalCommitFeedsOriginalFinalCheckAndNeverRelocks)

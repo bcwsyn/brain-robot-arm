@@ -100,9 +100,19 @@ public:
       "/brain_robot_vision/geometric_center_observation", rclcpp::QoS(1).reliable(),
       [this](const diagnostic_msgs::msg::DiagnosticArray::SharedPtr message) {
         center_observation::Snapshot observation;
-        if (!center_observation::Decode(*message, observation)) {return;}
+        if (!center_observation::Decode(*message, observation)) {
+          RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+            "AUTO1_CENTER_INPUT_REJECT reason=CENTER_DECODE_INVALID image_stamp=%ld frame=%s",
+            rclcpp::Time(message->header.stamp).nanoseconds(), message->header.frame_id.c_str());
+          return;
+        }
         const auto age = (now()-rclcpp::Time(observation.source.header.stamp)).seconds();
-        if (age < 0 || age > target_timeout_s_) {return;}
+        if (age < 0 || age > target_timeout_s_) {
+          RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+            "AUTO1_CENTER_INPUT_REJECT reason=CENTER_SOURCE_AGE image_stamp=%ld age_s=%.6f",
+            rclcpp::Time(observation.source.header.stamp).nanoseconds(), age);
+          return;
+        }
         std::lock_guard<std::mutex> lock(target_mutex_);
         center_observations_[rclcpp::Time(observation.source.header.stamp).nanoseconds()] =
           {observation, std::chrono::steady_clock::now()};
@@ -1696,7 +1706,7 @@ private:
       if (observed_info) {*observed_info = info;}
       if (observed_calibration) {*observed_calibration = calibration;}
     }
-    const auto steady = std::chrono::steady_clock::now();
+    auto steady = std::chrono::steady_clock::now();
     const auto reject = [this](const char * reason) {
         RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000, "NEAR_RGB_REJECTED:%s", reason);
         return false;
@@ -1705,8 +1715,8 @@ private:
       info.width <= 1 || info.height <= 1 || info.header.frame_id != message.header.frame_id)
     {return reject("COLOR_SHAPE_UNAVAILABLE");}
     image_time = rclcpp::Time(message.header.stamp, get_clock()->get_clock_type());
-    const double image_age = (now() - image_time).seconds();
-    const double receipt_age = std::chrono::duration<double>(steady - received).count();
+    double image_age = (now() - image_time).seconds();
+    double receipt_age = std::chrono::duration<double>(steady - received).count();
     if (image_time.nanoseconds() <= 0 || image_age < 0 || image_age > target_timeout_s_ ||
       receipt_age > target_timeout_s_) {return reject("STALE_RGB");}
     if (image_time.nanoseconds() < near_last_image_stamp_ns_) {
@@ -1737,6 +1747,70 @@ private:
       return true;
     };
     if (!feedback_fresh()) {return false;}
+    if (geometric_center_grasp_enabled_ && automatic_rgb_approach_enabled_ &&
+      quality_driven_depth_stage_enabled_ && !terminal_target_frozen_ && !recovering &&
+      allow_bounded_compensation)
+    {
+      // Pin THIS RGB stamp across asynchronous RGB-D/centre callbacks. Never
+      // select a newer box, donate an adjacent centre, or refresh its age here.
+      const auto started = std::chrono::steady_clock::now();
+      bool waited = false;
+      for (;;) {
+        const auto current = std::chrono::steady_clock::now();
+        const double age = (now()-image_time).seconds();
+        const double receipt_age_now = std::chrono::duration<double>(current-received).count();
+        std::string missing;
+        {
+          std::lock_guard<std::mutex> lock(target_mutex_);
+          const auto rgbd = rgbd_observations_.find(image_time.nanoseconds());
+          if (rgbd == rgbd_observations_.end()) {missing = "RGBD_CACHE_MISSING";}
+          else if (rgbd->second.first.qualified &&
+            center_observations_.find(image_time.nanoseconds()) == center_observations_.end())
+          {missing = "CENTER_CACHE_MISSING";}
+          // An unqualified RGB-D result must retain the original quality
+          // decline/prediction handling; waiting cannot make it qualified.
+        }
+        if (cancel_requested_ || !rclcpp::ok() || age < 0 || age > target_timeout_s_ ||
+          receipt_age_now > target_timeout_s_ ||
+          std::chrono::duration<double>(current-started).count() > target_timeout_s_)
+        {
+          RCLCPP_WARN(get_logger(),
+            "AUTO1_CENTER_PAIR_REJECT image_stamp=%ld reason=%s pending=%s "
+            "image_age_s=%.6f receipt_age_s=%.6f waited_s=%.6f",
+            image_time.nanoseconds(), cancel_requested_ || !rclcpp::ok() ? "CANCELLED" :
+            "PAIR_FRESHNESS_EXPIRED", missing.c_str(), age, receipt_age_now,
+            std::chrono::duration<double>(current-started).count());
+          return false;
+        }
+        if (!feedback_fresh()) {
+          RCLCPP_WARN(get_logger(),
+            "AUTO1_CENTER_PAIR_REJECT image_stamp=%ld reason=ACTUAL_FEEDBACK_UNAVAILABLE",
+            image_time.nanoseconds());
+          return false;
+        }
+        if (missing.empty()) {
+          if (waited) {
+            RCLCPP_INFO(get_logger(),
+              "AUTO1_CENTER_PAIR_READY image_stamp=%ld waited_s=%.6f SAME_PINNED_IMAGE",
+              image_time.nanoseconds(), std::chrono::duration<double>(current-started).count());
+          }
+          break;
+        }
+        if (!waited) {
+          RCLCPP_INFO(get_logger(),
+            "AUTO1_CENTER_PAIR_WAIT image_stamp=%ld reason=%s image_age_s=%.6f "
+            "EXISTING_FRESHNESS_BUDGET_NO_OUTPUT",
+            image_time.nanoseconds(), missing.c_str(), age);
+          waited = true;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+      }
+    }
+    // Waiting never renews a source/receipt stamp. Recompute elapsed ages for
+    // the original downstream evidence checks, rather than using pre-wait ages.
+    steady = std::chrono::steady_clock::now();
+    image_age = (now()-image_time).seconds();
+    receipt_age = std::chrono::duration<double>(steady-received).count();
     geometry_msgs::msg::PointStamped measured;
     geometry_msgs::msg::Vector3Stamped measured_size;
     rgbd_observation::Snapshot quality;
@@ -1835,7 +1909,14 @@ private:
         const auto transform = exact_transform(lift_reference_frame_, measured.header.frame_id);
         tf2::doTransform(measured, source_reference, transform);
         std::lock_guard<std::mutex> lock(target_mutex_);
-        if (!CenterForSurfaceLocked(source_reference, measured_center)) {
+        std::string reason;
+        if (!CenterForSurfaceLocked(source_reference, measured_center, &reason)) {
+          RCLCPP_WARN(get_logger(),
+            "AUTO1_CENTER_CHECK_REJECT image_stamp=%ld surface_stamp=%ld reason=%s "
+            "surface_frame=%s measured_frame=%s image_age_s=%.6f",
+            image_time.nanoseconds(), rclcpp::Time(source_reference.header.stamp).nanoseconds(),
+            reason.c_str(), source_reference.header.frame_id.c_str(),
+            measured.header.frame_id.c_str(), (now()-image_time).seconds());
           return reject("SAME_IMAGE_GEOMETRIC_CENTER_UNAVAILABLE");
         }
       }  // Resolve centre BEFORE any coarse lock/seed/history mutation.
@@ -4855,26 +4936,35 @@ private:
   // Caller holds target_mutex_. Match the original visible point AND stamp;
   // an adjacent or different purple observation cannot donate its centre.
   bool CenterForSurfaceLocked(const geometry_msgs::msg::PointStamped & surface,
-    center_observation::Snapshot & result)
+    center_observation::Snapshot & result, std::string * reason = nullptr)
   {
-    if (!CenterReferenceReady() || surface.header.frame_id != lift_reference_frame_) {return false;}
+    const auto fail = [&](const std::string & why) {
+        if (reason) {*reason = why;}
+        return false;
+      };
+    if (reason) {reason->clear();}
+    if (!CenterReferenceReady()) {return fail("CAPTURE_REFERENCE_NOT_READY");}
+    if (surface.header.frame_id != lift_reference_frame_) {return fail("SURFACE_FRAME_MISMATCH");}
     const auto stamp = rclcpp::Time(surface.header.stamp);
     const auto found = center_observations_.find(stamp.nanoseconds());
-    if (found == center_observations_.end()) {return false;}
+    if (found == center_observations_.end()) {return fail("CENTER_CACHE_MISSING");}
     const auto & input = found->second.first;
     const double age = (now()-stamp).seconds();
-    if (age < 0 || age > target_timeout_s_ ||
-      std::chrono::duration<double>(std::chrono::steady_clock::now()-found->second.second).count() >
-      target_timeout_s_ || std::abs(input.edge_m-nominal_cube_edge_m_) > 1e-9) {return false;}
+    if (age < 0 || age > target_timeout_s_) {return fail("CENTER_SOURCE_AGE");}
+    if (std::chrono::duration<double>(std::chrono::steady_clock::now()-found->second.second).count() >
+      target_timeout_s_) {return fail("CENTER_RECEIPT_AGE");}
+    if (std::abs(input.edge_m-nominal_cube_edge_m_) > 1e-9) {return fail("CENTER_EDGE_MISMATCH");}
     try {
       const auto transform = tf_buffer_->lookupTransform(lift_reference_frame_,
         input.source.header.frame_id, stamp);  // EXACT original image TF, never latest.
       auto candidate = TransformCenter(input, transform);
       const auto & p = candidate.source.point;
       if (std::hypot(std::hypot(p.x-surface.point.x, p.y-surface.point.y),
-          p.z-surface.point.z) > 1e-6) {return false;}
+          p.z-surface.point.z) > 1e-6) {return fail("CENTER_SOURCE_POINT_MISMATCH");}
       result = candidate; return true;
-    } catch (const tf2::TransformException &) {return false;}
+    } catch (const tf2::TransformException & error) {
+      return fail(std::string("CENTER_EXACT_TF_UNAVAILABLE: ")+error.what());
+    }
   }
 
   bool FrozenCenterInsideJaws(const rclcpp::Time & image_stamp, double opening)

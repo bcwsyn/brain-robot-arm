@@ -1,4 +1,16 @@
-# checkpoint49当前：已做一次实机，首段粗靠近发布前同帧中心门拒绝；不重试
+# checkpoint50当前：同帧配对有限等待及分支诊断已部署，89项离线回归通过；未再实机
+
+用户先限定只查同帧几何中心不可用，随后对“固定同帧配对、原预算内等待、具体失败原因、先离线验证”明确确认实施。仅修改执行器CPP及实际方法测试CPP。普通AUTO1未冻结/非裁切的同帧检查固定本次RGB图戳，等待对应RGB-D/中心缓存，不跳新帧、不捐邻帧中心；10ms轮询释放target_mutex，受原图/接收年龄及总等待0.60秒约束，持续检查原真实反馈和取消。配齐后重算年龄，再走原源点1e-6、边长、精确TF及后续检查；不合格RGB-D保持原质量下降/模型预测合同，不强行变为合格。冻结末段/裁切恢复/旧非中心路线不加此等待。
+
+中心输入Decode/年龄拒绝及CenterForSurfaceLocked每个返回分支现在可追溯图戳、原因，精确TF异常保留原文。49实际内部失败分支仍未记录，不能倒推本轮已确证49就是中心晚到；本轮是修复已证的立即失败时序缺口并补可定位性，不宣称实体问题已修好。
+
+Release -O3 -DNDEBUG配置rc0/38.963s，方法测试与执行器定向构建rc0/273.621s，新增11项全过；全部89项方法测试0失败/错误、4.934s（含原78，不把子集重复计数）。覆盖晚到两种顺序、换新框仍固定旧图戳、缺失/邻帧、剩余年龄、反馈老化、取消、来源/接收年龄/精确TF/参考配置拒绝。13个规划/限位/缓闭/最终夹持/参考方法逐字不变。两个最初构建调度错误（配置尚未结束、误写target名）原日志保留，修正命令后正式通过，无ROS/设备故障。
+
+已备份后更新原入口实际执行器，ELF SHA 6dd5afc4a2a53051ffcd448f95f8e2690abd86b044b4f74562a0ae129551ecad；源码/测试规范与运行树SHA一致，安装链接解析到新ELF。48的21运行路径仅执行器源码、测试CPP和执行器ELF三项变化，其余18保持；入口SHA30e24f40…及用户脏测试cf1b8767…保持。发布前精确ELF进程0；本轮不启动原入口、driver/SDK/CAN/相机，不使能/失能或运动。仅隔离域78、内存合成数据离线测试获得本机DDS socket权限。
+
+证据[50](docs/evidence/piper_calibration_resume_20261017/checkpoint50_same_frame_pair_wait/README.md)，私有same_frame_pair_fix_20261017.C8NRx2含最终构建/测试/发布原件及before三文件备份。下一若用户批准单次实机，仍须当时新鲜反馈及原安全清单，用同一原入口；失败看新的PAIR_WAIT/PAIR_REJECT/CHECK_REJECT原因，不盲重跑/改TF、参考点或阈值。正式标定及完整真实抓取目标未完成；仅本地提交，不push。
+
+# checkpoint49历史：已做一次实机，首段粗靠近发布前同帧中心门拒绝；不重试
 
 用户明确“现在先实机测试一次”，只触发一次原入口键1，AUTO_START=0先核当前原RGB/深度/debug，非P4。真实15点观测运动＋视觉对齐已完成，GRASP_READY后确认c_G=(0,0,.1358)m/model_fingertip_midpoint_experiment/calibrated0生效，原位开100mm。第一段COARSE_0笛卡尔规划100%且5点，但21:42:39.057+08输出前SAME_IMAGE_GEOMETRIC_CENTER_UNAVAILABLE→FAULT_TERMINAL_DEPTH_STAGE_FAILED，未发布靠近、未闭爪/抬升或重试。中心节点本次631消息不等于执行器当次缓存/精确TF可用，具体内部返回分支未知，不能先称异步竞态已证。详[49](docs/evidence/piper_calibration_resume_20261017/checkpoint49_center_real_once/README.md)。
 

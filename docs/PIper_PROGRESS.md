@@ -1,3 +1,12 @@
+# 2026-10-17 22:08+08 checkpoint50：同帧中心配对修复完成并部署，未再次实机
+
+- 用户“确认实施”批准上一条最小方案；基线549f864。只改grasp_lift_executor.cpp及test_near_depth_executor.cpp，不启动实机、不碰CAN/相机/标定支线。49内部失败戳/分支仍不可从旁路记录确证；故保留不确定性，不把中心晚到假说写成已证明的实体根因。
+- 在原ObserveLockedTarget中固定所选RGB图戳，中心版未冻结/非裁切、允许有限补偿时，等该戳RGB-D和中心到齐；缺失10ms轮询、不占target_mutex等待，原0.60秒图像/接收/总等待界不增加，期间持续核反馈/取消，等待后重算年龄。已存在但无效的数据不靠等待变有效；原不合格RGB-D质量下降/预测、冻结/裁切/非中心合同保持。配齐仍必须过原源点、边长、精确TF等检查。
+- 新日志明确输入Decode/源年龄、配对缺RGB-D或中心、剩余年龄耗尽/反馈失效/取消，以及参考不合法、帧不符、中心源/接收年龄、边长、源点、精确TF异常；含实际图戳与TF原文。没改参考点(.1358m)、TF/QoS、限位、力矩或最终夹持。13个相关保护/规划/夹持/参考方法逐字一致；用户脏test_near_depth_wiring.py SHAcf1b8767…保持。
+- 私有same_frame_pair_fix_20261017.C8NRx2：cmake Release配置rc0/38.962744s，cmake --build --target near_depth_executor_test grasp_lift_executor -j2 rc0/273.620878s，-O3 -DNDEBUG。新增PairWait* 11项rc0/1.162072s，全部89方法rc0/4.933664s、JUnit89/0失败/0错误，原78全保留；子集不重复计数。测试仅域78/localhost、合成内存输入，无硬件源；请求本机socket权限，不把环境限制当硬件故障。旧Eigen复制warning不扩修。初次过早build缓存尚未生成rc1、后误target名rc2，原件保留，更正后完整构建过。
+- 已精确旧SHA/无正在运行目标ELF检查并备份，规范两文件、运行两文件及原安装链接指向的执行器ELF逐SHA发布核对；新ELF6dd5afc4…，安装路径不变。48清单21项仅这三个运行路径变化、其余18同SHA；原入口30e24f40…不变，无新生产参数。before含旧源码/测试/ELF可逐项恢复，不做全树reset。本轮没有第二次实机、运动/夹爪/使能失能/复位，也没有证明真实抓取通过。
+- [50证据](evidence/piper_calibration_resume_20261017/checkpoint50_same_frame_pair_wait/README.md)含测试XML、构建记录和发布核对。下一待明确单次实机授权及当时新鲜反馈，仍走原入口；若失败只按新增具体分支定位。正式标定/完整抓取未完成。按手术式修改技能限定两文件与实际方法验证，调试/摘要技能保留源与运行边界。仅本地提交，历史待推送全量审查未完成，不push。
+
 # 2026-10-17 checkpoint49：用户批准的一次中心版原AUTO1实机未成功
 
 - 用户“现在先实机测试一次”；21部署SHA匹配8b6831e。普通沙箱netlink EPERM后宿主只读确认can0 if17 ERROR-ACTIVE/原位时序；SDK6秒60/59fresh、六true、末速度0/99.6mm，q范围0，原静止false保留。用原入口AUTO_START=0先查原RGB/原生深度/debug，再只发一次键1；正常AUTO1/非P4/原门。原15点53.782s观测轨迹及实际对齐完成；21:42:36.893+08日志确认模型指尖中点c_G=(0,0,.1358)m/calibrated0/NO_SURFACE_INSERTION已生效。
