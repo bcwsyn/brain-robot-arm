@@ -2267,8 +2267,16 @@ private:
     bool used_reachable_attitude = false;
     if (reachable_attitude_selected) {*reachable_attitude_selected = false;}
     bool planned = PlanArmCartesianFromState(target, stage, state, plan);
+    // Only the feedback-anchored automatic visual path may start just outside
+    // the task envelope. Never clamp/fabricate the measured planning state.
+    std::array<double, 6> actual_start{};
+    for (std::size_t i = 0; i < actual_start.size(); ++i) {
+      actual_start[i] = state->getVariablePosition("joint" + std::to_string(i + 1));
+    }
+    const auto * inward_start = CanRetryVisualOrientation(stage, completed != nullptr) ?
+      &actual_start : nullptr;
     std::string rejection;
-    if (planned && !RealTrajectoryWithinLimits(plan.joint_trajectory, rejection)) {
+    if (planned && !RealTrajectoryWithinLimits(plan.joint_trajectory, rejection, inward_start)) {
       PublishDiagnostic(stage + ":" + rejection); planned = false;
     }
     if (!planned && CanRetryVisualOrientation(stage, completed != nullptr)) {
@@ -2290,7 +2298,7 @@ private:
           candidate.pose.orientation.y, candidate.pose.orientation.z, candidate.pose.orientation.w);
         moveit_msgs::msg::RobotTrajectory candidate_plan;
         if (!PlanArmCartesianFromState(candidate, candidate_stage, state, candidate_plan)) {continue;}
-        if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, rejection)) {
+        if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, rejection, inward_start)) {
           PublishDiagnostic(candidate_stage + ":" + rejection); continue;
         }
         plan = std::move(candidate_plan); planned_goal = candidate; planned = true;
@@ -2321,7 +2329,7 @@ private:
             candidate.pose.orientation.y, candidate.pose.orientation.z, candidate.pose.orientation.w);
           moveit_msgs::msg::RobotTrajectory candidate_plan;
           if (!PlanArmCartesianFromState(candidate, candidate_stage, state, candidate_plan)) {continue;}
-          if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, rejection)) {
+          if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, rejection, inward_start)) {
             PublishDiagnostic(candidate_stage + ":" + rejection); continue;
           }
           plan = std::move(candidate_plan); planned_goal = candidate; planned = true;
@@ -2348,7 +2356,7 @@ private:
           candidate.pose.orientation.y, candidate.pose.orientation.z, candidate.pose.orientation.w);
         moveit_msgs::msg::RobotTrajectory candidate_plan;
         if (!PlanArmCartesianFromState(candidate, candidate_stage, state, candidate_plan)) {continue;}
-        if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, rejection)) {
+        if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, rejection, inward_start)) {
           PublishDiagnostic(candidate_stage + ":" + rejection); continue;
         }
         plan = std::move(candidate_plan); planned_goal = candidate; planned = true;
@@ -2414,6 +2422,11 @@ private:
       const auto checked_camera = pose * camera_offset;
       reviewed_camera_path.push_back({checked_camera.x(), checked_camera.y(), checked_camera.z()});
       ++accepted_points;
+    }
+    // A clipped prefix must also finish inside: never clip away the inward
+    // recovery and publish an out-of-bounds endpoint as a new destination.
+    if (inward_start && !RealTrajectoryWithinLimits(plan.joint_trajectory, rejection, inward_start)) {
+      PublishDiagnostic(stage + ":" + rejection); return false;
     }
     const auto before_output = FreshMeasuredState(stage + "_BEFORE_OUTPUT");
     if (!before_output) {return false;}
@@ -4972,7 +4985,8 @@ private:
   }
 
   bool RealTrajectoryWithinLimits(
-    const trajectory_msgs::msg::JointTrajectory & trajectory, std::string & reason) const
+    const trajectory_msgs::msg::JointTrajectory & trajectory, std::string & reason,
+    const std::array<double, 6> * actual_start = nullptr) const
   {
     static const std::vector<std::string> joint_names = {
       "joint1", "joint2", "joint3", "joint4", "joint5", "joint6"};
@@ -4980,6 +4994,8 @@ private:
       reason = "empty trajectory";
       return false;
     }
+    std::array<bool, 6> recovering{};
+    std::array<double, 6> previous{};
     for (std::size_t point_index = 0; point_index < trajectory.points.size(); ++point_index) {
       const auto & point = trajectory.points[point_index];
       if (point.positions.size() != trajectory.joint_names.size()) {
@@ -4998,9 +5014,37 @@ private:
         const auto joint_index = static_cast<std::size_t>(
           std::distance(joint_names.begin(), found));
         const double position = point.positions[trajectory_index];
+        const double lower = real_trajectory_joint_min_[joint_index];
+        const double upper = real_trajectory_joint_max_[joint_index];
+        const auto violation = [lower, upper](double q) {
+            return std::max({lower - q, q - upper, 0.});
+          };
+        bool inward = false;
+        if (std::isfinite(position) && actual_start && trajectory.points.size() >= 2 &&
+          point_index + 1 < trajectory.points.size()) {
+          const double measured = (*actual_start)[joint_index];
+          if (point_index == 0) {
+            inward = std::isfinite(measured) && violation(measured) > 0 &&
+              violation(measured) <= trajectory_feedback_tolerance_rad_ &&
+              trajectory.points.front().time_from_start.sec == 0 &&
+              trajectory.points.front().time_from_start.nanosec == 0 &&
+              std::abs(position - measured) <= trajectory_feedback_tolerance_rad_ &&
+              violation(position) <= violation(measured) + 1e-9 &&
+              (position < lower) == (measured < lower);
+          } else {
+            inward = recovering[joint_index] &&
+              violation(position) <= violation(previous[joint_index]) + 1e-9 &&
+              (position < lower) == (previous[joint_index] < lower);
+          }
+        }
         if (!std::isfinite(position) || position < real_trajectory_joint_min_[joint_index] ||
           position > real_trajectory_joint_max_[joint_index])
         {
+          if (inward) {
+            recovering[joint_index] = true;
+            previous[joint_index] = position;
+            continue;
+          }
           std::ostringstream stream;
           stream << "point " << point_index << " " << *found << "=" << position
                  << " outside [" << real_trajectory_joint_min_[joint_index] << ","
@@ -5010,6 +5054,8 @@ private:
           reason = stream.str();
           return false;
         }
+        recovering[joint_index] = false;
+        previous[joint_index] = position;
       }
     }
     return true;

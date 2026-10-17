@@ -237,6 +237,7 @@ class PiperJogAdapter(Node):
 
         previous_positions = None
         previous_time = None
+        recovering = set()
         for point_index, point in enumerate(message.points):
             if len(point.positions) != len(message.joint_names):
                 return f'point {point_index} position count mismatch'
@@ -254,8 +255,31 @@ class PiperJogAdapter(Node):
                 if not math.isfinite(position):
                     return f'point {point_index} non-finite position for {name}'
                 joint_index = self.joint_names.index(name)
-                if position < self.joint_min[joint_index] or position > self.joint_max[joint_index]:
-                    return f'point {point_index} exceeds limit for {name}'
+                lower, upper = self.joint_min[joint_index], self.joint_max[joint_index]
+                if position < lower or position > upper:
+                    # A fresh measured start is not a new requested endpoint.
+                    # Admit only its monotone inward prefix; all endpoints and
+                    # every point after re-entry retain the original bounds.
+                    violation = lambda q: max(lower - q, q - upper, 0.0)
+                    inward = False
+                    if len(message.points) >= 2 and point_index + 1 < len(message.points):
+                        measured = self.positions.get(name)
+                        if point_index == 0:
+                            inward = (measured is not None and math.isfinite(measured)
+                                      and 0.0 < violation(measured) <= self.trajectory_start_tolerance
+                                      and point_time == 0.0
+                                      and abs(position - measured) <= self.trajectory_start_tolerance
+                                      and violation(position) <= violation(measured) + 1e-9
+                                      and (position < lower) == (measured < lower))
+                        elif name in recovering:
+                            before = previous_positions[index]
+                            inward = (violation(position) <= violation(before) + 1e-9
+                                      and (position < lower) == (before < lower))
+                    if not inward:
+                        return f'point {point_index} exceeds limit for {name}'
+                    recovering.add(name)
+                else:
+                    recovering.discard(name)
                 if point_index == 0:
                     measured = self.positions.get(name)
                     if measured is None or abs(position - measured) > self.trajectory_start_tolerance:

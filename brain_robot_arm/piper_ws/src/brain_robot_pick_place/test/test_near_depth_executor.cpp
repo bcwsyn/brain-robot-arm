@@ -63,6 +63,21 @@ struct NearDepthReplayAccess
     return n.ObserveLockedTarget(p, stamp, predicted);
   }
   static bool Capture(GraspLiftExecutor & n) {return n.FreshFaceInsideJaws();}
+  static bool TrajectoryLimits(GraspLiftExecutor & n, const std::vector<double> & j4,
+    double actual_j4, bool recovery, std::string & reason, bool future_start = false) {
+    n.real_trajectory_joint_min_ = {-1.5, -.3, -1.4, -.8, -1.2, -3.14159};
+    n.real_trajectory_joint_max_ = {1.5, 3.14159, .4, 1.2, 1.22108, 3.14159};
+    trajectory_msgs::msg::JointTrajectory trajectory;
+    trajectory.joint_names = {"joint1", "joint2", "joint3", "joint4", "joint5", "joint6"};
+    for (std::size_t i = 0; i < j4.size(); ++i) {
+      trajectory_msgs::msg::JointTrajectoryPoint point;
+      point.positions = {0, 0, 0, j4[i], 0, 0};
+      point.time_from_start = rclcpp::Duration::from_seconds(.1*(i+(future_start ? 1 : 0)));
+      trajectory.points.push_back(point);
+    }
+    const std::array<double, 6> actual{0, 0, 0, actual_j4, 0, 0};
+    return n.RealTrajectoryWithinLimits(trajectory, reason, recovery ? &actual : nullptr);
+  }
   static void SetCaptureReference(GraspLiftExecutor & n, double u, double v) {
     n.final_capture_reference_uv_ = {u, v};
   }
@@ -302,6 +317,59 @@ protected:
   }
   std::shared_ptr<GraspLiftExecutor> node;
 };
+
+TEST_F(NearDepthExecutor, ActualLimitsAllowMeasuredMonotoneInwardStartNotNewBounds)
+{
+  for (double side : {-1., 1.}) {
+    const double bound = side < 0 ? -.8 : 1.2;
+    const double actual = bound + side*.000226056;
+    const std::vector<double> path{actual, bound + side*.0001, bound, bound - side*.02};
+    std::string reason;
+    EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node, path, actual, false, reason));
+    EXPECT_TRUE(NearDepthReplayAccess::TrajectoryLimits(*node, path, actual, true, reason));
+    EXPECT_DOUBLE_EQ(path.front(), actual);  // The reference was not clamped.
+  }
+}
+
+TEST_F(NearDepthExecutor, ActualLimitsRejectOutwardRecoveryReexitAndOutsideEndpoint)
+{
+  for (double side : {-1., 1.}) {
+    const double bound = side < 0 ? -.8 : 1.2;
+    const double actual = bound + side*.000226056;
+    std::string reason;
+    for (const auto & path : std::vector<std::vector<double>>{
+        {actual, actual + side*.001, bound},
+        {actual, bound, bound + side*.0001, bound},
+        {actual, bound + side*.0001}, {actual}}) {
+      EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node, path, actual, true, reason));
+    }
+  }
+}
+
+TEST_F(NearDepthExecutor, ActualLimitsRequireMeasuredSmallStartAtTimeZero)
+{
+  for (double side : {-1., 1.}) {
+    const double bound = side < 0 ? -.8 : 1.2;
+    const double actual = bound + side*.000226056;
+    std::string reason;
+    EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node,
+      {actual, bound}, bound - side*.01, true, reason));
+    EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node,
+      {bound + side*.15, bound}, bound + side*.15, true, reason));
+    EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node,
+      {actual, bound}, actual, true, reason, true));
+    EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node,
+      {NAN, bound}, actual, true, reason));
+  }
+}
+
+TEST_F(NearDepthExecutor, ActualLimitsStillRejectNewOutsideDestinationFromBoundedStart)
+{
+  std::string reason;
+  EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node, {0, -.8001}, 0, true, reason));
+  EXPECT_FALSE(NearDepthReplayAccess::TrajectoryLimits(*node, {0, 1.2001}, 0, true, reason));
+  EXPECT_TRUE(NearDepthReplayAccess::TrajectoryLimits(*node, {0, .1}, 0, false, reason));
+}
 
 TEST_F(NearDepthExecutor, RealMethodsSwitchToRGBPredictionWithoutRefreshingDepthOrLock)
 {

@@ -57,6 +57,71 @@ def test_accepts_continuous_bounded_trajectory():
     assert adapter._trajectory_rejection_reason(trajectory) is None
 
 
+@pytest.mark.parametrize('side', [-1, 1])
+def test_measured_outside_start_allows_only_inward_prefix(side):
+    adapter = make_adapter()
+    bound = adapter.joint_min[3] if side < 0 else adapter.joint_max[3]
+    actual = bound + side * .000226056
+    adapter.positions['joint4'] = actual
+    points = []
+    for i, value in enumerate([actual, bound + side * .0001, bound, bound - side * .02]):
+        q = [0.0] * 6
+        q[3] = value
+        points.append((i * .1, q))
+    trajectory = make_trajectory(points)
+    assert adapter._trajectory_rejection_reason(trajectory) is None
+    assert trajectory.points[0].positions[3] == actual
+    assert adapter.positions['joint4'] == actual
+
+
+@pytest.mark.parametrize('case', ['outward', 'outside_end', 'reexit', 'unmeasured',
+                                 'large_deviation', 'single', 'future_start'])
+@pytest.mark.parametrize('side', [-1, 1])
+def test_inward_start_does_not_relax_destinations_or_feedback(case, side):
+    adapter = make_adapter()
+    bound = adapter.joint_min[3] if side < 0 else adapter.joint_max[3]
+    actual = bound + side * .000226056
+    adapter.positions['joint4'] = actual
+    values = [actual, bound, bound - side * .02]
+    if case == 'outward':
+        values.insert(1, actual + side * .001)
+    elif case == 'outside_end':
+        values[-1] = bound + side * .0001
+    elif case == 'reexit':
+        values.insert(2, bound + side * .0001)
+    elif case == 'unmeasured':
+        adapter.positions['joint4'] = bound - side * .01
+    elif case == 'large_deviation':
+        actual = bound + side * .15
+        values[0] = actual
+        adapter.positions['joint4'] = actual
+    elif case == 'single':
+        values = [actual]
+    points = []
+    for i, value in enumerate(values):
+        q = [0.0] * 6
+        q[3] = value
+        points.append((i * .1 + (.1 if case == 'future_start' else 0), q))
+    assert 'exceeds limit' in adapter._trajectory_rejection_reason(make_trajectory(points))
+
+
+@pytest.mark.parametrize('side', [-1, 1])
+def test_inward_recovery_output_remains_rate_limited(monkeypatch, side):
+    adapter, _ = takeover_adapter(monkeypatch)
+    bound = adapter.joint_min[3] if side < 0 else adapter.joint_max[3]
+    actual = bound + side * .02
+    adapter.positions['joint4'] = adapter.targets['joint4'] = actual
+    start, end = [0.0] * 6, [0.0] * 6
+    start[3], end[3] = actual, bound - side * .02
+    adapter.trajectory = make_trajectory([(0.0, start), (.5, end)])
+    assert adapter._trajectory_rejection_reason(adapter.trajectory) is None
+    adapter.trajectory_start = 100.0
+    adapter._apply_trajectory(100.02, .02)
+    command = adapter.targets['joint4']
+    assert 0 <= side * (actual - command) <= adapter.max_velocity * .02 + 1e-12
+    assert adapter.positions['joint4'] == actual
+
+
 def test_rejects_start_mismatch():
     adapter = make_adapter()
     trajectory = make_trajectory([(0.0, [0.11, 0.0, 0.0, 0.0, 0.0, 0.0])])

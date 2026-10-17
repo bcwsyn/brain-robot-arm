@@ -1,0 +1,32 @@
+{
+  "rollback": "e0dc6de",
+  "unchanged_methods": {
+    "FreshFaceInsideJaws": true,
+    "FreshColorCaptureReferenceCovered": true,
+    "ObserveLockedTarget": true,
+    "LockedRgbCorrection": true,
+    "GentleCloseGripper": true,
+    "EnsureRealTopDownLanding": true,
+    "FinishGraspAndLift": true,
+    "WaitApproachVisualBox": true,
+    "WaitFullVisualBox": true,
+    "RgbWaypointReached": true,
+    "GuardApproachView": true,
+    "AutomaticRgbApproach": true
+  },
+  "unchanged_paths_sha256": {
+    "brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+    "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml": "947a28564618b58f58b60de86beace27fd4b56832a6acaec23f3aaba97878cdc"
+  },
+  "adapter_AST_changed_methods": [
+    "_trajectory_rejection_reason"
+  ],
+  "changed_behavior": [
+    "ExecuteVisualPose passes actual start context and rechecks clipped recovery",
+    "RealTrajectoryWithinLimits admits bounded measured monotone inward prefix",
+    "adapter mirrors inward-prefix admission; output integration/rate limits unchanged"
+  ],
+  "TF_TCP_target_definition_limit_values_collision_close_torque_unchanged": true
+}
