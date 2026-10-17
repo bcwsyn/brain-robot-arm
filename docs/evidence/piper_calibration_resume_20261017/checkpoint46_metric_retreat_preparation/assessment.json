@@ -1,0 +1,204 @@
+{
+  "schema": "readonly_retreat_preparation_v1",
+  "previous_goal_turn": "progress: stock photo/model review committed at 817160b",
+  "authorization": {
+    "ruler_available": "有直尺",
+    "passive_scope": "one <=30s scene and actual feedback check, no motion/gripper/enable/disable",
+    "answer": "同意先只读核验",
+    "new_motion_or_measurement_permission": false
+  },
+  "passive_check": {
+    "start_ISO8601": "2026-10-17T20:34:54.427799+08:00",
+    "end_ISO8601": "2026-10-17T20:35:21.322664+08:00",
+    "elapsed_including_cleanup_s": 26.894864506990416,
+    "within_approved_30s": true,
+    "SDK_quality_original": {
+      "samples": 98,
+      "fresh_samples": 98,
+      "span_s": 9.917294979095459,
+      "static_three_seconds_and_thirty_samples": false,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "SDK_exit_code": 2,
+    "SDK_error": null,
+    "nonzero_speed_rejections": [
+      {
+        "fresh_index": 1,
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          30
+        ]
+      },
+      {
+        "fresh_index": 95,
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          -5,
+          0
+        ]
+      }
+    ],
+    "last_fresh_snapshot": {
+      "epoch": 1792240513.2856863,
+      "sdk_receipt_stamps": {
+        "joint": "1792240513.282557",
+        "high": "1792240513.2834857",
+        "low": "1792240513.2829664",
+        "gripper": "1792240513.282593"
+      },
+      "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+      "high_hz": 100.0,
+      "joint_hz": 200.0,
+      "q_mdeg": [
+        -14461,
+        115691,
+        -74967,
+        6873,
+        27545,
+        -6605
+      ],
+      "q_driver_rad": [
+        -0.25225768400000004,
+        2.0181138040000004,
+        -1.307724348,
+        0.11989261200000001,
+        0.48049498000000007,
+        -0.11521762000000002
+      ],
+      "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "gripper_raw_micrometers": 99600,
+      "gripper_mm": 99.6,
+      "gripper_effort_raw": 85,
+      "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+      "fresh_after_passive_connection": true,
+      "physical_contact_verified_by_sdk": false
+    },
+    "last_snapshot_is_not_continuous_live_feedback": true,
+    "startup_aggregate_enable_incomplete_samples": 1,
+    "CAN_ifindex": [
+      17,
+      17
+    ],
+    "CAN_delta": {
+      "rx": 62685,
+      "tx": 0
+    },
+    "RGB_saved": 1,
+    "near_time_depth_saved": 1,
+    "RGB_visual_review": "purple cube visible between open jaws over checkerboard; support/contact/metric center not proved",
+    "not_a_formal_AB_or_camera_continuity_pass": true,
+    "cleanup": [
+      {
+        "name": "images",
+        "returncode": 0,
+        "forced_kill": false
+      },
+      {
+        "name": "depth",
+        "returncode": 0,
+        "forced_kill": false
+      },
+      {
+        "name": "color",
+        "returncode": -9,
+        "forced_kill": true
+      },
+      {
+        "name": "sdk",
+        "returncode": 2,
+        "forced_kill": false
+      }
+    ],
+    "camera_retries": 0
+  },
+  "offline_planning": {
+    "domain": 78,
+    "physical_drivers_or_adapter_or_sensors_started": false,
+    "MoveIt_execution_disabled": true,
+    "CAN_accessed": false,
+    "base_Z_plus100mm": {
+      "fraction": 0.45,
+      "service_error_code": 1,
+      "accepted": false,
+      "script_exit_code": 2,
+      "cause_not_uniquely_determined": true
+    },
+    "tool_Z_minus100mm": {
+      "fraction": 1.0,
+      "points": 12,
+      "delta_base_m": [
+        -0.04517325151111967,
+        0.005935285699508689,
+        0.08901769336249023
+      ],
+      "task_validation": {
+        "points": 12,
+        "task_limits_passed": true,
+        "max_adjacent_step_rad": 0.04812275798105925
+      },
+      "return_to_original_observation_points": 165,
+      "script_exit_code": 0
+    },
+    "withdrawal_endpoint_to_original_software_zero": {
+      "goal_q": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "points": 323,
+      "task_validation": {
+        "points": 323,
+        "task_limits_passed": true,
+        "max_adjacent_step_rad": 0.006000000000000227
+      },
+      "script_exit_code": 0
+    },
+    "MoveIt_child_shutdown_exit_minus11_preserved": true,
+    "parent_launches_returncode0_does_not_mean_all_children_exit0": true,
+    "no_physical_trajectory_executed": true,
+    "actual_cube_table_sweep_clearance_not_certified": true
+  },
+  "metric_preparation": "nominal drawing comparison only; see measurement_preparation.json; no actual ruler readings yet",
+  "production_8_SHA_unchanged": true,
+  "training_qualified": 2,
+  "training_required": 5,
+  "independent_07_used_for_fit": false,
+  "actual_capture_reference_approved": false,
+  "new_AB_pairs": 0,
+  "full_goal_achieved": false,
+  "next": "Seek explicit staged retreat/return approval; fresh original preconditions and onsite clearance review required before any real command. No measurement or nonzero mode switch now."
+}

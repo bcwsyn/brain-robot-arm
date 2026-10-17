@@ -1,0 +1,86 @@
+{
+  "schema": "metric_reference_preparation_v1",
+  "offline_only": true,
+  "previous_goal_turn": "progress: new stock-finger photo and operator confirmation reviewed and committed at 817160b",
+  "operator_ruler_available": true,
+  "operator_has_not_been_asked_to_measure_yet": true,
+  "manual": {
+    "local_path": "/mnt/hgfs/ub/reference/vendor_docs/PiPER机械臂用户手册V1.1.0.pdf",
+    "pages_reviewed": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ],
+    "not_a_full_manual_review": true,
+    "page56_nominal_exposed_finger_length_mm": 73,
+    "page56_nominal_total_gripper_length_mm": 140,
+    "page4_mode_switch_warning": "nonzero teaching/host mode switching may cause joint drop or abnormal motion; no such switch proposed",
+    "page4_power_loss_warning": "power removal may allow arm to drop; no current-pose poweroff proposed"
+  },
+  "model": {
+    "mesh_native_bounds_m": {
+      "link6.STL": [
+        [
+          -0.017531512305140495,
+          -0.017476746812462807,
+          -0.004000000189989805
+        ],
+        [
+          0.017411740496754646,
+          0.017494866624474525,
+          1.3877787807814457e-17
+        ]
+      ],
+      "gripper_base.STL": [
+        [
+          -0.03999999910593033,
+          -0.07249999791383743,
+          -1.2727396297073684e-17
+        ],
+        [
+          0.030500000342726707,
+          0.07249999791383743,
+          0.06300000101327896
+        ]
+      ]
+    },
+    "assumption": "identity visual origins and link6-to-gripper_base fixed identity in checkpoint45 generated URDF",
+    "distal_plane_tool_z_m": 0.1358,
+    "rail_body_distal_z_m": 0.06300000101327896,
+    "link6_plate_proximal_z_m": -0.004000000189989805,
+    "exposed_span_mm": 72.79999898672104,
+    "plate_to_tip_span_mm": 139.80000018998982,
+    "datum_pairing": "nominal drawing correspondence hypothesis; not an as-built measurement or joint-frame calibration"
+  },
+  "interpretation": {
+    "nominal_dimensions_consistent_to_drawing_rounding": true,
+    "does_not_prove_actual_dimensions_or_capture_center": true,
+    "capture_reference_approved": false,
+    "no_automatic_5_21mm_compensation": true,
+    "ruler_does_not_measure_hidden_joint_origin_directly": true,
+    "same_center_pairing_and_5fit_1heldout_still_required": true
+  },
+  "next_scope": {
+    "pending_user_approval": "one <=30s passive scene and actual feedback check for retreat preparation",
+    "movement_gripper_enable_disable": false,
+    "no_physical_measurement_until_safe_access_arranged": true,
+    "no_direct_reset_service_as_MoveIt_plan_claim": true
+  },
+  "hardware_started": false,
+  "control_commands": 0,
+  "production_changes": 0,
+  "source_SHA256": {
+    "/home/johnwick/piper_ros/install/piper_description/share/piper_description/meshes/link6.STL": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+    "/home/johnwick/piper_ros/install/piper_description/share/piper_description/meshes/gripper_base.STL": "2895bfa6f1eef2d0ad2cb9dfdedd5f6c760ec07388bcde2b4d1e412e1189c9cb",
+    "/mnt/hgfs/ub/reference/vendor_docs/PiPER机械臂用户手册V1.1.0.pdf": "fef09a25beaa23b9f0f9c7d3c4fc584a107146a64f19a73388c379d02ae64122"
+  }
+}
