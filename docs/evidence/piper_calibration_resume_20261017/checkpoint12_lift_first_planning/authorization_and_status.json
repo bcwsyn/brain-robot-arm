@@ -1,0 +1,90 @@
+{
+  "status_supersedes_historical_summary_json_only": true,
+  "operator_quote": "不要恢复上限，本来机械臂就能运动这么多角度为什么要限位",
+  "interpretation_announced_before_change": "Keep previously proposed positive J4 upper1.20 permanently; no unrestricted limit removal",
+  "permanent_change": {
+    "old_positive_J4_rad": 0.8,
+    "new_positive_J4_rad": 1.2,
+    "negative_J4_rad": -0.8,
+    "other_five_joint_limits_unchanged": true,
+    "canonical_and_active_SHA256": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "production_paths_checked": 18,
+    "changed_paths": [
+      "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml"
+    ],
+    "remaining_paths_unchanged": 16
+  },
+  "official_manual_fact": {
+    "path": "reference/vendor_docs/PiPER机械臂用户手册V1.1.0.pdf",
+    "J4_range_degrees": [
+      -102,
+      102
+    ],
+    "manual_not_committed": true
+  },
+  "model_fact": {
+    "J4_range_rad": [
+      -1.745,
+      1.745
+    ],
+    "not_new_hardware_readback": true
+  },
+  "historical_firmware_reply": {
+    "J4_raw_min_max": [
+      -1000,
+      1000
+    ],
+    "official_SDK_0x473_units_degrees": 0.1,
+    "corresponding_degrees": [
+      -100,
+      100
+    ],
+    "new_firmware_query_performed": false,
+    "SDK_source": "piper_sdk/piper_msgs/msg_v2/feedback/arm_feedback_current_motor_angle_limit_max_spd.py"
+  },
+  "tests": {
+    "passed": 115,
+    "pytest_elapsed_s": 1.55,
+    "wrapper_elapsed_s": 2.205201,
+    "files": [
+      "test_j4_calibration_envelope.py",
+      "test_physical_gripper_model.py",
+      "test_real_grasp_replay.py",
+      "test_piper_jog_adapter.py"
+    ]
+  },
+  "motion_permission_review": {
+    "process_created": false,
+    "real_motion_commands": 0,
+    "ROS_or_driver_started": false,
+    "rejected_reason": "The reply rejects restoration of the old cap but does not clearly approve the exact real100mm lift and high return; explicit action confirmation required.",
+    "workaround_or_retry_performed": false,
+    "requested_scope": "Full-open, same orientation, fresh actual pose +baseZ100mm; stop/review original RGB, then original MoveIt/adapter high return to prior qualified A; no Reset, disable, search or grasp"
+  },
+  "SDK_snapshot_only": {
+    "file_in_archive": "sdk_before.json",
+    "samples_fresh": 59,
+    "full_window_rc": 2,
+    "q_mdeg": [
+      11002,
+      129766,
+      -51342,
+      57525,
+      -64970,
+      -12779
+    ],
+    "last_opening_mm": 99.6,
+    "all_six_enabled_at_snapshot": true,
+    "not_continuous_current_state": true
+  },
+  "single_J4_recovery_cancelled": true,
+  "actual_lift100_or_return_or_new04_A_completed": false,
+  "qualified_training_A": 2,
+  "required_training": 5,
+  "independent_heldout07": 1,
+  "new04_B_present_A_missing": true,
+  "production_TF_TCP_approach_gates_unchanged": true,
+  "autonomous_full_grasp_successes": 0,
+  "rollback": "Restore only J4 positive cap1.20->0.80 in canonical and active original task YAML from archived copies, under explicit instruction; never auto-restore at process exit."
+}
