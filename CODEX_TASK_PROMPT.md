@@ -1,5 +1,11 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**2026-10-17本轮最终结果优先：温和夹爪三处接线已获批实现/部署，48检查及定向构建通过；原一键实测到GRASP_READY/粗靠近，但没有实际靠近或闭爪。** 第一次运行实际driver温和true/adapter.5Nm/executor温和true，但反馈仍旧聚合话题，已按原脚本cleanup停止、未失能。批准范围内已修正显式gentle时绑定真实/piper/gripper_feedback并同步参数；最终构建124.424秒/ELF85263a99…，离线参数优先级复核通过，**最终修订未实机复测**。第二次一键申请因未解决已知零位移粗靠近而被审核在启动前拒绝，不换入口/拆分运动绕过。
+
+首运行148次粗靠近均1点、距方块约.49182m、记录99张粗阶段RGB附六q峰峰0；未进入闭爪/抬升，不能称目标完成。只读合成ASAN隔离证实原粗射线auto/Eigen临时对象生命周期缺陷，实体Vector3d测试副本8mm正常，但未证明实机唯一原因；**生产靠近函数未动**。下一仅向用户说明并请求两处向量物化与新验证批准，不自行扩大本轮夹爪接线授权。[checkpoint15](docs/evidence/piper_calibration_resume_20261017/checkpoint15_gentle_visual_wiring/README.md)保存38原件/8原图/SHA/测试和实际失败。当前所有自有源已退出，保持停止；训练2/5+独立07 1/1、生产TF/TCP冻结、自主成功0不变。下方“正在构建/待实测”是本轮中途记录，已由此结果取代。
+
+**2026-10-17最新明确批准：仅原脚本、launch、执行器接通普通视觉路径的温和夹爪，随后实测原一键入口。** 用户原文“同意仅修改原启动脚本、launch和执行器的夹爪接线，复用真实反馈、0.5 N·m缓闭，然后实测原一键流程，不改靠近算法、TF或限位碰撞。”该授权晚于只读诊断审计；不是恢复所有生产修改权限。三源接线已实现、47定向离线检查通过，部署/构建与实机结果待本轮记录；未将测试通过算真实抓取。正常入口默认BRAIN_ROBOT_GENTLE_GRIPPER=1，P4保持原温和行为；订阅实际/piper/gripper_feedback及状态，以原.5Nm/原GentleGripper缓闭，温和分支不再等旧闭到0。原粗细靠近、两指/中心门、相机TF/TCP及限位碰撞不改；标定仍训练2/5+独立07 1/1、未验收或部署。所有自有动作及回退见本轮gentle_visual_wiring记录，不照下方旧“待批准”再询问同一授权。
+
 **本轮完整执行器核对后的最新更正：不新增对齐采集模式，现有粗靠近/重测/RGB末段链已经实现并编入活动二进制。** 原`TargetDirectedPointGraspAndLift`先调用`DepthApproachAndFreezeTerminal`，收同物体/同帧质量及新鲜反馈，在质量下降或到几何预抓取处通过`FreezeReliableDepthModel/CommitTerminalDepthLock`冻结可靠测量，再末段RGB纠偏。活动二进制确含COARSE_DEPTH_STEP、COARSE_RGBD_QUALITY_HANDOFF、DEPTH_QUALITY_DECLINED。前面只查GRASP_READY自动接抓而提出新独立采集模式的方案**撤回、未实施**，不让接手者照旧提案新增不必要入口/暂停。
 
 真正待衔接的是普通视觉路径的夹爪收尾：当前普通分支`CommandRealGripper(false)`闭到0，只有P4分支`GentleCloseGripper`、真实夹爪帧/状态、.5Nm及温和握手。下一向用户请求最小3处代码衔接（原脚本、launch、原执行器）：普通视觉试跑也可显式复用该已验证缓闭/实际状态/effort，不改原粗细靠近、标定/任务门、TF/TCP、限位碰撞或新写抓取算法。构造时接通原真实夹爪话题/状态订阅和同一温和policy，温和分支不再附加旧闭到0等待；原P4保持。仍须先获同意，当前没有代码修改/部署/新实机动作。下方2处新“对齐采集模式”仅为被后续证据取代的历史提案。

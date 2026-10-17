@@ -18,6 +18,7 @@ P4_OPEN_LOOP="${BRAIN_ROBOT_P4_OPEN_LOOP:-0}"
 P4_PLAN_ONLY="${BRAIN_ROBOT_P4_PLAN_ONLY:-1}"
 P4_TARGET_CONFIG="${BRAIN_ROBOT_P4_TARGET_CONFIG:-}"
 P4_GRIPPER_TEST_ONLY="${BRAIN_ROBOT_P4_GRIPPER_TEST_ONLY:-0}"
+GENTLE_GRIPPER="${BRAIN_ROBOT_GENTLE_GRIPPER:-1}"
 PIDS=()
 LOG_GUARD_PID=""
 CAMERA_HEALTH_PID=""
@@ -955,6 +956,8 @@ run_p4_sequence() {
 }
 
 validate_p4_mode
+[[ "$GENTLE_GRIPPER" == "0" || "$GENTLE_GRIPPER" == "1" ]] || fail "温和夹爪标志只接受0或1。"
+export BRAIN_ROBOT_GENTLE_GRIPPER="$GENTLE_GRIPPER"
 echo "=================================================="
 echo " PiPER 实体紫色方块 RGB-D 视觉抓取（一键保护模式）"
 echo " 自动启动 CAN、PiPER 驱动、相机、MoveIt、Servo 和检测器"
@@ -971,7 +974,7 @@ echo "[1/7] 检查并初始化实体 CAN/机械臂..."
 configure_can
 if ! node_exists /piper_ctrl_single_node; then
   p4_gentle_driver=false
-  if [[ "$P4_OPEN_LOOP" == "1" ]]; then p4_gentle_driver=true; fi
+  if [[ "$P4_OPEN_LOOP" == "1" || "$GENTLE_GRIPPER" == "1" ]]; then p4_gentle_driver=true; fi
   start_group piper_driver ros2 run piper piper_single_ctrl \
     --ros-args \
     --log-level WARN \
@@ -987,11 +990,12 @@ fi
 wait_for topic /joint_states
 wait_for_joint_feedback /joint_states
 wait_for service /enable_srv
-if [[ "$P4_OPEN_LOOP" == "1" ]]; then
+if [[ "$P4_OPEN_LOOP" == "1" || "$GENTLE_GRIPPER" == "1" ]]; then
   p4_driver_mode="$(timeout -k 2s 4s ros2 param get /piper_ctrl_single_node p4_gentle_gripper 2>&1)" ||
-    fail "P4需原驱动的新鲜夹爪回读/保持开口握手，当前复用驱动未确认。"
+    fail "温和夹爪需原驱动的新鲜夹爪回读/保持开口握手，当前复用驱动未确认。"
   [[ "$p4_driver_mode" == *"Boolean value is: True"* || "$p4_driver_mode" == *"Boolean value is: true"* ]] ||
-    fail "当前驱动不是P4温和夹爪模式；不退回高速闭到零。"
+    fail "当前驱动不是温和夹爪模式；不退回高速闭到零。"
+  echo "[夹爪] 复用真实反馈与状态、0.5 N·m温和缓闭；六轴靠近路径不变。"
 fi
 start_can_health_guard
 if command -v candump >/dev/null 2>&1; then

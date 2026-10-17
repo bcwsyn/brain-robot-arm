@@ -1,4 +1,19 @@
-# 当前断点（2026-10-17最新）：粗细两阶段已在活动程序中，撤回新增采集模式；待同意普通视觉路径复用温和闭爪接线
+# 当前断点（2026-10-17最新）：三处温和夹爪接线已部署，48检查/构建通过；首次原一键到粗靠近但148次零位移，最终接线尚未实机复测
+
+- 本轮真实结果与回退：[checkpoint15](docs/evidence/piper_calibration_resume_20261017/checkpoint15_gentle_visual_wiring/README.md)。首次实际真实反馈话题未切换，已正常停止原脚本rc143/170.954秒，未硬件失能/Reset；仅获批接线内纠正constructor绑定，最终ELF85263a99…/48检查通过。离线参数test不是最终实机验证；第二次启动被审核拒绝，未创建进程，不绕过。
+- 首次已到OBSERVE_POSE_REACHED/SEARCH/ALIGN/GRASP_READY/粗靠近，148次全1点、测距.491811—.491823m，99粗阶段RGB附q峰峰全0。没有闭爪/抬升。原粗射线Eigen auto生命周期缺陷已合成ASAN复现，测试副本实体向量8mm正常；不等于唯一实机病因，生产靠近逐字节未改。下一请求极小范围向量物化与新实测批准，不擅动靠近/TF/限位碰撞。
+- 当前自有控制与采集源均退，六使能/99.6mm仅最后反馈，不持续监控；标定训练2/5+独立07 1/1/自主成功0。38原件归档2,740,670B逐成员SHA通过，8张直读图；原全量32MiB图像仍私有，未提交ELF或固件。下方是本轮准备中的历史记录，不能照其“正在构建”重跑。
+
+---
+
+# 本轮准备记录（已由上方最终实测结果取代）
+
+- 最新批准仅原脚本/launch/executor夹爪接线及原一键实测；不改靠近算法、TF/TCP、限位碰撞，六组标定未通过。默认BRAIN_ROBOT_GENTLE_GRIPPER=1，普通路径接真实反馈/状态/.5Nm/原缓闭policy，不再追加旧闭到0等待，P4不变。私有证据与六份逐项回退备份：`/home/johnwick/brain_robot_logs/gentle_visual_wiring_20261017.sk4q3H/`，含47项检查（16新接线/不变量、31原P4）与源备份；原binary亦备份。构建/实机结果尚待记录，不把部署或单元测试当夹起。生产仅三文件，既有846项dirty不纳入本轮。
+- 本轮首次写入审核误按上一条只读审计拒绝，未执行；只读核验会话第13234行03:09:26Z明确新授权后，同一补丁复审通过。未绕过审核或扩大权限；之后运行仍须原新鲜反馈与完整规划。
+
+---
+
+# 前一断点：粗细两阶段已在活动程序中，撤回新增采集模式
 
 **完整执行器核对更正（优先于下文初步提案）**：TargetDirectedPointGraspAndLift约3030已调用DepthApproachAndFreezeTerminal约2953，后者沿实测射线微步粗靠近、停稳读RGB-D/真实反馈并保留最近3个可靠同物体模型；质量下降/几何到位时FreezeReliableDepthModel→CommitTerminalDepthLock，再现有同步转向/RGB末段。活动binary61c8e5d中COARSE_DEPTH_STEP/COARSE_RGBD_QUALITY_HANDOFF/DEPTH_QUALITY_DECLINED字符串确认，不能说现程序没有重测阶段。此前只查GRASP_READY而提的默认关闭采集模式撤回、未实施，无须按该旧方案修改两文件或新增暂停阶段。
 

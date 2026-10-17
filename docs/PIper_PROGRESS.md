@@ -1,4 +1,27 @@
-# 最新记录（2026-10-17完整核对更正）：已有粗细重测链，撤回新增采集模式；只请求普通视觉路径复用已验证温和闭爪
+# 最新记录（2026-10-17 11:24）：接线完成/48检查与构建通过，原一键到粗靠近但未移动；最终绑定未实机复测
+
+- **本轮提交恢复**：共享索引存在11:03:09的旧空锁；两次核对身份稳定、无Linux Git进程/fuser持有者后，仅移至本轮私有`stale_index_lock_20261017_110309`可恢复保留，未删锁/索引或重置工作树。已按精确19路径暂存，包含三生产源、四规范及本轮证据，不纳入用户无关修改；归档38成员与8张直读图再次逐SHA/原字节验证通过。
+
+- **实际动作/阻断**：首次原home一键AUTO1/P4=0/GENTLE1顺利[7/7]→PREPARE→SEARCH(OBSERVE_POSE_REACHED)→ALIGN→GRASP_READY→DEPTH_GUIDED_COARSE_APPROACH。148次粗阶段均单点轨迹，颜色距离.491811—.491823m，99张粗阶段RGB附六q峰峰0，开口99.6mm；被动CAN309473帧/2A8反馈25569帧/159控制0。没有闭爪或抬升，不是完整自主抓取。
+- **发现并修正真实接线**：运行参数driver温和true/adapter.5Nm/executor温和true，但实际话题仍旧聚合缓存。代理正常TERM原脚本并等其原cleanup退出，rc143/170.954330秒，不Reset/Disable/自动回零；然后仅批准接线内让显式gentle固定/piper/gripper_feedback并同步参数。最终48 passed in1.37s/包装3.557428秒，定向构建124.423816秒rc0/ELF85263a99…；原五个几何/执行/policy函数逐字节不变。首次构建105.032021秒与中途47检查保留，不冒称最终版已在设备上验证。
+- **不运动复核**：参数专用Node复现YAML覆盖后constructor式set生效到真实话题（本地网络EPERM警告/rc0都保留，非实机数据流验收）。第二次原入口申请被审核在创建进程前拒绝：既有零位移未解、不能重复长循环；没有换工具/入口/拆分运动规避。
+- **下一最小修复证据**：仅离线合成片段复现原粗射线auto/Eigen临时对象生命周期问题，原ASAN stack-use-after-scope/rc1，两处物化Vector3d测试副本8mm/rc0。首固定测试LSan沙箱失败也保留，随后同关闭泄漏检查、保留地址作用域检查对照。不把合成结果当唯一实机原因/抓起证据，生产靠近源码保持未改，下一须说明并获新批准再做最小修复/新实测。
+- **保全/当前状态**：[checkpoint15](evidence/piper_calibration_resume_20261017/checkpoint15_gentle_visual_wiring/README.md)38原件2,740,670B归档、逐成员SHA、8张原RGB/16位深度/debug及全索引。采集29.401851秒达到32MiB预算正常结束，无控制；其余原图私有保留。原脚本清理图片0个，根仍57%/约33GB可用，不是磁盘阻断。当前自有控制源均退；只记最后使能/开口，不持续监控。18基线仅预期三源及home三源/ELF7项变化，其余11项不变，846用户无关dirty不动。训练2/5+独立07 1/1/自主成功0，TF/TCP/限位碰撞未改。本轮Git仅本地，不推送。
+
+---
+
+# 本轮准备记录（历史，以下“进行中”状态已过时）
+
+> 独立技能修订2026-10-17：summary-first-diagnostics按批准补齐小文件直读、数组实际数值、调用链证据、cwd/词义及端到端耗时规则；参考RTK与Anthropic官方GitHub方法，不安装上游工具。仅技能文档/人工审阅，无本轮生产/设备动作，整体提速仍未证实；见`docs/evidence/summary_first_diagnostics_review_20261017.md`。不覆盖下方并行实体记录。
+
+- **授权与范围**：用户明确同意仅原启动脚本、launch、执行器夹爪接线并实测。保留普通视觉原粗靠近/停稳重测/冻结/RGB末段，以及所有原最终夹持/中心判断、TF/TCP、限位碰撞和禁止Reset/刷写/异常直接失能。六组标定仍2/5训练+独立07 1/1，不以新授权宣称标定通过。
+- **最小修改**：原入口默认BRAIN_ROBOT_GENTLE_GRIPPER=1并复用原gentle驱动握手；原launch以节点限定参数接/piper/gripper_feedback及gentle标志，adapter effort为.5Nm（非标定夹持力N）；原执行器在普通温和路径订阅原状态、复用GentleCloseGripper，停止旧闭到0等待。P4及仿真/显式关闭分支保留。未写新抓取算法/入口、未改policy或原夹持门。
+- **离线验证**：bash -n通过；私有16项接线矩阵/无效值/五个原函数逐字节不变检查＋原31项P4检查合计47 passed in .79s，包装1.678089s/rc0。GentleCloseGripper、DepthApproachAndFreezeTerminal、TargetDirectedPointGraspAndLift、ExecuteArmTrajectory、FreshFaceInsideJaws均与备份逐字节一致。私有路径`/home/johnwick/brain_robot_logs/gentle_visual_wiring_20261017.sk4q3H`；原三源与home三源SHA分别相同，原ELF已备份，构建/实测尚未完成。
+- **当前环境与审核**：未发现piper_single_ctrl/move_group/cam2image/ros2控制源；根57%/可用32923MiB，无须重复清盘。首次补丁被审核误用旧只读请求拒绝、未执行；核对03:09:26Z新用户明确批准后原补丁复审通过，不绕过权限。既有846项无关dirty保留；仅三生产文件被改。后续仅编执行器目标并核对活动副本，然后从原home入口实测；结果须按实际阶段/命令/原返回/原图与实体证据记录。
+
+---
+
+# 历史记录：完整核对更正与待批准提案（现已明确批准三处夹爪接线）
 
 - **不能停在初步调用链结论**：继续读完整TargetDirectedPointGraspAndLift约3030、DepthApproachAndFreezeTerminal约2953、FreezeReliableDepthModel约2871及CommitTerminalDepthLock约2825，确认当前automatic_rgb_approach/terminal/quality_driven默认生效；粗靠近沿实测射线、原反馈停稳、保留3可靠同帧模型，在质量下降或预抓取几何到位时冻结，再原同步转向/RGB纠偏。活动binary含COARSE_DEPTH_STEP/COARSE_RGBD_QUALITY_HANDOFF/DEPTH_QUALITY_DECLINED。故用户要求的基本粗细策略已经实现，不新增采集模式；下方初步“缺采集阶段”只适用于独立外部停靠采集，不应推成需新增功能。
 - **撤回不必要提案**：先前原脚本/launch新对齐采集模式未获批准、未实施，现明确撤回。不新增入口/暂停/门或改现有靠近以完成新请求；继续保留P0与运行目标检查分账。原普通GRASP_READY自动执行并非缺少重测，重测位于执行器内部。

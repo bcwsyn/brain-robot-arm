@@ -354,7 +354,7 @@ public:
         latest_gripper_feedback_ = *message;
         gripper_feedback_received_time_ = std::chrono::steady_clock::now();
       });
-    if (p4_open_loop_enabled_) {
+    if (gentle_gripper_enabled_) {
       p4_gripper_status_subscription_ = create_subscription<std_msgs::msg::UInt8>(
         "/piper/gripper_status", rclcpp::SensorDataQoS(),
         [this](const std_msgs::msg::UInt8::SharedPtr message) {
@@ -512,6 +512,8 @@ private:
     real_grasp_enabled_ = ParameterOr<bool>("real_grasp_enabled", false);
     // Opt-in baseline only: no detector callback can replace this base-frame input.
     p4_open_loop_enabled_ = ParameterOr<bool>("p4_open_loop_enabled", false);
+    gentle_gripper_enabled_ = ParameterOr<bool>("gentle_gripper_enabled", false) ||
+      p4_open_loop_enabled_;
     p4_plan_only_ = ParameterOr<bool>("p4_plan_only", true);
     p4_gripper_test_only_ = ParameterOr<bool>("p4_gripper_test_only", false);
     p4_surface_base_m_ = ParameterOr<std::vector<double>>("p4_surface_base_m", {});
@@ -597,6 +599,13 @@ private:
     visual_jaw_image_roi_confirmed_ = ParameterOr<bool>("visual_jaw_image_roi_confirmed", false);
     gripper_feedback_topic_ = ParameterOr<std::string>(
       "gripper_feedback_topic", "/joint_states_feedback");
+    if (gentle_gripper_enabled_) {
+      // Explicit gentle mode must not inherit the legacy task YAML's
+      // periodically re-stamped aggregate cache. Bind the proven CAN-frame
+      // topic here as well as in launch, and expose the effective value.
+      gripper_feedback_topic_ = "/piper/gripper_feedback";
+      set_parameter(rclcpp::Parameter("gripper_feedback_topic", gripper_feedback_topic_));
+    }
     gripper_feedback_timeout_s_ = ParameterOr<double>("gripper_feedback_timeout_s", 3.0);
     min_gripper_feedback_motion_rad_ = ParameterOr<double>(
       "min_gripper_feedback_motion_rad", 0.001);
@@ -3490,19 +3499,20 @@ private:
     const double gripper_before_close = LatestGripperPosition();
     PublishState("CLOSING_GRIPPER");
     PublishDiagnostic("GRIPPER_CLOSE_REQUESTED");
-    if (p4_open_loop_enabled_ && !simulation_only_) {
+    if (gentle_gripper_enabled_ && !simulation_only_) {
       if (!GentleCloseGripper() || cancel_requested_) {
-        Fail("P4_GENTLE_CLOSE_NO_CONFIRMED_CONTACT"); return;
+        Fail(p4_open_loop_enabled_ ? "P4_GENTLE_CLOSE_NO_CONFIRMED_CONTACT" :
+          "GENTLE_CLOSE_NO_CONFIRMED_CONTACT"); return;
       }
     } else if (!CommandRealGripper(false) || cancel_requested_) {
       Fail("CLOSE_GRIPPER_FAILED");
       return;
     }
     if (!simulation_only_) {
-      if (!p4_open_loop_enabled_) {
+      if (!gentle_gripper_enabled_) {
         std::this_thread::sleep_for(std::chrono::duration<double>(gripper_settle_s_));
       }
-      if (!p4_open_loop_enabled_ && !WaitForGripperCommand(
+      if (!gentle_gripper_enabled_ && !WaitForGripperCommand(
           gripper_before_close, gripper_close_value_, true, "GRIPPER_CLOSE"))
       {
         Fail("GRIPPER_CLOSE_FEEDBACK_UNCONFIRMED");
@@ -3513,7 +3523,8 @@ private:
       // entity-level result to validate on the real cube.
       PublishDiagnostic(p4_open_loop_enabled_ ?
         "P4_GRIPPER_CONTACT_CANDIDATE_NOT_OBJECT_RETENTION_PROOF" :
-        "GRIPPER_CLOSE_FEEDBACK_CONFIRMED_NO_FORCE_SENSOR");
+        (gentle_gripper_enabled_ ? "GENTLE_GRIPPER_CONTACT_CANDIDATE_NOT_OBJECT_RETENTION_PROOF" :
+        "GRIPPER_CLOSE_FEEDBACK_CONFIRMED_NO_FORCE_SENSOR"));
 
       PublishState("LIFTING");
       auto lift_target = postgrasp_retreat;
@@ -5162,6 +5173,7 @@ private:
 
   bool simulation_only_{true};
   bool p4_open_loop_enabled_{false};
+  bool gentle_gripper_enabled_{false};
   std::atomic_bool p4_emergency_stop_latched_{false};
   bool p4_plan_only_{true};
   bool p4_gripper_test_only_{false};

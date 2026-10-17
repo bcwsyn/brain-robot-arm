@@ -106,6 +106,10 @@ def generate_launch_description():
     task_config_path = os.path.join(cube_share, 'config', 'cube_task_real.yaml')
     task_profile = _load_yaml(task_config_path)
     p4_visual, p4_grasp = _p4_overrides(os.environ)
+    gentle_gripper = os.environ.get('BRAIN_ROBOT_GENTLE_GRIPPER', '1')
+    if gentle_gripper not in ('0', '1'):
+        raise RuntimeError('BRAIN_ROBOT_GENTLE_GRIPPER must be 0 or 1')
+    gentle_gripper_enabled = bool(p4_grasp) or gentle_gripper == '1'
     # launch's flat dicts become /** YAML. The task file has node-specific
     # values for these two keys, which take precedence over that wildcard.
     # Node-qualified CLI assignments make the opt-in handoff unambiguous;
@@ -115,6 +119,11 @@ def generate_launch_description():
     p4_grasp_args = ['--ros-args', '-p',
                      'grasp_lift_executor:auto_release_after_lift:=false', '-p',
                      'grasp_lift_executor:gripper_feedback_topic:=/piper/gripper_feedback'] if p4_grasp else []
+    if gentle_gripper_enabled:
+        if not p4_grasp_args:
+            p4_grasp_args = ['--ros-args', '-p',
+                             'grasp_lift_executor:gripper_feedback_topic:=/piper/gripper_feedback']
+        p4_grasp_args += ['-p', 'grasp_lift_executor:gentle_gripper_enabled:=true']
     grasp_parameters = task_profile['grasp_lift_executor']['ros__parameters']
     real_joint_mins = grasp_parameters['real_trajectory_joint_min']
     real_joint_maxs = grasp_parameters['real_trajectory_joint_max']
@@ -208,9 +217,9 @@ def generate_launch_description():
                  'max_velocity_rad_s': 0.189,
                  'trajectory_start_tolerance_rad': 0.10,
                  'trajectory_max_joint_step_rad': 0.35,
-                 # P4 stays within the original driver's existing lower bound.
+                 # Reuse P4's proven gentle path for the ordinary visual grasp.
                  # This is nominal motor effort, NOT a calibrated safe cup force.
-                 'gripper_effort_nm': 0.5 if p4_grasp else 1.0,
+                 'gripper_effort_nm': 0.5 if gentle_gripper_enabled else 1.0,
                  # The vendor driver subscribes with queue depth one. Repeat
                  # the explicit frame for only 100 ms so a following arm-only
                  # frame cannot overwrite it before the callback runs.
