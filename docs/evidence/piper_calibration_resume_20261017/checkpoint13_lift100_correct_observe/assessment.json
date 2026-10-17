@@ -1,0 +1,367 @@
+{
+  "parent_commit": "79315bd",
+  "actions": {
+    "operator_explicit_100mm_quote": "批准保持夹爪全开、朝向不变，整臂竖直上抬100mm，停稳查看原图后，高位返回已记录的合格观测姿态并采集，我刚刚说错了",
+    "cancelled_500mm_not_executed": true,
+    "whole_tool_vertical_lift_and_high_return": {
+      "motion_rc": 0,
+      "elapsed_s": 142.84161573099846,
+      "wrapper_elapsed_s": 144.502042,
+      "actual_FK_delta_base_m": [
+        -5.611509846903395e-06,
+        3.321339727153927e-05,
+        0.09944726169849008
+      ],
+      "model_FK_not_independent_metrology": true,
+      "lift_points": 14,
+      "lift_duration_s": 60.73818165,
+      "MoveIt_J4_upper": 1.2,
+      "adapter_upper": [
+        1.5,
+        3.14159265359,
+        0.4,
+        1.2,
+        1.22108,
+        3.14159265359
+      ],
+      "bag": {
+        "counts": {
+          "/arm_status": 26347,
+          "/joint_states_feedback": 26346,
+          "/brain_robot_control/adapter_armed": 4,
+          "/brain_robot_grasp/arm_trajectory": 2,
+          "/joint_commands": 4991
+        },
+        "states": [],
+        "arm_status_err_codes": [
+          0
+        ],
+        "feedback_q_ptp_rad": [
+          0.24182617200000006,
+          0.6108539919999998,
+          0.12467226800000009,
+          1.1274406080000001,
+          1.9126648240000002,
+          0.652178828
+        ],
+        "command_q_ptp_rad": [
+          0.24179128400000002,
+          0.6108451497540037,
+          0.12623726085769582,
+          1.1283337034389826,
+          1.912277116208414,
+          0.6525616949173
+        ],
+        "feedback_J4_range_rad": [
+          0.045302068,
+          1.1727426760000002
+        ],
+        "command_J4_range_rad": [
+          0.044953188000000185,
+          1.173286891438983
+        ],
+        "gripper_feedback_range_mm": [
+          99.6,
+          99.6
+        ]
+      },
+      "original_RGB_raised_review": "raised_05.png",
+      "review_marker_present": true,
+      "wrong_return_target_was_prior_pair03_A_not_user_default": true,
+      "returned_q": [
+        -0.04971540000000001,
+        1.6529934400000001,
+        -1.0078619880000002,
+        0.04575561200000001,
+        0.778246616,
+        0.088336416
+      ],
+      "source_exit_codes": [
+        {
+          "source": "color",
+          "exit_code": 0
+        },
+        {
+          "source": "depth",
+          "exit_code": 0
+        },
+        {
+          "source": "bag",
+          "exit_code": 0
+        },
+        {
+          "source": "original_nodes",
+          "exit_code": 0
+        },
+        {
+          "source": "driver",
+          "exit_code": -9
+        }
+      ]
+    },
+    "corrected_target_selection": {
+      "operator_quote": "现在这个很明显不是我之前自己定的观测姿态，如果你减小J2就能看到方块了",
+      "configuration_changed": false,
+      "target_source": "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml",
+      "target_key": "visual_search_controller.ros__parameters.observe_joint_positions",
+      "target_q": [
+        -0.141941828,
+        0.942464432,
+        -1.269242884,
+        -0.074433548,
+        1.22108,
+        0.089435388
+      ],
+      "actual_q": [
+        -0.14042420000000003,
+        0.94319708,
+        -1.2679345840000003,
+        -0.073421796,
+        1.2203647960000001,
+        0.088336416
+      ],
+      "max_actual_q_error_rad": 0.0015176279999999653,
+      "actual_degrees_driver_convention": [
+        -8.05,
+        54.07,
+        -72.686,
+        -4.209,
+        69.959,
+        5.064
+      ],
+      "complete_planned_points": 150,
+      "bag": {
+        "counts": {
+          "/arm_status": 6201,
+          "/joint_states_feedback": 6201,
+          "/brain_robot_control/adapter_armed": 2,
+          "/brain_robot_grasp/arm_trajectory": 1,
+          "/joint_commands": 991
+        },
+        "states": [],
+        "arm_status_err_codes": [
+          0
+        ],
+        "feedback_q_ptp_rad": [
+          0.091807772,
+          0.71066856,
+          0.2613808959999999,
+          0.11917740800000001,
+          0.44211818000000014,
+          0.0
+        ],
+        "command_q_ptp_rad": [
+          0.09222609851068678,
+          0.7105264695550021,
+          0.2613799621872763,
+          0.12018873061067374,
+          0.442831801927803,
+          0.001098968073798598
+        ],
+        "feedback_J4_range_rad": [
+          -0.073421796,
+          0.04575561200000001
+        ],
+        "command_J4_range_rad": [
+          -0.074433548,
+          0.04575518261067374
+        ],
+        "gripper_feedback_range_mm": [
+          99.6,
+          99.6
+        ]
+      },
+      "elapsed_s": 41.45115633199748,
+      "wrapper_elapsed_s": 43.028923,
+      "source_exit_codes": [
+        {
+          "source": "color",
+          "exit_code": 0
+        },
+        {
+          "source": "depth",
+          "exit_code": 0
+        },
+        {
+          "source": "bag",
+          "exit_code": 0
+        },
+        {
+          "source": "original_nodes",
+          "exit_code": 0
+        },
+        {
+          "source": "driver",
+          "exit_code": -9
+        }
+      ]
+    },
+    "visibility": [
+      {
+        "capture": "wrong_previous_A",
+        "frames": 60,
+        "original_color_candidates": 0,
+        "color_pixels_range": [
+          0,
+          0
+        ],
+        "not_a_depth_quality_result": true
+      },
+      {
+        "capture": "corrected_default",
+        "frames": 60,
+        "original_color_candidates": 60,
+        "color_pixels_range": [
+          330,
+          348
+        ],
+        "not_a_depth_quality_result": true
+      }
+    ],
+    "same_point_operator_fact": {
+      "pair_id": "new_pair04",
+      "question_scope": "From actual clamped B, through release,100mm lift and both returns, to corrected-pose A acquisition",
+      "operator_quote": "始终原位，未被带动或重摆",
+      "cube_and_board_same_point_confirmed": true,
+      "current_B_source_commit": "c37e96f",
+      "current_B_source": "checkpoint11_new04_B/B_portable",
+      "not_permission_to_mix_historical_failed04_or_previous03_data": true
+    },
+    "post_corrected_A_SDK": {
+      "whole_quality": {
+        "samples": 60,
+        "fresh_samples": 59,
+        "span_s": 5.822736024856567,
+        "static_three_seconds_and_thirty_samples": true,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "static_original_slice": {
+        "indices": [
+          1,
+          60
+        ],
+        "quality": {
+          "samples": 59,
+          "fresh_samples": 59,
+          "span_s": 5.822736024856567,
+          "static_three_seconds_and_thirty_samples": true,
+          "freshness_not_per_motor_verified": true,
+          "q_spread_mdeg": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "last_fresh_snapshot": {
+        "epoch": 1792205053.5933514,
+        "sdk_receipt_stamps": {
+          "joint": "1792205053.5891635",
+          "high": "1792205053.5852978",
+          "low": "1792205053.5850232",
+          "gripper": "1792205053.5892956"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 100.0,
+        "joint_hz": 200.0,
+        "q_mdeg": [
+          -8050,
+          54070,
+          -72686,
+          -4209,
+          69959,
+          5064
+        ],
+        "q_driver_rad": [
+          -0.14042420000000003,
+          0.94319708,
+          -1.2679345840000003,
+          -0.073421796,
+          1.2203647960000001,
+          0.088336416
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 99600,
+        "gripper_mm": 99.6,
+        "gripper_effort_raw": 86,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      },
+      "whole_window_rc": 0,
+      "not_continuous_monitoring_or_per_motor_hardware_timestamps": true
+    },
+    "all_18_production_hashes_unchanged_from_79315bd": true,
+    "search_grasp_Reset_disable_or_CAN_recovery": false,
+    "no_new_autonomous_grasp_success": true,
+    "raw_inherited_report_note": "prelift_pair03_sealed_commit in first invocation is inherited helper metadata, NOT new04 B provenance; new04 B is checkpoint11/c37e96f. Raw file is preserved, this assessment supplies correct association."
+  },
+  "A_quality": {
+    "frames": 60,
+    "face_quality_candidates": 0,
+    "good_top_frames": 0,
+    "minimum_good_frames": 20,
+    "twenty_good_frames_met": false,
+    "automatic_replenishment_needed": true,
+    "top_witness_review_required": false,
+    "top_plane_normal_statistics": null,
+    "formal_calibration_pair": false
+  },
+  "native_selected_points_range": [
+    967,
+    1039
+  ],
+  "original_color_coverage_range": [
+    0.9676258992805755,
+    1.0
+  ],
+  "dominant_face_plane_inliers_range": [
+    708,
+    733
+  ],
+  "top_error_all60": "Automatic table annulus has no dominant plane",
+  "annulus_error_exact_rule": "<60% of measured annulus points within2mm of fitted plane; no threshold change",
+  "root_cause_not_yet_separated": "Sampling ROI/physical surrounding geometry/depth plane dispersion; no conclusion from witness alone",
+  "corrected_A_acquisition_complete": true,
+  "corrected_A_formal_quality_accepted": false,
+  "new04_B_source": "checkpoint11_new04_B/B_portable",
+  "new04_same_point_confirmed": true,
+  "formal_new04_pair_complete": false,
+  "qualified_training_A": 2,
+  "required_training": 5,
+  "independent07": 1,
+  "next_step": "Offline audit measured annulus points/plane support on these saved raw frames; do not resample unchanged failure or relax gates, modify production TF, move cube, or auto-search.",
+  "original_observe_configuration_unchanged_and_authoritative": true,
+  "previous_pair_A_is_not_default_observation_target": true,
+  "offline_analysis_initial_error": "best_window called with samples instead of packet; fixed only private caller, raw SDK and original tool unchanged",
+  "full_goal_achieved": false,
+  "autonomous_full_grasp_successes": 0,
+  "no_fit_or_production_update": true
+}
