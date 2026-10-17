@@ -1,0 +1,100 @@
+{
+  "schema": "actual_capture_reference_evidence_audit_v1",
+  "baseline": "9a6864b",
+  "offline_only": true,
+  "hardware_started": false,
+  "user_statement": "没有，所以需要机械臂去计算中心坐标去抓取",
+  "correction": "A mechanical shoulder/line is optional, not required for object-center computation or by the existing fitter. No further question asking user to locate one.",
+  "B_reports": [
+    {
+      "pair_id": "new_pair02",
+      "B_report": "docs/evidence/piper_calibration_p1_20261015/new_pair02/attempt02/grip_capture/portable/depth_review.json",
+      "report_frame_count": 8,
+      "frame_scopes": [
+        "grip_candidate_rgbd",
+        "rgbd"
+      ],
+      "native_depth_sample_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected_target_region_depth_samples_zero_all_frames": true,
+      "native_depth_report_scope_not_whole_image": true,
+      "original_high_support_temporal": {
+        "usable_frames": 0,
+        "requested_frames": 30,
+        "median_z_m": null,
+        "thirty_frame_requirement_met": false,
+        "accuracy_verified": false
+      },
+      "geometric_center_reference_confirmed_in_manifest": false,
+      "viewed_original_RGB": "docs/evidence/piper_calibration_p1_20261015/new_pair02/attempt02/grip_capture/portable/grip_candidate_rgbd/evidence/0001_rgb.png",
+      "selected_report_and_image_SHA_match_manifest": true,
+      "B_native_depth_not_required_to_downgrade_existing_pair": true
+    },
+    {
+      "pair_id": "new_pair03",
+      "B_report": "docs/evidence/piper_calibration_resume_20261017/checkpoint08_confirmed_pair03/B_portable/depth_review.json",
+      "report_frame_count": 5,
+      "frame_scopes": [
+        "capture"
+      ],
+      "native_depth_sample_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "selected_target_region_depth_samples_zero_all_frames": true,
+      "native_depth_report_scope_not_whole_image": true,
+      "original_high_support_temporal": {
+        "usable_frames": 0,
+        "requested_frames": 30,
+        "median_z_m": null,
+        "thirty_frame_requirement_met": false,
+        "accuracy_verified": false
+      },
+      "geometric_center_reference_confirmed_in_manifest": false,
+      "viewed_original_RGB": "docs/evidence/piper_calibration_resume_20261017/checkpoint08_confirmed_pair03/B_portable/capture/evidence/0001_rgb.png",
+      "selected_report_and_image_SHA_match_manifest": true,
+      "B_native_depth_not_required_to_downgrade_existing_pair": true
+    }
+  ],
+  "fitter_semantics": {
+    "known_tool_point_optional": true,
+    "unverified_known_tool_point_rejected": true,
+    "unknown_common_tool_point_joint_estimation_existing": true,
+    "variable_unmeasured_grip_depth_violates_common_point_assumption": true,
+    "rank_deficiency_suppresses_candidate": true,
+    "C_frame_not_supported_by_legacy_D_contract": true,
+    "no_fit_or_test_rerun_performed": true
+  },
+  "limits": [
+    "Existing B target-region depth reports cannot directly supply a measured plane-fit cube center",
+    "RGB inspection does not establish metric actual tool center or contact depth",
+    "Zero selected target samples does not mean whole depth image has no data",
+    "Existing two paired sources are not retroactively invalidated by this diagnostic",
+    "Existing approved board9+1 mount remains adopted; this audit does not refit it",
+    "No adoption of mean, nominal135.8mm tip, hidden fallback, new RGB-PnP or threshold changes",
+    "Heldout07 not read or used in this audit"
+  ],
+  "next_evidence_requested": "Operator safe-distance side/oblique photo showing actual fingers/contact surfaces and cube, with no touch or movement; photograph alone will not approve metric calibration",
+  "production_changes": 0,
+  "geometric_center_or_actual_capture_reference_accepted": false,
+  "input_SHA256": {
+    "docs/evidence/piper_calibration_p1_20261015/new_pair02/attempt02/grip_capture/portable/depth_review.json": "121a0ddc8d3b780a00b00b41b8014298735fb8e0954ec33994f486e5faed241b",
+    "docs/evidence/piper_calibration_p1_20261015/new_pair02/attempt02/grip_capture/portable/grip_candidate_rgbd/evidence/0001_rgb.png": "70dad522d835e4bab010002f29d976cbc17cd7850a673c3820d0f58d1e771652",
+    "docs/evidence/piper_calibration_p1_20261015/new_pair02/attempt02/grip_capture/portable/manifest.json": "e50aecbacd73153857993c5b05e0dc96d1c397e9d1f814d0cc61125d85898007",
+    "docs/evidence/piper_calibration_resume_20261017/checkpoint08_confirmed_pair03/B_portable/depth_review.json": "ca760928fab7757b65ebfd57a27a65ef0a160f53c8729e4564a37c38d9378072",
+    "docs/evidence/piper_calibration_resume_20261017/checkpoint08_confirmed_pair03/B_portable/capture/evidence/0001_rgb.png": "402d2055853340c1e9d47342cd2019dcefd74fc7aa8335d7376c4c457a2d9035",
+    "docs/evidence/piper_calibration_resume_20261017/checkpoint08_confirmed_pair03/B_portable/manifest.json": "0c3a532e681360f1027c644ae54156ac5edecdcb3fad804b4c7790f32c9bf53b",
+    "brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/fit_paired_calibration.py": "3ac64239378770e0c714cbaa5008b324b2ff9e7b3ce9d0bda9dedb6c26fae3c1"
+  }
+}
