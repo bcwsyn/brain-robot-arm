@@ -1,3 +1,9 @@
+# checkpoint36最新接力：宿主OUT完成已证，下一捕获接收池建立而非盲恢复
+
+原生转换已收到/全量分析：24,053记录，与35一致/丢失0；唯一1d50:606f描述符映射目标UCX EP02/81，同IRP/URB的20字节OUT S/C各1、status0/NT0、同宿主约.2ms；IN新S/C0。HeadersBusTrace无CAN负载，仅按唯一目标/长度/时段关联35查询，不冒称宿主直接解码0x4AF或CAN ACK。采集晚于17:28接收池，不能从IN新S0断定宿主没有既有挂起请求，VM与设备/CAN上游尚未分清。XML+07:59异常后缀用同ETL Header显式锚定，跨时钟差不当时延。5诊断单元测试通过/实际重跑一致；原ROS/SDK/生产/65回归未改未重跑，无设备动作。原ETL/XML/schema私有Git忽略，去身份assessment/源码/限制见[36](docs/evidence/piper_calibration_resume_20261017/checkpoint36_native_host_usb_analysis/README.md)。
+
+下一新条件：Windows管理员执行`C:\ub\brain_robot_arm\scripts\capture_piper_host_usb.cmd`，READY即用户回复，脚本180秒/64MiB独立限时并自动转换/共享保存log/PiperUSB_Queue_*；本机仅静态检查，Windows未跑，失败不自动重试。之后来宾先观察再仅一次原配置can0 down/up建队列，**不发CAN控制帧/0x4AF，不USB重连/重绑/全控制器重置，不ResetPiper/使能/运动**；CAN通道停启的状态变化要明记。对照目标EP81新增宿主请求及完成/取消，允许VM聚合，不强求30:30。当前尚未执行/未有活作业等待；无新鲜反馈不原入口，暂时恢复不当根治。完整总目标待，仅本地未推送。下方35等待转换为历史。
+
 # checkpoint35最新接力：同步查询完成，下一读取宿主ETL而非再发命令
 
 **最新优先**：用户“已复制”，已实际读到usb_000001.etl/7,004,160字节/SHA ceab9923…；头部17:44:27.480158–17:47:27.508329+08覆盖查询，24,053记录/头部EventsLost0 BufferLost0。dissect.etl3.14仅装DlAUq1/etl_venv，USB payload因自带manifest/字段兼容未可靠解码；头部摘要和inspect_etl_header.py不冒称请求状态已知。已请用户原Windows用tracerpt离线导出usb.xml、usb_schema.man、usb_summary.txt到同Git忽略log目录；下一收到转换完成先读新文件，不再ETL/重采/发命令。原ETL/XML私有不Git，CAN根治及实体任务待；下方“目录空/宿主未收到”仅历史。

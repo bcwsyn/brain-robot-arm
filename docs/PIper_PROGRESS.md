@@ -1,3 +1,10 @@
+# 2026-10-17 checkpoint36：原生宿主USB请求已解码，未根治
+
+- 用户转换完成；读取61,708,508字节XML及schema/summary，全量24053记录与35头部一致/EventsLost0 BufferLost0。VID/PID唯一target→UCX管道→EP02/81，目标20字节OUT同IRP/URB S/C各1、status0/NT0/约.2ms；IN新S/C0。他设备有流量但不替代目标验收，3rundown不当3重连；采集开始前已有接收池，所以不能从0新S断定VM漏转，root仍未知。
+- XML的+07:59后缀与同ETL首Header相差1分钟，显式按首墙钟→UTCHeader锚定，宿主查询对应OUT墙钟17:46:34.9547699/.9549698，比来宾查询早约104ms不能当负时延。HeadersBusTrace无CAN负载，唯一目标20字节对应关系不冒充host解码CANID/物理CAN ACK。[36去身份证据/解析器](evidence/piper_calibration_resume_20261017/checkpoint36_native_host_usb_analysis/README.md)。
+- 5诊断单元测试通过（内部.015s），完整数据重跑与assessment相同；首次父目录权限/9位小数/测试1位小数问题已修正记录，不当设备错误。原ETL直接前缀搜索未定位扩展区返回空未用于判断，结论依据Windows原生XML。原机器人65测试继续复用，未改ROS/SDK/生产或运行设备。
+- 已准备host capture CMD：180秒、64MiB、唯一session/新目录/自动转换到共享忽略log，不下载/不改安全/VM/驱动/不发CAN。仅静态范围检查通过，本机无Windows解释器不称实跑。下一用户先READY，再来宾唯一原配置can0 down/up对照新接收请求建立（可被VM聚合），零CAN控制帧、不USB恢复/机械臂Reset/运动。尚未执行，当前未知姿态/使能，不原入口/报根治。35收尾cfa384b，仅本地未推送，诊断总耗时未知。
+
 # 2026-10-17 checkpoint35：宿主开始回复后同步一次版本查询
 
 - 新宿主证据已到：用户“已复制”，ETL7,004,160字节/SHA ceab9923…，容器范围17:44:27.480158–17:47:27.508329+08/180.028171秒，覆盖唯一17:46:35查询，24,053记录/头部EventsLost0 BufferLost0。只读实际遍历，无新CAN/设备操作。

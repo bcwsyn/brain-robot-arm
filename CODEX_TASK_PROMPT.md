@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint36最新**：用户转换完成，原生XML全量24053/头部丢失0；唯一VID/PID1d50:606f→UCX pipe映射EP02/81后，目标OUT20字节相同IRP/URB提交/完成各1、完成status0/NT0/约0.2ms，IN新增提交/完成0。宿主出站已证，但采集晚于既有接收池，不能凭0新增IN断定VM漏投递；仍未根治/无新鲜机械状态。XML偏移后缀异常按同ETL首Header显式锚定，跨机约104ms差不当时延。详[36](docs/evidence/piper_calibration_resume_20261017/checkpoint36_native_host_usb_analysis/README.md)。已备自动限时/自动转换的Windows CMD（静态检查，未Windows实跑），下一需用户先开采集并回复READY，再仅一次原配置can0 down/up记录新队列建立，零CAN/机械臂控制帧、不重连/ResetPiper；尚未执行。原65关联测试复用，正式目标待，仅本地未推送。
+
 **35宿主文件更新优先**：用户已复制，实际ETL7,004,160字节已取得；头部解析17:44:27.480158–17:47:27.508329+08覆盖17:46:35查询，24,053记录/头部丢失0。目标USB请求payload未可靠解码，不能判VM/设备根因；仅隔离私有解析库，未改ROS/SDK。已请用户用Windows tracerpt离线把同一ETL导出usb.xml、usb_schema.man、usb_summary.txt到原Git忽略log目录；下一读这些新文件，不再索要ETL/重采/查询或恢复。完整限制与命令见[35](docs/evidence/piper_calibration_resume_20261017/checkpoint35_host_etw_sync/README.md)，下方等待复制为历史。
 
 **checkpoint35最新**：用户“一开始”按“已开始”解释并已告知；17:46:35.058548北京时间同步唯一0x4AF非运动版本读取，20秒USB OUT提交/完成各1/status0/20字节，USB IN新事件0、can0 ifindex15 RX/TX0。新观察pending0不证明既有接收池为空；无丢事件，观察器自然rc0/自有usbmon已卸，未运动/重连/复位。宿主ETW实际启动与时窗仍需ETL核实；已请用户stop/delete本次采集任务并复制到Git忽略的`C:\ub\log\piper_host_etw_20261017_DlAUq1\`，下一只读该新文件，不再查询/重绑或重开原入口。详[35](docs/evidence/piper_calibration_resume_20261017/checkpoint35_host_etw_sync/README.md)，CAN根治/实体目标未完成。
