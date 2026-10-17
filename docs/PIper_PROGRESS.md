@@ -1,3 +1,12 @@
+# 2026-10-17 checkpoint35：宿主开始回复后同步一次版本查询
+
+- 新宿主证据已到：用户“已复制”，ETL7,004,160字节/SHA ceab9923…，容器范围17:44:27.480158–17:47:27.508329+08/180.028171秒，覆盖唯一17:46:35查询，24,053记录/头部EventsLost0 BufferLost0。只读实际遍历，无新CAN/设备操作。
+- 仅隔离DlAUq1/etl_venv安装dissect.etl3.14及依赖，不改系统/ROS/SDK；初次读取_values误用parser对象与GUID/事件Id适配问题已厘清，USB manifest编译仍AnsiString/HexInt32失败，不能把未解码当宿主0请求。inspect_etl_header.py与header_summary只验容器/范围/丢失，不宣称payload有效。已按微软官方命令请用户tracerpt离线转同一ETL至共享忽略目录XML/schema/summary，下一读新文件而非重采/查询/恢复。完整适用限制见35，根治与实体目标待。
+
+- 用户“一开始”按已开始解释并明示，17:46:35.058548北京时间仅一条官方0x4AF只读版本命令rc0，限定USB-CAN观察20.000338562秒自然rc0：Bo2 S1/C1 status0/20字节，IN新事件0、ifindex15 RX/TX0、ERROR-ACTIVE及错误计数0，text_lost0。pending0不等于观察前已有请求为0。无新鲜反馈、未根治。
+- 操作前核验1d50:606f/bus3/dev009/3-2:1.0，无竞争源；无运动/Enable/Disable/Reset/SDK初始化/相机/重绑/USB复位。全部bus读者0后仅卸本轮usbmon rc0。私有host_etw_sync_20261017.DlAUq1，副本与限制见[35](evidence/piper_calibration_resume_20261017/checkpoint35_host_etw_sync/README.md)。宿主ETW未独立证实启动/覆盖，不报告双侧完成。
+- 已建并核Git忽略的共享接收目录log/piper_host_etw_20261017_DlAUq1，请用户原PowerShell stop/delete采集任务并复制*.etl，截止定稿目录空。下一收到文件只读核时窗/设备映射/丢事件，不再查询或重开采集/原入口；原ETL不Git，非已验证活作业等待。关联65测试复用，完整目标仍待，仅本地提交。
+
 # 2026-10-17 checkpoint34：宿主日志定向对照完成，无新增实体动作
 
 - 用户已提供新vmware.log尾至09:35Z/17:35，原等待已解除。可见两次附近NOT_BOUND分别08:57:00.439Z、09:03:31.445Z，DevID尾2bc50557为彩色相机，晚于16:56:53/17:03:23原CAN守护约7/8秒；不当USB-CAN根因。12:38历史CAN断开可见，但是否人工未知，不归为17:03同一故障。中间转贴截断，未声称全量扫描/错误计数。

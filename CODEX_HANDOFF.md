@@ -1,3 +1,9 @@
+# checkpoint35最新接力：同步查询完成，下一读取宿主ETL而非再发命令
+
+**最新优先**：用户“已复制”，已实际读到usb_000001.etl/7,004,160字节/SHA ceab9923…；头部17:44:27.480158–17:47:27.508329+08覆盖查询，24,053记录/头部EventsLost0 BufferLost0。dissect.etl3.14仅装DlAUq1/etl_venv，USB payload因自带manifest/字段兼容未可靠解码；头部摘要和inspect_etl_header.py不冒称请求状态已知。已请用户原Windows用tracerpt离线导出usb.xml、usb_schema.man、usb_summary.txt到同Git忽略log目录；下一收到转换完成先读新文件，不再ETL/重采/发命令。原ETL/XML私有不Git，CAN根治及实体任务待；下方“目录空/宿主未收到”仅历史。
+
+用户“一开始”已按“已开始”解释并明确告知，17:46:35.058548+08仅一次cansend 0x4AF版本读取rc0；复用33限定观察20.000338562秒自然rc0，OUT S/C各1（status0/20字节），IN新事件0、can0 ifindex15 RX/TX0，text_lost0。pending0仅表示本观察未见新提交，不能推翻既有30请求；无新鲜机械状态，不原入口/闭爪。全部bus读者0后仅卸自有usbmon成功，无SDK初始化/相机/运动/USB恢复。原件DlAUq1及[35](docs/evidence/piper_calibration_resume_20261017/checkpoint35_host_etw_sync/README.md)；宿主采集实际成功和覆盖尚未核实。已给用户stop/delete本次唯一ETW任务+Copy-Item至`C:\ub\log\piper_host_etw_20261017_DlAUq1\`，来宾已建目录并核实Git忽略，定稿时为空，原ETL私有不进Git。收到“已复制”先读取并核时窗/映射/丢事件，不再查询/复位；不是仍运行的来宾作业，不假装已验证等待。根治与实体目标仍未完成，仅本地记录未推送。
+
 # checkpoint34最新接力：宿主日志已收到，下一需Windows请求级USB证据
 
 已核实33收尾4458bea/源码59d1c06；65实际方法测试保持通过，实体未验。本轮无设备/运动/USB动作。用户新vmware.log尾至17:35已覆盖时窗，不再索要同一份。Z+8对照16:57:00.439与17:03:31.445告警设备为相机2bc5:0557，晚于两次CAN守护约7/8秒，不能误认1d50:606f或倒因为果。宿主17.6.4/Win11 build26200及Hyper-V/ULM是配置事实，不是CAN根因；官方性能说明不支持擅自关VBS/Hyper-V/升级/切USB。可见文本中间有截断，不称完整无错。当前无新鲜机械状态，不原入口/闭爪/Reset/Disable，不重复180秒/重绑/设备复位。下一需用户在Windows管理员终端配合限时/限大小USB ETW，确认开始后才同步来宾精确观察+至多一次官方非运动版本查询，未取得前停止设备试验；不能保证ETW充分区分设备与CAN上游。去身份时间线/来源/限制见[34](docs/evidence/piper_calibration_resume_20261017/checkpoint34_host_log_review/README.md)。历史推送审查未过，仅本地提交。下方33等待宿主日志已被本段替代。

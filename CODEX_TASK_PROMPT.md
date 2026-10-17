@@ -1,5 +1,9 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**35宿主文件更新优先**：用户已复制，实际ETL7,004,160字节已取得；头部解析17:44:27.480158–17:47:27.508329+08覆盖17:46:35查询，24,053记录/头部丢失0。目标USB请求payload未可靠解码，不能判VM/设备根因；仅隔离私有解析库，未改ROS/SDK。已请用户用Windows tracerpt离线把同一ETL导出usb.xml、usb_schema.man、usb_summary.txt到原Git忽略log目录；下一读这些新文件，不再索要ETL/重采/查询或恢复。完整限制与命令见[35](docs/evidence/piper_calibration_resume_20261017/checkpoint35_host_etw_sync/README.md)，下方等待复制为历史。
+
+**checkpoint35最新**：用户“一开始”按“已开始”解释并已告知；17:46:35.058548北京时间同步唯一0x4AF非运动版本读取，20秒USB OUT提交/完成各1/status0/20字节，USB IN新事件0、can0 ifindex15 RX/TX0。新观察pending0不证明既有接收池为空；无丢事件，观察器自然rc0/自有usbmon已卸，未运动/重连/复位。宿主ETW实际启动与时窗仍需ETL核实；已请用户stop/delete本次采集任务并复制到Git忽略的`C:\ub\log\piper_host_etw_20261017_DlAUq1\`，下一只读该新文件，不再查询/重绑或重开原入口。详[35](docs/evidence/piper_calibration_resume_20261017/checkpoint35_host_etw_sync/README.md)，CAN根治/实体目标未完成。
+
 **checkpoint34最新优先：宿主日志已收到，不再重复索取**。用户提供内容尾至今天17:35，按Z+8对齐：16:57:00.439与17:03:31.445的NOT_BOUND均为相机2bc5:0557，分别晚于原CAN守护约7/8秒，不是USB-CAN1d50:606f的同刻根因证据。Workstation17.6.4/Windows11 build26200、Hyper-V/ULM已证，但官方性能文章不证明CAN停流由它造成，不擅自关闭安全功能/升级/切USB模式。本轮没有设备动作；59d1c06/65测试有效，CAN根治及第三步仍未过。下一真正需要用户Windows管理员侧限时USB ETW跟踪，再同步唯一非运动查询；这是新请求级证据，不是同一vmware.log或重复复位。会话中间截断及隐私/适用限制见[34](docs/evidence/piper_calibration_resume_20261017/checkpoint34_host_log_review/README.md)。下方33“等待宿主日志”为历史，仅本地记录未推送。
 
 **checkpoint33最终优先**：59d1c06仅自动冻结末段关联复用靠近bounded模式，65实际方法测试通过/两target构建rc0，原三维锁点/夹持/覆盖/TF/界/力矩不变。CAN两段约180秒零运动发送试验均未恢复：接口重绑后RX21固定（初始USB观测丢13，不精算URB），设备级USB复位后RX0、30个USB读请求提交0完成且无新增丢观测。唯一0x4AF读取的USB出站确实完成但无任何入站/echo/版本；GET_STATUS端点EBUSY，未清端点/重置全控制器/动机械臂。当前坏状态无需新运动指令，但历史触发命令/真实设备与VM转发根因仍未定，不宣称根治/硬件坏。第三步原入口未运行，当前无新鲜姿态/使能/开口。所有源退，已卸本轮usbmon；下一需宿主当前vmware.log约17:24–17:33 UTC+08，与[33证据](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)反查，不重复相同恢复/零发送试验、不无反馈运动。下方调查计划为历史，正式总目标未完成。
