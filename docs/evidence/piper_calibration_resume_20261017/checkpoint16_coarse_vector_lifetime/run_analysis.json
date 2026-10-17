@@ -1,0 +1,85 @@
+{
+  "analysis_only": true,
+  "raw_modified": false,
+  "coarse_steps": 14,
+  "coarse_trajectory_point_histogram": {
+    "5": 14
+  },
+  "coarse_interval_epoch": [
+    1792210004.1457498,
+    1792210016.9565775
+  ],
+  "color_range_m_first_last": [
+    0.487809,
+    0.394012
+  ],
+  "color_range_reduction_m": 0.09379700000000002,
+  "actual_joint_feedback_first": {
+    "epoch": 1792210004.149386,
+    "q_rad": [
+      -0.21154338800000003,
+      0.94319708,
+      -1.2679345840000003,
+      -0.073421796,
+      1.13455776,
+      0.088336416
+    ]
+  },
+  "actual_joint_feedback_last": {
+    "epoch": 1792210016.954695,
+    "q_rad": [
+      -0.322434896,
+      1.030260084,
+      -0.9282475720000001,
+      0.033126156000000004,
+      0.683525696,
+      -0.044150764
+    ]
+  },
+  "actual_joint_delta_rad": [
+    -0.110891508,
+    0.087063004,
+    0.3396870120000002,
+    0.106547952,
+    -0.45103206400000007,
+    -0.13248718
+  ],
+  "joint_units_basis": "SDK can_id.py ARM_JOINT_FEEDBACK_12/34/56=2A5/2A6/2A7; original driver mdeg/1000*.017444",
+  "joint_components_sampled_asynchronously_not_atomic": true,
+  "retained_can_epoch": [
+    1792209926.372143,
+    1792210038.715699
+  ],
+  "parsed_can_frames": 268135,
+  "recorded_2A8_feedback_frames": 22149,
+  "recorded_159_frames": 0,
+  "zero_recorded_159_is_not_proof_of_zero_driver_calls_or_complete_TX_visibility": true,
+  "actual_opening_mm_minmax": [
+    99.6,
+    99.6
+  ],
+  "pregrasp_planning_points": 21,
+  "pregrasp_executed": false,
+  "descent_planning_fraction": 0.875,
+  "descent_service_error_code": 1,
+  "descent_executed": false,
+  "closing_executed": false,
+  "lifting_executed": false,
+  "descent_plan_start_q_rad": {
+    "joint1": -0.256967308812,
+    "joint2": 1.983665882244,
+    "joint3": -1.395738969493,
+    "joint4": 0.034118671611,
+    "joint5": 0.731950874314,
+    "joint6": -0.014367698244
+  },
+  "descent_plan_start_is_planned_future_state_not_actual_feedback": true,
+  "planned_joint3_lower_limit_rad": -1.4,
+  "planned_joint3_margin_rad": 0.0042610305069998855,
+  "joint3_proximity_is_a_lead_not_proven_failure_cause": true,
+  "first_failure": "TARGET_DIRECTED_DESCENT_PLAN_FAILED",
+  "later_exit_trigger": "CAN_RX_STALLED_3S; original guard then original cleanup",
+  "agent_sent_termination_this_run": false,
+  "reset_or_disable_sent": false,
+  "no_current_fresh_feedback_claim_after_CAN_stall": true
+}

@@ -3004,11 +3004,11 @@ private:
       const grasp_geometry::DirectedPose current{{fk.translation().x(), fk.translation().y(), fk.translation().z()},
         {q.x(), q.y(), q.z(), q.w()}};
       auto nominal = current;
-      const auto ray = Eigen::Vector3d(reference.point.x, reference.point.y, reference.point.z) -
+      const Eigen::Vector3d ray = Eigen::Vector3d(reference.point.x, reference.point.y, reference.point.z) -
         (fk * tool_to_camera).translation();
       if (!ray.allFinite() || ray.norm() <= .001) {return false;}
       // Move along the measured ray, not a long-range guessed grasp landing.
-      const auto shift = ray.normalized() * (quality_driven_depth_stage_enabled_ ?
+      const Eigen::Vector3d shift = ray.normalized() * (quality_driven_depth_stage_enabled_ ?
         approach_microstep_m_ : std::max(0.0, ray.norm()-terminal_depth_lock_range_m_));
       for (int i = 0; i < 3; ++i) {nominal.origin[i] += shift[i];}
       GuardApproachView(nominal, tool_to_camera, view);
