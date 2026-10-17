@@ -1,0 +1,1218 @@
+{
+  "pre_close_checkpoint_commit": "5d18e83",
+  "operator_request": "先不闭爪，记录此刻情况，这个位置就非常好非常适合闭爪，记录完之后就可以执行闭爪并抬升",
+  "private_root": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq",
+  "production_changed": false,
+  "physical_lift_confirmed_by_operator": true,
+  "physical_lift_operator_quote": "已离桌并稳定夹住",
+  "physical_grip_depth_independently_measured_mm": null,
+  "not_a_completed_autonomous_one_key_cycle": true,
+  "formal_calibration_not_accepted": true,
+  "requested_gripper_motor_torque_Nm": 0.5,
+  "actual_contact_force_N": null,
+  "diagnostic_total_wall_time_s": null,
+  "claim_speedup": false,
+  "measured_command_results": {
+    "pre_record_sdk": {
+      "returncode": 2,
+      "elapsed_s": 6.494023
+    },
+    "first_camera_record": {
+      "returncode": 2,
+      "elapsed_s": 26.211488
+    },
+    "V4L2_prime": {
+      "returncode": 0,
+      "elapsed_s": 0.906228
+    },
+    "camera_record_retry": {
+      "returncode": 0,
+      "elapsed_s": 3.923698
+    },
+    "original_close_entry": {
+      "returncode": 1,
+      "elapsed_s": 104.779013,
+      "meaning": "original contact candidate terminal contract, no lift"
+    },
+    "post_close_sdk": {
+      "returncode": 2,
+      "elapsed_s": 6.422372
+    },
+    "post_lift_sdk": {
+      "returncode": 2,
+      "elapsed_s": 6.324847
+    },
+    "lift_entry": {
+      "returncode": 0,
+      "elapsed_s": 49.959634
+    },
+    "bounded_capture": {
+      "returncode": 0,
+      "elapsed_s": 182.967294,
+      "meaning": "natural 180-second capture budget reached, not a control stop"
+    }
+  },
+  "good_pose_record": {
+    "operator_confirmation": "这个位置就非常好非常适合闭爪",
+    "operator_request": "先不闭爪，记录此刻情况；记录完之后可以执行闭爪并抬升",
+    "scope": "camera-only recording before any new gripper or arm command",
+    "joint_snapshot": "pre_record_sdk.json",
+    "joint_snapshot_is_not_exact_image_stamp_synchronization": true,
+    "events": [
+      {
+        "launch": "record_depth",
+        "argv": [
+          "ros2",
+          "launch",
+          "astra_camera",
+          "astra.launch.py"
+        ],
+        "epoch": 1792220733.2439234
+      },
+      {
+        "launch": "record_capture",
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/capture_scale_frames.py",
+          "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture"
+        ],
+        "epoch": 1792220734.651516
+      },
+      {
+        "launch": "record_color",
+        "argv": [
+          "/opt/ros/humble/lib/image_tools/cam2image",
+          "--ros-args",
+          "-p",
+          "burger_mode:=false",
+          "-p",
+          "device_id:=0",
+          "-p",
+          "frequency:=5.0",
+          "-p",
+          "width:=320",
+          "-p",
+          "height:=240",
+          "-p",
+          "frame_id:=camera_color_optical_frame",
+          "-r",
+          "image:=/camera/color/image_raw"
+        ],
+        "epoch": 1792220734.6548684
+      },
+      {
+        "exit": "record_color",
+        "code": 0
+      },
+      {
+        "exit": "record_capture",
+        "code": 0
+      },
+      {
+        "exit": "record_depth",
+        "code": 0
+      }
+    ],
+    "error": null,
+    "rgb_frames": [
+      {
+        "kind": "rgb",
+        "stamp_ns": 1792220735561137530,
+        "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735561137530_rgb.png",
+        "epoch": 1792220735.5728984,
+        "latest_feedback_not_image_time": null,
+        "state": null
+      },
+      {
+        "kind": "rgb",
+        "stamp_ns": 1792220735565294575,
+        "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735565294575_rgb.png",
+        "epoch": 1792220735.5771043,
+        "latest_feedback_not_image_time": null,
+        "state": null
+      },
+      {
+        "kind": "rgb",
+        "stamp_ns": 1792220735644009874,
+        "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735644009874_rgb.png",
+        "epoch": 1792220735.6482828,
+        "latest_feedback_not_image_time": null,
+        "state": null
+      },
+      {
+        "kind": "rgb",
+        "stamp_ns": 1792220735843875599,
+        "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735843875599_rgb.png",
+        "epoch": 1792220735.8486335,
+        "latest_feedback_not_image_time": null,
+        "state": null
+      },
+      {
+        "kind": "rgb",
+        "stamp_ns": 1792220736043896334,
+        "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220736043896334_rgb.png",
+        "epoch": 1792220736.049095,
+        "latest_feedback_not_image_time": null,
+        "state": null
+      }
+    ],
+    "selected_rgb": {
+      "kind": "rgb",
+      "stamp_ns": 1792220736043896334,
+      "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220736043896334_rgb.png",
+      "epoch": 1792220736.049095,
+      "latest_feedback_not_image_time": null,
+      "state": null
+    },
+    "selected_rgb_sha256": "e22276485372b3585facc3830691ab41e53edcc4c16815966ed6005b7faf7275",
+    "all_owned_sources_exited": true,
+    "record_completed_epoch": 1792220737.1131349
+  },
+  "close_entry_preflight": {
+    "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+    "verified_prior_handled": 13,
+    "prior_marker_path": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/original_close/gs_usb_echo_errors.handled",
+    "current_cumulative_echo_count": 13,
+    "new_events_left_for_original_recovery": 0,
+    "production_entry_SHA256": {
+      "/home/johnwick/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+      "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54"
+    },
+    "pre_close_record_completed": true,
+    "authorized_scope": "record first, then existing gentle close; separate original MoveIt 20mm lift if close contact candidate",
+    "no_hardware_recovery_or_command_in_this_preparation": true
+  },
+  "final_owner_check": {
+    "epoch": 1792221109.8596613,
+    "query": "ps -eo pid,comm,args, exact executable classes and known physical Python entries",
+    "matching_source_count": 0,
+    "sources": [],
+    "no_control_command": true
+  },
+  "production_SHA_before": {
+    "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+  },
+  "production_SHA_after": {
+    "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+  },
+  "SDK_snapshots": {
+    "pre_record_sdk": {
+      "quality": {
+        "samples": 60,
+        "fresh_samples": 60,
+        "span_s": 5.918956756591797,
+        "static_three_seconds_and_thirty_samples": false,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "last_fresh_sample": {
+        "epoch": 1792220652.7826607,
+        "sdk_receipt_stamps": {
+          "joint": "1792220652.782562",
+          "high": "1792220652.7788022",
+          "low": "1792220652.7784295",
+          "gripper": "1792220652.7779813"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 100.0,
+        "joint_hz": 200.0,
+        "q_mdeg": [
+          -10503,
+          118845,
+          -78199,
+          -9478,
+          29863,
+          11680
+        ],
+        "q_driver_rad": [
+          -0.183214332,
+          2.07313218,
+          -1.364103356,
+          -0.165334232,
+          0.520930172,
+          0.20374592
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          46,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 99500,
+        "gripper_mm": 99.5,
+        "gripper_effort_raw": 80,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      }
+    },
+    "post_close_sdk": {
+      "quality": {
+        "samples": 60,
+        "fresh_samples": 59,
+        "span_s": 5.8200085163116455,
+        "static_three_seconds_and_thirty_samples": false,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "last_fresh_sample": {
+        "epoch": 1792220928.4267137,
+        "sdk_receipt_stamps": {
+          "joint": "1792220928.42319",
+          "high": "1792220928.419189",
+          "low": "1792220928.4188166",
+          "gripper": "1792220928.423288"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 100.0,
+        "joint_hz": 200.0,
+        "q_mdeg": [
+          -10503,
+          118845,
+          -78199,
+          -9478,
+          29863,
+          11680
+        ],
+        "q_driver_rad": [
+          -0.183214332,
+          2.07313218,
+          -1.364103356,
+          -0.165334232,
+          0.520930172,
+          0.20374592
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 36800,
+        "gripper_mm": 36.8,
+        "gripper_effort_raw": -143,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      }
+    },
+    "post_lift_sdk": {
+      "quality": {
+        "samples": 60,
+        "fresh_samples": 59,
+        "span_s": 5.822591781616211,
+        "static_three_seconds_and_thirty_samples": false,
+        "freshness_not_per_motor_verified": true,
+        "q_spread_mdeg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "last_fresh_sample": {
+        "epoch": 1792221008.9709845,
+        "sdk_receipt_stamps": {
+          "joint": "1792221008.9693732",
+          "high": "1792221008.9653757",
+          "low": "1792221008.9648924",
+          "gripper": "1792221008.969563"
+        },
+        "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+        "high_hz": 100.0,
+        "joint_hz": 200.0,
+        "q_mdeg": [
+          -10503,
+          116916,
+          -79937,
+          -8604,
+          33485,
+          10599
+        ],
+        "q_driver_rad": [
+          -0.183214332,
+          2.039482704,
+          -1.394421028,
+          -0.150088176,
+          0.58411234,
+          0.18488895600000002
+        ],
+        "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+        "speed_millirad_s": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "enabled": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "gripper_raw_micrometers": 36800,
+        "gripper_mm": 36.8,
+        "gripper_effort_raw": -144,
+        "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+        "fresh_after_passive_connection": true,
+        "physical_contact_verified_by_sdk": false
+      }
+    }
+  },
+  "close_signed_q_delta_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "recorded_close_states": [
+    {
+      "kind": "state",
+      "epoch": 1792220839.603414,
+      "state": "P4_WAITING_FOR_EXPLICIT_EXECUTE"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792220847.7110615,
+      "state": "P4_READY_FOR_EXPLICIT_EXECUTE"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792220871.7511237,
+      "state": "P4_GRIPPER_TEST_OPENING"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792220873.7501585,
+      "state": "P4_GRIPPER_TEST_CLOSING"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792220885.1685865,
+      "state": "P4_GRIPPER_TEST_CONTACT_CANDIDATE_NO_LIFT"
+    }
+  ],
+  "close_rgb_frame_count": 417,
+  "after_close_image_row": {
+    "kind": "rgb",
+    "stamp_ns": 1792220980624476666,
+    "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/close_capture/1792220980624476666_rgb.png",
+    "epoch": 1792220980.6299903,
+    "latest_feedback_not_image_time": {
+      "stamp_ns": 1792220980621246484,
+      "positions": {
+        "joint1": -0.183214332,
+        "joint2": 2.043268052,
+        "joint3": -1.390827564,
+        "joint4": -0.150088176,
+        "joint5": 0.57844304,
+        "joint6": 0.18673802,
+        "gripper": 0.0368
+      }
+    },
+    "state": "P4_GRIPPER_TEST_CONTACT_CANDIDATE_NO_LIFT",
+    "depth_path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/close_capture/1792220980615716506_depth_raw.png",
+    "depth_stamp_ns": 1792220980615716506
+  },
+  "lift_execution": {
+    "error": null,
+    "requested_delta_base_m": [
+      0.0,
+      0.0,
+      0.02
+    ],
+    "actual_FK_delta_base_m": [
+      -5.025785578111064e-05,
+      -3.959715201078129e-05,
+      0.019698923082124564
+    ],
+    "completed_original_feedback_tolerance": true,
+    "physical_motion_observed_in_feedback": true,
+    "actual_start": {
+      "epoch": 1792220954.591776,
+      "stamp_ns": 1792220954591297212,
+      "q": [
+        -0.183214332,
+        2.07313218,
+        -1.364103356,
+        -0.165334232,
+        0.520930172,
+        0.20374592
+      ],
+      "gap_m": 0.0368
+    },
+    "arrived_feedback": {
+      "epoch": 1792220988.056978,
+      "stamp_ns": 1792220988056358503,
+      "q": [
+        -0.183214332,
+        2.039482704,
+        -1.394421028,
+        -0.150088176,
+        0.58411234,
+        0.18488895600000002
+      ],
+      "gap_m": 0.0368
+    },
+    "final_feedback": {
+      "epoch": 1792220988.6317303,
+      "stamp_ns": 1792220988631361808,
+      "q": [
+        -0.183214332,
+        2.039482704,
+        -1.394421028,
+        -0.150088176,
+        0.58411234,
+        0.18488895600000002
+      ],
+      "gap_m": 0.0368
+    },
+    "all_owned_sources_exited": true,
+    "events": [
+      {
+        "launch": "driver",
+        "pid": 102732,
+        "argv": [
+          "/usr/bin/python3",
+          "-c",
+          "import sys;sys.path.append('/home/johnwick/.local/lib/python3.10/site-packages');from piper.piper_ctrl_single_node import main;main()",
+          "--ros-args",
+          "--log-level",
+          "WARN",
+          "-p",
+          "can_port:=can0",
+          "-p",
+          "auto_enable:=false",
+          "-p",
+          "p4_gentle_gripper:=true",
+          "-p",
+          "gripper_exist:=true",
+          "-r",
+          "joint_states_single:=/joint_states",
+          "-r",
+          "joint_ctrl_single:=/joint_commands"
+        ],
+        "epoch": 1792220949.7906206
+      },
+      {
+        "launch": "original_nodes",
+        "pid": 102733,
+        "argv": [
+          "/usr/bin/python3",
+          "/mnt/hgfs/ub/docs/evidence/piper_board_handeye_20261016/attempt01/run03/executed_launch.py"
+        ],
+        "epoch": 1792220949.7962217
+      },
+      {
+        "service": "/move_group/get_parameters",
+        "epoch": 1792220955.7977102
+      },
+      {
+        "service": "/check_state_validity",
+        "epoch": 1792220955.9312415
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792220955.9387949
+      },
+      {
+        "service": "/compute_cartesian_path",
+        "epoch": 1792220955.951984
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792220956.04581
+      },
+      {
+        "service": "/check_state_validity",
+        "epoch": 1792220956.0496957
+      },
+      {
+        "launch": "color",
+        "pid": 102806,
+        "argv": [
+          "/opt/ros/humble/lib/image_tools/cam2image",
+          "--ros-args",
+          "-p",
+          "burger_mode:=false",
+          "-p",
+          "device_id:=0",
+          "-p",
+          "frequency:=5.0",
+          "-p",
+          "width:=320",
+          "-p",
+          "height:=240",
+          "-p",
+          "frame_id:=camera_color_optical_frame",
+          "-r",
+          "image:=/camera/color/image_raw"
+        ],
+        "epoch": 1792220956.064342
+      },
+      {
+        "service": "/enable_srv",
+        "epoch": 1792220960.5388744
+      },
+      {
+        "service": "/piper_jog_adapter/enable_motion",
+        "epoch": 1792220960.5456789
+      },
+      {
+        "service": "/piper_jog_adapter/arm",
+        "epoch": 1792220960.5505483
+      },
+      {
+        "trajectory_published": "base_Z_plus20mm",
+        "epoch": 1792220960.5514297
+      },
+      {
+        "service": "/compute_fk",
+        "epoch": 1792220988.0626824
+      },
+      {
+        "service": "/piper_jog_adapter/disarm",
+        "epoch": 1792220988.6324468
+      },
+      {
+        "source": "color",
+        "exit_code": 0
+      },
+      {
+        "source": "original_nodes",
+        "exit_code": 0
+      },
+      {
+        "source": "driver",
+        "exit_code": -9
+      }
+    ],
+    "elapsed_s": 43.13187358000141,
+    "model_SHA256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82"
+  },
+  "lift_original_invocation": {
+    "original_invocation": "/home/johnwick/brain_robot_logs/current_grasp_attempt_20261017.CMLFnB/run_lift20.py",
+    "requested_lift_base_z_m": 0.02,
+    "operator_authorization": "记录此刻情况，记录完之后就可以执行闭爪并抬升",
+    "error": null,
+    "child_returncode": 0,
+    "depth_cleanup_returncode": 0
+  },
+  "selected_original_images": [
+    {
+      "public": "after_close.png",
+      "source": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/close_capture/1792220980624476666_rgb.png",
+      "sha256": "37265ab92cd0469e4d53618b7bd20b8b903aea83ff04643659bd9059e212e14d",
+      "bytes": 85568
+    },
+    {
+      "public": "before_lift.png",
+      "source": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/lift20/before_02.png",
+      "sha256": "98f8332bb0e3d110983b9daab656b9d4d243e088932d7e6062b22e3db5d2ae66",
+      "bytes": 83682
+    },
+    {
+      "public": "after_lift.png",
+      "source": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/lift20/after_02.png",
+      "sha256": "39d31ae25f0382fa56e756566d1134a230d9c6b19aacbc0f1e54755cd6f3e84b",
+      "bytes": 85669
+    }
+  ],
+  "archive_members": [
+    {
+      "path": "before_close_capture/frames.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "close_capture/frames.jsonl",
+      "bytes": 419286,
+      "sha256": "97769bd081a46007c101f20b12a0ab1d38779db1f7ed8ef75802dbe99859c1c1"
+    },
+    {
+      "path": "close_capture_wrapper.log",
+      "bytes": 208,
+      "sha256": "532dcf95958f74c008ff621f0edd1c2d888fecf4ccf744e991759d96c504e146"
+    },
+    {
+      "path": "close_entry_preflight.json",
+      "bytes": 837,
+      "sha256": "d3672e1e8f0a5ea8bedaa34cdbef704d5af168fa2f4964c24e293b2ce6daa95d"
+    },
+    {
+      "path": "effective_task_snapshot.yaml",
+      "bytes": 22453,
+      "sha256": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558"
+    },
+    {
+      "path": "final_owner_check.json",
+      "bytes": 206,
+      "sha256": "a555544f359fa80682af1804ba31c352c2b4f08912fdeae5df2e69d0d3b388d5"
+    },
+    {
+      "path": "good_pose_record.json",
+      "bytes": 1747,
+      "sha256": "4d32768dca49d4308525bb3182e4c95e31872b6d6c55edfbb5d0dc7ff22f3373"
+    },
+    {
+      "path": "good_preclose_pose_reference.json",
+      "bytes": 2299,
+      "sha256": "5488ae18586acd5f6795fe15d6aa4ebaf71223d8eacdfb8bf7df92848dbba829"
+    },
+    {
+      "path": "invoked_lift20_source.py",
+      "bytes": 11633,
+      "sha256": "b0b2df91dcdc0cb2b5fa396737cd6612218bf0909ee79d15eca5d46332026618"
+    },
+    {
+      "path": "invoked_original_entry.sh",
+      "bytes": 45930,
+      "sha256": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54"
+    },
+    {
+      "path": "lift20/color.log",
+      "bytes": 10233,
+      "sha256": "0608a5c6e462b0aac70f05a5d9ed85d917331c6c47a717328be3afb5aee1c499"
+    },
+    {
+      "path": "lift20/driver.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lift20/execution.json",
+      "bytes": 19915,
+      "sha256": "5409b59920e4d5fa8ad4af76f2c085625968b4e54a016d1bc416a2b81718a72c"
+    },
+    {
+      "path": "lift20/original_cartesian_response.json",
+      "bytes": 7321,
+      "sha256": "92291f6ffdb3edaa02a59dc0d8ef7f1059b4fb84d3706dc63f62d204f39718a8"
+    },
+    {
+      "path": "lift20/original_nodes.log",
+      "bytes": 19271,
+      "sha256": "b784d87ccb7f771b0b9b03249990c6190d4b58255a87c63654f46f74778cc847"
+    },
+    {
+      "path": "lift20/planning_before_motion.json",
+      "bytes": 12205,
+      "sha256": "9966b8f446423be4586cbf361f15f67d470763dee30f390ec77f9366ba6c055b"
+    },
+    {
+      "path": "lift_depth.log",
+      "bytes": 9027,
+      "sha256": "8030d5699b7ee0a4e163727e326641969af176455f2d2096c498ba0786683344"
+    },
+    {
+      "path": "lift_entry_wrapper.log",
+      "bytes": 599,
+      "sha256": "5f70dee5e233b514ca7dfacfd1239c658a55cc686ee085944b456ef9684a4419"
+    },
+    {
+      "path": "lift_original_invocation.json",
+      "bytes": 389,
+      "sha256": "a0454346219a9800fcfdf16f4fc27968ea26d8aedf516e454bbfea1344883ed4"
+    },
+    {
+      "path": "original_close/astra_camera.log",
+      "bytes": 3921,
+      "sha256": "2aa4a2532602b01193a53f0cd0c43f788218da14b7d93916f4ad61206c371b14"
+    },
+    {
+      "path": "original_close/camera_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/can_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/cube_detector.log",
+      "bytes": 788,
+      "sha256": "9d98aab46b4abf0f8ff2a3b86e3a51eb31828ab9fa7c39df7f45615c636f2efd"
+    },
+    {
+      "path": "original_close/debug_image_view.log",
+      "bytes": 142,
+      "sha256": "4a3935db529459e40616ddf16ddd162ee9d2a15b98304e2b3eb6fb78a33fd017"
+    },
+    {
+      "path": "original_close/piper_driver.log",
+      "bytes": 197740,
+      "sha256": "7444e973a79d5c7bfde4256f5ed66ff97796d3e8d1ae7f78e10f6a605f9df273"
+    },
+    {
+      "path": "original_close/rgb_camera.log",
+      "bytes": 20048,
+      "sha256": "26a4ff1c5d7e56f2eb8bcd8fc1073663ff6d3ee74054c3502d1cfcb9dc97b48e"
+    },
+    {
+      "path": "original_close/ros/2026-10-17-15-07-10-485487-johnwick-virtual-machine-101528/launch.log",
+      "bytes": 813,
+      "sha256": "7051f4e57b5937dc6b86bcccd2b3f71224b48aeceb8f0f29fb3ab94fd260a7e0"
+    },
+    {
+      "path": "original_close/ros/2026-10-17-15-07-14-913005-johnwick-virtual-machine-101613/launch.log",
+      "bytes": 376,
+      "sha256": "5252044bcb641dc67d74953cd75ec251454f76efbaaba6976d10abbc057ee831"
+    },
+    {
+      "path": "original_close/ros/2026-10-17-15-07-15-961163-johnwick-virtual-machine-101630/launch.log",
+      "bytes": 1148,
+      "sha256": "cbc64f20c526641ebc624268e761a008640e04a263219fd20d6f72d1efe2907e"
+    },
+    {
+      "path": "original_close/ros/active_scan_supervisor_101702_1792220836998.log",
+      "bytes": 71,
+      "sha256": "fe92b765d467ce2d494c61b154bcf65461c2f0388a5af91ba0cd654c21eb5fa0"
+    },
+    {
+      "path": "original_close/ros/cam2image_101585_1792220832787.log",
+      "bytes": 20048,
+      "sha256": "26a4ff1c5d7e56f2eb8bcd8fc1073663ff6d3ee74054c3502d1cfcb9dc97b48e"
+    },
+    {
+      "path": "original_close/ros/component_container_101544_1792220830607.log",
+      "bytes": 2583,
+      "sha256": "0e748e26f469dd83da4530973fe2e6234af084a48c9abb8ee5e2bec3b7c48dfe"
+    },
+    {
+      "path": "original_close/ros/cup_detector_node_101622_1792220835211.log",
+      "bytes": 474,
+      "sha256": "4d386d548f4252430c436f4c0e8475e9d64f0db8ec21f96a84463cf80ca52ec1"
+    },
+    {
+      "path": "original_close/ros/grasp_lift_executor_101680_1792220837640.log",
+      "bytes": 615,
+      "sha256": "9479dca0d62cde674acdc7117cd101f8df7e62f590e4a153c964c661f5a6b017"
+    },
+    {
+      "path": "original_close/ros/image_view_102083_1792220858968.log",
+      "bytes": 142,
+      "sha256": "4a3935db529459e40616ddf16ddd162ee9d2a15b98304e2b3eb6fb78a33fd017"
+    },
+    {
+      "path": "original_close/ros/move_group_101668_1792220837845.log",
+      "bytes": 9698,
+      "sha256": "d12ea0ed682d474a8166178c36c3517255b06b027e05886155048a5a78268aec"
+    },
+    {
+      "path": "original_close/ros/pointcloud_tf_gate_101666_1792220836802.log",
+      "bytes": 71,
+      "sha256": "845019213ea527b7fe56dad7a1da90c9e99ede6d1e64559b2cc8c282f4a019b5"
+    },
+    {
+      "path": "original_close/ros/python3_101379_1792220819988.log",
+      "bytes": 196591,
+      "sha256": "463891befa8ab41d60c7c70d7688217948ab4bce878c4d261487f6b7f3e54637"
+    },
+    {
+      "path": "original_close/ros/python3_101450_1792220821383.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101477_1792220825111.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101491_1792220827207.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101508_1792220828708.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101528_1792220830541.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101535_1792220830961.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101592_1792220833501.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101629_1792220836098.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101674_1792220840282.log",
+      "bytes": 154836,
+      "sha256": "7ab0c0975c6c2bc0be5754bbef3f119c12e07565b9dee035fdbd53260936b490"
+    },
+    {
+      "path": "original_close/ros/python3_101690_1792220840858.log",
+      "bytes": 12065,
+      "sha256": "da0a3efca69fe6088160c166530817c8d933d1fbd0335fb0c2bb8abdf5455a0e"
+    },
+    {
+      "path": "original_close/ros/python3_101719_1792220839061.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101887_1792220846242.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101912_1792220848059.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101958_1792220849553.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_101994_1792220852153.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102017_1792220854546.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102019_1792220854800.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102040_1792220856220.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102063_1792220856765.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102082_1792220859111.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102142_1792220862579.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102159_1792220863863.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102161_1792220864234.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102184_1792220865190.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102208_1792220867469.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102223_1792220868063.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102241_1792220869665.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102261_1792220871119.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102285_1792220872324.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102298_1792220873107.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102315_1792220874455.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102336_1792220876763.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102362_1792220879010.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102395_1792220880281.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102409_1792220881227.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102412_1792220881666.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102445_1792220883538.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102465_1792220885733.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102480_1792220886842.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102497_1792220888084.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102513_1792220889694.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/python3_102530_1792220892062.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_close/ros/robot_state_publisher_101662_1792220836779.log",
+      "bytes": 885,
+      "sha256": "b8e91f2a52db99ababdd3ef07f76832c270e5592e5e429c5a3379a89eaebc50a"
+    },
+    {
+      "path": "original_close/ros/servo_node_main_101670_1792220837830.log",
+      "bytes": 2294,
+      "sha256": "bc5ec65a2b41844d4b99e132361d0b53448dc9b01178dbb34dae3c54dc869158"
+    },
+    {
+      "path": "original_close/ros/static_transform_publisher_101664_1792220836798.log",
+      "bytes": 426,
+      "sha256": "96dc99c873675bc0532d369a1475876b254f6fdbbc72156357fa337a4a219a88"
+    },
+    {
+      "path": "original_close/ros/visual_search_controller_101676_1792220837853.log",
+      "bytes": 639,
+      "sha256": "fe52f51afbaa9fbc22ff12cbef2b391528754d473898eea9188e932515baf444"
+    },
+    {
+      "path": "original_close/visual_stack.log",
+      "bytes": 219495,
+      "sha256": "8d096ef8276e6d92e556a668f7c6381587799a160c1f79774588168605408da8"
+    },
+    {
+      "path": "original_close_entry.log",
+      "bytes": 4750,
+      "sha256": "b75b75997fe91246fa51fa41ff12c146591df4533bb452183a99036b61ebe270"
+    },
+    {
+      "path": "post_close_sdk.json",
+      "bytes": 85039,
+      "sha256": "31586da55461b44120747e1d93723b8bca5bdde84bb2a68f8839ec234b7e2781"
+    },
+    {
+      "path": "post_close_sdk.log",
+      "bytes": 326,
+      "sha256": "8d035865b652ba98f5655cf6eeb5bd1d1274fac0a11c449e12c7a7a82690352a"
+    },
+    {
+      "path": "post_lift_sdk.json",
+      "bytes": 85600,
+      "sha256": "ddd2edad41df2e767b50cb1473b19f5e8c853968a4168b0d408a1b6c96e09330"
+    },
+    {
+      "path": "post_lift_sdk.log",
+      "bytes": 324,
+      "sha256": "06bfbb5e4ebbc89185d3419e4a1bec56041c5519c880ece9781b5790ff6ddf6a"
+    },
+    {
+      "path": "pre_record_sdk.json",
+      "bytes": 85078,
+      "sha256": "8704363fb1d27bf9fcf856b8dc5a1a22369c7d81d88ec134331fbc9499c578ff"
+    },
+    {
+      "path": "pre_record_sdk.log",
+      "bytes": 325,
+      "sha256": "fc1f87293d27af000100d45b4533fe7188f3db9dbf865bd2481e7f5b5f24a60a"
+    },
+    {
+      "path": "prepare_close_entry.py",
+      "bytes": 2128,
+      "sha256": "870f716b3b5039703a5f9e1502e1926fe62bbbdf0afde2646b9c88087b90b968"
+    },
+    {
+      "path": "production_before.json",
+      "bytes": 1801,
+      "sha256": "abd1fa85873d0d28dab1b468a7c3c290f13197fde5f587ec594c1808556bfef0"
+    },
+    {
+      "path": "record_capture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "record_color.log",
+      "bytes": 183,
+      "sha256": "246c6421b4456a6d55cc7621871b12e03ffc168e5fff56edbe7078079534c6c2"
+    },
+    {
+      "path": "record_depth.log",
+      "bytes": 8642,
+      "sha256": "8b7f78ed25c68dfad04985be323e286fb360f532c738833c73360a37d83ad521"
+    },
+    {
+      "path": "record_good_pose.py",
+      "bytes": 3636,
+      "sha256": "a624853b682c621abca6ff5ce373324cdb484f04f6e5d9fbaa445c221f9ab781"
+    },
+    {
+      "path": "record_good_pose_wrapper.log",
+      "bytes": 1365,
+      "sha256": "2eaf6df7343e874445fa7a9c11ffaaa49b977aa7b6dc098622a618b428c3bfd2"
+    },
+    {
+      "path": "record_retry/before_close_capture/frames.jsonl",
+      "bytes": 1374,
+      "sha256": "4e9d17a82cbd699e2b1bdeaefe11ed5b0ac49ae353b2ef2d51812ada1cf7c6b8"
+    },
+    {
+      "path": "record_retry/good_pose_record.json",
+      "bytes": 3737,
+      "sha256": "d957f8651c737905b60f6605fadb30b9d7764f18f932e3554c26a2db9a66ec87"
+    },
+    {
+      "path": "record_retry/record_capture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "record_retry/record_color.log",
+      "bytes": 386,
+      "sha256": "89acc5bb6218847d8d6d229c1758072a06e929c6983b0adc19cace1f0bb57ee3"
+    },
+    {
+      "path": "record_retry/record_depth.log",
+      "bytes": 8547,
+      "sha256": "592edffc0dd05f93295eb2d85d4f19f5ac137fae797f4a5b119435a4fa1ef518"
+    },
+    {
+      "path": "record_retry_wrapper.log",
+      "bytes": 3087,
+      "sha256": "045511537d302597677ba8cbf7daa10be65e1fd0fcfbbe95f5f2c88d5fc53c4e"
+    },
+    {
+      "path": "rgb_prime.log",
+      "bytes": 11,
+      "sha256": "42f2e61233acc223e7d7491992a1de08fcf58f49ff6a8a3ed716aa44f3ae3fe0"
+    },
+    {
+      "path": "run_original_lift_with_depth.py",
+      "bytes": 1899,
+      "sha256": "70304a0e9a4e8fbe3aad38b2153a2c31d4c5a3e0cc93961552cd9b068d9c9124"
+    }
+  ],
+  "large_private_files_not_committed": [
+    {
+      "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/original_close/gripper_can.log",
+      "bytes": 7360630,
+      "sha256": "f95b111b45e5338167b841c6d7cd6e1cffa88c60821bf8047cf5a5bf164f0337",
+      "reason": "large raw stream retained privately, not deleted"
+    }
+  ]
+}

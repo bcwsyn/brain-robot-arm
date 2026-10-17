@@ -1,0 +1,76 @@
+{
+  "name": "operator_confirmed_good_preclose_pose_20261017",
+  "operator_statement": "这个位置就非常好非常适合闭爪",
+  "fresh_preclose_sdk_sample": {
+    "epoch": 1792220652.7826607,
+    "sdk_receipt_stamps": {
+      "joint": "1792220652.782562",
+      "high": "1792220652.7788022",
+      "low": "1792220652.7784295",
+      "gripper": "1792220652.7779813"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -10503,
+      118845,
+      -78199,
+      -9478,
+      29863,
+      11680
+    ],
+    "q_driver_rad": [
+      -0.183214332,
+      2.07313218,
+      -1.364103356,
+      -0.165334232,
+      0.520930172,
+      0.20374592
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      46,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 99500,
+    "gripper_mm": 99.5,
+    "gripper_effort_raw": 80,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "previous_same_q_FK_pose": {
+    "position": {
+      "x": 0.4160225841990656,
+      "y": -0.08468218706702424,
+      "z": 0.14139961847586707
+    },
+    "orientation": {
+      "x": 0.1271352110707998,
+      "y": 0.9674546500649523,
+      "z": -0.05319786734895223,
+      "w": 0.2122218770136746
+    }
+  },
+  "FK_provenance": "checkpoint27 original MoveIt FK at numerically identical six-axis q; not a new independent physical TCP measurement",
+  "model_tip_offset_m": 0.1358,
+  "model_end_effector_link": "link6",
+  "preclose_record": "record_retry/good_pose_record.json",
+  "observation_pose_configuration_changed": false,
+  "automatic_return_to_this_pose_authorized": false,
+  "physical_cube_center_or_TCP_calibration_solved": false,
+  "joint_feedback_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver"
+}
