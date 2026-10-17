@@ -9,7 +9,7 @@ report=dict(phase=phase,rollback='70d6d12',private_root=str(root),
 for name in ['offline_results.json','check_scope.json','old_stall_analysis.json',
  'passive_baseline_start.json','passive_baseline_result.json','usb_device_reset_result.json',
  'after_reset_baseline_start.json','after_reset_baseline_result.json','firmware_query_result.json',
- 'run_result.json','current_sdk.json','final_sdk.json']:
+ 'endpoint_status.json','run_result.json','current_sdk.json','final_sdk.json']:
  p=root/name
  if p.exists():report[name]=json.loads(p.read_text())
 for name in ['observe_usb_can.py','observe_usb_can_v1.py','reset_only_usb_can.py',

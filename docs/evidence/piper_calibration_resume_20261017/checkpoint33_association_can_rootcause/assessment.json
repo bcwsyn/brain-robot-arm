@@ -1,5 +1,5 @@
 {
-  "phase": "offline_and_passive_in_progress",
+  "phase": "final",
   "rollback": "70d6d12",
   "private_root": "/home/johnwick/brain_robot_logs/association_can_rootcause_20261017.QicLU9",
   "full_automatic_goal_achieved": false,
@@ -234,7 +234,213 @@
     "tx": 0,
     "kind": "after_device_reset_passive_start"
   },
+  "after_reset_baseline_result.json": {
+    "requested_s": 180,
+    "observed_tick_span_s": 180.0006561279297,
+    "first": {
+      "epoch": 1792229322.0780065,
+      "elapsed_s": 10.007070951993228,
+      "kind": "tick",
+      "counter": {
+        "ifindex": 15,
+        "rx": 0,
+        "tx": 0
+      },
+      "usb_events": {
+        "Ci0:S": 1,
+        "Ci0:C": 1,
+        "Bi1:S": 30,
+        "Co0:S": 2,
+        "Co0:C": 2
+      },
+      "rx_pending_count": 30,
+      "rx_complete_status": {},
+      "rx_actual_lengths": {},
+      "rx_flags": {},
+      "last_rx_completion_age_s": null,
+      "usb_tx_CAN_ids": {},
+      "last_tx_CAN": [],
+      "last_usb_events": []
+    },
+    "last": {
+      "epoch": 1792229502.0786626,
+      "elapsed_s": 190.00772704699193,
+      "kind": "tick",
+      "counter": {
+        "ifindex": 15,
+        "rx": 0,
+        "tx": 0
+      },
+      "usb_events": {
+        "Ci0:S": 1,
+        "Ci0:C": 1,
+        "Bi1:S": 30,
+        "Co0:S": 2,
+        "Co0:C": 2
+      },
+      "rx_pending_count": 30,
+      "rx_complete_status": {},
+      "rx_actual_lengths": {},
+      "rx_flags": {},
+      "last_rx_completion_age_s": null,
+      "usb_tx_CAN_ids": {},
+      "last_tx_CAN": [],
+      "last_usb_events": []
+    },
+    "usbmon_text_lost_before": 13,
+    "usbmon_text_lost_after": 13,
+    "conclusion": "30 submitted bulk IN URBs, no completion and RX0/TX0; pending requests are present; no ROS/SDK/camera transmitter"
+  },
+  "firmware_query_result.json": {
+    "epoch": 1792229539.4144201,
+    "command": [
+      "cansend",
+      "can0",
+      "4AF#0100000000000000"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "SDK_reference": "C_PiperInterface_V2.SearchPiperFirmwareVersion; CAN0x4AF,01+7zeros",
+    "CAN_query_frames_requested": 1,
+    "motion_Enable_Reset_MasterSlave_or_firmware_write": false,
+    "USB_OUT_CAN_ids": {
+      "0x4af": 1
+    },
+    "USB_out_submission": [
+      {
+        "epoch": 1792229539.4595516,
+        "kind": "usb",
+        "tag": "ffff888ac76f4600",
+        "event": "S",
+        "pipe": "Bo:3:009:2",
+        "status": "-115",
+        "length": "20",
+        "can_id": "0x4af",
+        "dlc": 8,
+        "data": "0100000000000000"
+      }
+    ],
+    "USB_OUT_completion_events": [
+      {
+        "kind": "usb",
+        "tag": "ffff888ac76f4600",
+        "event": "C",
+        "pipe": "Bo:3:009:2",
+        "status": "0",
+        "length": "20"
+      }
+    ],
+    "USB_IN_completions": {},
+    "final_netdev_counter": {
+      "ifindex": 15,
+      "rx": 0,
+      "tx": 0
+    },
+    "USB_acceptance_not_proof_of_CAN_wire_ack": true
+  },
+  "endpoint_status.json": {
+    "epoch": 1792229582.0621786,
+    "target": "/dev/bus/usb/003/009",
+    "no_CLEAR_HALT_or_CAN_command": true,
+    "endpoints": [
+      {
+        "endpoint": "0x81",
+        "query": "USB standard GET_STATUS read only",
+        "error": "OSError(16, 'Device or resource busy')"
+      },
+      {
+        "endpoint": "0x2",
+        "query": "USB standard GET_STATUS read only",
+        "error": "OSError(16, 'Device or resource busy')"
+      }
+    ]
+  },
+  "run_result.json": {
+    "source_commit": "59d1c06",
+    "rollback": "70d6d12",
+    "association_fix_offline_tests_passed": 65,
+    "build_returncode": 0,
+    "build_elapsed_s": 256.72144,
+    "no_real_arm_Enable_Disable_Reset_motion_or_close_commands": true,
+    "step3_original_entry_run": false,
+    "step3_blocker": "No fresh feedback; host-side evidence needed",
+    "no_new_motion_CAN_command_needed_to_maintain_current_fault": true,
+    "initial_failure_trigger_still_unknown": true,
+    "root_cause_permanently_fixed": false,
+    "kernel_or_SDK_parser_only_failure_not_sufficient": true,
+    "USB_autosuspend_already_disabled": true,
+    "disk_use_percent": 59,
+    "after_usb_device_reset": {
+      "receive_requests_submitted": 30,
+      "receive_completions": 0,
+      "netdev_RX": 0,
+      "text_lost_increment_in_this_segment": 0,
+      "no_new_control_TX_during_180_seconds": true
+    },
+    "firmware_query": {
+      "epoch": 1792229539.4144201,
+      "command": [
+        "cansend",
+        "can0",
+        "4AF#0100000000000000"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "SDK_reference": "C_PiperInterface_V2.SearchPiperFirmwareVersion; CAN0x4AF,01+7zeros",
+      "CAN_query_frames_requested": 1,
+      "motion_Enable_Reset_MasterSlave_or_firmware_write": false,
+      "USB_OUT_CAN_ids": {
+        "0x4af": 1
+      },
+      "USB_out_submission": [
+        {
+          "epoch": 1792229539.4595516,
+          "kind": "usb",
+          "tag": "ffff888ac76f4600",
+          "event": "S",
+          "pipe": "Bo:3:009:2",
+          "status": "-115",
+          "length": "20",
+          "can_id": "0x4af",
+          "dlc": 8,
+          "data": "0100000000000000"
+        }
+      ],
+      "USB_OUT_completion_events": [
+        {
+          "kind": "usb",
+          "tag": "ffff888ac76f4600",
+          "event": "C",
+          "pipe": "Bo:3:009:2",
+          "status": "0",
+          "length": "20"
+        }
+      ],
+      "USB_IN_completions": {},
+      "final_netdev_counter": {
+        "ifindex": 15,
+        "rx": 0,
+        "tx": 0
+      },
+      "USB_acceptance_not_proof_of_CAN_wire_ack": true
+    },
+    "endpoint_GET_STATUS": "Both endpoints EBUSY; halt state unknown, no CLEAR_HALT",
+    "first_USB_observer_elapsed_s": 389.946263103,
+    "second_USB_observer_elapsed_s": 326.799059501,
+    "own_usbmon_module_unloaded_after_all_readers_zero": true,
+    "actual_current_pose_enable_gripper": "unknown without fresh data",
+    "host_vmware_log_requested": "2026-10-17 17:24–17:33 UTC+08; not available in configured shared folder",
+    "diagnostic_total_elapsed_s": null,
+    "speedup_claim": false
+  },
   "archive_members": [
+    {
+      "path": "after_reset_baseline_result.json",
+      "bytes": 1305,
+      "sha256": "5038f4e589d83f0b67e2519aa85affa6e72118390a5f29c01dc36a532ab39428"
+    },
     {
       "path": "after_reset_baseline_start.json",
       "bytes": 140,
@@ -261,9 +467,19 @@
       "sha256": "db18d6bf86ac507513efaece7e25d9b3680f633235ec2fa8b7ba25eeeed77ef7"
     },
     {
+      "path": "endpoint_status.json",
+      "bytes": 424,
+      "sha256": "fc402390a995dbb8dc03301ac5b5f322aa70fc9cbb62332594d5322040018591"
+    },
+    {
       "path": "executor_tests.log",
       "bytes": 404,
       "sha256": "829f51d1887c4a55c8e0b24a8d85fa961415b3a9c0e5d32f1ef206a94b72ae1f"
+    },
+    {
+      "path": "firmware_query_result.json",
+      "bytes": 1039,
+      "sha256": "d215cded6d79d6d10203fc3d1b3ab2b74257e10688d42aee24c1cae31a514991"
     },
     {
       "path": "near_depth_executor_test.gtest.xml",
@@ -292,8 +508,8 @@
     },
     {
       "path": "package_checkpoint33.py",
-      "bytes": 2415,
-      "sha256": "253d0c353c3cacff6df4dd266b41dc25abe64649c7a629b9e484e4c3e47e1aee"
+      "bytes": 2438,
+      "sha256": "59e5ad6b5973f53d64a53bc5575fde846a2daceb89c016750faba5e6318dd3c0"
     },
     {
       "path": "passive_baseline_result.json",
@@ -311,9 +527,14 @@
       "sha256": "096c9ab9dacb7245e036413c814bf70b1d75e7facf40869156656754b67553b2"
     },
     {
+      "path": "run_result.json",
+      "bytes": 2483,
+      "sha256": "644f2390b70265b0c43baf6dbc450aacd92ad6175789b5e11022aa280f7bafb7"
+    },
+    {
       "path": "usb_after_reset.jsonl",
-      "bytes": 47614,
-      "sha256": "1e294440625e84e7dc7c29bd3301cf7023b3626678ac816472ecdcd8f8ce3b18"
+      "bytes": 132721,
+      "sha256": "8fe1c1683e982af5e9b148164f29a8d63d370a5608333e343a14df62862dca1a"
     },
     {
       "path": "usb_can_observation.jsonl",

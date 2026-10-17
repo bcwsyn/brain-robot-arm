@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint33最终优先**：59d1c06仅自动冻结末段关联复用靠近bounded模式，65实际方法测试通过/两target构建rc0，原三维锁点/夹持/覆盖/TF/界/力矩不变。CAN两段约180秒零运动发送试验均未恢复：接口重绑后RX21固定（初始USB观测丢13，不精算URB），设备级USB复位后RX0、30个USB读请求提交0完成且无新增丢观测。唯一0x4AF读取的USB出站确实完成但无任何入站/echo/版本；GET_STATUS端点EBUSY，未清端点/重置全控制器/动机械臂。当前坏状态无需新运动指令，但历史触发命令/真实设备与VM转发根因仍未定，不宣称根治/硬件坏。第三步原入口未运行，当前无新鲜姿态/使能/开口。所有源退，已卸本轮usbmon；下一需宿主当前vmware.log约17:24–17:33 UTC+08，与[33证据](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)反查，不重复相同恢复/零发送试验、不无反馈运动。下方调查计划为历史，正式总目标未完成。
+
 **checkpoint33新批准优先**：用户确认按统一关联→根治/验证CAN连续性→原入口实测推进，允许反查命令与搜索资料。仅FreshFaceInsideJaws自动冻结细靠近关联复用原bounded模式，原锁点/尺寸/种子、同帧覆盖、三维两指/反馈/TF/界碰撞/预算/0.5N·m不改；CPP/实际方法测试构建回归中，回退70d6d12。实际SDK本机回环关闭，旧candump缺TX不能证明未发；新只读USB观测补OUT/URB因果证据。先180秒零CAN控制/零相机连续性试验，未新鲜反馈不运动、不盲第三次原入口。详[33](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)，32旧关联待批准对此范围已解除，不扩为刷写/Reset/主从/全控制器重建。
 
 **checkpoint32实测最终优先**：1708e7f/63测试后原AUTO1两次，首次观测途中CAN停流；一次精确3-2:1.0重绑/原can0固定配置恢复RX+9690、SDK60fresh后，第二次真实观测→SEARCH→ALIGN→GRASP_READY→67/74细路点，发布前同帧TF停更、原CAN守护再次停流。两次自然原守护清理rc143，未闭爪抬升；不是代理TERM/预算耗尽。提前检查已运行未过，原40mm RGB关联拒绝仍在、三维夹持未计算；本次全92框非partial，部分裁切分支仅离线63回归覆盖，不称实体已验证。源全退，末SDK0fresh，当前姿态/使能未知，不据旧q运动；不第三次盲重跑。下一恢复验证接收连续性及获批后统一关联标准，不改TF/三维门/界/预算。完整[32](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)，下方待实测为历史；正式目标仍未完成。
