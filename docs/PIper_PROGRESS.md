@@ -1,3 +1,12 @@
+# 2026-10-18 02:04 checkpoint64：已获准部署两个组件，不启动设备或运动
+
+- 上轮955e6aa为实际进展：三源码局部修复、114方法回归/3检测器回放通过。本轮准备正式构建，用户随后明确“同意，仅部署”；无新生产算法/参数更改或新实机/J5恢复许可。
+- 原四层setup；私有known_cube_release_20261018.JlJ4Fa/build的Release -O3 -DNDEBUG/BUILD_TESTING=OFF configure rc0/9.962352秒，cmake --build仅grasp_lift_executor cup_detector_node --parallel1，rc0/262.960646秒/2Built/无编译错误警告。15源输入与规范一致，复用63的114/0及三回放，不称本轮O3套件实跑。原入口launch属ball_pick、两组件属pick_place，原安装链接即runtime build，不需新入口。
+- 首部署预检rc1/0运行写入，因运行CMake少规范BUILD_TESTING两行start_acknowledgement_test注册；完整diff证实正式target定义相同。未改/同步运行CMake，精确两行差/SHA03e44cd5…及全部运行编译头文件核对后第二轮通过，首失败日志/报告留存。
+- 02:04:35.796607–36.978514+08第二轮success=true/verified，wrapper rc0/1.234638秒。三次/proc相关进程0，其他UID240项仅comm/本用户5系统exe不可读用comm/token，限制照存。旧四文件备份后预存/核新SHA/替换，installed链接/新SHA/部署后ldd通过。新执行器2b3d5c6a5d70541b6bbb45734129e69703cb4727d1b72180823462052c410135，检测器284ef601a2492208833e6342ac93ce995c355be092b43551bbe13f64d5c8e87a，新源9f3e12f0…/0fedbd81…。仅四运行文件变动；入口9f56f39a…/controller320985da…/launch/YAML/运行CMake/用户脏测试cf1b8767…保持，不复制测试/头文件/配置。
+- [64证据](evidence/piper_calibration_resume_20261017/checkpoint64_known_cube_deployed/README.md)与私有目录留两轮部署/构建原件及SHA归档，旧ELF仅before_runtime、不入Git。verification.json为部署前状态，当前以deployment_attempt2.json为准，勿重发/重建。ROS/PiPER与有界诊断/手术式规则用于原入口和精确四文件范围，不扩基础排查。
+- 无ROS/驱动/SDK/CAN采集/真实相机/原入口/控制源启动，0运动/使能失能/Reset/夹爪。J5异常仍历史未解、无新反馈，不以静止见证/部署成功当恢复。完整实体抓取/夹实抬升/释放返回未验收、不complete。下一首命令核installed执行器SHA2b3d5c6a…，再获针对J5状态及新实体试验的范围，不自动使能/回位/抓取。仅本地提交，origin/main积压历史全部版本敏感/大文件审查未完，未push。
+
 # 2026-10-18 checkpoint63：按用户要求，冻结后不再重复初识别形状门；源码/离线通过未部署
 
 - 上一目标轮为实机证据进展（62），不是只重复计划。本轮从2cb4a4f及现源码/运行SHA核对，先用原C++形状/关联/Cropped函数对5张旧实帧复现：后两帧连续/完整可见，却因aspect1.564338/1.4599998失去初识别形状资格。用户新增明确“已经靠近后就一定是同一个方块了，不用质疑，不用那么严格”，只据此局部修改，不扩成跳三维门/无反馈运动。

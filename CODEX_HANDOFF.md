@@ -1,4 +1,10 @@
-# checkpoint63当前：已知方块不再重复初识别形状门；规范源码/离线已过，运行未部署
+# checkpoint64当前：已知方块连续跟踪修复已获准部署；未实机
+
+用户明确“同意，仅部署”两个组件，不启动设备、不运动/操作夹爪。规范955e6aa代码无新改；Release -O3 -DNDEBUG两target构建rc0/262.960646秒，15输入匹配规范，复用63的114/0及3回放。02:04:35.796607–36.978514+08仅替换runtime两CPP/两ELF，三次相关进程0、旧四文件before_runtime备份。新执行器2b3d5c6a…/检测器284ef601…，installed原链接/部署后ldd通过。首轮0运行写入因CMake差异停止；完整diff仅两行测试注册，保持运行CMake不动，精确核正式target相同后第二轮success=true/verified，原失败留存。
+
+详[64](docs/evidence/piper_calibration_resume_20261017/checkpoint64_known_cube_deployed/README.md)，私有known_cube_release_20261018.JlJ4Fa。verification.json是部署前候选，deployment_attempt2.json为最新结果，勿据63未部署/旧SHA重复发布。入口9f56f39a…/controller320985da…/launch/YAML/运行CMake/用户脏测试cf1b8767…保持，无ROS/SDK/CAN/相机/设备/运动/使能失能/Reset/夹爪。62末J5=false/−1.319219944与用户静止见证未证恢复/支撑；仅部署许可不扩为恢复/试抓。下一先核installed执行器2b3d5c6a…，再获针对新状态的实体处理/试验范围。完整目标未验收、不complete，仅本地未push（积压历史隐私/大文件全版本审查未完）。
+
+# checkpoint63历史：已知方块不再重复初识别形状门；当时规范源码/离线已过，运行未部署
 
 用户明确“已经靠近后就一定是同一个方块了，不用质疑，不用那么严格”。据此仅普通几何中心AUTO1在可靠模型/中心/seed已冻结后，可沿用当前raw颜色轮廓继续原RGB靠近，不再每帧用初识别长宽比否定身份。初识别规则/qualified框/mask与1.45等阈值不变；新raw_color_mask是当前raw框同一真实颜色轮廓，缺目标即全零，不能当初始身份/新中心。最终覆盖选择同帧原轮廓mask，保留原frame/尺寸/边界/像素/反馈校验，不能只凭框闭爪。原FreshFaceInsideJaws/FrozenCenterInsideJaws/指尖中点投影/中心来源/限位/轨迹方法逐字不变。
 
