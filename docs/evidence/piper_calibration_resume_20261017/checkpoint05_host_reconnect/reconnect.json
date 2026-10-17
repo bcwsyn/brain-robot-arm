@@ -1,0 +1,381 @@
+{
+  "start_epoch": 1792199548.5207925,
+  "user_confirmation": "我已经重新连接",
+  "robot_commands_sent": false,
+  "USB_or_controller_rebind": false,
+  "commands": [
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "dev",
+        "can0"
+      ],
+      "epoch": 1792199548.5221708,
+      "rc": 0,
+      "stdout": "[{\"ifindex\":8,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"noop\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":10,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"STOPPED\",\"restart_ms\":0,\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "dev",
+        "can0",
+        "type",
+        "can",
+        "bitrate",
+        "1000000",
+        "sample-point",
+        "0.75"
+      ],
+      "epoch": 1792199548.5322165,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "dev",
+        "can0",
+        "txqueuelen",
+        "1000"
+      ],
+      "epoch": 1792199548.5432668,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "dev",
+        "can0",
+        "up"
+      ],
+      "epoch": 1792199548.5550468,
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/.agents/skills/summary-first-diagnostics/scripts/counter_probe.py",
+        "--netdev",
+        "can0",
+        "--duration",
+        "4"
+      ],
+      "epoch": 1792199548.611618,
+      "rc": 0,
+      "stdout": "{\"status\":\"ok\",\"scope\":\"counter_only\",\"receiving\":true,\"requested_s\":4.0,\"elapsed_s\":4.00788,\"samples\":17,\"deltas\":{\"rx\":9691,\"tx\":0,\"rx_errors\":0,\"tx_errors\":0},\"reason\":\"growth_observed\",\"proves_joint_freshness_or_motion\":false,\"identity\":{\"boot_id\":\"efdf87b5-a207-4b61-8a75-afc6f9337c97\",\"ifindex\":8,\"interface\":\"can0\",\"netns\":\"net:[4026531840]\"},\"observed_s\":4.000753}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/collect_calibration_sdk.py",
+        "--duration-s",
+        "6",
+        "--output",
+        "/home/johnwick/brain_robot_logs/calibration_can_reconnect_20261017.ZevZRo/sdk.json"
+      ],
+      "epoch": 1792199552.7264411,
+      "rc": 2,
+      "stdout": "{\"output\": \"/home/johnwick/brain_robot_logs/calibration_can_reconnect_20261017.ZevZRo/sdk.json\", \"quality\": {\"samples\": 60, \"fresh_samples\": 60, \"span_s\": 5.921293497085571, \"static_three_seconds_and_thirty_samples\": false, \"freshness_not_per_motor_verified\": true, \"q_spread_mdeg\": [0, 0, 0, 0, 0, 0]}, \"error\": null}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-s",
+        "-d",
+        "link",
+        "show",
+        "dev",
+        "can0"
+      ],
+      "epoch": 1792199559.4381616,
+      "rc": 0,
+      "stdout": "[{\"ifindex\":8,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":210428,\"packets\":26309,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+      "stderr": ""
+    }
+  ],
+  "USB_identity": {
+    "idVendor": "1d50",
+    "idProduct": "606f",
+    "serial": "003F001E5246570520323934",
+    "busnum": "3",
+    "devnum": "8"
+  },
+  "before": {
+    "ifindex": 8,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "noop",
+    "operstate": "DOWN",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 10,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "STOPPED",
+        "restart_ms": 0,
+        "bittiming_const": {
+          "name": "gs_usb",
+          "tseg1": {
+            "min": 1,
+            "max": 16
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 8
+          },
+          "sjw": {
+            "min": 1,
+            "max": 4
+          },
+          "brp": {
+            "min": 1,
+            "max": 1024
+          },
+          "brp_inc": 1
+        },
+        "clock": 48000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "usb",
+    "parentdev": "3-2:1.0",
+    "stats64": {
+      "rx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "counter_probe": {
+    "status": "ok",
+    "scope": "counter_only",
+    "receiving": true,
+    "requested_s": 4.0,
+    "elapsed_s": 4.00788,
+    "samples": 17,
+    "deltas": {
+      "rx": 9691,
+      "tx": 0,
+      "rx_errors": 0,
+      "tx_errors": 0
+    },
+    "reason": "growth_observed",
+    "proves_joint_freshness_or_motion": false,
+    "identity": {
+      "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+      "ifindex": 8,
+      "interface": "can0",
+      "netns": "net:[4026531840]"
+    },
+    "observed_s": 4.000753
+  },
+  "sdk_rc": 2,
+  "sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 60,
+    "span_s": 5.921293497085571,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "last_fresh": {
+    "epoch": 1792199559.298441,
+    "sdk_receipt_stamps": {
+      "joint": "1792199559.298186",
+      "high": "1792199559.2894516",
+      "low": "1792199559.288727",
+      "gripper": "1792199559.2934601"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -2859,
+      94748,
+      -57858,
+      2577,
+      44654,
+      5096
+    ],
+    "q_driver_rad": [
+      -0.049872396000000006,
+      1.6527841120000002,
+      -1.009274952,
+      0.044953188000000005,
+      0.7789443760000001,
+      0.088894624
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 25700,
+    "gripper_mm": 25.7,
+    "gripper_effort_raw": -139,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "after": {
+    "ifindex": 8,
+    "ifname": "can0",
+    "flags": [
+      "NOARP",
+      "UP",
+      "LOWER_UP",
+      "ECHO"
+    ],
+    "mtu": 16,
+    "qdisc": "pfifo_fast",
+    "operstate": "UP",
+    "linkmode": "DEFAULT",
+    "group": "default",
+    "txqlen": 1000,
+    "link_type": "can",
+    "promiscuity": 0,
+    "min_mtu": 0,
+    "max_mtu": 0,
+    "linkinfo": {
+      "info_kind": "can",
+      "info_data": {
+        "state": "ERROR-ACTIVE",
+        "restart_ms": 0,
+        "bittiming": {
+          "bitrate": 1000000,
+          "sample_point": 0.75,
+          "tq": 62,
+          "prop_seg": 5,
+          "phase_seg1": 6,
+          "phase_seg2": 4,
+          "sjw": 2
+        },
+        "bittiming_const": {
+          "name": "gs_usb",
+          "tseg1": {
+            "min": 1,
+            "max": 16
+          },
+          "tseg2": {
+            "min": 1,
+            "max": 8
+          },
+          "sjw": {
+            "min": 1,
+            "max": 4
+          },
+          "brp": {
+            "min": 1,
+            "max": 1024
+          },
+          "brp_inc": 1
+        },
+        "clock": 48000000
+      },
+      "info_xstats": {
+        "restarts": 0,
+        "bus_error": 0,
+        "arbitration_lost": 0,
+        "error_warning": 0,
+        "error_passive": 0,
+        "bus_off": 0
+      }
+    },
+    "num_tx_queues": 1,
+    "num_rx_queues": 1,
+    "gso_max_size": 65536,
+    "gso_max_segs": 65535,
+    "parentbus": "usb",
+    "parentdev": "3-2:1.0",
+    "stats64": {
+      "rx": {
+        "bytes": 210428,
+        "packets": 26309,
+        "errors": 0,
+        "dropped": 0,
+        "over_errors": 0,
+        "multicast": 0
+      },
+      "tx": {
+        "bytes": 0,
+        "packets": 0,
+        "errors": 0,
+        "dropped": 0,
+        "carrier_errors": 0,
+        "collisions": 0
+      }
+    }
+  },
+  "end_epoch": 1792199559.447394
+}
