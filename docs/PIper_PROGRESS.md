@@ -1,4 +1,12 @@
-# 2026-10-17：用户要求断流根因暂缓，恢复中心抓取主线优先
+# 2026-10-17 checkpoint52：恢复后唯一实机在准备段启动确认超时停止
+
+- 用户恢复后要求尽快实机，仅一轮原入口键1，生产0改、不P4。can0 ifindex19新重连初始DOWN，正常配置1Mbps/.75/txqueue1000并up后SDK60/60fresh；此前0fresh/default零不当实际姿态。就绪原静止false/rc2保留，执行器6dd5afc4…、入口30e24f40…与用户脏测试cf1b8767…保持，复用50部署与回归，不重编译/标定/根因调查。
+- 先AUTO_START=0看原RGB/debug。22:34:03.664+08 START_AUTHORIZED，原适配器接收16点57.700391s准备轨迹，确有六轴运动；.764服务端`failed to send response to /visual_search_controller/start (timeout)`，入口未得success而报启动失败。原因定位到确认响应失败，底层原因未定，不称中心门失败/未运动，也不直接断言运动长于CLI30s就是原因。
+- 入口错误未自动取消已接收轨迹；代理调用原stop/stop_servo/disarm均success，22:34:53.778 STOPPED/2点hold，后disarm并仅精确任务ROS_LOG_DIR清理TERM/必要KILL，入口会话rc1。未确认观测到位、没有SEARCH/中心靠近/闭爪/抬升/释放/重试。原CAN守护未触发，不代表已根治。
+- 停止后被动SDK6s/60fresh/span5.921331s/静止true/rc0/errornull；22:35:22.430末q(rad)=[-.164322480,.995145312,-1.190029680,.066496528,1.068165896,-.048407100]，六true/速度0/开口99.6mm。末原图桌面紫块/张开两指，未安全回位、不自动失能。记录器精确PID171464 SIGINT rc0，提升权限核实控制/采集源全退（沙箱/proc初查无权的空结果不能当证据）。原图片维护临时16384MiB/删0PNG/journal0B。
+- [52完整证据](evidence/piper_calibration_resume_20261017/checkpoint52_mainline_start_ack_timeout/README.md)及私有mainline_real_once_20261017.NZvz3q保留完整索引/图像/日志/CAN/SDK。调试技能限定原实际路径与响应/轨迹因果，摘要技能复用有限采集做统计、不新增硬件实验。下一仅说明启动确认超时与失败取消的最小修复范围，未经批准不修改或再实机；CAN根因仍搁置，中心/指尖中点/TF/限位/力矩不变。完整目标未完成，仅本地、不push。
+
+# 2026-10-17历史：用户要求断流根因暂缓，恢复中心抓取主线优先
 
 - 用户“断流问题先搁置，优先完成主线”，不再展开CAN/USB/宿主根因、重复标定或参考点调整。中心→指尖中点→缓闭→抬升路线保持50部署；89离线及51同帧恢复54次结果复用，不编译/重跑旧试验。
 - 仅一次继续主线所必需的当前就绪检查：PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 python3 center_pair_real_once_20261017.5VLSbf/passive_sdk.py --output mainline_resume_feedback.json；6秒60样本/0fresh/span0/errornull，rc2，双发送方法禁止、piper_init=false，接收端已退出，无相机/ROS/运动或接口恢复。
