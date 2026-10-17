@@ -1,5 +1,7 @@
 # checkpoint32最新接力：同一方块部分出画继续靠近，原夹持通过即提前结束
 
+最终：1708e7f后原AUTO1两次均CAN守护停流。首次观测途中；一次精确gs_usb3-2:1.0重绑恢复RX+9690/60fresh后第二次观测→SEARCH→ALIGN→GRASP_READY→67/74细路点，cursor67/cycle158原25%候选完整通过但发布前精确图像TF停止更新，原守护随后停流。未闭爪抬升，提前夹持检查通过0；原40mm关联拒绝仍在，邻近修正约56–57mm，精确拒绝帧残差未知，三维夹持尚未计算。92细RGB框全非partial，实体未触发部分出画分支，不宣称已实机验证该分支。两主rc143/140.581952及297.895888秒为原守护，不是代理TERM；全源退、末SDK0fresh，当前姿态/使能未知，不再第三次盲重跑。没有Reset/Disable或新增生产范围；[32完整证据](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)。下一先只读确认恢复条件，新的关联逻辑变化须另说明批准；不重新板标定/放宽三维夹持/TF/界。下面准备实测为历史。
+
 离线/部署已过：63实际方法测试0失败、两target构建rc0/336.867505秒；源/home一致，原entry/launch/YAML/adapter未改，ELF74f1e59f…。只读SDK59fresh/末六true速度0/99.6mm、全窗rc2保留；echo18已处理/当前18。下一提交后原AUTO1实测，不把下方构建中当最新，也不把离线通过称抓起。
 
 用户已批准“同意局部修改并实测”。仅细RGB裁切不再切换固定指尖恢复完整视野、不阻止路点推进；每次已执行小步后检查原同帧闭爪参考覆盖和原三维两指夹持，通过即提前结束靠近。原反馈/精确图像TF/限位碰撞/预算/0.5N·m/目标定义保持。仅CPP及实际方法测试，定向构建中、未实机。回退2cbd96c；[32](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)。31收尾2cbd96c已提交，旧新RGB待批准对此范围失效，正式标定/完整自动验收仍未完成。

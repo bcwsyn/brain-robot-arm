@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint32实测最终优先**：1708e7f/63测试后原AUTO1两次，首次观测途中CAN停流；一次精确3-2:1.0重绑/原can0固定配置恢复RX+9690、SDK60fresh后，第二次真实观测→SEARCH→ALIGN→GRASP_READY→67/74细路点，发布前同帧TF停更、原CAN守护再次停流。两次自然原守护清理rc143，未闭爪抬升；不是代理TERM/预算耗尽。提前检查已运行未过，原40mm RGB关联拒绝仍在、三维夹持未计算；本次全92框非partial，部分裁切分支仅离线63回归覆盖，不称实体已验证。源全退，末SDK0fresh，当前姿态/使能未知，不据旧q运动；不第三次盲重跑。下一恢复验证接收连续性及获批后统一关联标准，不改TF/三维门/界/预算。完整[32](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)，下方待实测为历史；正式目标仍未完成。
+
 **32离线与部署通过**：63实际方法测试0失败/6.484096秒，两target构建rc0/336.867505秒；10方法/原entry等5路径不变，ELF74f1e59f…。新鲜SDK59/60、q波动0、末六true/速度0/99.6mm，全窗rc2保留。echo18已处理/当前18，复用链路，先提交后原AUTO1实测，尚无本轮实体抓取结果。
 
 **checkpoint32新批准优先**：用户“同意局部修改并实测”，仅原细RGB允许同一方块部分出画继续原路径/有界纠偏，不再恢复完整视野才推进；原三维夹持检查通过即提前结束靠近。原同帧闭爪参考轮廓覆盖/三维两指/真实反馈/TF/限位碰撞/0.5N·m/预算不变，不要求中心重合、不换三维点。仅执行器和实际方法测试，定向构建中，尚未实体运行/抓起；回退2cbd96c。详[32](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)。31旧“新RGB须批准”已仅对此范围解除，其他freeze保持。

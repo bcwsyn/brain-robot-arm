@@ -33,7 +33,7 @@ for name in ['near_depth_executor_test']:
     r=ET.parse(xml).getroot()
     assert int(r.attrib['failures'])==0 and int(r.attrib['errors'])==0
     tests.append(dict(r.attrib,file=str(xml)))
-out=root/'original_run01';out.mkdir(exist_ok=False)
+out=root/'original_run02';out.mkdir(exist_ok=False)
 (out/'gs_usb_echo_errors.handled').write_text(str(handled)+'\n')
 report={'boot_id':boot,'prepared_epoch':time.time(),'prior_handled_marker':str(marker),
  'handled':handled,'current_cumulative_echo_count':count,
@@ -41,5 +41,5 @@ report={'boot_id':boot,'prepared_epoch':time.time(),'prior_handled_marker':str(m
  'canonical_deployed_sources':sources,'tests':tests,'rollback':'2cbd96c',
  'scope':'approved partial-view continuation and early original jaw capture, original geometry and limits',
  'same_original_entry':True,'TF_TCP_limit_values_collision_target_definition_unchanged':True}
-(root/'deployment_verified.json').write_text(json.dumps(report,indent=2)+'\n')
+(root/'deployment_retry01.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))

@@ -1,0 +1,1705 @@
+{
+  "source_commit": "1708e7f",
+  "rollback": "2cbd96c",
+  "runs": [
+    {
+      "run": "original_run01",
+      "capture": "capture",
+      "completed_waypoint_count": 0,
+      "reached_zero_based_indices": [],
+      "steps": [],
+      "last_views": [],
+      "partial_view_true_count": 0,
+      "partial_view_false_count": 0,
+      "early_capture_pass_count": 0,
+      "milestones": [
+        "[visual_search_controller-7] [INFO] [1792227365.728392621] [visual_search_controller]: STATE -> STOPPED (USER_STOP)",
+        "[visual_search_controller-7] [INFO] [1792227374.780433822] [visual_search_controller]: STATE -> PREPARE (START_AUTHORIZED)",
+        "[visual_search_controller-7] [INFO] [1792227415.975994133] [visual_search_controller]: STATE -> STOPPED (USER_STOP)"
+      ],
+      "last_motion_budget": [],
+      "last_exact_TF_failure": [],
+      "rgb_mismatch_log_count": 0,
+      "final_threeD_jaw_rows": [],
+      "can_guard": "[2026-10-17 16:56:53] CAN_RX_STALLED_3S: stop outputs and preserve enable\n",
+      "counts": {
+        "rgb": 74,
+        "raw_color_debug": 70,
+        "qualified_box": 258,
+        "rgbd_observation": 300,
+        "debug": 63,
+        "grasp_diagnostic": 1,
+        "state": 1,
+        "arm_trajectory": 3,
+        "raw_point": 14
+      },
+      "diagnostics": {
+        "NEAR_RGB_FACTORY_CALIBRATION_FROM_RUNNING_DETECTOR": 1
+      },
+      "latest": {
+        "rgb": {
+          "kind": "rgb",
+          "stamp_ns": 1792227419440060338,
+          "path": "/home/johnwick/brain_robot_logs/partial_capture_20261017.NQgLqF/capture/1792227419440060338_rgb.png",
+          "epoch": 1792227419.4574938,
+          "latest_feedback_not_image_time": {
+            "stamp_ns": 1792227410664170585,
+            "positions": {
+              "joint1": 0.04517996,
+              "joint2": 1.7880623320000002,
+              "joint3": -1.08833116,
+              "joint4": 0.73823008,
+              "joint5": -0.225079932,
+              "joint6": -0.18794165599999998,
+              "gripper": 0.0996
+            }
+          },
+          "state": "WAITING_FOR_LEVEL_ALIGN",
+          "depth_path": "/home/johnwick/brain_robot_logs/partial_capture_20261017.NQgLqF/capture/1792227419407405999_depth_raw.png",
+          "depth_stamp_ns": 1792227419407405999
+        },
+        "raw_color_debug": {
+          "kind": "raw_color_debug",
+          "stamp_ns": 1792227419240142208,
+          "path": "/home/johnwick/brain_robot_logs/partial_capture_20261017.NQgLqF/capture/1792227419240142208_raw_color_debug.png"
+        },
+        "grasp_diagnostic": {
+          "kind": "grasp_diagnostic",
+          "epoch": 1792227343.889839,
+          "diagnostic": "NEAR_RGB_FACTORY_CALIBRATION_FROM_RUNNING_DETECTOR"
+        },
+        "state": {
+          "kind": "state",
+          "epoch": 1792227343.8903778,
+          "state": "WAITING_FOR_LEVEL_ALIGN"
+        }
+      },
+      "states": [
+        {
+          "kind": "state",
+          "epoch": 1792227343.8903778,
+          "state": "WAITING_FOR_LEVEL_ALIGN"
+        }
+      ],
+      "last_observation": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792227420240088596,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "0",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      }
+    },
+    {
+      "run": "original_run02",
+      "capture": "capture_retry01",
+      "completed_waypoint_count": 67,
+      "reached_zero_based_indices": [
+        [
+          0,
+          74
+        ],
+        [
+          1,
+          74
+        ],
+        [
+          2,
+          74
+        ],
+        [
+          3,
+          74
+        ],
+        [
+          4,
+          74
+        ],
+        [
+          5,
+          74
+        ],
+        [
+          6,
+          74
+        ],
+        [
+          7,
+          74
+        ],
+        [
+          8,
+          74
+        ],
+        [
+          9,
+          74
+        ],
+        [
+          10,
+          74
+        ],
+        [
+          11,
+          74
+        ],
+        [
+          12,
+          74
+        ],
+        [
+          13,
+          74
+        ],
+        [
+          14,
+          74
+        ],
+        [
+          15,
+          74
+        ],
+        [
+          16,
+          74
+        ],
+        [
+          17,
+          74
+        ],
+        [
+          18,
+          74
+        ],
+        [
+          19,
+          74
+        ],
+        [
+          20,
+          74
+        ],
+        [
+          21,
+          74
+        ],
+        [
+          22,
+          74
+        ],
+        [
+          23,
+          74
+        ],
+        [
+          24,
+          74
+        ],
+        [
+          25,
+          74
+        ],
+        [
+          26,
+          74
+        ],
+        [
+          27,
+          74
+        ],
+        [
+          28,
+          74
+        ],
+        [
+          29,
+          74
+        ],
+        [
+          30,
+          74
+        ],
+        [
+          31,
+          74
+        ],
+        [
+          32,
+          74
+        ],
+        [
+          33,
+          74
+        ],
+        [
+          34,
+          74
+        ],
+        [
+          35,
+          74
+        ],
+        [
+          36,
+          74
+        ],
+        [
+          37,
+          74
+        ],
+        [
+          38,
+          74
+        ],
+        [
+          39,
+          74
+        ],
+        [
+          40,
+          74
+        ],
+        [
+          41,
+          74
+        ],
+        [
+          42,
+          74
+        ],
+        [
+          43,
+          74
+        ],
+        [
+          44,
+          74
+        ],
+        [
+          45,
+          74
+        ],
+        [
+          46,
+          74
+        ],
+        [
+          47,
+          74
+        ],
+        [
+          48,
+          74
+        ],
+        [
+          49,
+          74
+        ],
+        [
+          50,
+          74
+        ],
+        [
+          51,
+          74
+        ],
+        [
+          52,
+          74
+        ],
+        [
+          53,
+          74
+        ],
+        [
+          54,
+          74
+        ],
+        [
+          55,
+          74
+        ],
+        [
+          56,
+          74
+        ],
+        [
+          57,
+          74
+        ],
+        [
+          58,
+          74
+        ],
+        [
+          59,
+          74
+        ],
+        [
+          60,
+          74
+        ],
+        [
+          61,
+          74
+        ],
+        [
+          62,
+          74
+        ],
+        [
+          63,
+          74
+        ],
+        [
+          64,
+          74
+        ],
+        [
+          65,
+          74
+        ],
+        [
+          66,
+          74
+        ]
+      ],
+      "steps": [
+        {
+          "cycle": 2,
+          "cursor": 2,
+          "total": 74,
+          "correction_m": 0.0029
+        },
+        {
+          "cycle": 4,
+          "cursor": 3,
+          "total": 74,
+          "correction_m": 0.0057
+        },
+        {
+          "cycle": 7,
+          "cursor": 5,
+          "total": 74,
+          "correction_m": 0.0097
+        },
+        {
+          "cycle": 9,
+          "cursor": 6,
+          "total": 74,
+          "correction_m": 0.0126
+        },
+        {
+          "cycle": 12,
+          "cursor": 8,
+          "total": 74,
+          "correction_m": 0.0145
+        },
+        {
+          "cycle": 15,
+          "cursor": 10,
+          "total": 74,
+          "correction_m": 0.0124
+        },
+        {
+          "cycle": 17,
+          "cursor": 11,
+          "total": 74,
+          "correction_m": 0.014
+        },
+        {
+          "cycle": 18,
+          "cursor": 11,
+          "total": 74,
+          "correction_m": 0.0194
+        },
+        {
+          "cycle": 22,
+          "cursor": 14,
+          "total": 74,
+          "correction_m": 0.0177
+        },
+        {
+          "cycle": 25,
+          "cursor": 16,
+          "total": 74,
+          "correction_m": 0.0151
+        },
+        {
+          "cycle": 27,
+          "cursor": 17,
+          "total": 74,
+          "correction_m": 0.0145
+        },
+        {
+          "cycle": 30,
+          "cursor": 19,
+          "total": 74,
+          "correction_m": 0.0148
+        },
+        {
+          "cycle": 33,
+          "cursor": 21,
+          "total": 74,
+          "correction_m": 0.0162
+        },
+        {
+          "cycle": 35,
+          "cursor": 22,
+          "total": 74,
+          "correction_m": 0.0195
+        },
+        {
+          "cycle": 36,
+          "cursor": 22,
+          "total": 74,
+          "correction_m": 0.0195
+        },
+        {
+          "cycle": 37,
+          "cursor": 22,
+          "total": 74,
+          "correction_m": 0.021
+        },
+        {
+          "cycle": 38,
+          "cursor": 22,
+          "total": 74,
+          "correction_m": 0.0226
+        },
+        {
+          "cycle": 39,
+          "cursor": 22,
+          "total": 74,
+          "correction_m": 0.0246
+        },
+        {
+          "cycle": 41,
+          "cursor": 23,
+          "total": 74,
+          "correction_m": 0.0241
+        },
+        {
+          "cycle": 42,
+          "cursor": 23,
+          "total": 74,
+          "correction_m": 0.0253
+        },
+        {
+          "cycle": 43,
+          "cursor": 23,
+          "total": 74,
+          "correction_m": 0.0261
+        },
+        {
+          "cycle": 44,
+          "cursor": 23,
+          "total": 74,
+          "correction_m": 0.0273
+        },
+        {
+          "cycle": 45,
+          "cursor": 23,
+          "total": 74,
+          "correction_m": 0.029
+        },
+        {
+          "cycle": 46,
+          "cursor": 23,
+          "total": 74,
+          "correction_m": 0.0287
+        },
+        {
+          "cycle": 47,
+          "cursor": 23,
+          "total": 74,
+          "correction_m": 0.0283
+        },
+        {
+          "cycle": 49,
+          "cursor": 24,
+          "total": 74,
+          "correction_m": 0.0269
+        },
+        {
+          "cycle": 50,
+          "cursor": 24,
+          "total": 74,
+          "correction_m": 0.03
+        },
+        {
+          "cycle": 51,
+          "cursor": 24,
+          "total": 74,
+          "correction_m": 0.0286
+        },
+        {
+          "cycle": 53,
+          "cursor": 25,
+          "total": 74,
+          "correction_m": 0.0304
+        },
+        {
+          "cycle": 54,
+          "cursor": 25,
+          "total": 74,
+          "correction_m": 0.0302
+        },
+        {
+          "cycle": 56,
+          "cursor": 26,
+          "total": 74,
+          "correction_m": 0.0317
+        },
+        {
+          "cycle": 58,
+          "cursor": 27,
+          "total": 74,
+          "correction_m": 0.0325
+        },
+        {
+          "cycle": 61,
+          "cursor": 29,
+          "total": 74,
+          "correction_m": 0.0347
+        },
+        {
+          "cycle": 62,
+          "cursor": 29,
+          "total": 74,
+          "correction_m": 0.0343
+        },
+        {
+          "cycle": 64,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0324
+        },
+        {
+          "cycle": 65,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0305
+        },
+        {
+          "cycle": 66,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0306
+        },
+        {
+          "cycle": 67,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0297
+        },
+        {
+          "cycle": 68,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0296
+        },
+        {
+          "cycle": 69,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0299
+        },
+        {
+          "cycle": 70,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0285
+        },
+        {
+          "cycle": 71,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0289
+        },
+        {
+          "cycle": 72,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0267
+        },
+        {
+          "cycle": 73,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0265
+        },
+        {
+          "cycle": 74,
+          "cursor": 30,
+          "total": 74,
+          "correction_m": 0.0251
+        },
+        {
+          "cycle": 76,
+          "cursor": 31,
+          "total": 74,
+          "correction_m": 0.0226
+        },
+        {
+          "cycle": 79,
+          "cursor": 33,
+          "total": 74,
+          "correction_m": 0.0236
+        },
+        {
+          "cycle": 81,
+          "cursor": 34,
+          "total": 74,
+          "correction_m": 0.0281
+        },
+        {
+          "cycle": 83,
+          "cursor": 35,
+          "total": 74,
+          "correction_m": 0.0326
+        },
+        {
+          "cycle": 86,
+          "cursor": 37,
+          "total": 74,
+          "correction_m": 0.0337
+        },
+        {
+          "cycle": 89,
+          "cursor": 39,
+          "total": 74,
+          "correction_m": 0.0344
+        },
+        {
+          "cycle": 92,
+          "cursor": 41,
+          "total": 74,
+          "correction_m": 0.0374
+        },
+        {
+          "cycle": 95,
+          "cursor": 43,
+          "total": 74,
+          "correction_m": 0.0393
+        },
+        {
+          "cycle": 98,
+          "cursor": 45,
+          "total": 74,
+          "correction_m": 0.0416
+        },
+        {
+          "cycle": 101,
+          "cursor": 47,
+          "total": 74,
+          "correction_m": 0.0439
+        },
+        {
+          "cycle": 104,
+          "cursor": 49,
+          "total": 74,
+          "correction_m": 0.0451
+        },
+        {
+          "cycle": 107,
+          "cursor": 51,
+          "total": 74,
+          "correction_m": 0.0471
+        },
+        {
+          "cycle": 110,
+          "cursor": 53,
+          "total": 74,
+          "correction_m": 0.0482
+        },
+        {
+          "cycle": 113,
+          "cursor": 55,
+          "total": 74,
+          "correction_m": 0.0497
+        },
+        {
+          "cycle": 115,
+          "cursor": 56,
+          "total": 74,
+          "correction_m": 0.0506
+        },
+        {
+          "cycle": 117,
+          "cursor": 57,
+          "total": 74,
+          "correction_m": 0.053
+        },
+        {
+          "cycle": 118,
+          "cursor": 57,
+          "total": 74,
+          "correction_m": 0.0534
+        },
+        {
+          "cycle": 119,
+          "cursor": 57,
+          "total": 74,
+          "correction_m": 0.0527
+        },
+        {
+          "cycle": 121,
+          "cursor": 58,
+          "total": 74,
+          "correction_m": 0.0523
+        },
+        {
+          "cycle": 122,
+          "cursor": 58,
+          "total": 74,
+          "correction_m": 0.0533
+        },
+        {
+          "cycle": 124,
+          "cursor": 59,
+          "total": 74,
+          "correction_m": 0.0529
+        },
+        {
+          "cycle": 125,
+          "cursor": 59,
+          "total": 74,
+          "correction_m": 0.0532
+        },
+        {
+          "cycle": 127,
+          "cursor": 60,
+          "total": 74,
+          "correction_m": 0.053
+        },
+        {
+          "cycle": 128,
+          "cursor": 60,
+          "total": 74,
+          "correction_m": 0.0537
+        },
+        {
+          "cycle": 129,
+          "cursor": 60,
+          "total": 74,
+          "correction_m": 0.0534
+        },
+        {
+          "cycle": 131,
+          "cursor": 61,
+          "total": 74,
+          "correction_m": 0.0535
+        },
+        {
+          "cycle": 132,
+          "cursor": 61,
+          "total": 74,
+          "correction_m": 0.0542
+        },
+        {
+          "cycle": 133,
+          "cursor": 61,
+          "total": 74,
+          "correction_m": 0.0552
+        },
+        {
+          "cycle": 135,
+          "cursor": 62,
+          "total": 74,
+          "correction_m": 0.0552
+        },
+        {
+          "cycle": 136,
+          "cursor": 62,
+          "total": 74,
+          "correction_m": 0.0563
+        },
+        {
+          "cycle": 137,
+          "cursor": 62,
+          "total": 74,
+          "correction_m": 0.0545
+        },
+        {
+          "cycle": 139,
+          "cursor": 63,
+          "total": 74,
+          "correction_m": 0.0551
+        },
+        {
+          "cycle": 140,
+          "cursor": 63,
+          "total": 74,
+          "correction_m": 0.0551
+        },
+        {
+          "cycle": 141,
+          "cursor": 63,
+          "total": 74,
+          "correction_m": 0.0554
+        },
+        {
+          "cycle": 143,
+          "cursor": 64,
+          "total": 74,
+          "correction_m": 0.0562
+        },
+        {
+          "cycle": 144,
+          "cursor": 64,
+          "total": 74,
+          "correction_m": 0.0559
+        },
+        {
+          "cycle": 145,
+          "cursor": 64,
+          "total": 74,
+          "correction_m": 0.0555
+        },
+        {
+          "cycle": 146,
+          "cursor": 64,
+          "total": 74,
+          "correction_m": 0.0563
+        },
+        {
+          "cycle": 147,
+          "cursor": 64,
+          "total": 74,
+          "correction_m": 0.0557
+        },
+        {
+          "cycle": 148,
+          "cursor": 64,
+          "total": 74,
+          "correction_m": 0.0548
+        },
+        {
+          "cycle": 150,
+          "cursor": 65,
+          "total": 74,
+          "correction_m": 0.0552
+        },
+        {
+          "cycle": 151,
+          "cursor": 65,
+          "total": 74,
+          "correction_m": 0.0559
+        },
+        {
+          "cycle": 152,
+          "cursor": 65,
+          "total": 74,
+          "correction_m": 0.0561
+        },
+        {
+          "cycle": 154,
+          "cursor": 66,
+          "total": 74,
+          "correction_m": 0.0565
+        },
+        {
+          "cycle": 155,
+          "cursor": 66,
+          "total": 74,
+          "correction_m": 0.057
+        },
+        {
+          "cycle": 156,
+          "cursor": 66,
+          "total": 74,
+          "correction_m": 0.0566
+        },
+        {
+          "cycle": 158,
+          "cursor": 67,
+          "total": 74,
+          "correction_m": 0.0564
+        }
+      ],
+      "last_views": [
+        "[grasp_lift_executor-8] [INFO] [1792227797.218090103] [grasp_lift_executor]: RGB_VIEW image_stamp=1792227797140146744 box=(0.412,0.608,0.647,0.929) gaze=true partial_view=false",
+        "[grasp_lift_executor-8] [INFO] [1792227798.097921201] [grasp_lift_executor]: RGB_VIEW image_stamp=1792227797939604275 box=(0.412,0.613,0.647,0.929) gaze=true partial_view=false",
+        "[grasp_lift_executor-8] [INFO] [1792227799.003177085] [grasp_lift_executor]: RGB_VIEW image_stamp=1792227798939709083 box=(0.412,0.604,0.647,0.929) gaze=true partial_view=false",
+        "[grasp_lift_executor-8] [INFO] [1792227799.914926195] [grasp_lift_executor]: RGB_VIEW image_stamp=1792227799739698757 box=(0.400,0.592,0.644,0.913) gaze=true partial_view=false",
+        "[grasp_lift_executor-8] [INFO] [1792227800.939620548] [grasp_lift_executor]: RGB_VIEW image_stamp=1792227800739755331 box=(0.400,0.587,0.644,0.913) gaze=true partial_view=false"
+      ],
+      "partial_view_true_count": 0,
+      "partial_view_false_count": 92,
+      "early_capture_pass_count": 0,
+      "milestones": [
+        "[visual_search_controller-7] [INFO] [1792227611.709340615] [visual_search_controller]: STATE -> STOPPED (USER_STOP)",
+        "[visual_search_controller-7] [INFO] [1792227617.366207018] [visual_search_controller]: STATE -> PREPARE (START_AUTHORIZED)",
+        "[visual_search_controller-7] [INFO] [1792227689.306668737] [visual_search_controller]: STATE -> SEARCH (OBSERVE_POSE_REACHED)",
+        "[visual_search_controller-7] [INFO] [1792227689.337756612] [visual_search_controller]: STATE -> ALIGN (TARGET_ACQUIRED)",
+        "[visual_search_controller-7] [INFO] [1792227691.877845332] [visual_search_controller]: STATE -> GRASP_READY (DIRECT_VISUAL_ALIGN_ACQUIRED)",
+        "[grasp_lift_executor-8] [ERROR] [1792227801.391411715] [grasp_lift_executor]: Grasp sequence stopped: AUTOMATIC_RGB_STEP_EXECUTION_FAILED.",
+        "[visual_search_controller-7] [INFO] [1792227804.597618373] [visual_search_controller]: STATE -> FAULT (EOG_OR_EXTERNAL_EMERGENCY_STOP)",
+        "[visual_search_controller-7] [INFO] [1792227806.414828907] [visual_search_controller]: STATE -> STOPPED (USER_STOP)"
+      ],
+      "last_motion_budget": [
+        "[grasp_lift_executor-8] [INFO] [1792227800.939633266] [grasp_lift_executor]: AUTOMATIC_RGB_MOTION_BUDGET commands=92/148 cycle=158/222 WAYPOINT_CHECKS_NOT_MOTION"
+      ],
+      "last_exact_TF_failure": [
+        "[grasp_lift_executor-8] [WARN] [1792227801.389608873] [grasp_lift_executor]: NEAR_RGB_EXACT_TF_FAILED image_stamp=1792227800939888341 error=Lookup would require extrapolation into the future.  Requested time 1792227800.939888 but the latest data is at time 1792227800.901117, when looking up transform from frame [base_link] to frame [camera_depth_optical_frame]"
+      ],
+      "rgb_mismatch_log_count": 14,
+      "final_threeD_jaw_rows": [],
+      "can_guard": "[2026-10-17 17:03:23] CAN_RX_STALLED_3S: stop outputs and preserve enable\n",
+      "counts": {
+        "rgb": 203,
+        "raw_color_debug": 196,
+        "qualified_box": 746,
+        "rgbd_observation": 808,
+        "debug": 166,
+        "state": 97,
+        "grasp_diagnostic": 707,
+        "arm_trajectory": 112,
+        "raw_point": 591
+      },
+      "diagnostics": {
+        "NEAR_RGB_FACTORY_CALIBRATION_FROM_RUNNING_DETECTOR": 1,
+        "WAITING_FOR_FRESH_TARGET_TF_HOLDING": 1,
+        "GRASP_TARGET_MODEL_LOCKED_BASE_FRAME": 1,
+        "GRIPPER_COMMAND_OPEN_100000": 1,
+        "GRIPPER_OPEN_FEEDBACK_CONFIRMED before_m=0.099600 current_m=0.099600 target_m=0.100000": 1,
+        "REAL_ARM_TRAJECTORY_PUBLISHED": 105,
+        "NEAR_RGB_LOCKED_3D_PREDICTION_NOT_MEASURED_DEPTH": 24,
+        "NEAR_RGB_MEASURED_DEPTH_RESTORED_STATIC_TARGET_UNCHANGED": 26,
+        "REAL_ARM_TRAJECTORY_FEEDBACK_CONFIRMED": 105,
+        "AUTOMATIC_RGB_STEP_COARSE_0_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_1_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_2_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_3_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_4_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_5_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_6_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_7_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_8_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_9_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_10_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_11_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_12_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_13_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_COARSE_14_MEASURED_SETTLING_CONFIRMED": 1,
+        "TERMINAL_RGBD_TARGET_FROZEN_RGB_CORRECTION_ONLY": 1,
+        "QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN:DEPTH_QUALITY_DECLINED": 1,
+        "AUTOMATIC_RGB_STEP_2_MEASURED_SETTLING_CONFIRMED": 1,
+        "JAW_CAPTURE_COLOR_REFERENCE_OUTSIDE_OR_MISMATCH_NO_CLOSE": 91,
+        "AUTOMATIC_RGB_STEP_4_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_7_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_9_MEASURED_SETTLING_CONFIRMED": 1,
+        "RGB_CENTER_TIP_PATH_PRESERVED": 147,
+        "AUTOMATIC_RGB_STEP_12_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_15_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_18_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_22_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_25_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_27_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_30_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_33_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_35_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_35_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_36_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_36_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_37_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_37_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_38_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_38_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_39_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_39_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_41_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_41_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_42_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_42_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_43_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_43_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_44_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_44_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_45_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_45_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_46_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_46_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_47_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_47_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_49_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_49_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_50_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_50_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_51_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_51_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_53_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_53_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_54_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_54_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_56_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_56_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_58_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_61_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_61_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_62_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_62_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_64_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_64_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_65_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_65_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_66_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_66_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_67_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_67_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_68_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_68_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_69_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_69_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_70_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_70_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_71_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_71_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_72_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_72_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_73_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_73_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_74_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_76_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_79_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_81_CHECKED_JOINT_PREFIX_CLIPPED_REPLAN_NEXT_FRAME": 1,
+        "AUTOMATIC_RGB_STEP_81_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_83_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_86_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_89_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_92_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_95_MEASURED_SETTLING_CONFIRMED": 1,
+        "JAW_CAPTURE_LOCKED_OBJECT_UNCONFIRMED_NO_CLOSE": 63,
+        "AUTOMATIC_RGB_STEP_98_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_101_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_104_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_107_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_110_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_113_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_115_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_117_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_118_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_119_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_121_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_122_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_124_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_125_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_127_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_128_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_129_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_131_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_132_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_133_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_135_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_136_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_137_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_139_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_140_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_141_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_143_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_144_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_145_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_146_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_147_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_148_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_150_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_151_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_152_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_154_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_155_MEASURED_SETTLING_CONFIRMED": 1,
+        "AUTOMATIC_RGB_STEP_156_MEASURED_SETTLING_CONFIRMED": 1,
+        "NEAR_RGB_EXACT_TF_WAIT_RETRY_SAME_IMAGE": 2,
+        "LOCKED_RGB_OBSERVATION_UNAVAILABLE_BEFORE_ARM_OUTPUT": 1
+      },
+      "latest": {
+        "rgb": {
+          "kind": "rgb",
+          "stamp_ns": 1792227810939937251,
+          "path": "/home/johnwick/brain_robot_logs/partial_capture_20261017.NQgLqF/capture_retry01/1792227810939937251_rgb.png",
+          "epoch": 1792227810.9475448,
+          "latest_feedback_not_image_time": {
+            "stamp_ns": 1792227800935668092,
+            "positions": {
+              "joint1": 0.20128631600000002,
+              "joint2": 2.199758176,
+              "joint3": -0.956070752,
+              "joint4": 1.188215504,
+              "joint5": -1.045401476,
+              "joint6": -0.111693932,
+              "gripper": 0.0996
+            }
+          },
+          "state": "FAULT_ESTOP",
+          "depth_path": "/home/johnwick/brain_robot_logs/partial_capture_20261017.NQgLqF/capture_retry01/1792227810915442462_depth_raw.png",
+          "depth_stamp_ns": 1792227810915442462
+        },
+        "raw_color_debug": {
+          "kind": "raw_color_debug",
+          "stamp_ns": 1792227810339922356,
+          "path": "/home/johnwick/brain_robot_logs/partial_capture_20261017.NQgLqF/capture_retry01/1792227810339922356_raw_color_debug.png"
+        },
+        "state": {
+          "kind": "state",
+          "epoch": 1792227804.5314076,
+          "state": "FAULT_ESTOP"
+        },
+        "grasp_diagnostic": {
+          "kind": "grasp_diagnostic",
+          "epoch": 1792227801.3902087,
+          "diagnostic": "LOCKED_RGB_OBSERVATION_UNAVAILABLE_BEFORE_ARM_OUTPUT"
+        }
+      },
+      "states": [
+        {
+          "kind": "state",
+          "epoch": 1792227591.2296946,
+          "state": "WAITING_FOR_LEVEL_ALIGN"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227691.9397256,
+          "state": "WAITING_FOR_FRESH_TARGET_TF"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227693.996234,
+          "state": "DEPTH_GUIDED_COARSE_APPROACH"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227707.7720778,
+          "state": "TARGET_DIRECTED_PREGRASP_PLANNING"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227707.8740396,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227709.770536,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227710.79885,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227711.6750288,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227713.1594627,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227714.2464316,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227715.2238705,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227716.203468,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227717.3132553,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227718.3984187,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227719.4413855,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227720.5157278,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227721.5891259,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227722.4899476,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227723.3843439,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227724.4941905,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227725.6131508,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227726.6990705,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227727.6356537,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227728.7216861,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227729.8245232,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227730.828157,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227732.1222024,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227733.3335154,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227734.7380812,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227735.8854828,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227737.7491968,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227738.095275,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227739.4928124,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227740.6275644,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227741.85091,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227742.995354,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227744.087827,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227745.198294,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227746.1194913,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227747.2208774,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227748.1698606,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227749.2300484,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227750.4396355,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227751.6385465,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227752.730218,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227753.8270752,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227754.7213793,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227755.8280568,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227756.8973546,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227758.1302743,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227759.2076545,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227760.2669559,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227761.3435438,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227762.4208012,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227763.9530594,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227765.0049608,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227766.0477283,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227767.0284522,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227768.0515478,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227769.033615,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227770.0298595,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227771.0452306,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227772.0467477,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227773.0275912,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227773.882721,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227774.6936977,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227775.5961385,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227776.5103347,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227777.3993936,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227778.279494,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227779.1439223,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227780.0095472,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227780.875313,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227781.785281,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227782.693897,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227783.5569866,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227784.4284286,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227785.3344522,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227786.2384388,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227787.1429584,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227788.0465255,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227788.996939,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227789.9281414,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227790.7976253,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227791.7049787,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227792.6217957,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227793.5388246,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227794.411465,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227795.394984,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227796.280072,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227797.2189908,
+          "state": "AUTOMATIC_RGB_PREGRASP"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227798.0988607,
+          "state": "AUTOMATIC_RGB_DESCENT"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227799.0044234,
+          "state": "AUTOMATIC_RGB_DESCENT"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227799.9155164,
+          "state": "AUTOMATIC_RGB_DESCENT"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227800.9400744,
+          "state": "AUTOMATIC_RGB_DESCENT"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227801.3916285,
+          "state": "FAULT_AUTOMATIC_RGB_STEP_EXECUTION_FAILED"
+        },
+        {
+          "kind": "state",
+          "epoch": 1792227804.5314076,
+          "state": "FAULT_ESTOP"
+        }
+      ],
+      "last_observation": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792227811339946765,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "0",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0",
+          "capture_reference_u": "0.53749999999999998",
+          "capture_reference_v": "0.82499999999999996",
+          "capture_reference_covered": "1"
+        }
+      }
+    }
+  ],
+  "original_entry01_returncode": 143,
+  "original_entry02_returncode": 143,
+  "both_stops": "original CAN guardian; not agent TERM or wrapper deadlines",
+  "new_close_or_lift": false,
+  "full_automatic_grasp_acceptance_proved": false,
+  "partial_view_hardware_branch_exercised": false,
+  "partial_view_actual_method_test_passed": true,
+  "early_capture_checks_ran_but_never_passed": true,
+  "mismatch_interpretation": "Original final association returns before pixel/3D jaw checks; adjacent 56-57mm RGB correction estimates are not the exact rejection-frame residual or object displacement.",
+  "final_sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 0,
+    "span_s": 0.0,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true
+  },
+  "last_known_q_not_current": [
+    0.201286316,
+    2.199758176,
+    -0.956070752,
+    1.188215504,
+    -1.045401476,
+    -0.111693932
+  ],
+  "actual_current_pose_enable_gripper_unknown_without_fresh_feedback": true,
+  "production_scope_for_new_association_change_approved": false,
+  "diagnostic_total_elapsed_s": null,
+  "speedup_claim": false
+}

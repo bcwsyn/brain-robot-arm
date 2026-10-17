@@ -9,7 +9,7 @@ report={'phase':phase,'rollback':'2cbd96c','private_root':str(root),
  'approval':'同意局部修改并实测（同一方块部分裁切继续纠偏、原夹持通过即可提前结束靠近）','final_capture_reference_uv':[.5375,.825],
  'formal_calibration_accepted':False,'confirmed_new_automatic_grasp':False,
  'diagnostic_total_elapsed_s':None,'speedup_claim':False}
-for name in ['check_scope.json','deployment_verified.json','command_results.json','current_sdk.json','final_sdk.json','run_result.json']:
+for name in ['check_scope.json','deployment_verified.json','deployment_retry01.json','command_results.json','current_sdk.json','pre_entry_sdk.json','recovered_sdk.json','final_sdk.json','run_result.json']:
     p=root/name
     if p.exists():
         d=json.loads(p.read_text())
@@ -20,10 +20,10 @@ for name in ['check_scope.json','deployment_verified.json','command_results.json
 for name in ['check_scope.py','check_scope.json','prepare_original_entry.py','capture_repeat_frames.py','package_checkpoint32.py','analyze_run.py','run_result.json']:
     p=root/name
     if p.exists():shutil.copyfile(p,public/name)
-idx=root/'capture/frames.jsonl'
+indices=sorted(root.glob('capture*/frames.jsonl'))
 images=[]
-if idx.exists():
-    rows=[json.loads(s) for s in idx.read_text().splitlines() if s.strip()]
+if indices:
+    rows=[json.loads(s) for idx in indices for s in idx.read_text().splitlines() if s.strip()]
     report['row_counts']=dict(collections.Counter(s['kind'] for s in rows))
     report['states']=[s for s in rows if s['kind']=='state']
     diag=[s for s in rows if s['kind']=='grasp_diagnostic']
@@ -41,6 +41,11 @@ if idx.exists():
     for name,row in chosen.items():
         p=Path(row['path']);target=public/(name+'.png');shutil.copyfile(p,target)
         images.append({'public':target.name,'source':str(p),'sha256':sha(p),'metadata':row})
+        if name in ['first_raw','last_raw'] and row.get('depth_path'):
+            p=Path(row['depth_path']);target=public/(name+'_depth_raw.png');shutil.copyfile(p,target)
+            images.append({'public':target.name,'source':str(p),'sha256':sha(p),
+                           'depth_stamp_ns':row['depth_stamp_ns'],'paired_rgb_stamp_ns':row['stamp_ns'],
+                           'note':'unmodified raw depth, not depth registered to colour'})
 report['images']=images
 members=[];large=[]
 with tarfile.open(public/'runtime_originals.tar.gz','w:gz') as tf:
