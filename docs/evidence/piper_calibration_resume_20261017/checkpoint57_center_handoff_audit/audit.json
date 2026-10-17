@@ -1,0 +1,74 @@
+{
+  "baseline": "36c0a94",
+  "production_changes": 0,
+  "hardware_access": false,
+  "failed_observation": {
+    "kind": "rgbd_observation",
+    "stamp_ns": 1792252774818140264,
+    "frame": "camera_depth_optical_frame",
+    "receipt_epoch": 1792252774.8735294,
+    "qualified": true,
+    "values": {
+      "qualified": "1",
+      "x": "0.0028586682244051247",
+      "y": "0.019487484504229591",
+      "z": "0.35699999999999998",
+      "depth_stamp_sec": "1792252774",
+      "depth_stamp_nanosec": "812993366",
+      "color_center_covered": "0",
+      "size_x": "0.035123341176091442",
+      "size_y": "0.038070218195065585",
+      "size_z": "0.35699999999999998",
+      "samples": "27",
+      "coverage": "0.025793650793650792",
+      "span": "0.081730769230769232",
+      "mad_m": "0",
+      "capture_reference_u": "0.53749999999999998",
+      "capture_reference_v": "0.82499999999999996",
+      "capture_reference_covered": "0"
+    }
+  },
+  "actual_center_function_rejection": "Insufficient same-frame measured support",
+  "cloud_parser_calls": 0,
+  "cloud_limit": "Header-only sentinel, not historical cloud reconstruction/delivery evidence",
+  "history_basis": "Three last actual executor NEAR_RGB_SCALE_SEED stamps, not adjacent centres",
+  "history": [
+    {
+      "stamp_ns": "1792252772618270553",
+      "samples": "1454",
+      "coverage": "0.88937093275488066",
+      "span": "0.96153846153846156"
+    },
+    {
+      "stamp_ns": "1792252773618095349",
+      "samples": "1427",
+      "coverage": "0.82020202020202015",
+      "span": "1"
+    },
+    {
+      "stamp_ns": "1792252774418431563",
+      "samples": "1515",
+      "coverage": "0.86693548387096775",
+      "span": "0.84134615384615385"
+    }
+  ],
+  "original_cpp_declined_result": true,
+  "source_branch_findings": {
+    "pair_wait_precedes_original_quality_handoff": true,
+    "original_handoff_excluded_during_coarse_motion": true,
+    "original_comment_requires_depth_for_next_step_not_every_motion_tick": true
+  },
+  "interpretation": "Failed frame cannot yield a centre under current support contract. It would trigger unchanged quality decline using the actual three accepted seeds, but new pair wait precedes handoff and motion excludes handoff. Actual historical cloud arrival/rejection log remains unknown.",
+  "proposed_scope_not_implemented": "Restore per-step fixed model RGB monitoring; evaluate original quality handoff before waiting for an ineligible new centre between settled steps. Never relabel stale depth or mix frame stamps.",
+  "sha256": {
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp": "c52ff7403ca3f904c2dc87c1ab3dad8ce224168027ce273d5ed86673a428c6d2",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/cube_center_node.py": "6a2f2063ac1ffbed530edaa35bc3dc22d0c5681b9d51f067353781a1a5f07a91",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/include/brain_robot_pick_place/rgbd_observation.hpp": "55f8838202a2656aeecd8f8dbcb7f577752d2dbbe0f116ce49227f3ef1543e84",
+    "/home/johnwick/brain_robot_logs/projected_capture_real_once_20261017.sJlr1B/capture/frames.jsonl": "d286002cdbdadd74b05f04e35a8fd46c9940f4be34a0cf85f6308b9783d95497"
+  },
+  "limits": [
+    "Not an executor-method or complete trajectory replay",
+    "No production patch, deployment, new device capture or physical retry",
+    "No evidence of completed physical grip/lift/release/return"
+  ]
+}

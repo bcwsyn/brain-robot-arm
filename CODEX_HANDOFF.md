@@ -1,4 +1,12 @@
-# checkpoint56当前：唯一实机粗靠近21段后同帧中心缺失保护停止，未到55新彩色门
+# checkpoint57当前：已定位原中心资格与模型交接冲突，待局部修复范围批准
+
+基线36c0a94，只离线复用56原件。失败戳1792252774818140264 qualifiedtrue但仅27点/coverage.0257936508/span.0817307692，真实center_observation原≥100点/≥.5覆盖检查必拒（仅头哨兵云、云解析0调用，不冒称历史云交付证据）。取执行器日志最后3个实际NEAR_RGB_SCALE_SEED输入原C++ Declined结果true。初编译缺ROS include及随后无探针失败已记录，补命令后g++/audit均rc0，生产0改、无设备/ROS/运动。源与运行executor/中心脚本SHA一致。
+
+具体缺口：ObserveLockedTarget先等新中心，再做原质量交接；交接还排除coarse_motion_in_progress。56是COARSE20轨迹监视中失败，不能只修段间顺序。原DepthApproachAndFreezeTerminal注释明确“本小段保持测量、下一段才用新深度”，新配对/中心路径却要求每监视帧的新中心。下一说明并取得局部修复范围批准：恢复本小段固定模型的原实时RGB/反馈/精确TF监视；段间先原质量交接再按需等新中心；仅原可靠历史/身份等通过才冻结同C/c_G进入RGB细靠近。优先补几何中心模式实际方法回归，不只legacy；不降资格/.6预算，不借邻帧/重标旧戳/改TF/中点/限位/力矩/原缓闭与三维门。
+
+详[57](docs/evidence/piper_calibration_resume_20261017/checkpoint57_center_handoff_audit/README.md)，私有center_handoff_audit_20261018.hb8LD2。未修生产、未部署、不再实机（56单次许可已用），未成功抓取或安全回位；56末快照仅历史。用户脏测试保持；仅本地，不push，历史敏感/大文件全量审查未完成。完整目标active。此前56“生成/配对/传输原因未知”现收窄为“这份观测无资格生成中心；历史点云交付及是否另有异常仍未知”，不为残余未知另开CAN/采集支线。
+
+# checkpoint56历史：唯一实机粗靠近21段后同帧中心缺失保护停止，未到55新彩色门
 
 用户明确“同意，仅实机一次”，并现场确认静止无抖动/异响。基线fc031ec、新ELF e0901c3c…/87ddb3d7…、原入口9f56f39a…/controller320985da…保持；无生产改动/编译/部署，不P4。原入口仅键1一次，23:58:20.243 PREPARE15点52.5秒、23:59:12.336真实观测到位→SEARCH/ALIGN→GRASP_READY，发布原粗靠近0–20，PAIR_READY53次。
 

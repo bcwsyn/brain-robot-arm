@@ -1,3 +1,12 @@
+# 2026-10-18 checkpoint57：离线证实低质量帧不会产中心，且原模型交接被配对等待挡住
+
+- 基线36c0a94；仅同56失败戳的离线原函数/原头策略复现，生产/配置/部署/设备/ROS节点/新运动0。源码与运行SHA一致，用户脏测试cf1b8767…保持；未重复93测试或基础CAN/相机巡检。
+- 实际RGBD戳1792252774818140264的27点/coverage.0257936508/span.0817307692仍qualifiedtrue。真实center_observation在≥100点/≥.5覆盖原检查必拒，云解析mock调用0；仅头部哨兵不是历史点云，不证明云当时到达/DEBUG拒绝记录。核实际最后3次已接受seed戳，原C++ Declined返回true，说明不是必须继续等这个新中心。
+- 实际ObserveLockedTarget先等中心后做质量判断，且质量交接排除运动中；56恰在COARSE20监视中卡住。原小段注释明确运动监视用锁定模型、下一段才需新深度。最小修复需同时覆盖运动监视与段间交接，不能只移动段间判断或改qualified/延长等待/借邻帧。
+- 私有center_handoff_audit_20261018.hb8LD2含audit.py/decline_probe.cpp/audit.json；g++初缺rosidl_typesupport_interface include rc1和随后无binary Python rc1如实记录，补命令include后两者rc0。无依赖/生产修改，不是实际executor完整轨迹重放/实机成功。详[57](evidence/piper_calibration_resume_20261017/checkpoint57_center_handoff_audit/README.md)。
+- 下一先说明并取得局部生产修复范围批准：本小段沿原RGB/反馈/精确TF监视固定模型，段间先原质量交接再按需等中心；冻结后保留旧测量/同C/c_G，原最终两指/缓闭/接触/限位力矩不改。优先补几何中心模式回归，不把仅legacy测试当覆盖。未新运动许可，不开原入口，56末姿态仅历史且未安全回位，不Disable/Reset。
+- 上一目标轮的说明本身为no-progress，本轮新增可执行证据改变下一修复范围，属progress。全目标仍active未完成；本轮仅本地提交，origin=https://github.com/bcwsyn/brain-robot-arm.git/main历史待推送全部版本审查未完成，未push。三技能约束同一主线最小离线复现，无新门。
+
 # 2026-10-18 checkpoint56：获准唯一实机，同帧中心单帧缺失触发原软件停止，未闭爪
 
 - 用户“同意，仅实机一次”，后只观察确认静止无抖动/异响。基线fc031ec不改生产/配置/TF/参考/门/力矩，不重新构建或部署，不P4。初始继续目标核旧报告后复用48已明确先中心模型试验顺序，不将旧六组重新做前置，不接旧06/量尺支线。
