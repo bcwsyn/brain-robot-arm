@@ -1,3 +1,14 @@
+# 2026-10-17 checkpoint40后续：核对中心输入/参考充分性，原AUTO1离线贯通待具体批准
+
+- 上轮0898bba实际路由定位为progress；本轮无新设备/SDK/ROS/相机/生产修改。完整审阅原estimate_calibration_cube_center.py（实测主面、方形边界、内法向半边长、coverage/原Info/q/图SHA契约），复用已有合格数据分析，不重采/重拟合/重跑已过构建和65回归。
+- 39 frames.jsonl共268RGB/117有<40ms深度配对，capture无CameraInfo JSON/YAML，q字段明确latest_feedback_not_image_time且无同图精确TF；不能直接转换成合格正式A，不填旧Info/TF/默认q，保留诊断价值及未来回算可能，未宣称永远无用。
+- 原launch AST隔离_p4_overrides，注入显式SYNTHETIC_OFFLINE_ONLY中心字典（无ROS import/真实文件/设备）；默认关闭空覆盖，中心P4默认plan_onlytrue/stop_after_observetrue/auto_releasefalse；结合原FinishGraspAndLift的!p4_open_loop分支跳普通新鲜两指门，6断言通过。单翻P4不满足同原AUTO1/检查/释放的合同，不能为方便采用。
+- checkpoint24 training_reference_review的5输入SHA一致，现有02/03隐含c_G差26.190216mm，三角不等式给任一共同参考对这两个固定候选max误差≥13.095108mm。条件性候选一致性下界，不是绝对/heldout误差或目标不可能证明，未平均采用参考/拟合模型/用07调参；实际仍2/5+独立07、未验收。
+- 同40目录新增audit_center_contract.py/center_contract_audit.json和说明/SHA；脚本rc0、6原helper/调用约束断言，Python语法/JSON验证通过。唯一正确接口应为实测面→几何C；t=C−R*c_G；原规划/最终两指使用同C/c_G，不再表面插入或二次半边长，保留原单入口/身份/精确戳/反馈/界碰撞/力矩/缓闭及释放返回，不用旧快照/自由尖端或未标定值静默替代。
+- 已发送具体新范围请求：同原AUTO1复用面拟合中心并贯通规划/最终两指，**先离线，标定通过获批前不部署或实机**，不切P4。当前尚未回复，未实施，用户中心反问不当批准；下一先等明确答复或实际标定数据，不凭目标自动续轮越权修改/重复失败试验。非活设备作业等待，不标成功/暂停，完整总目标仍待，39末状态仅历史不可用来运动/失能。
+- 基线0898bba，只有本轮证据/3文档本地提交，历史全部待推送审查未完成不push。PiPER与summary-first技能影响为追实际函数/固定数据充分性，不加生产门；诊断总耗时未知，无节时声称。旧8mm提案仍撤回，下方40定位保持。
+- 本轮首次git add和commit均rc128，因0字节index.lock；不当硬件故障。宿主只读两次核验无Git进程、fuser rc1无人占用，同inode17562/0B稳定90.725秒后，仅将该旧锁可恢复移动到`/home/johnwick/brain_robot_logs/piper_git_lock_20261017.6gnKxW/index.lock.empty-backup`，未删用户数据/未动活动锁；随后仅重试本轮限定路径提交。
+
 # 2026-10-17 checkpoint40：离线追到中心语义未进普通AUTO1，撤回表面门修正提案
 
 - 上轮39实机/判空/现场确认及9385533、6fd1041提交是progress。本轮无设备/SDK/ROS/相机/运动，仅固定数据和源码追踪；两调试技能用于实际owner/同帧/有效参数，不重复CAN/相机基础巡检。

@@ -1,5 +1,7 @@
 # checkpoint40最新：用户重申几何中心，实际AUTO1仍走表面路径；旧深度门提案撤回
 
+**40后续契约核对优先**：上一轮0898bba定位为progress。本轮仅离线确认39的268RGB/117近时深度没有CameraInfo及精确同图TF/q（只有latest_feedback_not_image_time），不能直接补成正式标定组/填历史元数据。原_p4_overrides AST合成probe＋源码6断言证明P4会stop_after_observe/默认plan-only/禁自动释放且FinishGraspAndLift跳普通FreshFaceInsideJaws，不可简单翻开关替代原AUTO1中心接线。已有02/03候选c_G间距26.190216mm，任一共同参考对这两个固定候选的max残差条件下界13.095108mm；非外部/heldout误差，非目标不可能，不采用均值/任选旧值当TCP。输入5SHA已验，未拟合/用07调参，仍2/5。详40新增center_contract_audit.json及脚本。已另向用户请求具体**只离线**贯通面拟合中心→同一C/c_G→原规划/最终两指检查，保留所有反馈/精确戳/身份/界碰撞/力矩和原流程；标定通过获批前不部署/实机，当前待答复。不把用户此前中心反问或自动目标续轮当新修改授权。生产0改/无设备，本轮仅本地未推送；39末状态仅历史。下一先看该请求答复，不自动实现/运行。
+
 用户反问“不是说了目标不是表面而是经过计算后的几何中心吗”，不是同意新门或实机。已核实际链：普通detector轮廓中心测深点→回调仅精确TF→冻结→TargetDirectedPointGraspAndLift(surface+insertion)→FaceInsideJawCapture；39实测日志明确surface=(.4596,-.1109,.0243)/insertion12mm/57+8路点。几何中心实现仅显式P4的prepare_p4_center_target→p4_cube_center_v1→CenterDirectedApproach，普通AUTO1未接入，不能把“已有中心代码”说成当前实际消费中心。正确契约是中心C与工具内夹持参考c_G、t=C−R*c_G，不是表面/轮廓中心或再次加半边长。下一应优先核对并提出中心接入同一原AUTO1的最小范围，旧手摆c_G仅候选/中心文件静态，不直接切P4或沿用过期位置；尚未改生产/部署或新实机批准。
 
 此前原头9断言离线证实8mm前向容差使39+3.8mm仍可inside=true，记录保留，但“加原入爪深度充分条件”的提案已撤回，不能照它改门。同帧新深度与锁点差50.151mm但仅40样本/coverage.0057867、原qualifiedtrue，非独立中心真值、不重锁或改TF。Astra源/库及39八部署SHA均未变，生产0改/无设备。本轮[40](docs/evidence/piper_calibration_resume_20261017/checkpoint40_center_route_audit/README.md)含完整实际路由、回放/同帧/限制。相机9+1部署保持，实际夹持2/5+独立07未验收；正式完整目标待，39末25.3mm/六true未回位仅历史，不能失能/据旧状态动臂。基线6fd1041，仅本地未推送。下一先读40及用户中心要求，不自动重跑原入口。

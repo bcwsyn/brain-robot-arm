@@ -1,0 +1,110 @@
+{
+  "baseline_commit": "0898bba",
+  "production_changes": 0,
+  "devices_opened": 0,
+  "same_scope_as": "checkpoint40 centre semantics audit; no proposed change implemented",
+  "capture_reuse": {
+    "RGB_saved": 268,
+    "RGB_with_near_depth": 117,
+    "CameraInfo_JSON_YAML_files_in_capture": [],
+    "capture_record_kinds": [
+      "arm_trajectory",
+      "debug",
+      "grasp_diagnostic",
+      "qualified_box",
+      "raw_color_debug",
+      "raw_point",
+      "rgb",
+      "rgbd_observation",
+      "state"
+    ],
+    "joint_metadata_label": "latest_feedback_not_image_time",
+    "existing_formal_estimator_input_complete": false,
+    "images_usable_for_diagnosis": true,
+    "not_a_claim_that_the_images_can_never_be_recovered": true,
+    "reason": "The lightweight motion recorder did not save CameraInfo or exact per-image TF/joint pairing required by the existing formal capture contract; do not fill these with historic/default metadata."
+  },
+  "tool_reference_consistency": {
+    "source_sha256": "32fefc1df6ce146cf1e6554d6816b312d8455f4fff25f31aa3a8433aed2bc4c3",
+    "original_source_SHA_checks_pass": true,
+    "records": [
+      {
+        "pair_id": "new_pair02",
+        "implied_cube_center_tool_m": [
+          0.02326544236113113,
+          -0.012310502182769863,
+          0.13490750059431628
+        ],
+        "raw_good_frames": 60
+      },
+      {
+        "pair_id": "new_pair03",
+        "implied_cube_center_tool_m": [
+          0.01511989651767337,
+          0.011453888940093032,
+          0.12750269001631798
+        ],
+        "raw_good_frames": 60
+      }
+    ],
+    "candidate_separation_mm": 26.190216154593156,
+    "conditional_minimax_reference_residual_lower_bound_mm": 13.095108077296578,
+    "proof": "For fixed candidate points a,b and any common c, distance(a,b)<=distance(a,c)+distance(c,b)<=2*max_distance. Thus max_distance>=distance(a,b)/2.",
+    "limitations": "This is conditional candidate consistency, NOT physical absolute error, NOT the heldout error, and NOT a proof that the requested heldout target is impossible. No reference mean adopted, no model fitted, no heldout used.",
+    "qualified_training_pairs": 2,
+    "required_training_pairs": 5,
+    "independent_heldout_pair_retained": "07",
+    "actual_capture_reference_accepted": false
+  },
+  "original_P4_helper_probe": {
+    "method": "AST-extracted original function; explicit synthetic centre dictionary; no ROS import or target file/device access",
+    "disabled_result": [
+      {},
+      {}
+    ],
+    "synthetic_center_result": [
+      {
+        "stop_after_observe": true
+      },
+      {
+        "p4_open_loop_enabled": true,
+        "p4_plan_only": true,
+        "p4_cube_edge_m": 0.029,
+        "p4_target_provenance": "SYNTHETIC_OFFLINE_ONLY",
+        "auto_release_after_lift": false,
+        "gripper_feedback_topic": "/piper/gripper_feedback",
+        "p4_target_kind": "cube_center",
+        "p4_center_base_m": [
+          0.2,
+          0.1,
+          0.3
+        ],
+        "p4_grasp_center_tool_m": [
+          0.02,
+          -0.01,
+          0.13
+        ]
+      }
+    ],
+    "assertions": 6,
+    "returncode": 0,
+    "changes_full_cycle": "P4 stops observation, defaults plan-only, disables auto release, and bypasses normal FreshFaceInsideJaws in FinishGraspAndLift",
+    "not_authorized_solution": "Do not flip P4 to claim the normal AUTO1 centre integration complete."
+  },
+  "required_single_center_contract": [
+    "Measured complete face + outward normal + nominal/validated edge -> C = face_center - outward_normal*edge/2; preserve image timestamp, frame, input provenance and quality.",
+    "C is the immutable cube geometric/volume centre; keep visible surface points and image contour centroids explicitly distinct.",
+    "Plan pose with actual tool-local capture reference c_G using t=C-R*c_G; do not append old surface insertion or another half edge.",
+    "Use the SAME C and c_G through planning, fresh final two-jaw capture checks and gentle closure; retain identity, exact TF, feedback, limits/collision and original torque.",
+    "Keep original AUTO1 observation/search/release/return workflow; do not substitute isolated P4 candidate tests for full-cycle success.",
+    "Missing or unaccepted C/c_G is not silently replaced by a surface point, nominal free fingertip, old snapshot or heldout-fitted value."
+  ],
+  "proposal_status": "specific offline-only original-chain centre integration requested; awaiting explicit answer; no deployment or motion before calibration approval",
+  "source_SHA256": {
+    "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "brain_robot_arm/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp": "c009c80e26085a45e2b388e792377fe85bd0a0293d03456532016b67aa560399",
+    "brain_robot_arm/piper_ws/src/brain_robot_pick_place/scripts/prepare_p4_center_target.py": "b59b45f8e4ce633c2e59b6b56d10a389d2c0fe3c4459d565ccf936d03711e9ab",
+    "brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/estimate_calibration_cube_center.py": "1571fc692a3f6bd1754188feed729c7d27d9a5759c15086c87f52468bead92a4"
+  },
+  "raw_record_SHA256": "39ebecb487f0c8d7e8d39ac83497f67fdda10a9e9fe4edda7d18ef42960cf84f"
+}
