@@ -1,0 +1,55 @@
+{
+  "schema": "auto1_center_final_optimized_completion_v1",
+  "source_head": "dddeb5e",
+  "source_and_header_identity": "input_identity.json:19 changed paths and10 package headers match frozen final source",
+  "final_optimization_flags": "-O3 -DNDEBUG",
+  "build_parallelism": 1,
+  "deadline_per_heavy_target_s": 1500,
+  "test_xml_summary": {
+    "tests": "70",
+    "failures": "0",
+    "disabled": "0",
+    "errors": "0",
+    "time": "3.867",
+    "timestamp": "2026-10-17T20:55:20",
+    "name": "AllTests"
+  },
+  "executed_test_count": 70,
+  "testcase_failures": 0,
+  "testcase_errors": 0,
+  "binaries": {
+    "grasp_lift_executor": {
+      "path": "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/build_O3/grasp_lift_executor",
+      "bytes": 4690576,
+      "sha256": "80005b7bbfa6306088c8e262a7e40b5cee74cc8b3245c317ab4a595dc1cfe71e"
+    },
+    "near_depth_executor_test": {
+      "path": "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/build_O3/near_depth_executor_test",
+      "bytes": 5703392,
+      "sha256": "73eb78d5e73da74b963750781ccfe25875b60da4046ca4799666ae83eaab4d53"
+    }
+  },
+  "reused_existing_passes": [
+    "unchanged final detector O3 build and synthetic replay",
+    "unchanged pure geometry and Python checks from checkpoint41"
+  ],
+  "optimized_build_gap_closed": true,
+  "deployment_package_or_real_runtime_not_verified": true,
+  "actual_capture_reference_accepted": false,
+  "production_runtime_SHA_before_after_same": {
+    "/home/johnwick/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml": "947a28564618b58f58b60de86beace27fd4b56832a6acaec23f3aaba97878cdc",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "7c25ddcc4df8baa227953e39e4b7765e5bc377e56ab852c9f0148e8ff8298bec",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp": "c009c80e26085a45e2b388e792377fe85bd0a0293d03456532016b67aa560399",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/test/test_near_depth_executor.cpp": "5ddf2886457c077c8a14f568ae8bbcb664f92023190d15b33139897caee5feba",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "5b435ecb37664baef50ee0a3e1cf425bf30edeefc652f346ab8d317cee71ef43"
+  },
+  "hardware_started": false,
+  "deployed": false,
+  "motion_commands_sent": false,
+  "full_goal_achieved": false,
+  "previous_46_motion_ruler_return_proposal_not_authorized_or_executed": true,
+  "next": "Review existing dataset face/support identity before proposing only truly missing complete pairs; do not repeat photo/model review or bottom-level device checks."
+}

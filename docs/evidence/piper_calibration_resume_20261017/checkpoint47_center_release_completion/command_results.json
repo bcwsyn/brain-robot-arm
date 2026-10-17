@@ -1,0 +1,146 @@
+{
+  "configure": {
+    "tool_exit_code": 0,
+    "summary": {
+      "status": "completed",
+      "log": "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/configure_O3.log",
+      "timed_out": false,
+      "output_limit_hit": false,
+      "child_returncode": 0,
+      "cleanup_signals": [],
+      "captured_bytes": 7892,
+      "elapsed_s": 38.121468,
+      "log_summary": {
+        "lines_in_snapshot": 120,
+        "counts_are_matching_lines_not_failures": true,
+        "matches": {},
+        "categories": {
+          "error_words": {
+            "matching_lines": 0,
+            "examples": []
+          },
+          "warning_words": {
+            "matching_lines": 0,
+            "examples": []
+          }
+        }
+      },
+      "complete_output": true
+    }
+  },
+  "executor_build": {
+    "tool_exit_code": 0,
+    "summary": {
+      "status": "completed",
+      "log": "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/executor_O3.log",
+      "timed_out": false,
+      "output_limit_hit": false,
+      "child_returncode": 0,
+      "cleanup_signals": [],
+      "captured_bytes": 182,
+      "elapsed_s": 143.3912,
+      "log_summary": {
+        "lines_in_snapshot": 3,
+        "counts_are_matching_lines_not_failures": true,
+        "matches": {},
+        "categories": {
+          "error_words": {
+            "matching_lines": 0,
+            "examples": []
+          },
+          "warning_words": {
+            "matching_lines": 0,
+            "examples": []
+          }
+        }
+      },
+      "complete_output": true
+    }
+  },
+  "test_build": {
+    "tool_exit_code": 0,
+    "summary": {
+      "status": "completed",
+      "log": "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/executor_test_O3_build.log",
+      "timed_out": false,
+      "output_limit_hit": false,
+      "child_returncode": 0,
+      "cleanup_signals": [],
+      "captured_bytes": 1500,
+      "elapsed_s": 145.411087,
+      "log_summary": {
+        "lines_in_snapshot": 17,
+        "counts_are_matching_lines_not_failures": true,
+        "matches": {},
+        "categories": {
+          "error_words": {
+            "matching_lines": 0,
+            "examples": []
+          },
+          "warning_words": {
+            "matching_lines": 1,
+            "examples": [
+              {
+                "line": 9,
+                "excerpt": "61017.RxmRTv/pick/test/test_near_depth_executor.cpp:787:30: warning: loop variable \u2018axis\u2019 creates a copy from type \u2018const Vector3d\u2019 {aka \u2018const Eigen::Matrix<do",
+                "excerpt_cut": true
+              }
+            ]
+          }
+        }
+      },
+      "complete_output": true
+    }
+  },
+  "tests": {
+    "tool_exit_code": 0,
+    "summary": {
+      "status": "completed",
+      "log": "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/executor_O3_test.log",
+      "timed_out": false,
+      "output_limit_hit": false,
+      "child_returncode": 0,
+      "cleanup_signals": [],
+      "captured_bytes": 45342,
+      "elapsed_s": 4.164809,
+      "log_summary": {
+        "lines_in_snapshot": 311,
+        "counts_are_matching_lines_not_failures": true,
+        "matches": {},
+        "categories": {
+          "error_words": {
+            "matching_lines": 74,
+            "examples": [
+              {
+                "line": 6,
+                "excerpt": "[ERROR] [1792241720.155157922] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.",
+                "excerpt_cut": false
+              },
+              {
+                "line": 9,
+                "excerpt": "[ERROR] [1792241720.259568418] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.",
+                "excerpt_cut": false
+              }
+            ]
+          },
+          "warning_words": {
+            "matching_lines": 9,
+            "examples": [
+              {
+                "line": 55,
+                "excerpt": "[WARN] [1792241720.521634966] [grasp_lift_executor]: NEAR_RGB_REJECTED:NO_RELIABLE_RGBD_LOCK",
+                "excerpt_cut": false
+              },
+              {
+                "line": 64,
+                "excerpt": "[WARN] [1792241720.559000812] [grasp_lift_executor]: NEAR_RGB_SCALE_DETAIL image_stamp=1792241720556966549 seed_image_stamp=1792241720556856679 lock_stamp=17922",
+                "excerpt_cut": true
+              }
+            ]
+          }
+        }
+      },
+      "complete_output": true
+    }
+  }
+}

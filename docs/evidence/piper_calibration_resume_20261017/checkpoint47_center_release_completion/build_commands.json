@@ -1,0 +1,44 @@
+{
+  "environment": {
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "configure": [
+    "cmake",
+    "-S",
+    "/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick",
+    "-B",
+    "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/build_O3",
+    "-DBUILD_TESTING=ON",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG",
+    "-DCMAKE_INSTALL_PREFIX=/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/install_private"
+  ],
+  "build_executor": [
+    "cmake",
+    "--build",
+    "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/build_O3",
+    "--target",
+    "grasp_lift_executor",
+    "--parallel",
+    "1"
+  ],
+  "build_test": [
+    "cmake",
+    "--build",
+    "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/build_O3",
+    "--target",
+    "near_depth_executor_test",
+    "--parallel",
+    "1"
+  ],
+  "test_environment": {
+    "ROS_DOMAIN_ID": "78",
+    "FASTRTPS_DEFAULT_PROFILES_FILE": "/home/johnwick/fastdds_udp_only.xml"
+  },
+  "test": [
+    "/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/build_O3/near_depth_executor_test",
+    "--gtest_output=xml:/home/johnwick/brain_robot_logs/center_release_completion_20261017.L3vAau/executor_O3_test.xml"
+  ],
+  "log_wrapper": "summary-first-diagnostics/scripts/terminal_summary.py run; configure120s/build1500s/test120s; raw logs preserved"
+}
