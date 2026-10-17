@@ -1,4 +1,12 @@
-# checkpoint61当前：原始速度字段确有脉冲，SDK解码一致；未改门/未实机
+# checkpoint62当前：本次实机模型冻结交接通过，57/64因RGB形状门停止；J5收尾新状态禁止自动续动
+
+用户“确认进行”已实际沿原入口只按一次1（AUTO_START=0/P4=0），11点39.0771766s观测→SEARCH/ALIGN/GRASP_READY→21段粗靠近。1792258127.599 QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN：当前RGBD质量下降后用旧可靠模型继续RGB，不再等新中心；修复58/部署59已实测跨过56阻断。末细靠近step146/57of64、90/131命令和146/195循环，未耗尽；1792258216.906 FAULT_AUTOMATIC_RGB_FRESH_TARGET_UNAVAILABLE，无闭爪抬升。原RGB仍见方块，独立RGB合格框变空；现HSV/旋转形状纯离线复算末aspect1.564338>1.45，矩形填充.677742>.58。不是新深度门，不直接放宽形状/重复试抓。
+
+**收尾安全新事实**：原停止三服务success=true，PTY主动中断rc130/只清本轮源，后特权proc匹配0/不可读0/无残留，记录器rc0。没有Disable/Reset/回零/重连；最终01:31:48 SDK19fresh/100Hz，enabled=[true,true,true,true,false,true]，q=[.108554012,2.273354412,-.766541692,.731304812,-1.319219944,-.646021096]rad、99.4mm、末速度0/角度窗内不变。J5较末ROS-1.2001472再变化-.119072744rad，低于原-1.2任务界，状态转换原因/时刻未证，不能称六轴全true或按旧q继续。用户安全距离确认“静止的”，不等于可靠支撑/恢复；不自动使能、复位、开闭或新试抓，需针对新J5状态的安全处理范围。不要为了收尾清理掉电。
+
+详[62](docs/evidence/piper_calibration_resume_20261017/checkpoint62_handoff_real_rgb_shape_fault/README.md)，私有auto1_handoff_real_20261018.SYbmpE有完整原图/SDK/CAN/节点日志、summary/cleanup和现场确认；无损关键原件归档SHA回读。新executor e15a3d36…/入口9f56f39a…/detector e0901c3c…/用户脏测试cf1b8767…保持，生产0改，无重编译/部署。下一可离线审阅末段形状/身份，新的生产修改或实体恢复须明确范围，不重开CAN/标定/量尺支线。本轮实机许可已使用，不再自动重复；完整主线未验收、不complete，仅本地不push。
+
+# checkpoint61历史：原始速度字段确有脉冲，SDK解码一致；未改门/未实机
 
 用户“好”同意只核对60速度尖峰来源。本轮复用16日receive_raw.py一次12秒CAN_RAW只接收，01:18:50.441584–01:19:02.442070+08保存29041标准帧，六轴各1200高速/共7200条原始速度和位置的独立大端有符号解码与安装SDK纯解析全部一致。J1..J6超过原静止阈值帧数73/11/1/4/8/63，速度范围详[61](docs/evidence/piper_calibration_resume_20261017/checkpoint61_speed_origin_raw_decode/README.md)；六轴聚合角度各2400帧全部恒定，J5/J6高速位置仅各1原始整数单位范围。不推断物理完全不动、无害或设备内部原因，不能补造60同刻原帧。
 
