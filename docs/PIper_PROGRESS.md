@@ -1,3 +1,10 @@
+# 2026-10-17 checkpoint38：用户重连恢复通信，六轴60秒被动反馈通过
+
+- 用户先提重连后明确“我已重连”。沙箱netlink/libusb权限失败不误判设备；实际USB1d50:606f/bus3/dev011、新can0 ifindex17/DOWN/STOPPED无bit timing/qlen10/RX TX0。控制源检查0。按既有新枚举恢复规则且已向用户说明，只配置原1Mbps/.75/sjw2/qlen1000/up一次，各rc0；未USB reset/重绑/重复停启/发CAN帧。
+- 首socket在DOWN绑定后UP首recv ENETDOWN、子rc1；finally实际UP/ERROR-ACTIVE/RX42，后只读RX52374，不当CAN再次掉线。换UP后绑定的receive-only socket，未重复配置。正式18:21:06.664953–18:22:06.665179+08/60.0001755秒rc0：收145241，内核RX+145256/TX+0，六0x251～256各5999/99.983Hz，最大用户态间隔55.399ms、末龄<7.6ms，整秒空窗0。统计差15因窗口包围，不当丢帧证明。
+- 已收payload离线按本机协议解码：q(rad)=[.2013935424,2.1991672174,-.9579763198,1.1906636157,-1.0441083184,-.1138652804]；六enabletrue/低速字64，末速度raw0，夹爪99.6mm。是窗口末异步快照，不是全窗静止验收/永久当前值，不能按旧历史姿态发运动；原程序准入/反馈/TF/界保持。无SDK连接/ROS/相机/运动/闭爪/Enable/Disable/Reset，所有观察退出，无新模块。
+- [38原件/单位/错误与结论](evidence/piper_calibration_resume_20261017/checkpoint38_user_usb_reconnect/README.md)。当前静态反馈已恢复，不再让用户执行Windows前置/同ETW或插拔才能承认恢复；但根因/自动负载稳定性未证、原入口实体未复测，正式目标待。下一按用户意图及当时新鲜状态续原批准流程，不拿一分钟当根治/新运动授权。基线87e4808、原65回归/部署复用；历史全部待推送审查未完成，仅本地未同步GitHub，总诊断耗时未知。
+
 # 2026-10-17 checkpoint37后续：无原生Linux条件，Windows只读前置检查待结果
 
 - 用户回复没有原生Ubuntu电脑/启动盘；不要求购买/准备系统，不自行切换主机。保持37结论和CAN失联边界，本轮无设备操作、无新数据/实测，不重复采集/重连。按PiPER/summary-first技能转查已有宿主条件，只请求Windows PowerShell的`py -V`及Get-PnpDevice/Get-PnpDeviceProperty只读查询，显示名称/状态/驱动服务，不回传实例串码；尚未运行，Python/驱动可用性未知，无匹配或Python命令缺失不当硬件故障。

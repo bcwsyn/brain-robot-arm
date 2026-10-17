@@ -1,4 +1,8 @@
-# checkpoint37后续：用户没有原生Linux/启动盘，先查Windows原生接收前置条件
+# checkpoint38最新：用户USB重连后反馈已恢复，60秒被动检查通过
+
+用户已确认重连；新USB dev011/can0 ifindex17初为DOWN/无bit timing/qlen10，依据既有重连规则仅恢复原1Mbps/.75/sjw2/qlen1000/up一次，各rc0。初socket在DOWN绑定导致首recv ENETDOWN、观察rc1，实际接口UP且RX增长，未再次配置；换UP后绑定的只接收socket，18:21:06.664953–18:22:06.665179+08正式60.0001755秒rc0，收145241帧、内核RX+145256/TX+0，六高速各5999/99.983Hz、最大用户态间隔55.399ms/末龄<7.6ms、整秒空窗0。末六enabletrue/速度raw0/开99.6mm，q=[.2013935424,2.1991672174,-.9579763198,1.1906636157,-1.0441083184,-.1138652804]rad（异步末快照，不是全窗静止或长期实时保证；与旧姿态不同，不按旧q续跑）。未SDK连接/ROS/相机/运动/Enable/Disable/Reset/新CAN帧，socket全退，无新usbmon。详[38](docs/evidence/piper_calibration_resume_20261017/checkpoint38_user_usb_reconnect/README.md)。承认当前接收恢复，不再要求Windows前置查询/同一ETW才能继续；但未根治、自动负载与实体原入口未复测。下一按用户意图续原批准流程时必须从当时新鲜反馈走原准入，不改限位/TF/门，不因静态一分钟即自动闭爪或回旧位置。正式目标待，仅本地未推送。下方37无反馈/Windows待结果为历史。
+
+# checkpoint37历史后续：用户没有原生Linux/启动盘，先查Windows原生接收前置条件
 
 用户明确“两者都没有”，不再要求原生Linux或默认其已准备。只读核实python-can/gs_usb上游支持Windows，但现成gs_usb.start会USB reset、默认采样点87.5%，README demo每秒发测试CAN帧，均不得直接用于本机的零发送/原75%对照。下一仅请用户Windows PowerShell运行`py -V`和Get-PnpDevice/Get-PnpDeviceProperty目标/VMware USB服务查询，输出Name/Status/DriverService不含串码；尚未运行/结果未知。未安装包、改驱动、切USB归属/拔插/复位或发CAN，Windows直接读对照仍须依前置结果明确新范围，不能保证免安装或已能用。参考及限制见进度本轮；基线65bd23c，历史全部待推送审查未完成，仅本地未同步GitHub。下方“先问有无Ubuntu”已由此答复替代，其余37证据保持。
 

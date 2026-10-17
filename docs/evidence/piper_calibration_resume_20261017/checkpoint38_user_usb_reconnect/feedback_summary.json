@@ -1,0 +1,120 @@
+{
+  "observation_start_utc": "2026-10-17T10:21:06.664953+00:00",
+  "observation_end_utc": "2026-10-17T10:22:06.665179+00:00",
+  "elapsed_s": 60.00017549999757,
+  "ifindex_before_after": [
+    17,
+    17
+  ],
+  "received_socket_frames": 145241,
+  "kernel_RX_delta": 145256,
+  "kernel_TX_delta": 0,
+  "CAN_frames_sent": 0,
+  "robot_commands_sent": 0,
+  "high_speed_0x251_to_0x256_counts": [
+    5999,
+    5999,
+    5999,
+    5999,
+    5999,
+    5999
+  ],
+  "high_speed_Hz": [
+    99.9830408829428,
+    99.9830408829428,
+    99.9830408829428,
+    99.9830408829428,
+    99.9830408829428,
+    99.9830408829428
+  ],
+  "high_speed_max_userspace_gap_s": [
+    0.05539901601150632,
+    0.05538862801040523,
+    0.05538657600118313,
+    0.055383872997481376,
+    0.055381058002240025,
+    0.05538316500314977
+  ],
+  "high_speed_last_age_s_at_window_end": [
+    0.007569203997263685,
+    0.007321511991904117,
+    0.007310946995858103,
+    0.006973774987272918,
+    0.0069523269921774045,
+    0.006814857988501899
+  ],
+  "empty_complete_second_bins": [],
+  "last_joint_raw_millidegrees": [
+    11539,
+    126003,
+    -54888,
+    68220,
+    -59823,
+    -6524
+  ],
+  "last_joint_degrees": [
+    11.539,
+    126.003,
+    -54.888,
+    68.22,
+    -59.823,
+    -6.524
+  ],
+  "last_joint_radians": [
+    0.2013935423876257,
+    2.199167217390415,
+    -0.9579763198346476,
+    1.1906636157105317,
+    -1.0441083184205677,
+    -0.11386528040011006
+  ],
+  "last_joint_frame_age_s_at_window_end": [
+    0.0030250229901866987,
+    0.0027945749898208305,
+    0.002782475989079103
+  ],
+  "last_six_enable_flags": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "last_low_speed_status_bytes": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+  ],
+  "last_low_speed_age_s_at_window_end": [
+    0.03743398298684042,
+    0.04723704599018674,
+    0.00698810898757074,
+    0.017056288997991942,
+    0.02691200999834109,
+    0.03675150599156041
+  ],
+  "last_motor_speed_raw": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "last_gripper_opening_mm": 99.60000000000001,
+  "last_gripper_effort_Nm": 0.07200000000000001,
+  "last_gripper_status_byte": 64,
+  "last_arm_status_payload": "0100010000000000",
+  "observer_rc": 0,
+  "raw_receive_report_sha256": "eba282cb5e86be8be8bc076c1ba8fbac7d0c89f0c61c7aa68376b2d9d5785114",
+  "limitations": [
+    "User-space arrival gaps are not hardware/on-wire timing.",
+    "Last samples are asynchronously received snapshots at the stated window, not a full-window stationary test or indefinite current-state guarantee.",
+    "Only no-control static receiving was tested; root cause and original grasp/lift operation remain unverified.",
+    "Kernel counter interval encloses socket interval; their 15-frame difference is not proof of dropped frames."
+  ]
+}
