@@ -1,0 +1,908 @@
+{
+  "operator_quote": "\u5141\u8bb8\u539f\u8def\u5f84\u4e0b\u653e\u5e76\u539f\u4f4d\u5f20\u722a",
+  "scope": "reverse completed checked lift path; settle at pre-lift actual start then original100mm open; no observation return",
+  "events": [
+    {
+      "launch": "driver",
+      "pid": 51370,
+      "argv": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys;sys.path.append('/home/johnwick/.local/lib/python3.10/site-packages');from piper.piper_ctrl_single_node import main;main()",
+        "--ros-args",
+        "--log-level",
+        "WARN",
+        "-p",
+        "can_port:=can0",
+        "-p",
+        "auto_enable:=false",
+        "-p",
+        "p4_gentle_gripper:=true",
+        "-p",
+        "gripper_exist:=true",
+        "-r",
+        "joint_states_single:=/joint_states",
+        "-r",
+        "joint_ctrl_single:=/joint_commands"
+      ],
+      "epoch": 1792202263.6758258
+    },
+    {
+      "launch": "original_nodes",
+      "pid": 51371,
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/docs/evidence/piper_board_handeye_20261016/attempt01/run03/executed_launch.py"
+      ],
+      "epoch": 1792202263.6835978
+    },
+    {
+      "launch": "bag",
+      "pid": 51372,
+      "argv": [
+        "ros2",
+        "bag",
+        "record",
+        "-o",
+        "/home/johnwick/brain_robot_logs/pair03_lower_release_20261017.GGWAbk/motion_bag",
+        "/joint_states_feedback",
+        "/joint_commands",
+        "/brain_robot_grasp/arm_trajectory",
+        "/brain_robot_grasp/gripper_command",
+        "/brain_robot_control/adapter_armed",
+        "/arm_status"
+      ],
+      "epoch": 1792202263.6879923
+    },
+    {
+      "service": "/move_group/get_parameters",
+      "epoch": 1792202269.0032587
+    },
+    {
+      "service": "/piper_jog_adapter/get_parameters",
+      "epoch": 1792202269.0077584
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.110147
+    },
+    {
+      "service": "/compute_fk",
+      "epoch": 1792202269.117463
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1316233
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1342514
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1360378
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1382766
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1408
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1426578
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1453342
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1471376
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1501324
+    },
+    {
+      "service": "/compute_fk",
+      "epoch": 1792202269.1522083
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792202269.1553357
+    },
+    {
+      "launch": "depth",
+      "pid": 51446,
+      "argv": [
+        "ros2",
+        "launch",
+        "astra_camera",
+        "astra.launch.py"
+      ],
+      "epoch": 1792202269.1702325
+    },
+    {
+      "launch": "color",
+      "pid": 51489,
+      "argv": [
+        "/opt/ros/humble/lib/image_tools/cam2image",
+        "--ros-args",
+        "-p",
+        "burger_mode:=false",
+        "-p",
+        "device_id:=0",
+        "-p",
+        "frequency:=5.0",
+        "-p",
+        "width:=320",
+        "-p",
+        "height:=240",
+        "-p",
+        "frame_id:=camera_color_optical_frame",
+        "-r",
+        "image:=/camera/color/image_raw"
+      ],
+      "epoch": 1792202271.329493
+    },
+    {
+      "service": "/enable_srv",
+      "epoch": 1792202276.667159
+    },
+    {
+      "service": "/piper_jog_adapter/enable_motion",
+      "epoch": 1792202276.677894
+    },
+    {
+      "service": "/piper_jog_adapter/arm",
+      "epoch": 1792202276.6833084
+    },
+    {
+      "trajectory_published": "reverse_lift_to_pre_lift_start",
+      "epoch": 1792202276.6858134
+    },
+    {
+      "service": "/compute_fk",
+      "epoch": 1792202315.5902436
+    },
+    {
+      "published": "/brain_robot_grasp/gripper_command",
+      "position_m": 0.1,
+      "epoch": 1792202315.591973
+    },
+    {
+      "service": "/piper_jog_adapter/disarm",
+      "epoch": 1792202318.162095
+    },
+    {
+      "source": "color",
+      "exit_code": 0
+    },
+    {
+      "source": "depth",
+      "exit_code": 0
+    },
+    {
+      "source": "bag",
+      "exit_code": 0
+    },
+    {
+      "source": "original_nodes",
+      "exit_code": 0
+    },
+    {
+      "source": "driver",
+      "exit_code": 0
+    }
+  ],
+  "paths": [
+    {
+      "label": "reverse_lift_to_pre_lift_start",
+      "validation": {
+        "points": 9,
+        "task_limits_passed": true,
+        "max_adjacent_step_rad": 0.033452397493493435
+      },
+      "trajectory": {
+        "header": {
+          "stamp": {
+            "sec": 0,
+            "nanosec": 0
+          },
+          "frame_id": "world"
+        },
+        "joint_names": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5",
+          "joint6"
+        ],
+        "points": [
+          {
+            "positions": [
+              0.0326476831262087,
+              1.6567907185219306,
+              -0.8006453614909126,
+              -0.02825421813845301,
+              0.3086063407481243,
+              0.07064553712773039
+            ],
+            "velocities": [
+              8.83035586715776e-24,
+              1.3768949446435045e-19,
+              1.0073691122690582e-19,
+              -2.251685254483576e-20,
+              -2.3832517429560614e-19,
+              2.357020263633979e-20
+            ],
+            "accelerations": [
+              1.482068504655749e-08,
+              0.00023109517468775437,
+              0.0001690747299788659,
+              -3.779181550858615e-05,
+              -0.0004000000000043026,
+              3.955973632455305e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 0,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              0.03264769152363,
+              1.6569216573777428,
+              -0.8005495635075921,
+              -0.02827563103505912,
+              0.3083797001772158,
+              0.07066795173079411
+            ],
+            "velocities": [
+              1.5776915813654266e-08,
+              0.00024600543797651935,
+              0.00017998343347242843,
+              -4.0230143873316445e-05,
+              -0.0004258080045358927,
+              4.211213096035704e-05
+            ],
+            "accelerations": [
+              1.4820685046397386e-08,
+              0.00023109517468525854,
+              0.00016907472997703996,
+              -3.779181550817784e-05,
+              -0.00039999999999998045,
+              3.955973632412576e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 1,
+              "nanosec": 64520000
+            }
+          },
+          {
+            "positions": [
+              0.03264795566677215,
+              1.6610403742511912,
+              -0.7975362122155168,
+              -0.028949179448277945,
+              0.3012506601545364,
+              0.0713730090896475
+            ],
+            "velocities": [
+              8.98803410456378e-08,
+              0.0014014813114027558,
+              0.0010253570833575869,
+              -0.00022918922141419728,
+              -0.0024258080045357084,
+              0.0002399108125809765
+            ],
+            "accelerations": [
+              1.4820685046580838e-08,
+              0.00023109517468812086,
+              0.00016907472997913233,
+              -3.7791815508646e-05,
+              -0.00040000000000493623,
+              3.955973632461528e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 6,
+              "nanosec": 64520000
+            }
+          },
+          {
+            "positions": [
+              0.032648618258512827,
+              1.6710262578596795,
+              -0.7903858207845764,
+              -0.03064942951972699,
+              0.28412201262695536,
+              0.0731489166963819
+            ],
+            "velocities": [
+              1.8025785616389564e-07,
+              0.0026093108707124953,
+              0.0018184398303117747,
+              -0.00046586922685942675,
+              -0.004425665844842509,
+              0.0004854020094986111
+            ],
+            "accelerations": [
+              2.1068613756914016e-08,
+              0.0002512028028253431,
+              0.00014900879868126745,
+              -5.61125266675043e-05,
+              -0.0003999630162499701,
+              5.786961822464194e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 11,
+              "nanosec": 64520000
+            }
+          },
+          {
+            "positions": [
+              0.03264982796227369,
+              1.6873062478521543,
+              -0.7795236803346787,
+              -0.03381218586409068,
+              0.2569939809884034,
+              0.07643127959146645
+            ],
+            "velocities": [
+              3.142359560066911e-07,
+              0.003923710402998683,
+              0.002505499771684096,
+              -0.0008303254744718714,
+              -0.006425521908728959,
+              0.0008586307588100783
+            ],
+            "accelerations": [
+              3.467018438342419e-08,
+              0.00027639124317682033,
+              0.00012393551299282266,
+              -9.595997700303077e-05,
+              -0.00039990694113800916,
+              9.771289161626029e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 16,
+              "nanosec": 64520000
+            }
+          },
+          {
+            "positions": [
+              0.03265168761873096,
+              1.7081694732255994,
+              -0.7669124903372934,
+              -0.03879039866559003,
+              0.22354158349491,
+              0.08155676315136917
+            ],
+            "velocities": [
+              3.792763931074424e-07,
+              0.003820415457060013,
+              0.002184665817760277,
+              -0.0010268562499769198,
+              -0.006000556489311251,
+              0.0010532643856727278
+            ],
+            "accelerations": [
+              -4.2429468662192e-09,
+              -0.0002268496485713872,
+              -0.00017321337039924954,
+              6.811745040069539e-06,
+              0.00040002625708825655,
+              -8.569254849106239e-06
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 21,
+              "nanosec": 64520000
+            }
+          },
+          {
+            "positions": [
+              0.03265345802434053,
+              1.7243317048560423,
+              -0.7580515253565225,
+              -0.04362587692907993,
+              0.19853963647433856,
+              0.08650230643659124
+            ],
+            "velocities": [
+              3.1756192222440505e-07,
+              0.0026249013506886728,
+              0.0013791451925377596,
+              -0.0008741738137353617,
+              -0.0040002119667601,
+              0.0008917936033937614
+            ],
+            "accelerations": [
+              -1.93881226540886e-08,
+              -0.0002499936235035914,
+              -0.00015028685995499867,
+              5.1171917008181386e-05,
+              0.0004000544660154201,
+              -5.292929504313093e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 26,
+              "nanosec": 64520000
+            }
+          },
+          {
+            "positions": [
+              0.03265472946886703,
+              1.734256346959588,
+              -0.7529604654674684,
+              -0.04714019929113505,
+              0.18353934,
+              0.09008273175650383
+            ],
+            "velocities": [
+              1.7541245319111193e-07,
+              0.0013292196161648318,
+              0.0006729093869873825,
+              -0.0004858274835459763,
+              -0.0019999999999999823,
+              0.0004946432973984719
+            ],
+            "accelerations": [
+              -3.508249063819721e-08,
+              -0.0002658439232327704,
+              -0.00013458187739737905,
+              9.716549670912404e-05,
+              0.00039999999999970577,
+              -9.892865947962167e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 31,
+              "nanosec": 64520000
+            }
+          },
+          {
+            "positions": [
+              0.032655168000000005,
+              1.737579396,
+              -0.751278192,
+              -0.048354768,
+              0.17853934,
+              0.09131934000000001
+            ],
+            "velocities": [
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0,
+              0.0
+            ],
+            "accelerations": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 36,
+              "nanosec": 64520000
+            }
+          }
+        ]
+      },
+      "goal_q": [
+        0.032655168000000005,
+        1.737579396,
+        -0.751278192,
+        -0.048354768,
+        0.17853934,
+        0.09131934000000001
+      ],
+      "duration_s": 36.06452
+    }
+  ],
+  "images": [
+    {
+      "phase": "before",
+      "path": "before_01.png",
+      "stamp_ns": "1792202275350609872",
+      "frame": "camera_color_optical_frame",
+      "sha256": "af4857e3d887584f9236fc181812a3865bc49ea7f99db49233aa5fbf19a52719",
+      "actual_feedback": {
+        "epoch": 1792202275.3485084,
+        "stamp_ns": 1792202275347735809,
+        "q": [
+          0.032655168000000005,
+          1.6579300920000002,
+          -0.7999295080000001,
+          -0.028468608,
+          0.30813081600000003,
+          0.071816948
+        ],
+        "gap_m": 0.0366
+      }
+    },
+    {
+      "phase": "before",
+      "path": "before_02.png",
+      "stamp_ns": "1792202275550306155",
+      "frame": "camera_color_optical_frame",
+      "sha256": "5c9472d783493b6cbdd86e8de810730e2dfdcc303ebd78fcf58a6df53af66f63",
+      "actual_feedback": {
+        "epoch": 1792202275.5488315,
+        "stamp_ns": 1792202275548047151,
+        "q": [
+          0.032655168000000005,
+          1.6579300920000002,
+          -0.7999295080000001,
+          -0.028468608,
+          0.30813081600000003,
+          0.071816948
+        ],
+        "gap_m": 0.0366
+      }
+    },
+    {
+      "phase": "before",
+      "path": "before_03.png",
+      "stamp_ns": "1792202275750309432",
+      "frame": "camera_color_optical_frame",
+      "sha256": "f44ff0dea38cea94a79753d8e51a267a91b4486142f0760376f1d52c531377a9",
+      "actual_feedback": {
+        "epoch": 1792202275.748814,
+        "stamp_ns": 1792202275748040285,
+        "q": [
+          0.032655168000000005,
+          1.6579300920000002,
+          -0.7999295080000001,
+          -0.028468608,
+          0.30813081600000003,
+          0.071816948
+        ],
+        "gap_m": 0.0366
+      }
+    },
+    {
+      "phase": "before",
+      "path": "before_04.png",
+      "stamp_ns": "1792202275950340827",
+      "frame": "camera_color_optical_frame",
+      "sha256": "4ddcd5a20a09934f2d4bfce583276a2215d2fd86bd4d65b25770b34184841892",
+      "actual_feedback": {
+        "epoch": 1792202275.9485924,
+        "stamp_ns": 1792202275948032181,
+        "q": [
+          0.032655168000000005,
+          1.6579300920000002,
+          -0.7999295080000001,
+          -0.028468608,
+          0.30813081600000003,
+          0.071816948
+        ],
+        "gap_m": 0.0366
+      }
+    },
+    {
+      "phase": "before",
+      "path": "before_05.png",
+      "stamp_ns": "1792202276150304823",
+      "frame": "camera_color_optical_frame",
+      "sha256": "893e1edf60e69359583d805798773f00e924d4e5b95ccd6810635ec2b54f2de5",
+      "actual_feedback": {
+        "epoch": 1792202276.1483996,
+        "stamp_ns": 1792202276147915941,
+        "q": [
+          0.032655168000000005,
+          1.6579300920000002,
+          -0.7999295080000001,
+          -0.028468608,
+          0.30813081600000003,
+          0.071816948
+        ],
+        "gap_m": 0.0366
+      }
+    },
+    {
+      "phase": "after",
+      "path": "after_01.png",
+      "stamp_ns": "1792202317351298307",
+      "frame": "camera_color_optical_frame",
+      "sha256": "e7451ae162892faae5ac4b6c6e6c4ecd073f259ec6b97fdc84d2c87a68baf729",
+      "actual_feedback": {
+        "epoch": 1792202317.3495402,
+        "stamp_ns": 1792202317347875234,
+        "q": [
+          0.032655168000000005,
+          1.736253652,
+          -0.7522027240000001,
+          -0.04702902400000001,
+          0.178609116,
+          0.091336784
+        ],
+        "gap_m": 0.0994
+      }
+    },
+    {
+      "phase": "after",
+      "path": "after_02.png",
+      "stamp_ns": "1792202317551315530",
+      "frame": "camera_color_optical_frame",
+      "sha256": "c95f4d9c3de9f27fd6c2db364e43d306d92fc88ef4527c1c4ea27e4a80301f1b",
+      "actual_feedback": {
+        "epoch": 1792202317.5491338,
+        "stamp_ns": 1792202317547933719,
+        "q": [
+          0.032655168000000005,
+          1.736253652,
+          -0.7522027240000001,
+          -0.04702902400000001,
+          0.178609116,
+          0.091336784
+        ],
+        "gap_m": 0.0994
+      }
+    },
+    {
+      "phase": "after",
+      "path": "after_03.png",
+      "stamp_ns": "1792202317751287858",
+      "frame": "camera_color_optical_frame",
+      "sha256": "00e8e7ccafd82f404f9961d1874420f76bd1ddbe0fe97d8d5c5dd07b3970abea",
+      "actual_feedback": {
+        "epoch": 1792202317.7483845,
+        "stamp_ns": 1792202317747920659,
+        "q": [
+          0.032655168000000005,
+          1.736253652,
+          -0.7522027240000001,
+          -0.04702902400000001,
+          0.178609116,
+          0.091336784
+        ],
+        "gap_m": 0.0994
+      }
+    },
+    {
+      "phase": "after",
+      "path": "after_04.png",
+      "stamp_ns": "1792202317951351973",
+      "frame": "camera_color_optical_frame",
+      "sha256": "71e4c44af1450f2da027c0b6aea861941c36be23a65d8c54c412a8da09a99beb",
+      "actual_feedback": {
+        "epoch": 1792202317.9493432,
+        "stamp_ns": 1792202317948033115,
+        "q": [
+          0.032655168000000005,
+          1.736253652,
+          -0.7522027240000001,
+          -0.04702902400000001,
+          0.178609116,
+          0.091336784
+        ],
+        "gap_m": 0.0994
+      }
+    },
+    {
+      "phase": "after",
+      "path": "after_05.png",
+      "stamp_ns": "1792202318151348711",
+      "frame": "camera_color_optical_frame",
+      "sha256": "cc1d0517216348aa98cf681188b6621df7a5216aeedd1006a7854eb19c01c127",
+      "actual_feedback": {
+        "epoch": 1792202318.1481965,
+        "stamp_ns": 1792202318147809515,
+        "q": [
+          0.032655168000000005,
+          1.736253652,
+          -0.7522027240000001,
+          -0.04702902400000001,
+          0.178609116,
+          0.091336784
+        ],
+        "gap_m": 0.0994
+      }
+    }
+  ],
+  "error": null,
+  "gripper_commands": 1,
+  "reset_or_hardware_disable": false,
+  "automatic_return": false,
+  "new_autonomous_grasp_success": false,
+  "prelift_pair03_sealed_commit": "485632c",
+  "postlift_not_to_pair_with_old_A": true,
+  "lowered_and_released": true,
+  "original_reversed_path_source_commit": "3821652",
+  "original_sdk_static_slice": {
+    "indices": [
+      1,
+      60
+    ],
+    "quality": {
+      "samples": 59,
+      "fresh_samples": 59,
+      "span_s": 5.818236589431763,
+      "static_three_seconds_and_thirty_samples": true,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "actual_start": {
+    "epoch": 1792202268.5783803,
+    "stamp_ns": 1792202268577903513,
+    "q": [
+      0.032655168000000005,
+      1.6579300920000002,
+      -0.7999295080000001,
+      -0.028468608,
+      0.30813081600000003,
+      0.071816948
+    ],
+    "gap_m": 0.0366
+  },
+  "model_SHA256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "original_gripper_effort_nm": 0.5,
+  "start_validity": {
+    "valid": true,
+    "contacts": []
+  },
+  "reversed_each_point_validity": [
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "valid": true,
+      "contacts": []
+    }
+  ],
+  "requested_reverse_delta_base_m": [
+    8.819115483327256e-05,
+    5.3966116550663995e-06,
+    -0.02950677436424015
+  ],
+  "start_pose": {
+    "position": {
+      "x": 0.3010110806147701,
+      "y": 0.009042747094580385,
+      "z": 0.1617953379249213
+    },
+    "orientation": {
+      "x": 0.006889875059398113,
+      "y": 0.9698630712683602,
+      "z": 0.005227189537269554,
+      "w": 0.24349708232566392
+    }
+  },
+  "goal_pose": {
+    "position": {
+      "x": 0.3010992717696034,
+      "y": 0.009048143706235452,
+      "z": 0.13228856356068114
+    },
+    "orientation": {
+      "x": 0.006422083205312984,
+      "y": 0.9696983577938684,
+      "z": 0.005160554615621139,
+      "w": 0.24416637855208095
+    }
+  },
+  "planned_delta_base_m": [
+    8.819115483327256e-05,
+    5.3966116550663995e-06,
+    -0.02950677436424015
+  ],
+  "goal_validity": {
+    "valid": true,
+    "contacts": []
+  },
+  "arrived_feedback": {
+    "epoch": 1792202315.5836244,
+    "stamp_ns": 1792202315583189263,
+    "q": [
+      0.032655168000000005,
+      1.736253652,
+      -0.7522027240000001,
+      -0.04702902400000001,
+      0.178609116,
+      0.091336784
+    ],
+    "gap_m": 0.0366
+  },
+  "arrived_pose": {
+    "position": {
+      "x": 0.30132208926503323,
+      "y": 0.009076656580603642,
+      "z": 0.1328846495258494
+    },
+    "orientation": {
+      "x": 0.007037864474348261,
+      "y": 0.9694290744731695,
+      "z": 0.0054763904222244475,
+      "w": 0.24520959846155754
+    }
+  },
+  "actual_FK_delta_base_m": [
+    0.00031100865026312263,
+    3.390948602325673e-05,
+    -0.028910688399071877
+  ],
+  "lower_trajectory_completed_original_tolerance": true,
+  "opening_before_release_m": 0.0366,
+  "released_feedback": {
+    "epoch": 1792202317.2934413,
+    "stamp_ns": 1792202317292866367,
+    "q": [
+      0.032655168000000005,
+      1.736253652,
+      -0.7522027240000001,
+      -0.04702902400000001,
+      0.178609116,
+      0.091336784
+    ],
+    "gap_m": 0.0994
+  },
+  "all_owned_sources_exited": true,
+  "final_received_feedback": {
+    "epoch": 1792202318.161165,
+    "stamp_ns": 1792202318159647651,
+    "q": [
+      0.032655168000000005,
+      1.736253652,
+      -0.7522027240000001,
+      -0.04702902400000001,
+      0.178609116,
+      0.091336784
+    ],
+    "gap_m": 0.0994
+  },
+  "elapsed_s": 58.82698684099887
+}
