@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint25后续只读复核**：闭爪112帧最新关节反馈q无变化、棋盘背景位移中位<1px，方块轮廓却位移18.34px/角变化22.71°；支持闭爪带动方块，非精确三维位移。下一加深必须下放/张爪后重看新位置，不能照旧闭前点或混配旧标定A。新复核脚本只读Git原图/归档，无设备或生产改动。之前下一动作批准仍未回复；本续轮未追加动作，完整目标仍未完成。[数据/限制/复查命令](docs/evidence/piper_calibration_resume_20261017/checkpoint25_confirmed_shallow_grasp/README.md)。
+
 **2026-10-17最新checkpoint25优先：真实夹起已由用户确认，但偏浅**：[原图/轨迹/失败/状态](docs/evidence/piper_calibration_resume_20261017/checkpoint25_confirmed_shallow_grasp/README.md)。用户优先当前夹取，已在23后再前两段5mm（第二段CAN停流后精确接口恢复确认终点），原入口P4夹爪-only0.5N·m缓闭99.6→36.8mm，30mm抬升规划不完整未执行，20mm完整执行实测上抬18.997mm。用户明确方块已离桌稳定夹住，但只夹住很小部分。**一次当前姿态夹起成功≠原一键全流程成功，后者仍0；标定2/5+独立07 1/1未验收。**
 
 当前最后快照仍使能、夹爪36.8mm、抬起保持，所有源退出；未释放/返回/失能。不要闭爪状态继续前进以图加深。下一提案为逆路径下放→张爪→同高度再前5–10mm→缓闭/小抬升，**尚未执行，须下一范围批准**。生产代码/TF/TCP/门/限位未改，不能称正常最终闭爪门已修。只读CAD/训练参考核对见[checkpoint24](docs/evidence/piper_calibration_resume_20261017/checkpoint24_jaw_reference_review/README.md)，不得将诊断均值冒充TCP。以下23及更早“未闭爪/自主0”是各轮历史，不覆盖本次真实夹起但偏浅事实。

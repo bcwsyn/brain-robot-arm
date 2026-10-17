@@ -1,5 +1,7 @@
 # 当前checkpoint25：真实夹起但偏浅，保持夹住；未自动释放或续跑
 
+- 后续只读核对新增：闭爪方块轮廓位移18.34px/可见角变化22.71°，同期112关联帧q全0变化、上方背景<1px；释放后须重新看图定位，不得把旧闭前点或旧A直接复用。抬前后方块1.09px变化、背景明显动，支持已夹住但不证明夹得深。复核脚本可从Git原图/归档直接跑；无设备、无生产改动、无新运动授权。详见同一checkpoint25后续小节；不把历史保持快照当实时反馈。
+
 - 用户明确方块已离桌稳定夹住，同时只夹住很小部分。本轮先额外两段5mm、复用成功的精确gs_usb接口恢复一次、原一键P4夹爪-only缓闭0.5N·m，20mm完整路径实抬18.997mm。30mm不完整路径未执行；第二段前移断流超时和SDK全窗rc2均保留。[checkpoint25原图/数据/最后状态](docs/evidence/piper_calibration_resume_20261017/checkpoint25_confirmed_shallow_grasp/README.md)。
 - 未改生产/TF/TCP/门/限位；正常自动最终门未修、原一键全周期0、三次验收未完成。标定2/5+独立07 1/1未验收。[checkpoint24](docs/evidence/piper_calibration_resume_20261017/checkpoint24_jaw_reference_review/README.md)仅固定数据核对，两个训练隐含TCP差26.19mm、rank6/9，未采用新TCP。
 - 最后快照使能/夹爪36.8mm/抬起保持，所有源退，无释放/返回/Disable。下一建议下放支撑→张爪→同高度再前5–10mm→缓闭验证，未获下一范围批准、不自动执行。闭爪前进会带物体移动，不能加深。原回退197e064，未push；以下23记录为前轮。
