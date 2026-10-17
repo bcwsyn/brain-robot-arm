@@ -1,0 +1,553 @@
+{
+  "real_run_root": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02",
+  "actual_autonomous_grasp_succeeded": false,
+  "new_descent_preflight_candidate_triggered": false,
+  "original_descent_preflight_completed": true,
+  "original_descent_planned_points": 8,
+  "coarse_count": 15,
+  "coarse_measured_ranges_m": [
+    [
+      0,
+      0.487787
+    ],
+    [
+      1,
+      0.480802
+    ],
+    [
+      2,
+      0.47382
+    ],
+    [
+      3,
+      0.466838
+    ],
+    [
+      4,
+      0.459848
+    ],
+    [
+      5,
+      0.451867
+    ],
+    [
+      6,
+      0.4449
+    ],
+    [
+      7,
+      0.437917
+    ],
+    [
+      8,
+      0.429957
+    ],
+    [
+      9,
+      0.421963
+    ],
+    [
+      10,
+      0.414982
+    ],
+    [
+      11,
+      0.407983
+    ],
+    [
+      12,
+      0.399985
+    ],
+    [
+      13,
+      0.392994
+    ],
+    [
+      14,
+      0.385005
+    ]
+  ],
+  "RGB_command_requests": 30,
+  "last_RGB_request": [
+    "77",
+    "48",
+    "72",
+    "0.0414"
+  ],
+  "final_state": {
+    "kind": "state",
+    "epoch": 1792212231.557842,
+    "state": "FAULT_AUTOMATIC_RGB_STEP_EXECUTION_FAILED"
+  },
+  "actual_stage_pregrasp_not_descent_or_close": true,
+  "no_CAN_stall_guard_trigger": true,
+  "no_CAN_stall_guard_is_not_proof_of_every_individual_feedback_gap": true,
+  "main_stopped_by_owner_SIGTERM_not_CAN_guard_or_timeout": true,
+  "owned_main_pid": 70168,
+  "main_rc": 143,
+  "main_elapsed_s": 259.060732,
+  "reason_main_did_not_finish_on_fault_not_independently_proven": true,
+  "capture_rc": 0,
+  "capture_elapsed_s": 304.657995,
+  "capture_counts": {
+    "rgb": 891,
+    "state": 35,
+    "qualified_box": 882,
+    "raw_point": 898,
+    "debug": 356,
+    "rgbd_observation": 634,
+    "capture_complete": 1
+  },
+  "capture_complete": [
+    {
+      "kind": "capture_complete",
+      "reason": "duration_budget",
+      "image_bytes": 169400902,
+      "image_limit_bytes": 268435456,
+      "max_seconds": 300.0,
+      "note": "Recording stopped only; no arm control or stop command sent."
+    }
+  ],
+  "coarse_motion_RGB_frames": 65,
+  "RGB_pregrasp_motion_RGB_frames": 146,
+  "selected_raw_witnesses": [
+    {
+      "label": "observation_before_coarse",
+      "event_epoch": 1792212188.060845,
+      "frame": {
+        "kind": "rgb",
+        "stamp_ns": 1792212187991710493,
+        "path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212187991710493_rgb.png",
+        "epoch": 1792212187.9981275,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792212187988592872,
+          "positions": {
+            "joint1": -0.208229028,
+            "joint2": 0.944819372,
+            "joint3": -1.262928156,
+            "joint4": -0.071712284,
+            "joint5": 1.1128399800000002,
+            "joint6": 0.086243136,
+            "gripper": 0.0996
+          }
+        },
+        "state": "WAITING_FOR_FRESH_TARGET_TF",
+        "depth_path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212187959436631_depth_raw.png",
+        "depth_stamp_ns": 1792212187959436631
+      },
+      "image_feedback_not_hardware_synchronized": true,
+      "model_origin_base_m": [
+        0.1520281478887177,
+        -0.0381025741029976,
+        0.4345358097753883
+      ],
+      "model_tip_base_m": [
+        0.2510774627364808,
+        -0.06795268675627884,
+        0.3465594265650341
+      ],
+      "same_stamp_qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792212187991710493,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.46562498807907104,
+            0.44583332538604736
+          ],
+          [
+            0.53125,
+            0.44583332538604736
+          ],
+          [
+            0.53125,
+            0.5375000238418579
+          ],
+          [
+            0.46562498807907104,
+            0.5375000238418579
+          ]
+        ]
+      },
+      "image_center_in_same_stamp_box": true
+    },
+    {
+      "label": "coarse_start",
+      "event_epoch": 1792212188.3608449,
+      "frame": {
+        "kind": "rgb",
+        "stamp_ns": 1792212188391859650,
+        "path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212188391859650_rgb.png",
+        "epoch": 1792212188.4015443,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792212188388383245,
+          "positions": {
+            "joint1": -0.208229028,
+            "joint2": 0.944819372,
+            "joint3": -1.262928156,
+            "joint4": -0.071712284,
+            "joint5": 1.1128399800000002,
+            "joint6": 0.086243136,
+            "gripper": 0.0996
+          }
+        },
+        "state": "DEPTH_GUIDED_COARSE_APPROACH",
+        "depth_path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212188390394245_depth_raw.png",
+        "depth_stamp_ns": 1792212188390394245
+      },
+      "image_feedback_not_hardware_synchronized": true,
+      "model_origin_base_m": [
+        0.1520281478887177,
+        -0.0381025741029976,
+        0.4345358097753883
+      ],
+      "model_tip_base_m": [
+        0.2510774627364808,
+        -0.06795268675627884,
+        0.3465594265650341
+      ],
+      "same_stamp_qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792212188391859650,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.46562498807907104,
+            0.44583332538604736
+          ],
+          [
+            0.53125,
+            0.44583332538604736
+          ],
+          [
+            0.53125,
+            0.5375000238418579
+          ],
+          [
+            0.46562498807907104,
+            0.5375000238418579
+          ]
+        ]
+      },
+      "image_center_in_same_stamp_box": true
+    },
+    {
+      "label": "terminal_frozen",
+      "event_epoch": 1792212202.3413827,
+      "frame": {
+        "kind": "rgb",
+        "stamp_ns": 1792212202392019408,
+        "path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212202392019408_rgb.png",
+        "epoch": 1792212202.3994048,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792212202390504643,
+          "positions": {
+            "joint1": -0.325539928,
+            "joint2": 1.048890276,
+            "joint3": -0.9057971440000001,
+            "joint4": 0.05076204000000001,
+            "joint5": 0.628891088,
+            "joint6": -0.064316028,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_PREGRASP",
+        "depth_path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212202385894523_depth_raw.png",
+        "depth_stamp_ns": 1792212202385894523
+      },
+      "image_feedback_not_hardware_synchronized": true,
+      "model_origin_base_m": [
+        0.20430077403836752,
+        -0.06609172645996554,
+        0.3374430191547055
+      ],
+      "model_tip_base_m": [
+        0.30526256519799133,
+        -0.09589487388926819,
+        0.2516518242152029
+      ],
+      "same_stamp_qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792212202392019408,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.421875,
+            0.4375
+          ],
+          [
+            0.503125011920929,
+            0.4375
+          ],
+          [
+            0.503125011920929,
+            0.5541666746139526
+          ],
+          [
+            0.421875,
+            0.5541666746139526
+          ]
+        ]
+      },
+      "image_center_in_same_stamp_box": true
+    },
+    {
+      "label": "mid_pregrasp",
+      "event_epoch": 1792212217.480505,
+      "frame": {
+        "kind": "rgb",
+        "stamp_ns": 1792212217391309739,
+        "path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212217391309739_rgb.png",
+        "epoch": 1792212217.39598,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792212217388028034,
+          "positions": {
+            "joint1": -0.16196754000000002,
+            "joint2": 1.2898616920000001,
+            "joint3": -0.7471090760000001,
+            "joint4": -0.360323264,
+            "joint5": 0.26007259600000004,
+            "joint6": 0.44154252800000005,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_PREGRASP"
+      },
+      "image_feedback_not_hardware_synchronized": true,
+      "model_origin_base_m": [
+        0.25816094723275496,
+        -0.05057500058618335,
+        0.256044552049427
+      ],
+      "model_tip_base_m": [
+        0.35829374131235053,
+        -0.07941376961629551,
+        0.16896189619511154
+      ],
+      "same_stamp_qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792212217391309739,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.4375,
+            0.42916667461395264
+          ],
+          [
+            0.543749988079071,
+            0.42916667461395264
+          ],
+          [
+            0.543749988079071,
+            0.5874999761581421
+          ],
+          [
+            0.4375,
+            0.5874999761581421
+          ]
+        ]
+      },
+      "image_center_in_same_stamp_box": true
+    },
+    {
+      "label": "failed_pregrasp",
+      "event_epoch": 1792212231.557842,
+      "frame": {
+        "kind": "rgb",
+        "stamp_ns": 1792212231591164786,
+        "path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212231591164786_rgb.png",
+        "epoch": 1792212231.595391,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792212231587999964,
+          "positions": {
+            "joint1": -0.102117176,
+            "joint2": 1.59865538,
+            "joint3": -0.840050708,
+            "joint4": -0.7777581840000001,
+            "joint5": 0.22223656000000003,
+            "joint6": 0.9330970040000001,
+            "gripper": 0.0996
+          }
+        },
+        "state": "FAULT_AUTOMATIC_RGB_STEP_EXECUTION_FAILED",
+        "depth_path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212231571412477_depth_raw.png",
+        "depth_stamp_ns": 1792212231571412477
+      },
+      "image_feedback_not_hardware_synchronized": true,
+      "model_origin_base_m": [
+        0.3139287893523475,
+        -0.046379844888955954,
+        0.198999317857615
+      ],
+      "model_tip_base_m": [
+        0.40175950803955296,
+        -0.0764943866328075,
+        0.09990078491970111
+      ],
+      "same_stamp_qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792212231591164786,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.4281249940395355,
+            0.3916666805744171
+          ],
+          [
+            0.5687500238418579,
+            0.3916666805744171
+          ],
+          [
+            0.5687500238418579,
+            0.6000000238418579
+          ],
+          [
+            0.4281249940395355,
+            0.6000000238418579
+          ]
+        ]
+      },
+      "image_center_in_same_stamp_box": true
+    },
+    {
+      "label": "after_fault_still_holding",
+      "event_epoch": 1792212323.9963083,
+      "frame": {
+        "kind": "rgb",
+        "stamp_ns": 1792212323990150289,
+        "path": "/home/johnwick/brain_robot_logs/descent_attitude_candidates_20261017.p6If6q/run02_capture/1792212323990150289_rgb.png",
+        "epoch": 1792212323.9963083,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792212323988365226,
+          "positions": {
+            "joint1": -0.102117176,
+            "joint2": 1.5994054720000002,
+            "joint3": -0.840050708,
+            "joint4": -0.7771476440000001,
+            "joint5": 0.22223656000000003,
+            "joint6": 0.9330970040000001,
+            "gripper": 0.0996
+          }
+        },
+        "state": "FAULT_AUTOMATIC_RGB_STEP_EXECUTION_FAILED"
+      },
+      "image_feedback_not_hardware_synchronized": true,
+      "model_origin_base_m": [
+        0.31398095991175157,
+        -0.04637638106981973,
+        0.19875475085879007
+      ],
+      "model_tip_base_m": [
+        0.40173109484993536,
+        -0.07646957224847493,
+        0.09957837432175665
+      ],
+      "same_stamp_qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792212323990150289,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.4281249940395355,
+            0.3916666805744171
+          ],
+          [
+            0.5687500238418579,
+            0.3916666805744171
+          ],
+          [
+            0.5687500238418579,
+            0.6000000238418579
+          ],
+          [
+            0.4281249940395355,
+            0.6000000238418579
+          ]
+        ]
+      },
+      "image_center_in_same_stamp_box": true
+    }
+  ],
+  "isolated_candidate_original_step_prefix_review": [
+    {
+      "axis": "X",
+      "degrees": -2.0,
+      "accepted_prefix_points": 4,
+      "nonzero_checked_prefix_present": true,
+      "last_prefix_metrics": {
+        "max_joint_delta_rad": 0.04460743414125057,
+        "wrist_distance_m": 0.004758006123410245,
+        "tip_distance_m": 0.004789785260264562,
+        "orientation_distance_rad": 0.013035876191324836
+      },
+      "first_rejection": {
+        "max_joint_delta_rad": 0.06564324907943708,
+        "wrist_distance_m": 0.006761606491865954,
+        "tip_distance_m": 0.006795736904011098,
+        "orientation_distance_rad": 0.01847260753244252
+      },
+      "runtime_gate_subset_only_not_freshness_view_or_camera_allowance_validation": true
+    },
+    {
+      "axis": "X",
+      "degrees": -5.0,
+      "accepted_prefix_points": 4,
+      "nonzero_checked_prefix_present": true,
+      "last_prefix_metrics": {
+        "max_joint_delta_rad": 0.04500000966043938,
+        "wrist_distance_m": 0.0015581093882533247,
+        "tip_distance_m": 0.0011163019352678687,
+        "orientation_distance_rad": 0.009720148356889741
+      },
+      "first_rejection": {
+        "max_joint_delta_rad": 0.08000017704364892,
+        "wrist_distance_m": 0.0026901503397173373,
+        "tip_distance_m": 0.0018992243328460963,
+        "orientation_distance_rad": 0.016656843732878967
+      },
+      "runtime_gate_subset_only_not_freshness_view_or_camera_allowance_validation": true
+    },
+    {
+      "axis": "Y",
+      "degrees": 2.0,
+      "accepted_prefix_points": 4,
+      "nonzero_checked_prefix_present": true,
+      "last_prefix_metrics": {
+        "max_joint_delta_rad": 0.04499905626728262,
+        "wrist_distance_m": 0.003553227913097952,
+        "tip_distance_m": 0.0029631212918032764,
+        "orientation_distance_rad": 0.01692348317150059
+      },
+      "first_rejection": {
+        "max_joint_delta_rad": 0.07564342604294316,
+        "wrist_distance_m": 0.0062257743166748754,
+        "tip_distance_m": 0.005174922169210902,
+        "orientation_distance_rad": 0.02969764472039999
+      },
+      "runtime_gate_subset_only_not_freshness_view_or_camera_allowance_validation": true
+    },
+    {
+      "axis": "Y",
+      "degrees": 5.0,
+      "accepted_prefix_points": 4,
+      "nonzero_checked_prefix_present": true,
+      "last_prefix_metrics": {
+        "max_joint_delta_rad": 0.044999980664030104,
+        "wrist_distance_m": 0.0015575435932346192,
+        "tip_distance_m": 0.0008941376040039884,
+        "orientation_distance_rad": 0.010150792628751952
+      },
+      "first_rejection": {
+        "max_joint_delta_rad": 0.07999920925999138,
+        "wrist_distance_m": 0.0028315222039433834,
+        "tip_distance_m": 0.0016260660610590543,
+        "orientation_distance_rad": 0.018589251422148158
+      },
+      "runtime_gate_subset_only_not_freshness_view_or_camera_allowance_validation": true
+    }
+  ],
+  "model_sha256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "physical_tip_or_TF_accuracy_proven": false,
+  "production_files_modified_this_turn": false,
+  "new_runtime_microstep_candidate_extension_authorized_or_deployed": false
+}
