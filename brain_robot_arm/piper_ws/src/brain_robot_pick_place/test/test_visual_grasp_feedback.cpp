@@ -4,6 +4,32 @@
 namespace vg = brain_robot_pick_place::visual_grasp;
 namespace gg = brain_robot_pick_place::grasp_geometry;
 
+TEST(VisualGrasp, ApproachReferenceTransitionsByWaypointNotCorrectionCount)
+{
+  const std::array<double, 2> capture{.5375, .825};
+  EXPECT_EQ(vg::ApproachReference(capture, 0, 67), (std::array<double, 2>{.5, .5}));
+  const auto middle = vg::ApproachReference(capture, 33, 67);
+  EXPECT_DOUBLE_EQ(middle[0], .51875);
+  EXPECT_DOUBLE_EQ(middle[1], .6625);
+  EXPECT_EQ(vg::ApproachReference(capture, 66, 67), capture);
+  EXPECT_EQ(vg::ApproachReference(capture, 67, 67), capture);
+  EXPECT_EQ(vg::ApproachReference(capture, 100, 67), capture);
+  EXPECT_EQ(vg::ApproachReference(capture, 0, 1), capture);
+  EXPECT_EQ(vg::ApproachReference({.5, .5}, 33, 67), (std::array<double, 2>{.5, .5}));
+  EXPECT_THROW(vg::ApproachReference(capture, 0, 0), std::invalid_argument);
+  EXPECT_THROW(vg::ApproachReference({NAN, .8}, 0, 2), std::invalid_argument);
+}
+
+TEST(VisualGrasp, CaptureContinuationUsesExistingFiniteCycleBudget)
+{
+  EXPECT_TRUE(vg::ApproachCycleActive(65, 66, true, 100, 200));
+  EXPECT_TRUE(vg::ApproachCycleActive(66, 66, true, 199, 200));
+  EXPECT_FALSE(vg::ApproachCycleActive(66, 66, true, 200, 200));
+  EXPECT_FALSE(vg::ApproachCycleActive(66, 66, false, 100, 200));
+  EXPECT_FALSE(vg::ApproachCycleActive(67, 66, true, 100, 200));
+  EXPECT_FALSE(vg::ApproachCycleActive(0, 0, true, 0, 200));
+}
+
 TEST(VisualGrasp, AlignmentUsesRgbCentreWithOriginalServoPixelScale)
 {
   const auto e = vg::RgbAlignmentError(142.5, 100.5, 320, 240, 640, 400);

@@ -7,6 +7,29 @@ namespace brain_robot_pick_place::visual_grasp
 // Normalized coordinates in ORIGINAL colour image, never registered depth pixels.
 struct Box {double left, top, right, bottom;};
 
+// ALIGN remains centred. Only the checked approach transitions to the empirical
+// final capture reference; revisiting a waypoint cannot advance this blend.
+inline std::array<double, 2> ApproachReference(
+  const std::array<double, 2> & capture, std::size_t cursor, std::size_t count)
+{
+  if (count == 0) {throw std::invalid_argument("Empty RGB approach path");}
+  for (double v : capture) {
+    if (!std::isfinite(v) || v < 0 || v > 1) {
+      throw std::invalid_argument("Invalid RGB capture reference");
+    }
+  }
+  const double progress = count == 1 ? 1. :
+    static_cast<double>(std::min(cursor, count - 1)) / (count - 1);
+  return {.5 + (capture[0] - .5) * progress, .5 + (capture[1] - .5) * progress};
+}
+
+inline bool ApproachCycleActive(std::size_t cursor, std::size_t count,
+  bool continue_capture, std::size_t cycle, std::size_t cycle_limit)
+{
+  return count > 0 && cycle < cycle_limit &&
+    (cursor < count || (continue_capture && cursor == count));
+}
+
 // Keep the existing Servo gain's pixel scale while using the ORIGINAL RGB
 // centre. Depth registration is for range association, not ALIGN's reference.
 inline grasp_geometry::Point RgbAlignmentError(double x, double y,

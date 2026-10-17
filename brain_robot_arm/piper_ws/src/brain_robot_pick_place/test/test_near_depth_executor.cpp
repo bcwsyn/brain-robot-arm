@@ -119,14 +119,14 @@ struct NearDepthReplayAccess
   }
   static bool ViewGoal(GraspLiftExecutor & n, grasp_geometry::DirectedPose & nominal,
     const Eigen::Isometry3d & camera, visual_grasp::Box box, Eigen::Vector3d target,
-    bool recovering = false) {
+    bool recovering = false, const std::array<double, 2> & desired = {.5, .5}) {
     GraspLiftExecutor::LockedRgbView view;
     view.valid = true; view.recovering = recovering; view.box = box;
     view.width = view.height = 200;
     view.calibration = {201, 201, 100, 100, 100, 100, false,
       {1, 0, 0, 0, 1, 0, 0, 0, 1}, {0, 0, 0}};
     view.target_reference = target;
-    return n.GuardApproachView(nominal, camera, view);
+    return n.GuardApproachView(nominal, camera, view, desired);
   }
   static bool RecordedViewGoal(GraspLiftExecutor & n, grasp_geometry::DirectedPose & nominal) {
     auto camera = Eigen::Isometry3d::Identity();
@@ -326,6 +326,21 @@ TEST_F(NearDepthExecutor, ActualGuardCentresRgbBeforeTheObjectReachesImageEdge)
   ASSERT_TRUE(NearDepthReplayAccess::ViewGoal(*node, goal, camera,
     {.4, .6, .6, .8}, {.03, .10, .3}));
   EXPECT_GT(grasp_geometry::QuaternionDistance(goal.orientation, {0, 0, 0, 1}), .01);
+}
+
+TEST_F(NearDepthExecutor, ActualGuardUsesCaptureReferenceWithoutChangingLockedTarget)
+{
+  const grasp_geometry::DirectedPose initial{{0, 0, 0}, {0, 0, 0, 1}};
+  auto camera = Eigen::Isometry3d::Identity(); camera.translation().x() = .03;
+  const auto lock = NearDepthReplayAccess::Lock(*node);
+  auto centred = initial;
+  EXPECT_FALSE(NearDepthReplayAccess::ViewGoal(*node, centred, camera,
+    {.4, .4, .6, .6}, {.03, 0, .3}));
+  auto capturing = initial;
+  ASSERT_TRUE(NearDepthReplayAccess::ViewGoal(*node, capturing, camera,
+    {.4, .4, .6, .6}, {.03, 0, .3}, false, {.5375, .825}));
+  EXPECT_GT(grasp_geometry::QuaternionDistance(capturing.orientation, initial.orientation), .01);
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
 }
 
 TEST_F(NearDepthExecutor, ActualReviewedReservationPreservesLockAndEpisodeSlack)

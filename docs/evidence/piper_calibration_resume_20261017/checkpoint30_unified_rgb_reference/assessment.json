@@ -1,0 +1,273 @@
+{
+  "phase": "prepared",
+  "rollback": "4704482",
+  "private_root": "/home/johnwick/brain_robot_logs/unified_capture_reference_20261017.pHjQlL",
+  "approval": "同意统一末段纠偏参考并实测",
+  "final_capture_reference_uv": [
+    0.5375,
+    0.825
+  ],
+  "formal_calibration_accepted": false,
+  "confirmed_new_automatic_grasp": false,
+  "diagnostic_total_elapsed_s": null,
+  "speedup_claim": false,
+  "check_scope.json": {
+    "rollback": "4704482",
+    "unchanged_methods": {
+      "FreshFaceInsideJaws": true,
+      "FreshColorCaptureReferenceCovered": true,
+      "ObserveLockedTarget": true,
+      "LockedRgbCorrection": true,
+      "GentleCloseGripper": true,
+      "RealTrajectoryWithinLimits": true,
+      "EnsureRealTopDownLanding": true,
+      "FinishGraspAndLift": true,
+      "ExecuteVisualPose": true,
+      "WaitApproachVisualBox": true,
+      "WaitFullVisualBox": true,
+      "RgbWaypointReached": true
+    },
+    "unchanged_paths_sha256": {
+      "brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+      "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+      "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+      "brain_robot_arm/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62"
+    },
+    "changed_behavior": [
+      "GuardApproachView desired RGB reference",
+      "AutomaticRgbApproach progress reference and finite terminal continuation"
+    ],
+    "TF_TCP_target_definition_limits_collision_close_torque_unchanged": true
+  },
+  "deployment_verified.json": {
+    "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+    "prepared_epoch": 1792223809.2871816,
+    "prior_handled_marker": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/original_run03/gs_usb_echo_errors.handled",
+    "handled": 18,
+    "current_cumulative_echo_count": 18,
+    "new_unhandled_events_not_suppressed": 0,
+    "production_SHA_after": {
+      "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+      "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+      "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "6ab89db3867ec39e284269610d670e34a13664a4e6c0f43b8f82056160b08ad3"
+    },
+    "canonical_deployed_sources": {
+      "brain_robot_pick_place/src/grasp_lift_executor.cpp": "2247c0b73c6847ce0b04ed8290530aecb719114cd2564602e472f96234050c6f",
+      "brain_robot_pick_place/include/brain_robot_pick_place/visual_grasp_feedback.hpp": "fab0ff73d23413bf20d981c2b5aa7548fe16d44cd1cf767ebe5c7705bf1fe087",
+      "brain_robot_pick_place/test/test_visual_grasp_feedback.cpp": "d7b78039024c6075826442e65969f96e75f2fa7a2f1e7cd6c1bd38a808bcb74a",
+      "brain_robot_pick_place/test/test_near_depth_executor.cpp": "cdbe4ba36f0f5ab18e39a51c2e2c707c95c3ad80d27fa9fc02ac049d81b8fadb"
+    },
+    "tests": [
+      {
+        "tests": "15",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "0.012",
+        "timestamp": "2026-10-17T15:54:44",
+        "name": "AllTests",
+        "file": "/home/johnwick/piper_ws/build/brain_robot_pick_place/test_results/brain_robot_pick_place/visual_grasp_feedback_test.gtest.xml"
+      },
+      {
+        "tests": "56",
+        "failures": "0",
+        "disabled": "0",
+        "errors": "0",
+        "time": "3.679",
+        "timestamp": "2026-10-17T15:54:44",
+        "name": "AllTests",
+        "file": "/home/johnwick/piper_ws/build/brain_robot_pick_place/test_results/brain_robot_pick_place/near_depth_executor_test.gtest.xml"
+      }
+    ],
+    "rollback": "4704482",
+    "scope": "approved progressive final RGB reference and original-budget terminal continuation",
+    "same_original_entry": true,
+    "TF_TCP_limits_collision_target_definition_unchanged": true
+  },
+  "command_results.json": {
+    "build": {
+      "returncode": 0,
+      "elapsed_s": 275.158511,
+      "targets": 3,
+      "warning": "existing test loop-variable copy warning"
+    },
+    "unit_tests": {
+      "returncode": 0,
+      "elapsed_s": 5.530302,
+      "geometry_cases": 15,
+      "actual_executor_memory_cases": 56,
+      "failures": 0
+    },
+    "first_sdk": {
+      "returncode": 2,
+      "elapsed_s": 0.112472,
+      "reason": "caller used nonexistent deployed test-tool path; no device opened"
+    },
+    "sdk_retry": {
+      "returncode": 2,
+      "elapsed_s": 6.700851,
+      "fresh_samples": 60,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_six_enabled": true,
+      "gap_mm": 99.6,
+      "whole_window_static_quality_passed": false
+    },
+    "original_entry": {
+      "status": "not_started"
+    },
+    "diagnostic_total_elapsed_s": null,
+    "speedup_claim": false
+  },
+  "current_sdk.json": {
+    "error": null,
+    "quality": {
+      "samples": 60,
+      "fresh_samples": 60,
+      "span_s": 5.925940752029419,
+      "static_three_seconds_and_thirty_samples": false,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "last": {
+      "epoch": 1792223654.436515,
+      "sdk_receipt_stamps": {
+        "joint": "1792223654.4342089",
+        "high": "1792223654.4301698",
+        "low": "1792223654.4297009",
+        "gripper": "1792223654.434386"
+      },
+      "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+      "high_hz": 100.0,
+      "joint_hz": 200.0,
+      "q_mdeg": [
+        -9854,
+        111474,
+        -52201,
+        68784,
+        -7488,
+        -63558
+      ],
+      "q_driver_rad": [
+        -0.171893176,
+        1.9445524560000003,
+        -0.9105942440000001,
+        1.199868096,
+        -0.13062067200000002,
+        -1.108705752
+      ],
+      "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+      "speed_millirad_s": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "enabled": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "gripper_raw_micrometers": 99600,
+      "gripper_mm": 99.6,
+      "gripper_effort_raw": 79,
+      "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+      "fresh_after_passive_connection": true,
+      "physical_contact_verified_by_sdk": false
+    }
+  },
+  "images": [],
+  "archive_members": [
+    {
+      "path": "build.log",
+      "bytes": 1787,
+      "sha256": "836a9cde4a37abe2b00bc4ed034636278f8a85bce69ee0cac708a01ca6f580f3"
+    },
+    {
+      "path": "capture_repeat_frames.py",
+      "bytes": 6112,
+      "sha256": "ba01c1ce92fa9493bd700141e8d4e84f0a91275d16c8b5c4315c2b7a2cff3499"
+    },
+    {
+      "path": "check_scope.json",
+      "bytes": 1340,
+      "sha256": "6f7f709757dc4ea90ecd1a5f3fef79435496505e685c8cd4bac9f502c6e45a2e"
+    },
+    {
+      "path": "check_scope.py",
+      "bytes": 2041,
+      "sha256": "224fa1c0c5a3494ba7a1d714379482542cc0d409ebd02350d36c21b78a1226a5"
+    },
+    {
+      "path": "command_results.json",
+      "bytes": 702,
+      "sha256": "7d7561d10d70f75d1abb4029c44d1ba524197d6be956f99fe1b0c38e696ea282"
+    },
+    {
+      "path": "current_sdk.json",
+      "bytes": 86563,
+      "sha256": "12d5716e43d01b32b5571a3e1cfe230cb7c34f5572a8b2014e23135613d5e14a"
+    },
+    {
+      "path": "current_sdk.log",
+      "bytes": 156,
+      "sha256": "2e414cd96ac708e36b4559f3bc43ceb403f48b4cf2506e1f55dcecafe92f8eff"
+    },
+    {
+      "path": "current_sdk_retry.log",
+      "bytes": 327,
+      "sha256": "2e2997f393a47ae05d2f2d2417f8dbe110ee228bf1d6ba41ea3f907a9cf8cd23"
+    },
+    {
+      "path": "deployment_verified.json",
+      "bytes": 2605,
+      "sha256": "38e2a074e8e65fa3c8f0aa1c3fe0631b91a127a0d6238922dba970d5bbac94d3"
+    },
+    {
+      "path": "near_depth_executor_test.gtest.xml",
+      "bytes": 12085,
+      "sha256": "07fddc43fcf911827d868da4889f1825549c8d43d4390384aba06d02272a648c"
+    },
+    {
+      "path": "package_checkpoint30.py",
+      "bytes": 3883,
+      "sha256": "a1abd0f45acf53561f3f50bd466d170d530d3429572177b120c487fd26571859"
+    },
+    {
+      "path": "prepare_original_entry.py",
+      "bytes": 2732,
+      "sha256": "8833690263df9e0e080c6148af1aa7a7bc4cb0e8afd172973eaf41c584686314"
+    },
+    {
+      "path": "unit_tests.log",
+      "bytes": 421,
+      "sha256": "ecd34b920b080e1652eaeb7369e9efe703853a1f6458baf6fae95723aaf8cda4"
+    },
+    {
+      "path": "visual_grasp_feedback_test.gtest.xml",
+      "bytes": 3184,
+      "sha256": "a54c177a11126f8af15d1fa20f194ccb60ce8ef69a752476f73dbf4f807c236e"
+    }
+  ],
+  "large_private_streams": []
+}

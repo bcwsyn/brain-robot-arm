@@ -1,3 +1,11 @@
+# 2026-10-17 checkpoint30：获批统一细RGB与闭爪参考（进行中）
+
+- 离线终态：构建rc0/275.158511秒，71项零失败/5.530302秒，ELF6ab89db3…与canonical/home四源码对应。SDK正确路径收60fresh/末六true/99.6mm，全窗rc2保留；先前错路径rc2/.112472秒未接设备。当前echo18/已处理18，复用链路，不重载。准备提交后原入口AUTO1实测，增加只读抓取diagnostic记录，尚未实测成功。
+
+- 实际状态：29三次实测完整收尾归档，前二CAN守护；第三实际到观测/SEARCH/ALIGN/GRASP_READY/66细路点，最终夹持未确认、无闭爪，原入口自然rc1/420.759s。全源已退，磁盘/home 59%/31GB可用。原图末目标不覆盖新参考，但原Guard仍以中央为目标；最终具体短路子项未采到不补造。
+- 用户批准后，仅改原执行器参考渐变/原预算内末段继续，及纯helper/两测试。12方法及原入口/launch/task/adapter对照不变。比较器两次自身错误已更正留记录；定向3target离线构建中，未启动运动。
+- 下一按离线测试→部署SHA→新鲜反馈→原一键实测；增加只读抓取diagnostic订阅，原TF/TCP/目标/门/限位碰撞/0.5N·m保持。回退4704482，证据[30](evidence/piper_calibration_resume_20261017/checkpoint30_unified_rgb_reference/README.md)，前轮最终[29](evidence/piper_calibration_resume_20261017/checkpoint29_capture_reference_repeat/README.md)。正式标定/完整一键未验收，不把28真实当前姿态夹起抹掉或扩大。
+
 # checkpoint29进行中：分离最终闭爪参考，准备原一键复测
 
 - **构建/验证完成**：定向4target构建rc0/355.26751秒，ctest两项8+55用例0失败rc0/5.568411秒；7实际源/配置home与canonical字节一致，安装两ELF symlink均指向build。原GuardApproachView/AutomaticRgbApproach/ObserveLockedTarget/FinishGraspAndLift/GentleCloseGripper/RealTrajectoryWithinLimits/EnsureRealTopDownLanding逐函数未变，首次检查误用不存在方法名已纠正，非发现代码改变。新task SHA f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e，executor a5c6b35c4b5ecb5e05dad1ebfdfbb32c4b0bbbca530542a622011b186cb541fa。

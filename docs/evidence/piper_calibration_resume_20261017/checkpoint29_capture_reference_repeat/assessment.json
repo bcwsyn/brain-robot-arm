@@ -1,6 +1,6 @@
 {
-  "phase": "running",
-  "archive_is_running_snapshot_not_final": true,
+  "phase": "final",
+  "archive_is_running_snapshot_not_final": false,
   "private_root": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH",
   "operator_authorization": "确认，自动推进；闭爪另定新中心，其他同意",
   "final_capture_reference_uv": [
@@ -2622,26 +2622,577 @@
       "state": "WAITING_FOR_LEVEL_ALIGN"
     }
   ],
-  "run01_rgb_count": 160,
+  "run01_rgb_count": 249,
   "run01_last_rgb_row": {
     "kind": "rgb",
-    "stamp_ns": 1792222433180792873,
-    "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222433180792873_rgb.png",
-    "epoch": 1792222433.1902575,
+    "stamp_ns": 1792222451181713105,
+    "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222451181713105_rgb.png",
+    "epoch": 1792222451.1891606,
     "latest_feedback_not_image_time": {
-      "stamp_ns": 1792222433178330162,
+      "stamp_ns": 1792222451178137998,
       "positions": {
-        "joint1": -0.183214332,
-        "joint2": 2.071527332,
-        "joint3": -1.365394212,
-        "joint4": -0.16423526,
-        "joint5": 0.5217674840000001,
-        "joint6": 0.20392036,
+        "joint1": -0.179655756,
+        "joint2": 1.9413427600000002,
+        "joint3": -1.354561488,
+        "joint4": -0.15446662000000003,
+        "joint5": 0.6019575520000001,
+        "joint6": 0.191378124,
         "gripper": 0.0996
       }
     },
-    "state": "WAITING_FOR_LEVEL_ALIGN"
+    "state": "WAITING_FOR_LEVEL_ALIGN",
+    "depth_path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222451150320255_depth_raw.png",
+    "depth_stamp_ns": 1792222451150320255
   },
+  "original_entry_results": [
+    {
+      "run": 1,
+      "returncode": 143,
+      "elapsed_s": 113.126067,
+      "guard": "GS_USB_ECHO_ID_ERROR",
+      "close_or_lift": false
+    },
+    {
+      "run": 2,
+      "returncode": 143,
+      "elapsed_s": 137.914837,
+      "guard": "CAN_RX_STALLED_3S",
+      "close_or_lift": false
+    },
+    {
+      "run": 3,
+      "returncode": 1,
+      "elapsed_s": 420.758947,
+      "guard": null,
+      "close_or_lift": false,
+      "all_fine_waypoints_reached": 66,
+      "fine_motion_limit": 134,
+      "fault": "FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE",
+      "specific_short_circuit_subcheck": "unknown: grasper diagnostic topic was not recorded",
+      "entry_script_end": "observe completion wait timeout; actual controller had continued through SEARCH/ALIGN/GRASP_READY and approach",
+      "operator_TERM_sent": false
+    }
+  ],
+  "run02_states": [
+    {
+      "kind": "state",
+      "epoch": 1792222609.5593305,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222659.4619477,
+      "state": "FAULT_ESTOP"
+    }
+  ],
+  "run02_rgb_count": 296,
+  "run02_last_rgb_row": {
+    "kind": "rgb",
+    "stamp_ns": 1792222665296225822,
+    "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run02_capture/1792222665296225822_rgb.png",
+    "epoch": 1792222665.3050168,
+    "latest_feedback_not_image_time": {
+      "stamp_ns": 1792222654609497663,
+      "positions": {
+        "joint1": -0.17431789200000003,
+        "joint2": 1.7600647120000001,
+        "joint3": -1.34022252,
+        "joint4": -0.141523172,
+        "joint5": 0.7129537240000001,
+        "joint6": 0.17421322800000003,
+        "gripper": 0.0996
+      }
+    },
+    "state": "FAULT_ESTOP"
+  },
+  "run03_states": [
+    {
+      "kind": "state",
+      "epoch": 1792222858.069458,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222930.4054298,
+      "state": "WAITING_FOR_FRESH_TARGET_TF"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222932.4200778,
+      "state": "DEPTH_GUIDED_COARSE_APPROACH"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222950.9553115,
+      "state": "TARGET_DIRECTED_PREGRASP_PLANNING"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222951.0418792,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222951.9561353,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222952.8675797,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222953.6929712,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222954.601727,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222955.5613816,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222956.5153534,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222957.4941683,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222958.6225371,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222959.4970145,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222960.398709,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222961.472914,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222962.5771828,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222963.6758845,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222964.8413815,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222966.0536804,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222967.1432984,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222968.2515128,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222969.3583028,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222970.424821,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222971.5597382,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222972.6281912,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222973.5564823,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222974.711942,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222975.7449267,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222976.7498124,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222977.7130048,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222978.9495769,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222979.899207,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222981.2074761,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222982.3854609,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222983.5485296,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222984.7511733,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222986.559234,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222987.9663124,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222988.887164,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222990.0881798,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222991.2562642,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222992.4570975,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222993.5489407,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222994.4877057,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222996.5612557,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222996.8132477,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222997.9274135,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792222999.019657,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223000.0075533,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223001.6915972,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223002.787649,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223003.8597708,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223004.7489226,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223005.668227,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223006.7395012,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223007.6395268,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223008.7827885,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223009.9069939,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223010.8186584,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223011.9176848,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223013.003451,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223013.9346979,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223014.8614802,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223015.9454474,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223017.1441133,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223018.012142,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223018.8547473,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223019.6578977,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223020.6122322,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223021.5614004,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223022.3604186,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223023.1952837,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223024.0022976,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223024.933485,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223025.8965607,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223026.6825063,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223027.5252945,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223028.453644,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223029.256617,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223030.1812413,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223031.1799426,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223032.3309028,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223033.4388168,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223034.4052668,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223035.4493492,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223036.750105,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223037.5476537,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223038.3540154,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223039.1628494,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223040.158543,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223040.960378,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792223041.9170623,
+      "state": "FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE"
+    }
+  ],
+  "run03_rgb_count": 324,
+  "run03_last_rgb_row": {
+    "kind": "rgb",
+    "stamp_ns": 1792223211064543970,
+    "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run03_capture/1792223211064543970_rgb.png",
+    "epoch": 1792223211.0697932,
+    "latest_feedback_not_image_time": {
+      "stamp_ns": 1792223211062595825,
+      "positions": {
+        "joint1": -0.171893176,
+        "joint2": 1.9445524560000003,
+        "joint3": -0.9105942440000001,
+        "joint4": 1.199868096,
+        "joint5": -0.13062067200000002,
+        "joint6": -1.108705752,
+        "gripper": 0.0996
+      }
+    },
+    "state": "FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE"
+  },
+  "run03_recorder_end": "natural 600-second duration budget; not manually signalled",
   "original_images": [
     {
       "public": "returned_before_release.png",
@@ -2655,16 +3206,46 @@
     },
     {
       "public": "run01_last_raw.png",
-      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222433180792873_rgb.png",
-      "sha256": "65d22fd4aa7181451649de59ebf0a67d20efc91ed5837b6de49575a9f8a482e7"
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222451181713105_rgb.png",
+      "sha256": "3458b5f610c1fedf135032a51e10eac2bbc3bd6b28914d80834dbef3601f7b8c"
     },
     {
       "public": "run01_last_color_reference_debug.png",
-      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222433180792873_raw_color_debug.png",
-      "sha256": "b8bf0ec61168ceb84d0405ebc4cdaae93ff4ff6d816630b75f03713faffce617"
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run01_capture/1792222451181713105_raw_color_debug.png",
+      "sha256": "620a36c40d4fb95853f64dfd97da696e6dd662e6d3a95e2b68a3062ce5d0e402"
+    },
+    {
+      "public": "run02_last_raw.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run02_capture/1792222665296225822_rgb.png",
+      "sha256": "7d4194f9b5da243d7a0d1a3c4aecda04dbac993fa97b229e795f39a2f85c7684"
+    },
+    {
+      "public": "run02_last_color_reference_debug.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run02_capture/1792222665296225822_raw_color_debug.png",
+      "sha256": "f9524889e740780bd15aecb3bb3ad81981a0bec46dd84d9044a7b7b24c7c2203"
+    },
+    {
+      "public": "run03_last_raw.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run03_capture/1792223211064543970_rgb.png",
+      "sha256": "d457d419794570d41c13e8acafd6a0c360b23997f0914a59ea1fc3871e9af218"
+    },
+    {
+      "public": "run03_last_color_reference_debug.png",
+      "source": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/run03_capture/1792223210864412703_raw_color_debug.png",
+      "sha256": "bfdc40ef7bffd58492b35d75a66aaa01a378048e0323b4094e084834579d9cd4"
     }
   ],
   "archive_members": [
+    {
+      "path": "after_recovery_sdk.json",
+      "bytes": 85809,
+      "sha256": "63f5ce5bfcb8251cd67a1d5a19e7bcc8d27ba830473921231a2d7ad0f82c846f"
+    },
+    {
+      "path": "after_recovery_sdk.log",
+      "bytes": 324,
+      "sha256": "c6d1958bb66480d25f1391fb091c13dfbfa5a8d8eb87b697c11ff9c7254f3b67"
+    },
     {
       "path": "build_capture_reference.log",
       "bytes": 2013,
@@ -2677,8 +3258,8 @@
     },
     {
       "path": "capture_repeat_frames.py",
-      "bytes": 5500,
-      "sha256": "e1beaa81ceb5582222f7169980e97eda05354cc23775806db5f7fd749af30a54"
+      "bytes": 5857,
+      "sha256": "5d4c82450660ce939e3056e85f0e43879da5b33c3d85f0d1a6147d6e05eb7ce2"
     },
     {
       "path": "current_sdk.json",
@@ -2694,6 +3275,21 @@
       "path": "deployment_verified.json",
       "bytes": 3212,
       "sha256": "1305177d4d23919bc0171dd01e20d92d6756356f8089e022620df05f7cf59b57"
+    },
+    {
+      "path": "exact_recovery/exact_interface_recovery.json",
+      "bytes": 3724,
+      "sha256": "48e859353eaba099f29b04a440e3d22bb331e0949089ef883588cc03d47f2303"
+    },
+    {
+      "path": "exact_recovery/recover_exact_interface.py",
+      "bytes": 3043,
+      "sha256": "ace0fae0f59ca14b5fc4e531363619ddbc926f4bb35c8af4e90ef1ca4815cc5e"
+    },
+    {
+      "path": "exact_recovery_wrapper.log",
+      "bytes": 987,
+      "sha256": "6fe3581426a51b8c0408a9ff857c241855302bde752500cfed7fa58d321f432c"
     },
     {
       "path": "isolated_reference_replay/assessment.json",
@@ -2851,6 +3447,16 @@
       "sha256": "f664682b48dd27a7508378193d459fb9e247426d963afe8ee4a7496427cf1f5a"
     },
     {
+      "path": "original_entry_preflight_run02.json",
+      "bytes": 1399,
+      "sha256": "e91cdba3416e62f756ccc58c6dcb8b206f06cf2343e5ebf4f7faff3aea93fe34"
+    },
+    {
+      "path": "original_entry_preflight_run03.json",
+      "bytes": 1393,
+      "sha256": "f3569379a9b50c8432bb2aaba4cecd04a808546ef2aefe93736d71a3ef90e3cb"
+    },
+    {
       "path": "original_run01/astra_camera.log",
       "bytes": 3815,
       "sha256": "20c0d1a686efe4ebbcc45ac24b08176c6512b5f34f561d8ab7797d4c9178a23b"
@@ -2862,28 +3468,28 @@
     },
     {
       "path": "original_run01/can_health.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 77,
+      "sha256": "2764aa61d3975014c6e6eac5449c7ab789dadb3a1781e3a7f979eb02fd57946c"
     },
     {
       "path": "original_run01/cube_detector.log",
-      "bytes": 782,
-      "sha256": "e74feaa64570cf994bc175d581da65584388e7f914bda3be1ecd07cca1394a47"
+      "bytes": 879,
+      "sha256": "706e717fe4c01290f6db5d4f6250a2da0f88288bbdc6130302d55614e6d87f62"
     },
     {
       "path": "original_run01/debug_image_view.log",
-      "bytes": 71,
-      "sha256": "2e97c70cea19b7b219aa188a82aabf327b3433e5d43f4a8f3ba1df494c558ab0"
+      "bytes": 142,
+      "sha256": "378b7fe03c366fa8f5c26a2d61644b08a37fa81a2403f64792036e40d1c6c7e6"
     },
     {
       "path": "original_run01/piper_driver.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 1149,
+      "sha256": "b2633bf691b942b7b04b60c045bf0c3870a8474da6359754023b667a271256c1"
     },
     {
       "path": "original_run01/rgb_camera.log",
-      "bytes": 10422,
-      "sha256": "bb0f07531ca92b5a22a019ee99b0ad033f1b72992437b9603d36eb33cba40cb8"
+      "bytes": 16278,
+      "sha256": "2b534fa8275b60cf53602fc0f87ac53f481bf72e5c846af9879d4a9f1c48f63d"
     },
     {
       "path": "original_run01/ros/2026-10-17-15-33-17-244576-johnwick-virtual-machine-106055/launch.log",
@@ -2902,43 +3508,43 @@
     },
     {
       "path": "original_run01/ros/active_scan_supervisor_106215_1792222404079.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 71,
+      "sha256": "2172f6035c536abee1d1824d3254108043b36eb15f516de9b41b7f91516e94a8"
     },
     {
       "path": "original_run01/ros/cam2image_106113_1792222399906.log",
-      "bytes": 9252,
-      "sha256": "4bd65031edcab5715b4abf599b61c1166ec15c1c241e45362277c7813cc608e7"
+      "bytes": 16278,
+      "sha256": "2b534fa8275b60cf53602fc0f87ac53f481bf72e5c846af9879d4a9f1c48f63d"
     },
     {
       "path": "original_run01/ros/component_container_106074_1792222397553.log",
-      "bytes": 2436,
-      "sha256": "2532b2173b90fffffa6b18a43eb3c6a90318e9a09f26899a5a61b8a9b82d0d30"
+      "bytes": 2507,
+      "sha256": "d3adf1552b51938195f275cb5fb383f4c706b8e45111b85f0ca6aa2c9238ad16"
     },
     {
       "path": "original_run01/ros/cup_detector_node_106174_1792222402663.log",
-      "bytes": 403,
-      "sha256": "5bbab19c8baf89a5fcac40b0902b32d2bbe4608faeb06bd84a37e518b52e1a5a"
+      "bytes": 549,
+      "sha256": "449df42dc2587d5dae2a2dc13d6361b21b349b08911a565951aa75546417f00f"
     },
     {
       "path": "original_run01/ros/grasp_lift_executor_106211_1792222404398.log",
-      "bytes": 424,
-      "sha256": "e141c1dd2bfe1e2ca2e20f9324d4a0491e8fa7868b51f823243b3e5d09ea2576"
+      "bytes": 2119,
+      "sha256": "2635efec7bb070e16e51932c8b69fe86b3b803133607db6933439175ec518bd3"
     },
     {
       "path": "original_run01/ros/image_view_106602_1792222428396.log",
-      "bytes": 71,
-      "sha256": "2e97c70cea19b7b219aa188a82aabf327b3433e5d43f4a8f3ba1df494c558ab0"
+      "bytes": 142,
+      "sha256": "378b7fe03c366fa8f5c26a2d61644b08a37fa81a2403f64792036e40d1c6c7e6"
     },
     {
       "path": "original_run01/ros/move_group_106203_1792222404716.log",
-      "bytes": 9626,
-      "sha256": "f71fabcd0f71590de9cd245a51580683891286a6c7e086b4c5b4e61d0330da4a"
+      "bytes": 9887,
+      "sha256": "93a152ce9bec3b173052b807ad0c837508f9d5f3843fdf9643b0cc86662a83b1"
     },
     {
       "path": "original_run01/ros/pointcloud_tf_gate_106201_1792222403815.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 71,
+      "sha256": "02379012c717ee1d68c02f5efa397be4cb91758bc153b0e186b7fe974a185a9c"
     },
     {
       "path": "original_run01/ros/python3_105964_1792222386169.log",
@@ -2987,13 +3593,13 @@
     },
     {
       "path": "original_run01/ros/python3_106207_1792222408161.log",
-      "bytes": 178,
-      "sha256": "074977500f80e65192e445ea17d4c52a474bb0a93812c55393d16f1c0837e76b"
+      "bytes": 632,
+      "sha256": "aeb9f40f0a27a2fe6640edcab31c21626ab7d20e9aa96e39a1f3c4a23d44f7ab"
     },
     {
       "path": "original_run01/ros/python3_106213_1792222407439.log",
-      "bytes": 4640,
-      "sha256": "540b57f0e4fc87f89c3caeeb016b296fa23c058b9f5a1f7f054c067e465366ed"
+      "bytes": 9984,
+      "sha256": "c3120b1cc243ff5018ff4ddf20ef6a1b41e4739183154edfdd95238b2e0adf44"
     },
     {
       "path": "original_run01/ros/python3_106302_1792222406602.log",
@@ -3061,44 +3667,1774 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "original_run01/ros/robot_state_publisher_106197_1792222403782.log",
-      "bytes": 814,
-      "sha256": "2be28b8e3afa542fbc7e0579470d5734c8e3f454153c249f6f1d904f90a0f9ec"
-    },
-    {
-      "path": "original_run01/ros/servo_node_main_106205_1792222404708.log",
-      "bytes": 2019,
-      "sha256": "a1c73727872d2ff02f612f2cff27746e5c6259549ca521efaeab7c729acfc86d"
-    },
-    {
-      "path": "original_run01/ros/static_transform_publisher_106199_1792222403764.log",
-      "bytes": 355,
-      "sha256": "7fb64b773469cff84b665916342ac936e765c86ad155880d9127ecb0501a97f0"
-    },
-    {
-      "path": "original_run01/ros/visual_search_controller_106209_1792222404666.log",
-      "bytes": 568,
-      "sha256": "415805e688b12d1c4b6c45ff128b0eb60f5c20d7407c52b3554be38661dc4e69"
-    },
-    {
-      "path": "original_run01/visual_stack.log",
-      "bytes": 24309,
-      "sha256": "d10dced2399ead47bd78183f85a61fc14f9a7bbbcf7fbf3bb73eaa15238da1e7"
-    },
-    {
-      "path": "original_run01_entry.log",
+      "path": "original_run01/ros/python3_106703_1792222433488.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "original_run01/ros/python3_106723_1792222434418.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106766_1792222435986.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106815_1792222439475.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106821_1792222439764.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106843_1792222441219.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106847_1792222441039.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106876_1792222442503.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106896_1792222443448.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106936_1792222444976.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106948_1792222446196.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106959_1792222448703.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106961_1792222448988.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106979_1792222450382.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/python3_106981_1792222450720.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run01/ros/robot_state_publisher_106197_1792222403782.log",
+      "bytes": 885,
+      "sha256": "eeee5a636ccb21ea621767f8cf6b91a27fcf4ba44187bfe377fed5abdb26259f"
+    },
+    {
+      "path": "original_run01/ros/servo_node_main_106205_1792222404708.log",
+      "bytes": 2090,
+      "sha256": "888192e87365ba300ca8930f8c68b045c80fb99d32cdbdf6446e3f7718216041"
+    },
+    {
+      "path": "original_run01/ros/static_transform_publisher_106199_1792222403764.log",
+      "bytes": 426,
+      "sha256": "5d38d63a3b8266e3ba11ca0785c8770cf768460a828abd8648b0d266902a57bb"
+    },
+    {
+      "path": "original_run01/ros/visual_search_controller_106209_1792222404666.log",
+      "bytes": 1194,
+      "sha256": "a5ccb3726b461518b5e255cd9e6458454dc913c32cec026577d5653611393424"
+    },
+    {
+      "path": "original_run01/visual_stack.log",
+      "bytes": 33264,
+      "sha256": "2134dffe050537ec72286e414e23fba81d3d015814097401ce4f6eac7d058d07"
+    },
+    {
+      "path": "original_run01_entry.log",
+      "bytes": 4319,
+      "sha256": "cd9f7a2c46e0af1d085ce98869e34f4d8d700ceef09c1eb143cc18deb736ae38"
+    },
+    {
+      "path": "original_run02/astra_camera.log",
+      "bytes": 3815,
+      "sha256": "29dd359c8271f5505d0784a38ecdd95f809fc30f48b2beedfe63dacf95b50181"
+    },
+    {
+      "path": "original_run02/camera_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/can_health.log",
+      "bytes": 74,
+      "sha256": "219bedcbd01db04decd2ec5ee5a19525652193677e665aa6752f1724c73f37c2"
+    },
+    {
+      "path": "original_run02/cube_detector.log",
+      "bytes": 880,
+      "sha256": "0129cbd5e81f81166e488ae41cebd4bddc2840b180ca05a70a71707855dded5f"
+    },
+    {
+      "path": "original_run02/debug_image_view.log",
+      "bytes": 142,
+      "sha256": "56ea97a2de0d5a8349722401746e9c5b6c79125583416b8c30ca8995a942e6d6"
+    },
+    {
+      "path": "original_run02/piper_driver.log",
+      "bytes": 1463,
+      "sha256": "ee359da45ebd15db71bde9b9cbaa7798319c7db6f8a17484c167cec36e33f137"
+    },
+    {
+      "path": "original_run02/rgb_camera.log",
+      "bytes": 19788,
+      "sha256": "509604be0f6f18302474c0c9c56117e67792bb524b064443ff9e9141b51cc442"
+    },
+    {
+      "path": "original_run02/ros/2026-10-17-15-36-19-763921-johnwick-virtual-machine-107413/launch.log",
+      "bytes": 807,
+      "sha256": "6a53f0f6021d8a0bb4d35f004e1e97f4f8d03979235d648048710eeb0cbaa588"
+    },
+    {
+      "path": "original_run02/ros/2026-10-17-15-36-46-320427-johnwick-virtual-machine-107660/launch.log",
+      "bytes": 370,
+      "sha256": "c9bfb9e9f8a018cdde3c88ec3ddbd68ae675dd57a87336e768a689fef172cda5"
+    },
+    {
+      "path": "original_run02/ros/2026-10-17-15-36-46-900994-johnwick-virtual-machine-107681/launch.log",
+      "bytes": 1142,
+      "sha256": "b784beed586118c02b1f401c9d9bceb0115fa9e1db825fbdc90bbc3880f9a678"
+    },
+    {
+      "path": "original_run02/ros/active_scan_supervisor_107726_1792222607836.log",
+      "bytes": 71,
+      "sha256": "f1dd749efecadeab0f2947418e1fd0b5edead273dd82754cad99c51757d7e401"
+    },
+    {
+      "path": "original_run02/ros/cam2image_107468_1792222581914.log",
+      "bytes": 71,
+      "sha256": "2301ac72d4d67cdeaadb70da519c10b64104eec0c5ff20f03367e359d2afc43e"
+    },
+    {
+      "path": "original_run02/ros/cam2image_107628_1792222603933.log",
+      "bytes": 19788,
+      "sha256": "509604be0f6f18302474c0c9c56117e67792bb524b064443ff9e9141b51cc442"
+    },
+    {
+      "path": "original_run02/ros/component_container_107429_1792222579908.log",
+      "bytes": 2507,
+      "sha256": "a736bf9abaed80d44fc4c4ff50e94f009168801f8c1403d5749726f0f1c88324"
+    },
+    {
+      "path": "original_run02/ros/cup_detector_node_107664_1792222606479.log",
+      "bytes": 550,
+      "sha256": "636e26a349ebccfc35066d10d0c59fef9927ea5801f6b9bc52e6282588f07e68"
+    },
+    {
+      "path": "original_run02/ros/grasp_lift_executor_107718_1792222608177.log",
+      "bytes": 12926,
+      "sha256": "605a13d1912f1da262d313038aa469003da5a2f0ae3584de75161f0301ed69a0"
+    },
+    {
+      "path": "original_run02/ros/image_view_108134_1792222632672.log",
+      "bytes": 142,
+      "sha256": "56ea97a2de0d5a8349722401746e9c5b6c79125583416b8c30ca8995a942e6d6"
+    },
+    {
+      "path": "original_run02/ros/move_group_107706_1792222608401.log",
+      "bytes": 10078,
+      "sha256": "bbed5e750428c13c3f54f5189003f561a08d7f3fe49eadb70e7399143ce1c328"
+    },
+    {
+      "path": "original_run02/ros/pointcloud_tf_gate_107704_1792222607637.log",
+      "bytes": 71,
+      "sha256": "531a1b7691a8cf0d5a11110c641ed4907bb9853f6411a8328a6e71f604fac807"
+    },
+    {
+      "path": "original_run02/ros/python3_107312_1792222569851.log",
+      "bytes": 314,
+      "sha256": "25f133d013981161b6b60c3e8e477e63d7f8302f4aadb0cfe43aac13e5f2b9d3"
+    },
+    {
+      "path": "original_run02/ros/python3_107335_1792222572571.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107349_1792222574790.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107363_1792222577014.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107393_1792222578386.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107413_1792222579832.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107418_1792222580231.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107472_1792222582536.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107511_1792222587660.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107543_1792222592776.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107645_1792222605197.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107677_1792222606996.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107712_1792222610098.log",
+      "bytes": 722,
+      "sha256": "6cfb3f34d7ba56ab3ff6ba77bab5ea39cc75e60bf69690f725d6dc085b2cae0b"
+    },
+    {
+      "path": "original_run02/ros/python3_107722_1792222610952.log",
+      "bytes": 36261,
+      "sha256": "05db16728ea09561342d145a1a5c64bfc414f97e4e9757d713b3266a8aa96d1f"
+    },
+    {
+      "path": "original_run02/ros/python3_107754_1792222609494.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107902_1792222616535.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107931_1792222617540.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107941_1792222618405.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107961_1792222619752.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_107992_1792222623933.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108005_1792222625304.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108025_1792222626576.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108028_1792222626920.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108073_1792222629321.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108115_1792222631022.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108130_1792222632872.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108136_1792222633659.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108182_1792222634476.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108195_1792222635329.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108212_1792222636446.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108227_1792222637131.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108249_1792222640916.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108266_1792222641928.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108270_1792222642042.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108294_1792222643604.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108298_1792222643829.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108326_1792222645518.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108350_1792222647835.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108369_1792222649996.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108372_1792222650415.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108400_1792222651583.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108417_1792222652639.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108438_1792222655241.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108469_1792222657843.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108479_1792222658912.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108484_1792222658688.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108516_1792222660109.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108528_1792222660970.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108535_1792222661660.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108562_1792222663363.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/python3_108572_1792222664189.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run02/ros/robot_state_publisher_107700_1792222607601.log",
+      "bytes": 885,
+      "sha256": "729d88f88a01d712cbcbd1bf024a850c795edbc43e535244d0fe9fbae7103c61"
+    },
+    {
+      "path": "original_run02/ros/servo_node_main_107708_1792222608165.log",
+      "bytes": 2089,
+      "sha256": "3726a0e56454b96b78bb1e454653dd3489d3ba41d9ccbcba5936748bf6169cc1"
+    },
+    {
+      "path": "original_run02/ros/static_transform_publisher_107702_1792222607657.log",
+      "bytes": 426,
+      "sha256": "605932d0867887385bd002c0065c03609de652949c61f4c541d1fb53728f43db"
+    },
+    {
+      "path": "original_run02/ros/visual_search_controller_107714_1792222607990.log",
+      "bytes": 1630,
+      "sha256": "02aeadf0c225eff84c980ff23735599986707b0bb7ea2f04edae71b1b8f49675"
+    },
+    {
+      "path": "original_run02/visual_stack.log",
+      "bytes": 72905,
+      "sha256": "76421f818047eafc48493b36026f6767d2ab81696f598bc31f7c0d3716ccde77"
+    },
+    {
+      "path": "original_run02_entry.log",
+      "bytes": 4672,
+      "sha256": "17795472dc35f817758ce8a7457586977c04d9841d21ed63bc4b16802f05accc"
+    },
+    {
+      "path": "original_run03/astra_camera.log",
+      "bytes": 3915,
+      "sha256": "70d072fcc47c398d710925a8678521383df944fcfce48d0ce0d28d23e8badb6a"
+    },
+    {
+      "path": "original_run03/camera_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/can_health.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/cube_detector.log",
+      "bytes": 3063,
+      "sha256": "cfcdcdffaaeafadf9aa86b76878cca52d6ba1570a943c3d22a636ddd29f9f033"
+    },
+    {
+      "path": "original_run03/debug_image_view.log",
+      "bytes": 142,
+      "sha256": "bb20ed38ad126d2a20fcf259a9d1dc50cee08a619f439aa1030f2698caee842a"
+    },
+    {
+      "path": "original_run03/piper_driver.log",
+      "bytes": 22433,
+      "sha256": "8b5969be78997994b2bfd3271f8de13bdcc176ec2383521d484678bca21792f1"
+    },
+    {
+      "path": "original_run03/rgb_camera.log",
+      "bytes": 117896,
+      "sha256": "18fc546ccccafecaadaf17b4ef16b36ac9e6021f61f7442fd7c8f98903b7587f"
+    },
+    {
+      "path": "original_run03/ros/2026-10-17-15-40-47-205093-johnwick-virtual-machine-109047/launch.log",
+      "bytes": 807,
+      "sha256": "df2fc82ca18c9d938c40edc4ee1f7a6e2c7771ef67a7da375dc3681a7078f378"
+    },
+    {
+      "path": "original_run03/ros/2026-10-17-15-40-54-732671-johnwick-virtual-machine-109153/launch.log",
+      "bytes": 370,
+      "sha256": "64ec92dbee25917767318d9d64c21f8317a3df28c2b1e5fa38dc8fa191876dfb"
+    },
+    {
+      "path": "original_run03/ros/2026-10-17-15-40-55-459702-johnwick-virtual-machine-109174/launch.log",
+      "bytes": 1142,
+      "sha256": "70085b5ffa1e11dcf315ae2d050c05e9588732935d01d6dea27f6d1409eaf142"
+    },
+    {
+      "path": "original_run03/ros/active_scan_supervisor_109210_1792222856721.log",
+      "bytes": 71,
+      "sha256": "8ead8414a6ab188f6ecf91e87307d51b1892b43164b8c8b49158838f8e958297"
+    },
+    {
+      "path": "original_run03/ros/cam2image_109115_1792222850050.log",
+      "bytes": 117896,
+      "sha256": "18fc546ccccafecaadaf17b4ef16b36ac9e6021f61f7442fd7c8f98903b7587f"
+    },
+    {
+      "path": "original_run03/ros/component_container_109063_1792222847385.log",
+      "bytes": 2583,
+      "sha256": "bfbb22106d354a7f04dfd031984ef3cbe15a96b7189babc3f105a6e39159dfb0"
+    },
+    {
+      "path": "original_run03/ros/cup_detector_node_109160_1792222855083.log",
+      "bytes": 2227,
+      "sha256": "6de0c665ac3d3333d6607c3c6cec1c364670d679bbd583dfc0fcdc2ad2ccb2a4"
+    },
+    {
+      "path": "original_run03/ros/grasp_lift_executor_109204_1792222857281.log",
+      "bytes": 388437,
+      "sha256": "e795666a2401f54f79c5144b529820cee5a4f3fcbd1cf4141649e4635f8d3378"
+    },
+    {
+      "path": "original_run03/ros/image_view_109588_1792222878373.log",
+      "bytes": 142,
+      "sha256": "bb20ed38ad126d2a20fcf259a9d1dc50cee08a619f439aa1030f2698caee842a"
+    },
+    {
+      "path": "original_run03/ros/move_group_109196_1792222856829.log",
+      "bytes": 165598,
+      "sha256": "0a4f6b3188a2f677db5277f690d7261cd00f463556e7ca2e41603be8ab052f67"
+    },
+    {
+      "path": "original_run03/ros/pointcloud_tf_gate_109194_1792222856064.log",
+      "bytes": 71,
+      "sha256": "6a2e811ba05d7cb5ba4be5ea97da26026036eac76b84ed88ed148e03a1801968"
+    },
+    {
+      "path": "original_run03/ros/python3_108961_1792222836155.log",
+      "bytes": 22433,
+      "sha256": "8b5969be78997994b2bfd3271f8de13bdcc176ec2383521d484678bca21792f1"
+    },
+    {
+      "path": "original_run03/ros/python3_108980_1792222838055.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_108994_1792222840381.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109008_1792222844261.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109027_1792222845833.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109047_1792222847274.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109052_1792222847594.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109128_1792222851387.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109173_1792222855814.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109200_1792222860714.log",
+      "bytes": 21116,
+      "sha256": "77c2658903b04fb16477a4619af7b8cf389eaa3ffb2f9cd0c4dfae2eef5b9092"
+    },
+    {
+      "path": "original_run03/ros/python3_109206_1792222861381.log",
+      "bytes": 134508,
+      "sha256": "9ce0f0b6f93a77f16c126ea82dc4ef79079c5a36184c45aa3e6661f8d696b5e7"
+    },
+    {
+      "path": "original_run03/ros/python3_109244_1792222858649.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109405_1792222866012.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109432_1792222867500.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109463_1792222869655.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109486_1792222872365.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109520_1792222874543.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109524_1792222874838.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109548_1792222875983.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109567_1792222876782.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109587_1792222878360.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109617_1792222879728.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109644_1792222881469.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109658_1792222882397.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109660_1792222882708.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109691_1792222884072.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109703_1792222884816.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109707_1792222885137.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109730_1792222885927.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109750_1792222887349.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109776_1792222889768.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109792_1792222891270.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109810_1792222892614.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109812_1792222893310.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109847_1792222895025.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109882_1792222897871.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109907_1792222899740.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109910_1792222900216.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109931_1792222901427.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109952_1792222903376.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_109994_1792222905999.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110013_1792222907817.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110016_1792222908406.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110041_1792222909395.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110062_1792222911013.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110083_1792222913211.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110111_1792222916009.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110112_1792222915976.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110134_1792222917342.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110160_1792222918435.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110185_1792222920707.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110205_1792222922903.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110228_1792222924292.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110239_1792222925054.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110252_1792222925709.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110273_1792222927397.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110313_1792222930069.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110330_1792222932066.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110351_1792222933385.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110362_1792222934025.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110390_1792222936587.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110426_1792222939844.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110440_1792222940716.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110442_1792222941289.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110471_1792222942988.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110498_1792222945670.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110531_1792222947663.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110534_1792222948084.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110555_1792222949016.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110579_1792222950723.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110600_1792222952876.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110624_1792222955080.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110637_1792222955810.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110653_1792222956995.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110656_1792222957575.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110703_1792222959867.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110728_1792222962038.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110753_1792222963620.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110770_1792222964681.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110787_1792222965502.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110807_1792222967262.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110835_1792222970687.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110855_1792222972926.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110857_1792222973121.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110881_1792222974563.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110904_1792222975561.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110926_1792222977736.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110946_1792222979881.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110966_1792222981506.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110983_1792222982573.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_110993_1792222983285.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111013_1792222984827.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111044_1792222988697.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111078_1792222990653.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111095_1792222991709.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111108_1792222992563.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111126_1792222994434.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111155_1792222997043.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111171_1792222998905.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111187_1792223000524.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111197_1792223001093.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111241_1792223003675.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111265_1792223005894.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111278_1792223006830.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111295_1792223008128.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111297_1792223008637.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111341_1792223010741.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111368_1792223012919.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111387_1792223015141.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111390_1792223015636.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111415_1792223016474.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111436_1792223017936.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111477_1792223021695.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111490_1792223022861.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111507_1792223024115.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111524_1792223025311.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111549_1792223027441.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111569_1792223029797.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111582_1792223030410.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111602_1792223032045.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111605_1792223032411.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111638_1792223034515.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111662_1792223036738.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111696_1792223039022.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111698_1792223039215.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111725_1792223040596.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111736_1792223041325.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111770_1792223045661.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111787_1792223047024.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111804_1792223048433.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111817_1792223049296.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111848_1792223051097.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111879_1792223053291.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111913_1792223055463.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111936_1792223056862.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111950_1792223057803.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111952_1792223058471.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_111981_1792223060241.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112022_1792223063746.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112038_1792223064814.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112055_1792223066597.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112072_1792223067401.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112101_1792223068875.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112132_1792223072745.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112151_1792223074803.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112157_1792223075160.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112178_1792223076103.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112200_1792223077874.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112227_1792223080100.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112263_1792223082576.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112265_1792223082968.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112298_1792223085420.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112300_1792223085992.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112332_1792223087718.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112357_1792223090543.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112381_1792223092851.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112394_1792223093734.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112410_1792223094974.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112413_1792223095287.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112450_1792223097918.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112474_1792223100716.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112484_1792223101558.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112508_1792223103012.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112510_1792223103336.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112539_1792223105280.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112559_1792223107507.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112582_1792223109792.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112588_1792223109887.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112609_1792223111068.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112626_1792223112144.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112663_1792223114356.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112688_1792223116970.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112698_1792223117582.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112721_1792223119154.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112724_1792223119600.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112753_1792223121806.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112780_1792223124481.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112793_1792223125637.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112810_1792223126786.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112823_1792223127467.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112848_1792223129352.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112869_1792223131600.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112894_1792223134279.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112907_1792223135087.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112931_1792223136949.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112934_1792223137537.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112970_1792223140342.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_112998_1792223143847.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113017_1792223144911.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113028_1792223145954.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113062_1792223147845.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113092_1792223150148.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113111_1792223152277.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113127_1792223153590.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113130_1792223153960.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113166_1792223156204.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113187_1792223158449.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113207_1792223159871.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113221_1792223160666.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113234_1792223161640.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113253_1792223162969.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113280_1792223165770.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113299_1792223167957.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113302_1792223168094.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113323_1792223169163.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113344_1792223170325.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113368_1792223172931.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113392_1792223175198.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113418_1792223176227.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113442_1792223177525.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113452_1792223178363.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113476_1792223180177.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113498_1792223182431.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113525_1792223184572.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113541_1792223185961.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113555_1792223186813.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113570_1792223187714.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113587_1792223189101.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113617_1792223193045.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113637_1792223194953.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113657_1792223195714.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113670_1792223196525.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113690_1792223198351.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113715_1792223201037.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113738_1792223203244.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113748_1792223204088.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113771_1792223205657.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113775_1792223205952.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113820_1792223208258.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113830_1792223209056.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/python3_113849_1792223210209.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original_run03/ros/robot_state_publisher_109190_1792222856029.log",
+      "bytes": 885,
+      "sha256": "1c6df238626d066c7d4ae31724ed0c2fe15677a68b2e5103c698be8ed8a08616"
+    },
+    {
+      "path": "original_run03/ros/servo_node_main_109198_1792222856893.log",
+      "bytes": 2091,
+      "sha256": "20fcf811058b64d47dbf1b23ce43f5945a4159325fceea461ac4b991402b0943"
+    },
+    {
+      "path": "original_run03/ros/static_transform_publisher_109192_1792222856130.log",
+      "bytes": 426,
+      "sha256": "2e4ccf5a41b539d21873cb1cba9d528893c5a26ab3c5e31725f77b683e0b725c"
+    },
+    {
+      "path": "original_run03/ros/visual_search_controller_109202_1792222857083.log",
+      "bytes": 1631,
+      "sha256": "ffeb58751cc3f14697f05fb7edc1d883991aaecc14a655071df022f3952922a7"
+    },
+    {
+      "path": "original_run03/visual_stack.log",
+      "bytes": 813437,
+      "sha256": "b500dcb363aac98b5ac276ea5bc755226f7469d827d2ec93494b54091ba8efd3"
+    },
+    {
+      "path": "original_run03_entry.log",
+      "bytes": 4593,
+      "sha256": "4c58407146d2c8d9d8ef277b689cdd040067cf846b927681954a1161656c0f85"
+    },
+    {
       "path": "package_checkpoint29.py",
-      "bytes": 5657,
-      "sha256": "04bd0d2cad416f628596dcbba4ea1e680742eda6e1e32b2407159c89dea6c71b"
+      "bytes": 7175,
+      "sha256": "7a997990069067f9bee352c415d73cdbd3d1fb09dbc3a91b19c8741512fdc3ce"
     },
     {
       "path": "prepare_original_entry.py",
-      "bytes": 2037,
-      "sha256": "3669616cd08b1c1b37b146de2bfe913f083b7c40090421b4671084e74d6e4b55"
+      "bytes": 2489,
+      "sha256": "340cb37b4eae2db16eed351f3f7f365c8105ec3b4f0756831b862fd528e8efd2"
     },
     {
       "path": "reference_replay_final_wrapper.log",
@@ -3217,13 +5553,33 @@
     },
     {
       "path": "run01_capture/frames.jsonl",
-      "bytes": 204987,
-      "sha256": "361fa5f96d0fc105badb8501d2470b5fa74ee3ae0ff4f6656a2cae4255acafeb"
+      "bytes": 324743,
+      "sha256": "88a88bb8aad7cae5b959a05605607aa3824dbb9a3d85bb42f61eeda635722b89"
     },
     {
       "path": "run01_capture_wrapper.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run02_capture/frames.jsonl",
+      "bytes": 461163,
+      "sha256": "5deb39d870444f89cf1c486eda29f3494678aedcf85c6bed44a3a1815caf3102"
+    },
+    {
+      "path": "run02_capture_wrapper.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run03_capture/frames.jsonl",
+      "bytes": 1433802,
+      "sha256": "806e08c1cde39a5c9870950e50362102dab57b2a84969226b0d11b5bbd30e259"
+    },
+    {
+      "path": "run03_capture_wrapper.log",
+      "bytes": 209,
+      "sha256": "e71064e8e9914bb7a4ff2c8d9e6fb02127418edc10289c87064220f2bef536ea"
     },
     {
       "path": "run_open_original_feedback.py",
@@ -3254,8 +5610,20 @@
   "large_streams_private": [
     {
       "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/original_run01/gripper_can.log",
-      "bytes": 4108708,
-      "sha256": "1f2ded6f938a79d0d5ad68b31bdb318760941524a3519833640ddc70f5376eb8",
+      "bytes": 6167202,
+      "sha256": "6256ffa8dc158dd76de79c1814e454d8aa5846e4173c986c87aede813c717dfc",
+      "private_retained": true
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/original_run02/gripper_can.log",
+      "bytes": 8260732,
+      "sha256": "22e2f337cdf75309b7948efe71238bf50174a27f6791aac23852e94329f524f5",
+      "private_retained": true
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/one_key_repeat_20261017.GGJNvH/original_run03/gripper_can.log",
+      "bytes": 18457184,
+      "sha256": "6377938a82c08b7e2b81fc2417abbe25a5961baa9d2a539cd7c4d9ef70324298",
       "private_retained": true
     }
   ]

@@ -1,3 +1,9 @@
+# checkpoint30最新接力：统一末段参考已批准，离线构建中
+
+更新：构建rc0/275.159秒、71测试通过/5.530秒，新ELF6ab89db3…；四源码部署一致。只读SDK60fresh/末六true/开99.6mm、全窗质量rc2；原生产接管保留。新原入口日志目录30私有/original_run01，已处理echo18、无未处理新事件；即将AUTO1正常原入口实测，尚无新的夹起结果。
+
+仅细RGB参考随原路点进度过渡到(.5375,.825)，并在原路点结束后继续同机制/同预算纠偏；原最终夹持、目标定义、TF/TCP、界/碰撞/力矩不改。12方法/原入口等4SHA不变对照已过，测试/实测尚待。回退4704482，私有unified_capture_reference_20261017.pHjQlL；[30](docs/evidence/piper_calibration_resume_20261017/checkpoint30_unified_rgb_reference/README.md)。29已收尾：run03原入口自然rc1/420.759s，真实SEARCH/ALIGN/GRASP_READY及66路点完成后最终未确认、无闭爪；具体短路子项未知，下一必须记录抓取diagnostic。run03旧入口末报观测等待超时与控制器实际继续并存，不漏报；全部源退，重新运动需实时反馈。不重放旧15mm/不擅自闭爪。
+
 # 当前checkpoint28：先保存认可的夹持位置，再原缓闭及小抬升
 
 - **29验证通过待原入口实测**：新点(.5375,.825)已构建，8+55单元通过；实际检测器成功闭前图回放covered=1/旧中心0，闭后/抬后covered=0只是遮挡后的实际字段，不是要求保持覆盖。源7路径同步、安装ELF直接指向build。原entry/launch/adapter不改，task f49a71f8…/executor a5c6b35c…。正常AUTO1实测尚未运行，当前已张开99.4mm；详见29验证记录。GuardApproachView/关联/两指3D/缓闭等7方法逐函数未变；后续失败按新日志定位，不预报已解决末段。

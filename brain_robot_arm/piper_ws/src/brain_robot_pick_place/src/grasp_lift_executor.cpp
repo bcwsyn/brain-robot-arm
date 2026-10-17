@@ -2628,7 +2628,8 @@ private:
   }
 
   bool GuardApproachView(grasp_geometry::DirectedPose & nominal,
-    const Eigen::Isometry3d & tool_to_depth, const LockedRgbView & view)
+    const Eigen::Isometry3d & tool_to_depth, const LockedRgbView & view,
+    const std::array<double, 2> & desired = {.5, .5})
   {
     if (!view.valid) {return false;}  // Existing transient-depth tolerance: no new correction.
     const auto & c = view.calibration;
@@ -2655,10 +2656,10 @@ private:
     if (c.mirror) {u = c.width - 1 - u;}
     const double x = u/(c.width-1)*(view.width-1)/view.width;
     const double y = v/(c.height-1)*(view.height-1)/view.height;
-    // Same raw RGB reference as ALIGN, not merely the nearest image edge.
-    // Reuse ALIGN's original tolerance; this is not a new close condition.
-    const double desired_x = .5, desired_y = .5;
-    if (std::max(std::abs(x-.5), std::abs(y-.5)) <= grasp_alignment_error_ratio_ &&
+    // Same original RGB grid as ALIGN and final capture, with a path-progress
+    // reference supplied by the approach. Coarse/ALIGN keep the centre default.
+    const double desired_x = desired[0], desired_y = desired[1];
+    if (std::max(std::abs(x-desired_x), std::abs(y-desired_y)) <= grasp_alignment_error_ratio_ &&
       !view.recovering && visual_grasp::FullView(view.box)) {return false;}
     double ray_u = desired_x*view.width*(c.width-1)/(view.width-1);
     const double ray_v = desired_y*view.height*(c.height-1)/(view.height-1);
@@ -2768,12 +2769,15 @@ private:
     std::size_t motion_steps = 0;
     const auto motion_limit = static_cast<std::size_t>(iterations);
     const auto cycle_limit = near_depth::FiniteRgbCycleLimit(motion_limit, waypoints.size());
+    const bool continue_capture = final_capture_reference_uv_[0] != .5 ||
+      final_capture_reference_uv_[1] != .5;
     trajectory_msgs::msg::JointTrajectory last_trajectory;
     geometry_msgs::msg::PoseStamped last_goal;
     gg::DirectedPose completed_reachable;
-    std::size_t completed_reachable_cursor = waypoints.size();
+    std::size_t completed_reachable_cursor = waypoints.size() + 1;
     for (std::size_t step = 0; rclcpp::ok() && !cancel_requested_ &&
-      step < cycle_limit && cursor < waypoints.size(); ++step)
+      visual_grasp::ApproachCycleActive(cursor, waypoints.size(), continue_capture,
+      step, cycle_limit); ++step)
     {
       if (!WaitApproachVisualBox()) {Fail("AUTOMATIC_RGB_FRESH_TARGET_UNAVAILABLE"); return;}
       const auto state = FreshMeasuredState("AUTOMATIC_RGB_APPROACH");
@@ -2786,7 +2790,15 @@ private:
       const Eigen::Quaterniond q(fk.rotation());
       const gg::DirectedPose current{{fk.translation().x(), fk.translation().y(), fk.translation().z()},
         {q.x(), q.y(), q.z(), q.w()}};
-      const auto & pose = waypoints[cursor];
+      const bool capture_phase = cursor == waypoints.size();
+      // The original final checks, not exhausted waypoint indices, decide
+      // closure. No new depth, target or motion allowance is created here.
+      if (capture_phase && view.valid && visual_grasp::FullView(view.box) &&
+        FreshFaceInsideJaws()) {break;}
+      const auto desired = visual_grasp::ApproachReference(
+        {final_capture_reference_uv_[0], final_capture_reference_uv_[1]},
+        cursor, waypoints.size());
+      const auto & pose = waypoints[std::min(cursor, waypoints.size() - 1)];
       gg::DirectedPose nominal{{pose.position.x, pose.position.y, pose.position.z},
         {pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w}};
       const double scale = correction.norm() > extra ? extra / correction.norm() : 1.;
@@ -2798,12 +2810,12 @@ private:
         (view.recovering || !visual_grasp::FullView(view.box));
       if (recovery) {
         nominal = current;  // Restore view, not blind forward motion.
-        completed_reachable_cursor = waypoints.size();
+        completed_reachable_cursor = waypoints.size() + 1;
       }
       else {
         for (int i = 0; i < 3; ++i) {nominal.origin[i] += correction[i]*scale;}
       }
-      const bool gaze = GuardApproachView(nominal, tool_to_camera, view);
+      const bool gaze = GuardApproachView(nominal, tool_to_camera, view, desired);
       gg::DirectedPose goal;
       try {
         goal = visual_grasp::CorrectedPoseStep(current, nominal,
@@ -2815,15 +2827,20 @@ private:
       const auto * selected = completed_reachable_cursor == cursor ? &completed_reachable : nullptr;
       // A view correction is an active pose command, not a path waypoint that
       // may be skipped under the original 10mm/0.12rad landing tolerance.
-      const bool view_motion = recovery && gaze && !RgbWaypointReached(current, goal,
+      const bool view_motion = (recovery || capture_phase) && gaze && !RgbWaypointReached(current, goal,
         gripper_tip_offset_m_, 1e-6, 1e-6);
       if (!view_motion && RgbWaypointReached(current, nominal, gripper_tip_offset_m_,
         grasp_landing_tolerance_m_, grasp_landing_orientation_tolerance_rad_, selected)) {
-        if (!recovery) {
+        if (capture_phase) {
+          // No unverified forward distance is invented. Wait for another
+          // fresh image within the SAME finite cycle/motion/travel budgets.
+          PublishDiagnostic("AUTOMATIC_RGB_CAPTURE_REFERENCE_WAITING_FOR_NEXT_FRAME");
+          near_last_command_image_stamp_ns_ = view.stamp_ns;
+        } else if (!recovery) {
           RCLCPP_INFO(get_logger(), "AUTOMATIC_RGB_WAYPOINT_REACHED waypoint=%zu/%zu "
             "orientation=%s FRESH_FEEDBACK_ORIGINAL_TIP_TOLERANCE", cursor, waypoints.size(),
             selected ? "COMPLETED_REACHABLE" : "NOMINAL");
-          ++cursor; completed_reachable_cursor = waypoints.size();
+          ++cursor; completed_reachable_cursor = waypoints.size() + 1;
         }
         else {
           // Report a genuinely unavailable recovery once, rather than pretend
@@ -2840,8 +2857,10 @@ private:
       last_goal.pose.position.z = goal.origin[2]; last_goal.pose.orientation.x = goal.orientation[0];
       last_goal.pose.orientation.y = goal.orientation[1]; last_goal.pose.orientation.z = goal.orientation[2];
       last_goal.pose.orientation.w = goal.orientation[3];
-      PublishState(cursor < pre_waypoints.size() ?
-        "AUTOMATIC_RGB_PREGRASP" : "AUTOMATIC_RGB_DESCENT");
+      PublishState(capture_phase ? "AUTOMATIC_RGB_CAPTURE_CORRECTION" :
+        (cursor < pre_waypoints.size() ? "AUTOMATIC_RGB_PREGRASP" : "AUTOMATIC_RGB_DESCENT"));
+      RCLCPP_INFO(get_logger(), "RGB_APPROACH_REFERENCE uv=(%.6f,%.6f) capture_phase=%s",
+        desired[0], desired[1], capture_phase ? "true" : "false");
       RCLCPP_INFO(get_logger(), "AUTOMATIC_RGB_STEP=%zu waypoint=%zu/%zu correction=%.4f "
         "LOCKED_RANGE_ESTIMATE_NOT_NEW_DEPTH", step, cursor, waypoints.size(), correction.norm());
       RCLCPP_INFO(get_logger(), "RGB_VIEW image_stamp=%ld box=(%.3f,%.3f,%.3f,%.3f) "
@@ -2856,7 +2875,7 @@ private:
         approach_microstep_m_, angle_limit, &last_trajectory, &last_goal, &selected_reachable)) {
         Fail("AUTOMATIC_RGB_STEP_EXECUTION_FAILED"); return;
       }
-      completed_reachable_cursor = waypoints.size();
+      completed_reachable_cursor = waypoints.size() + 1;
       if (selected_reachable && !recovery) {
         const auto & p = last_goal.pose;
         completed_reachable = {{p.position.x, p.position.y, p.position.z},

@@ -59,6 +59,29 @@ if idx.exists():
                      ('run01_last_color_reference_debug.png',dbg[-1] if dbg else None)]:
         if row:
             p=Path(row['path']);shutil.copyfile(p,public/name);images.append({'public':name,'source':str(p),'sha256':sha(p)})
+report['original_entry_results'] = [
+ {'run':1,'returncode':143,'elapsed_s':113.126067,'guard':'GS_USB_ECHO_ID_ERROR','close_or_lift':False},
+ {'run':2,'returncode':143,'elapsed_s':137.914837,'guard':'CAN_RX_STALLED_3S','close_or_lift':False},
+ {'run':3,'returncode':1,'elapsed_s':420.758947,'guard':None,'close_or_lift':False,
+  'all_fine_waypoints_reached':66,'fine_motion_limit':134,
+  'fault':'FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE',
+  'specific_short_circuit_subcheck':'unknown: grasper diagnostic topic was not recorded',
+  'entry_script_end':'observe completion wait timeout; actual controller had continued through SEARCH/ALIGN/GRASP_READY and approach',
+  'operator_TERM_sent':False}]
+for run in (2,3):
+    idx=root/('run%02d_capture/frames.jsonl'%run)
+    rows=[json.loads(s) for s in idx.read_text().splitlines() if s.strip()]
+    report['run%02d_states'%run]=[s for s in rows if s.get('kind')=='state']
+    rgb=[s for s in rows if s.get('kind')=='rgb']
+    dbg=[s for s in rows if s.get('kind')=='raw_color_debug']
+    report['run%02d_rgb_count'%run]=len(rgb)
+    report['run%02d_last_rgb_row'%run]=rgb[-1] if rgb else None
+    for kind,pool in [('last_raw',rgb),('last_color_reference_debug',dbg)]:
+        if pool:
+            p=Path(pool[-1]['path']);name='run%02d_%s.png'%(run,kind)
+            shutil.copyfile(p,public/name)
+            images.append({'public':name,'source':str(p),'sha256':sha(p)})
+report['run03_recorder_end']='natural 600-second duration budget; not manually signalled'
 report['original_images']=images
 members=[];omitted=[]
 with tarfile.open(public/'runtime_originals.tar.gz','w:gz') as tf:

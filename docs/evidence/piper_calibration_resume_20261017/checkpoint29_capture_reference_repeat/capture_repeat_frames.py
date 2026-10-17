@@ -53,6 +53,14 @@ latest = {}
 depth = None
 saved_rgb = set()
 subscriptions = []
+last_saved_mono = {}
+
+def record_image_due(kind):
+    now = time.monotonic()
+    if now-last_saved_mono.get(kind, -1e9) < 1.0:
+        return False
+    last_saved_mono[kind] = now
+    return True
 
 def stamp(m):
     return m.header.stamp.sec*10**9+m.header.stamp.nanosec
@@ -62,6 +70,8 @@ def emit(row):
     stream.flush()
 
 def receive_rgb(m):
+    if not record_image_due('rgb'):
+        return
     k = stamp(m)
     if k in saved_rgb:
         return
@@ -103,6 +113,8 @@ def receive_observation(m):
               'values':{v.key:v.value for v in m.status[0].values}})
 
 def receive_debug(m):
+    if not record_image_due('debug'):
+        return
     k=stamp(m)
     p=out/(str(k)+'_debug.png')
     if not save_image_with_budget(p, bridge.imgmsg_to_cv2(m,'bgr8')):
@@ -110,6 +122,8 @@ def receive_debug(m):
     emit({'kind':'debug','stamp_ns':k,'path':str(p)})
 
 def receive_raw_debug(m):
+    if not record_image_due('raw_debug'):
+        return
     k=stamp(m)
     p=out/(str(k)+'_raw_color_debug.png')
     if not save_image_with_budget(p, bridge.imgmsg_to_cv2(m,'bgr8')):
