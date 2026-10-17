@@ -1756,7 +1756,23 @@ private:
       return true;
     };
     if (!feedback_fresh()) {return false;}
-    if (geometric_center_grasp_enabled_ && automatic_rgb_approach_enabled_ &&
+    // Planning/output monitoring of an accepted coarse microstep uses THAT
+    // step's fixed model. Only the next settled step consumes new RGB-D/centre.
+    // Live RGB identity, exact image-time TF, feedback and prediction bounds
+    // below still apply; this cannot bootstrap a missing measured seed.
+    const bool monitor_coarse_step_model = geometric_center_grasp_enabled_ &&
+      automatic_rgb_approach_enabled_ && quality_driven_depth_stage_enabled_ &&
+      coarse_depth_tracking_ && coarse_motion_in_progress_;
+    if (monitor_coarse_step_model && (cancel_requested_ || !rclcpp::ok())) {return false;}
+    const auto coarse_quality_declined = [this](const rgbd_observation::Snapshot & quality) {
+        if (!coarse_depth_tracking_ || coarse_motion_in_progress_ ||
+          !quality_driven_depth_stage_enabled_) {return false;}
+        std::vector<rgbd_observation::Snapshot> history;
+        for (const auto & model : reliable_depth_models_) {history.push_back(model.quality);}
+        return rgbd_observation::Declined(quality, history);
+      };
+    if (!monitor_coarse_step_model &&
+      geometric_center_grasp_enabled_ && automatic_rgb_approach_enabled_ &&
       quality_driven_depth_stage_enabled_ && !terminal_target_frozen_ && !recovering &&
       allow_bounded_compensation)
     {
@@ -1773,11 +1789,12 @@ private:
           std::lock_guard<std::mutex> lock(target_mutex_);
           const auto rgbd = rgbd_observations_.find(image_time.nanoseconds());
           if (rgbd == rgbd_observations_.end()) {missing = "RGBD_CACHE_MISSING";}
-          else if (rgbd->second.first.qualified &&
+          else if (rgbd->second.first.qualified && !coarse_quality_declined(rgbd->second.first) &&
             center_observations_.find(image_time.nanoseconds()) == center_observations_.end())
           {missing = "CENTER_CACHE_MISSING";}
-          // An unqualified RGB-D result must retain the original quality
-          // decline/prediction handling; waiting cannot make it qualified.
+          // A declined (even generically qualified) observation must reach
+          // the original model handoff below, not wait for an unproducible
+          // centre. Waiting cannot repair its measured support.
         }
         if (cancel_requested_ || !rclcpp::ok() || age < 0 || age > target_timeout_s_ ||
           receipt_age_now > target_timeout_s_ ||
@@ -1851,11 +1868,9 @@ private:
         }
       }
     }
-    if (coarse_depth_tracking_ && !coarse_motion_in_progress_ &&
-      quality_driven_depth_stage_enabled_ && quality_matched) {
-      std::vector<rgbd_observation::Snapshot> history;
-      for (const auto & model : reliable_depth_models_) {history.push_back(model.quality);}
-      if (rgbd_observation::Declined(quality, history)) {
+    if (monitor_coarse_step_model) {measured_same_image = false;}
+    if (quality_matched) {
+      if (coarse_quality_declined(quality)) {
         coarse_depth_quality_declined_ = true;
         RCLCPP_INFO(get_logger(), "COARSE_RGBD_QUALITY_HANDOFF stamp=%ld qualified=%d "
           "samples=%.0f coverage=%.6f span=%.6f KEEP_LAST_RELIABLE_WORLD_MODEL",

@@ -1,3 +1,12 @@
+# 2026-10-18 checkpoint58：获准局部修复原AUTO1阶段交接，仅规范源码/离线，不部署或实机
+
+- 用户对57“两处局部代码修改及离线验证，不部署、不实机”明确“同意”；基线54657e3。只改ObserveLockedTarget：几何中心AUTO1已接受粗小段监视走本段固定模型，不取新深度/中心；段间先原Declined再按需等同图中心，原三份可靠历史/当前RGB/反馈/精确TF通过才原FreezeReliableDepthModel。保留源测量/种子戳与同C/c_G，原算法、.6预算、中点/TF/界/碰撞/力矩不改。
+- 原CPP除ObserveLockedTarget外逐字保持，原轨迹执行/三维两指/缓闭/接触/抬升均保持；检测器、中心脚本、配置/模型、入口和运行源码/ELF不改。用户脏测试cf1b8767…保持；两规范代码路径为executor CPP与test_near_depth_executor.cpp。
+- 新增10项几何中心实际方法回归，原PairMode夹具改为段间测量，保留原11配对断言，不再把运动中等待新中心当正确契约。旧CPP先8项定向红测8/4失败/0错误；首轮新CPP全103项102通过，唯一失败是TF夹具clear仍保留静态变换，纯Buffer探针证实清前后可查，改为确实不存在frame，原EXPECT_FALSE及生产TF检查不改。所有失败/最终XML与原日志保留；最终103/0失败/0错误以58 verification.json为准。
+- 首次红测O0构建163.599405s/rc0。首轮并行构建测试在300.414754s限时TERM/rc124，Release会话143、原进程消失/无ELF，原因未知，不当成功。确认终止后改串行：测试重建174.564253s/rc0，Release单target -O3 -DNDEBUG重建144.990714s/rc0，最终夹具修正后再定向重建/全回归。离线测试-O0 -g0 -DNDEBUG与生产O3分开如实记录，没改机器人运行门槛或运行依赖。
+- 私有center_handoff_fix_20261018.lfzrOW含before_canonical/pick/两个构建树/完整原日志/XML与scope；[58](evidence/piper_calibration_resume_20261017/checkpoint58_center_stage_handoff_fix/README.md)保留精简可恢复记录。域78合成内存输入，auto_execute/real_grasp_enabled=false，无SDK/驱动/真实相机/机械夹爪/使能失能/恢复/Reset。Release ELF e15a3d36…只在私有目录；运行仍87ddb3d7…和原源码c52ff740…，不能直接跑原入口假设已修复。
+- 三技能使修改只落原拥有者、范围检查整方法外字节不变、用同一故障质量和实际方法回归，不重开CAN/量尺/标定/基础巡检。仅本地提交，origin=https://github.com/bcwsyn/brain-robot-arm.git/main积压历史敏感/大文件全量审查未完成，不push。完整实体抓取/抬升/放置返回未验证，goal仍active；下一明确部署范围获批再备份同步已验证产物，未经新实体许可不试抓，56末状态仅历史、未安全回位不Disable。
+
 # 2026-10-18 checkpoint57：离线证实低质量帧不会产中心，且原模型交接被配对等待挡住
 
 - 基线36c0a94；仅同56失败戳的离线原函数/原头策略复现，生产/配置/部署/设备/ROS节点/新运动0。源码与运行SHA一致，用户脏测试cf1b8767…保持；未重复93测试或基础CAN/相机巡检。

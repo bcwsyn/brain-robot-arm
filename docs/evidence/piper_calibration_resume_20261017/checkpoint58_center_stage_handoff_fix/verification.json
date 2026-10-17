@@ -1,0 +1,79 @@
+{
+  "baseline_commit": "54657e3",
+  "authorization": "同意：局部代码修改及离线验证，不部署、不实机",
+  "red_actual_method_tests": {
+    "tests": 8,
+    "failures": 4,
+    "errors": 0,
+    "time_s": 1.486,
+    "failed_names": [
+      "CenterMotionWeakDepthKeepsItsAcceptedStepSnapshot",
+      "CenterMotionNeedsNeitherNewRgbdNorNewCenterButNextStepDoes",
+      "CenterMotionDoesNotConsumeEvenQualifiedUnpairedNewDepth",
+      "CenterQualityDeclineHandoffsBeforeWaitingForImpossibleNewCenter"
+    ]
+  },
+  "green_actual_method_tests": {
+    "tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "time_s": 7.946,
+    "failed_names": []
+  },
+  "initial_green_before_fixture_correction": {
+    "tests": 103,
+    "failures": 1,
+    "errors": 0,
+    "time_s": 7.735,
+    "failed_names": [
+      "CenterMotionStillRejectsStaleRgbAndMissingExactTf"
+    ]
+  },
+  "fixture_correction": "Static fixture TF remains after Buffer.clear (separate pure Buffer probe confirmed). Inject actually absent camera frame; EXPECT_FALSE and production TF lookup/rejection are unchanged.",
+  "red_test_limit": "8-case subset; not the full augmented suite",
+  "green_test_scope": "Original 93 + 10 new actual executor-method cases; PairMode fixture moved from active motion to settled measurement boundary, original pair assertions retained",
+  "builds": {
+    "method_tests_flags": "-O0 -g0 -DNDEBUG",
+    "production_target_flags": "-O3 -DNDEBUG",
+    "production_target": "grasp_lift_executor only; private isolated output",
+    "production_elf_sha256": "e15a3d3627dc3335fa641c1d807ab264d832edd74ca6fd62ea5dc37fc23686da"
+  },
+  "scope": {
+    "checks": {
+      "executor_only_ObserveLockedTarget_changes": true,
+      "actual_behavior_owner_changed": true,
+      "backup_src/grasp_lift_executor.cpp": true,
+      "backup_test/test_near_depth_executor.cpp": true,
+      "unchanged_/home/johnwick/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp": true,
+      "unchanged_/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": true,
+      "unchanged_/home/johnwick/start_brain_robot_cube_real.sh": true,
+      "unchanged_/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/test_near_depth_wiring.py": true,
+      "no_extra_package_changes": true
+    },
+    "extra_paths": [],
+    "passed": true,
+    "changed_source_sha256": "5e0a0de45ed15598e37d0bfcc050ef56f6307d043813dedf9c4e034e71804212",
+    "changed_test_sha256": "0de042c9e870459ec4da215c5634e9e77fa33c217d36684e7c51d5d3305bf772",
+    "physical_grasp_verified": false,
+    "deployed": false
+  },
+  "runtime_modified": false,
+  "devices_opened": false,
+  "release_link_dependencies_resolved": true,
+  "physical_grasp_verified": false,
+  "goal_complete": false,
+  "semantic_checks": [
+    "Coarse executing step consumes its prior model, not new depth/centre",
+    "Settled next measurement still requires its own exact centre unless original quality handoff",
+    "Low-support qualified frame reaches original Declined without impossible centre wait",
+    "Freeze needs original three reliable measurements, current RGB identity and real feedback",
+    "Frozen source/centre/seed stamps remain unchanged by later depth/centre",
+    "Missing seed, lost identity, missing feedback, stale RGB, missing exact TF, cancellation, prediction age/travel bounds still reject"
+  ],
+  "limits": [
+    "Synthetic memory/TF/image inputs in isolated ROS domain78, not physical evidence",
+    "Current runtime remains old source/ELF; do not assume original entry has this fix",
+    "No new movement authorization; no deployment, arm or gripper operation"
+  ],
+  "next": "Review/publish canonical source and evidence only; deployment and physical trial need separate approval"
+}
