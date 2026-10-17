@@ -1,4 +1,12 @@
-# checkpoint58部署等待审计：缺明确部署批准，完整目标转blocked，非完成/暂停
+# checkpoint59当前：用户确认仅部署，新阶段交接执行器已到原入口；不实机
+
+用户对“备份/替换运行源码和程序、核安装指向，不启动设备/运动/夹爪”回复“确认”，解除58部署批准缺口。2026-10-18 01:05:36.554570–38.534714+08，实际deploy.py rc0/verified：只替换运行executor源码5e0a0de4…及ELF e15a3d36…，原安装符号链接指向build且读到同新SHA，前后依赖解析通过。原入口9f56f39a…/controller320985da…/detector e0901c3c…/用户脏测试cf1b8767…保持，规范代码a340371无新改动。复用58的103项与Release，不重编译/回归。
+
+加载原入口环境顺序后资源索引确认pick_place前缀为piper_ws/install；两次有界进程核相关运行匹配0（其他UID243个仅核comm、本用户5个exe不可读但核comm/token，限制保留），未杀进程。私有center_handoff_deploy_20261018.7YhqDs/before_runtime已备份旧源码c52ff740…与ELF87ddb3d7…；[59](docs/evidence/piper_calibration_resume_20261017/checkpoint59_center_stage_handoff_deployed/README.md)含原脚本/报告/范围。未启动ROS/驱动/SDK/真实相机、无CAN/机械夹爪/使能失能/Reset动作。
+
+**运行版现在已部署，勿再据58“未部署/旧SHA保持”重复部署或重跑历史scope检查。** 只部署不等于实机修复验收；当前机械/场景状态未采，56旧反馈不能当实时，实体单次许可已用且未安全回位，不Disable/Reset。下一需要新的实体试验批准，再按原入口及当时反馈/原安全门一次验证主线；不自动启动、不重开CAN/量尺支线。完整抓取/抬升/释放返回仍未验证，不标complete。仅本地不push，历史全部版本审查未完成。
+
+# checkpoint58历史部署等待：本次确认已解除缺口
 
 2026-10-18 00:54+08，a340371后两次自动续轮没有收到新的“同意部署”。本轮只复核HEAD及私有新ELF e15a3d36…/运行旧ELF87ddb3d7…，结果保持，未重编译/回归/设备采集。原一次实体许可已用；用户最近明确同意的范围是“不部署、不实机”的局部修复/离线验证，自动目标续轮不扩大该范围。
 

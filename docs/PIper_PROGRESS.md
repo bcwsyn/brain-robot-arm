@@ -1,3 +1,13 @@
+# 2026-10-18 01:05 checkpoint59：新阶段交接执行器已获准部署到原入口，仅部署不实机
+
+- 用户对具体“两文件备份/替换、核安装指向，不启动设备/运动/夹爪”回复“确认”；基线6b72592/代码a340371，58部署批准缺口已解除。只执行部署，复用103项/Release验证，不重编译/回归或采设备。
+- 实际先source Humble→piper_ros→piper_ws→ros2_ws，ament索引确认原入口pick_place前缀piper_ws/install（rc0，无ROS初始化）；规范/隔离源和新ELF SHA均匹配58。旧运行源c52ff740…/ELF87ddb3d7…匹配，入口/检测器/控制器/用户脏测试基线一致。
+- deploy.py在01:05:36.554570–38.534714+08 rc0、success=true/verified；替换前两次相关运行进程匹配0。其他UID243个仅核comm、本用户5个系统exe不可读按comm/token核对，限制保留；未停止/杀进程，不把进程核对当当前机械反馈。
+- 已校验备份before_runtime两旧文件，然后仅原子替换运行executor源码→5e0a0de45ed15598e37d0bfcc050ef56f6307d043813dedf9c4e034e71804212及ELF→e15a3d3627dc3335fa641c1d807ab264d832edd74ca6fd62ea5dc37fc23686da。安装原符号链接仍指向build，安装路径同新SHA，ldd前后rc0/无缺失。原入口9f56f39a…/controller320985da…/detector e0901c3c…/用户cf1b8767…保持。未复制运行CMake/测试、配置/TF或其他ELF。
+- [59](evidence/piper_calibration_resume_20261017/checkpoint59_center_stage_handoff_deployed/README.md)及私有center_handoff_deploy_20261018.7YhqDs保存实际脚本/deployment.json/旧文件备份。三技能只用于原入口精确两文件有界发布，未引入新门，不重开CAN/量尺/标定支线。
+- 无ROS节点/SDK/驱动/相机/原入口启动、无CAN恢复/运动/夹爪/使能失能/Reset；部署证明不替代物理验收。58未部署状态已成为历史，下一不要重复部署/编译；需新的实体许可后才在当时真实反馈和原安全门下用原入口一次测试主线。56许可已用、旧末姿态非实时/未安全回位，不失能。
+- 本轮规范生产源码未新改，仅部署记录；完整实体抓取/抬升/释放返回未验证，不complete。仅本地提交，origin/main历史敏感/大文件全部版本审查未完成，不push。下一首命令核安装ELF SHA e15a3d36…；未经新实体批准不运动。
+
 # 2026-10-18 00:54 checkpoint58部署等待：同一批准缺口达到阻断审计阈值
 
 - 基线a340371；用户最近“同意”仅代码/离线、不部署不实机，没有收到新部署答复。58实施收束、随后只读安装路径核对并请求两文件部署、本轮自动续轮审计，连续同一权限缺口；前实施轮有实际progress不等于已给部署权限，前只读核对没有改变获批范围。本轮不重复测试或设备检查。
