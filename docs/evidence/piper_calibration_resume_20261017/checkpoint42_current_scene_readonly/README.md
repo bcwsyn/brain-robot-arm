@@ -23,3 +23,13 @@
 `assessment.json` 为结构化结论，`execution.json` 含实际命令／时刻／退出码；`sdk.json`、`capture/`、各 `*_log.txt` 为原件。`run_check.py` 是本次有界编排，不是生产修改；复用了原记录器与 SDK 采集器。使用 ros2-piper-debug 核对源归属，summary-first-diagnostics 限定一次采集并归约本地原件；未以缩短窗口、筛选子窗或离线结果代替真实验收。
 
 仅本地记录，不 push；用户原 `test_near_depth_wiring.py` 脏改保持未动、未纳入提交。
+
+## 自动续轮：仅离线追踪开爪范围，没有运行控制
+
+上一目标轮为 progress：新被动原件及现场支撑／静止确认已入库。当前 HEAD f7ec361，没有收到原位开爪的新批准，不将自动续轮或先前只读许可视为同意。没有新的 SDK／ROS／相机／CAN／机械臂调用，也未修改采集器、机器人代码或部署配置。
+
+复用并完整阅读既有 `one_key_repeat_20261017.GGJNvH/run_open_original_feedback.py` 与 `deeper_grasp_retry_20261017.aGBiWZ/run_open_only.py`，仅追踪实际开爪拥有者。前者先验证实际已使能、原三秒关节静止，再启动原 driver／adapter、调用 `/enable_srv` true、原软件 arm、发送 `.1m` 夹爪目标并保持六轴，最后软件 disarm 和退出。这不是纯夹爪 CAN 输出；旧脚本含历史许可文字及 checkpoint25 五散列基线，也不能不审查就直接沿用到当前设备状态。
+
+实际驱动 `piper_ros/src/piper/piper/piper_ctrl_single_node.py` 的 `_enable_for_joint_control` 调 SDK `EnablePiper()`；SDK `piper_interface_v2.py:3098` 无条件调用 `EnableArm(7)`，即便刚读取为全部已使能，也会重发使能，并选择关节控制模式。`joint_callback` 在输出门通过后每帧 `JointCtrl` 六轴保持；原温和夹爪首次目标还按当时实测开口执行 0x02／0x01 握手，随后原 0.5N·m 张爪。原 adapter `_arm` 把目标置为新鲜反馈、`_tick` 持续发布保持，无需新增臂轨迹。软件 disarm 不等同硬件失能。
+
+因此须向用户明确：拟批准范围是先确认六轴实际已使能，原驱动使能同步／当前位置保持，再仅张爪至100mm；若发现轴失能，不据旧快照恢复。保持原反馈、限位与力矩，不抬升、回观测、闭爪、Reset／零点写入或自动抓取。尚未执行，不将追踪脚本当动作成功；当前真实状态仍只以本次历史时间窗和用户确认记录，执行前须重新验证。下一步等这一明确控制范围的新答复；不重复已完成只读检查或新建控制入口。
