@@ -1,4 +1,8 @@
-# checkpoint37最新接力：新30读请求已到Windows，原生Linux对照待现场条件
+# checkpoint37后续：用户没有原生Linux/启动盘，先查Windows原生接收前置条件
+
+用户明确“两者都没有”，不再要求原生Linux或默认其已准备。只读核实python-can/gs_usb上游支持Windows，但现成gs_usb.start会USB reset、默认采样点87.5%，README demo每秒发测试CAN帧，均不得直接用于本机的零发送/原75%对照。下一仅请用户Windows PowerShell运行`py -V`和Get-PnpDevice/Get-PnpDeviceProperty目标/VMware USB服务查询，输出Name/Status/DriverService不含串码；尚未运行/结果未知。未安装包、改驱动、切USB归属/拔插/复位或发CAN，Windows直接读对照仍须依前置结果明确新范围，不能保证免安装或已能用。参考及限制见进度本轮；基线65bd23c，历史全部待推送审查未完成，仅本地未同步GitHub。下方“先问有无Ubuntu”已由此答复替代，其余37证据保持。
+
+# checkpoint37历史接力：新30读请求已到Windows，原生Linux对照待现场条件
 
 用户“已开始”后已完成唯一原配置can0 down/up（18:06:57，均rc0），零CAN帧/零机械臂控制。30.000259秒来宾观察：旧IN取消30(-2/0字节)、新IN提交30/末挂起30/成功接收0/CAN OUT0/text_lost0；ifindex15原配置不变/RX TX0，tx_dropped0→2如实保留。Windows自动转换已实际完成，18:04:48.549063–18:07:48.576138+08、1285记录/丢失0，唯一目标EP81旧取消30、新32字节读提交30/唯一身份30/新请求完成0，至窗末约51.287秒；4组EP0控制完成status0/NT0。不能再说新读未交Windows，也不能宣称适配器坏或完整排除宿主USB路径；无根治/原入口实测。观察器全退、自有usbmon已卸rc0，不再采集/重连/发查询。完整限制/去身份摘要见[37](docs/evidence/piper_calibration_resume_20261017/checkpoint37_receive_queue_host_trace/README.md)。下一建议原生Linux非VM/WSL只接收或独立已知正常CAN设备对照，先问用户是否有原生Linux电脑/Ubuntu启动盘；涉及主机/现场变化未授权，不自行断电/拔线/重启。当前机械姿态/使能仍未知，完整目标待，历史推送审查未完成仅本地未推送；下方36待执行已是历史。
 

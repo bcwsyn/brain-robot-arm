@@ -1,3 +1,11 @@
+# 2026-10-17 checkpoint37后续：无原生Linux条件，Windows只读前置检查待结果
+
+- 用户回复没有原生Ubuntu电脑/启动盘；不要求购买/准备系统，不自行切换主机。保持37结论和CAN失联边界，本轮无设备操作、无新数据/实测，不重复采集/重连。按PiPER/summary-first技能转查已有宿主条件，只请求Windows PowerShell的`py -V`及Get-PnpDevice/Get-PnpDeviceProperty只读查询，显示名称/状态/驱动服务，不回传实例串码；尚未运行，Python/驱动可用性未知，无匹配或Python命令缺失不当硬件故障。
+- [python-can稳定版文档](https://python-can.readthedocs.io/en/stable/interfaces/gs_usb.html)确认Windows支持且需USB后端；[gs_usb上游源码](https://raw.githubusercontent.com/jxltom/gs_usb/master/gs_usb/gs_usb.py)显示start会USB reset、set_bitrate默认87.5%，[官方README示例](https://github.com/jxltom/gs_usb)会发测试CAN帧，不能照抄成原1Mbps/75%零发送对照。未安装/下载执行/改Windows驱动或安全设置、未切USB归属；若需这些操作须先说明并获新范围批准，不能承诺无需改驱动即可原生接收。
+- 查询命令只读取[PnP属性](https://learn.microsoft.com/en-us/powershell/module/pnpdevice/get-pnpdeviceproperty)，过滤1d50:606f或已由VMware替代为0e0f:0001的候选，不能把候选条数当唯一适配器确认。收到输出后先判driver/service与软件条件，再决定有界、无CAN发送/无机械臂命令的宿主对照方案；不直接运行上游demo。无新鲜反馈不原入口，完整目标未完成。
+- 基线65bd23c，已有相关工作树检查干净；仅补本轮进度/接力两文档。历史全部待推送隐私/大文件审查未完成，复用既有同步阻断，不push、不改写历史；仅本地提交、未同步GitHub。诊断总耗时未知。
+- 本轮暂存/首次提交各rc128，原因是18:13:20遗留空index.lock。普通沙箱sudo受no-new-privileges限制，不当CAN故障；获准的宿主只读核验及再次核验均无Git进程/fuser rc1无占用，锁0字节且稳定超过60秒。初次rename跨文件系统EXDEV未移动，随后再次核验后跨文件系统可恢复移动成功，备份`/home/johnwick/brain_robot_logs/piper_git_lock_20261017.sbtel_s3/index.lock.empty-backup`，未删除用户文件/活动锁；随后仅重试两文档提交。
+
 # 2026-10-17 checkpoint37：同步接收池重建已执行，Windows新请求到达但无数据
 
 - 用户“已开始”后宿主18:04:48.549063–18:07:48.576138+08采集实际成功/自动转换完成，ETL401408字节/XML3339643字节，全量1285记录/丢失0。按唯一1d50:606f描述符映射EP81：旧读取消30、新读提交30(32字节/唯一请求身份30)、新身份匹配完成0；最后提交至窗末51.286937秒无新完成。4组EP0控制成功，非CAN ACK。旧取消NT0xC0000120与本轮停启相符，不当新故障；跨机时差/异常XML偏移沿36显式Header锚定，不当延迟。
