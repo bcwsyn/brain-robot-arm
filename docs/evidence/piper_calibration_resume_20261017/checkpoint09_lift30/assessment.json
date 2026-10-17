@@ -1,0 +1,183 @@
+{
+  "authorization_quote": "允许仅抬升30mm",
+  "operator_after_lift_quote": "已离开支撑面，稳定夹住",
+  "category": "manual-placement grip, previous original gentle close, now isolated lift validation",
+  "not_a_new_autonomous_full_grasp_success": true,
+  "autonomous_full_grasp_successes": 0,
+  "parent_commit": "485632c",
+  "sealed_pre_lift_pair": "checkpoint08_confirmed_pair03",
+  "requested_base_translation_m": [
+    0,
+    0,
+    0.03
+  ],
+  "planned_base_translation_m": [
+    -5.173513284439935e-10,
+    1.1459909930733314e-10,
+    0.029999997379482224
+  ],
+  "actual_FK_base_translation_m": [
+    -8.819115483327256e-05,
+    -5.3966116550663995e-06,
+    0.02950677436424015
+  ],
+  "FK_not_independent_metrology": true,
+  "actual_model_orientation_change_deg": 0.09576162563456789,
+  "gripper_mm_before_and_after": 36.6,
+  "bag_counts": {
+    "/arm_status": 9802,
+    "/joint_states_feedback": 9802,
+    "/brain_robot_control/adapter_armed": 2,
+    "/brain_robot_grasp/arm_trajectory": 1,
+    "/joint_commands": 1933
+  },
+  "joint_commands_with_gripper_field": 0,
+  "arm_status_err_code_values": [
+    0
+  ],
+  "path_fraction": 1.0,
+  "planned_points": 9,
+  "planned_duration_s": 36.06452,
+  "unchanged_original_helpers_source": "docs/evidence/piper_board_handeye_20261016/attempt01/run03/executed_sampler.py",
+  "existing_Cartesian_service_then_original_trajectory_topic_and_adapter": true,
+  "same_geometry_MoveIt_timestamps_slowed_factor": 50,
+  "original_control_sources_rc": {
+    "color": 0,
+    "depth": 0,
+    "bag": 0,
+    "original_nodes": 0,
+    "driver": -9
+  },
+  "driver_original_cleanup_2s_grace_then_SIGKILL": true,
+  "original_control_error": null,
+  "execution_elapsed_s": 59.21041722499649,
+  "command_wrapper_elapsed_s": 62.250261,
+  "SDK_first_sandbox_attempt_rc": 2,
+  "SDK_first_sandbox_error": "ConnectionError(\"['can0' CreateCanBus ERROR]\")",
+  "SDK_first_attempt_no_fresh_hardware_claim": true,
+  "SDK_before_escalated_rc": 2,
+  "SDK_before_full_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.8182361125946045,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "SDK_before_original_static_slice": {
+    "indices": [
+      26,
+      60
+    ],
+    "quality": {
+      "samples": 34,
+      "fresh_samples": 34,
+      "span_s": 3.3101892471313477,
+      "static_three_seconds_and_thirty_samples": true,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "SDK_after_rc": 2,
+  "SDK_after_full_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.826642990112305,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "SDK_after_original_static_slice": null,
+  "last_passive_actual_feedback": {
+    "epoch": 1792201921.5709088,
+    "sdk_receipt_stamps": {
+      "joint": "1792201921.5663757",
+      "high": "1792201921.5623548",
+      "low": "1792201921.562238",
+      "gripper": "1792201921.5664885"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      1872,
+      95043,
+      -45857,
+      -1632,
+      17664,
+      4117
+    ],
+    "q_driver_rad": [
+      0.032655168000000005,
+      1.6579300920000002,
+      -0.7999295080000001,
+      -0.028468608,
+      0.30813081600000003,
+      0.071816948
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 36600,
+    "gripper_mm": 36.6,
+    "gripper_effort_raw": -135,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "all_owned_sources_exited": true,
+  "camera_images_reviewed": [
+    "before_03.png",
+    "after_03.png"
+  ],
+  "physical_lift_claim_basis": "Original RGB witnesses plus operator confirms off support and stable; FK alone insufficient",
+  "production_unchanged_paths": 18,
+  "readonly_collector_hashes_separate_from_production_hashes": true,
+  "no_release_return_hardware_disable_reset_USB_CAN_recovery_or_TF_change": true,
+  "cube_position_changed_after_sealed_pair": true,
+  "postlift_frames_not_calibration_pair": true,
+  "training_A_good_count": 2,
+  "training_required": 5,
+  "independent_heldout_good_count": 1,
+  "remaining_training_positions": [
+    "new_pair04",
+    "new_pair05",
+    "new_pair06"
+  ],
+  "next": "No automatic further motion. Cube is held aloft; obtain explicit lowering/support/release scope before preparing next training position."
+}
