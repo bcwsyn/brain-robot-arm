@@ -1,0 +1,280 @@
+{
+  "operator_request": "前进15mm",
+  "remaining_instruction": "after movement wait for user observation; no close or lift",
+  "actual_motion_this_round": true,
+  "gripper_commands_sent": 0,
+  "requested_forward_mm": 15,
+  "actual_executed_forward_mm": null,
+  "source_commit": "96be9bc",
+  "production_SHA_verified_unchanged": {
+    "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+  },
+  "current_pose_matches_checkpoint26": true,
+  "fixed_attitude_local_math": {
+    "q3_rad": -1.4768525364311702,
+    "q3_min_rad": -1.4,
+    "below_min_rad": 0.07685253643117029,
+    "numeric_bound_trials": 4,
+    "bounded_matches": 0
+  },
+  "isolated_original_fixed_attitude15": {
+    "fraction": 0,
+    "points": 1,
+    "physical_execution": false
+  },
+  "isolated_candidate": {
+    "rotation": "tool-localY gradually -5deg while model tip advances15mm at fixed base height",
+    "fraction": 1,
+    "points": 8,
+    "validation": {
+      "points": 8,
+      "task_limits_passed": true,
+      "max_adjacent_step_rad": 0.03167804232045368
+    },
+    "production_bounds_unchanged": true,
+    "candidate_scope_approved_for_execution": true,
+    "executed": true,
+    "environment_scene": {
+      "world_ids": [],
+      "octomap_bytes": 0,
+      "actual_environment_verified": false
+    }
+  },
+  "reply_needed": null,
+  "tool_child_results": {
+    "SDK": {
+      "rc": 2,
+      "wrapper_s": 7.748889
+    },
+    "numeric": {
+      "rc": 0,
+      "wrapper_s": 3.774025
+    },
+    "isolated": {
+      "rc": 0,
+      "wrapper_s": 10.920519
+    }
+  },
+  "cleanup": {
+    "isolated_parent_rc": 0,
+    "parent_terminal": true,
+    "MoveGroup_child_teardown_minus11_count": 1
+  },
+  "formal_goal_not_completed": true,
+  "calibration_train_qualified": 2,
+  "calibration_train_required": 5,
+  "heldout_records": 1,
+  "archive_member_count": 9,
+  "all_archive_members_SHA_verified": true,
+  "diagnostic_total_elapsed_s": null,
+  "limitations": [
+    "No claim of all global IK branches impossible.",
+    "Original MoveIt model collision checks do not verify the real tabletop; isolated scene empty.",
+    "Model gripper tip is not newly calibrated physical contact center.",
+    "Endpoint mathematics and complete isolated plans are not real movement/grasp success.",
+    "No current RGB was recaptured because the original constrained move already failed offline; last26 PNG is historical."
+  ],
+  "operator_candidate_approval": "允许候选前移，停住观察",
+  "actual_executed_forward_mm_model_FK": 15.188674672201342,
+  "actual_executed_forward_mm_interpretation": "Physical uncalibrated fingertip displacement not independently measured; model FK result stored separately.",
+  "actual_model_tip_delta_base_m": [
+    0.014831705200521739,
+    -0.0032735850596535554,
+    0.0006662208324412916
+  ],
+  "actual_model_tip_height_delta_mm": 0.6662208324412916,
+  "actual_tool_origin_delta_base_m": [
+    0.004067150241541695,
+    -0.0005609077184728362,
+    -0.003943362201698664
+  ],
+  "actual_tool_rotation_magnitude_deg": 5.074143277393868,
+  "actual_start": {
+    "epoch": 1792220225.4234061,
+    "stamp_ns": 1792220225422983359,
+    "q": [
+      -0.18492384400000003,
+      2.071021456,
+      -1.3925021880000001,
+      -0.128178512,
+      0.6380143000000001,
+      0.166799528
+    ],
+    "gap_m": 0.0995
+  },
+  "arrived_feedback": {
+    "epoch": 1792220267.4383252,
+    "stamp_ns": 1792220267437818216,
+    "q": [
+      -0.183214332,
+      2.07313218,
+      -1.364103356,
+      -0.165334232,
+      0.520930172,
+      0.20374592
+    ],
+    "gap_m": 0.0995
+  },
+  "latest_instruction_honored": "Stopped fully open after approved candidate; await explicit user command, no close/lift/return/disable.",
+  "next_action": "Wait for user observation and explicit next command; no further automatic motion or closure.",
+  "selected_original_images": [
+    {
+      "name": "before_forward15.png",
+      "source": "/home/johnwick/brain_robot_logs/forward15_review_20261017.w13RoC/forward15_candidate_rgbd/before_02.png",
+      "sha256": "60f54f1f58e44ffa75017cbad5bbe5f904cd2b82c9ead1dc4cedc9170167fdcb",
+      "bytes": 85015
+    },
+    {
+      "name": "after_forward15_open_wait.png",
+      "source": "/home/johnwick/brain_robot_logs/forward15_review_20261017.w13RoC/forward15_candidate_rgbd/after_02.png",
+      "sha256": "184b812fe382802504c50d41df82250134afa7d3e536c48cfc81b0a33e5c7406",
+      "bytes": 79028
+    }
+  ],
+  "first_real_attempt": {
+    "rc": 2,
+    "wrapper_s": 31.825741,
+    "fraction": 1,
+    "motion_published": false,
+    "error": "TimeoutError('three original pre-move RGB frames')"
+  },
+  "successful_real_attempt": {
+    "rc": 0,
+    "wrapper_s": 52.101314,
+    "fraction": 1,
+    "trajectory_points": 8,
+    "original_feedback_tolerance_confirmed": true,
+    "motion_observed_in_feedback": true,
+    "gripper_commands": 0,
+    "all_owned_sources_exited": true,
+    "source_cleanup_events": [
+      {
+        "source": "color",
+        "exit_code": 0
+      },
+      {
+        "source": "depth",
+        "exit_code": 0
+      },
+      {
+        "source": "original_nodes",
+        "exit_code": 0
+      },
+      {
+        "source": "driver",
+        "exit_code": -9
+      }
+    ]
+  },
+  "camera_recovery": "Only private invocation startup changed to existing one-key Astra depth then original standalone RGB; original configs untouched. First no-depth attempt RGB timeout retained.",
+  "execution_archive_member_count": 28,
+  "execution_archive_all_members_SHA_verified": true,
+  "source_ownership_check_after_action": "no matched original physical/camera sources",
+  "runtime_source_history_limit": "First invocation version was modified privately to add original Astra-before-RGB startup; first execution events record no depth source, final source is preserved. Initial private source bytes not separately snapshotted.",
+  "initial_passive_sdk_feedback": {
+    "epoch": 1792219863.2842793,
+    "sdk_receipt_stamps": {
+      "joint": "1792219863.2838354",
+      "high": "1792219863.2841947",
+      "low": "1792219863.2744439",
+      "gripper": "1792219863.2839653"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -10601,
+      118724,
+      -79827,
+      -7348,
+      36575,
+      9562
+    ],
+    "q_driver_rad": [
+      -0.18492384400000003,
+      2.071021456,
+      -1.3925021880000001,
+      -0.128178512,
+      0.6380143000000001,
+      0.166799528
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 99500,
+    "gripper_mm": 99.5,
+    "gripper_effort_raw": 80,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "initial_passive_sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 60,
+    "span_s": 5.925638437271118,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "last_feedback": {
+    "epoch": 1792220267.890118,
+    "stamp_ns": 1792220267887934329,
+    "q": [
+      -0.183214332,
+      2.07313218,
+      -1.364103356,
+      -0.165334232,
+      0.520930172,
+      0.20374592
+    ],
+    "gap_m": 0.0995
+  },
+  "original_enable_service_handoff_calls": [
+    {
+      "service": "/enable_srv",
+      "epoch": 1792220230.6000779
+    }
+  ],
+  "hardware_disable_or_reset_requested": false,
+  "physical_enable_CAN_frame_count": null,
+  "immediate_pre_execution_sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.8212525844573975,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

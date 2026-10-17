@@ -1,0 +1,780 @@
+{
+  "operator_quote": "\u5141\u8bb8\u5019\u9009\u524d\u79fb\uff0c\u505c\u4f4f\u89c2\u5bdf\uff08\u6a21\u578b\u6307\u5c16\u4fdd\u6301\u9ad8\u5ea6\u524d\u79fb15mm\u5e76\u9010\u6e10\u5c40\u90e8Y-5deg\uff0c\u4e0d\u95ed\u722a\u62ac\u5347\uff09",
+  "scope": "approved model-tip forward15mm at constant base height with gradual tool-localY-5deg; then stop fully open, no close or lift",
+  "events": [
+    {
+      "launch": "driver",
+      "pid": 100241,
+      "argv": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys;sys.path.append('/home/johnwick/.local/lib/python3.10/site-packages');from piper.piper_ctrl_single_node import main;main()",
+        "--ros-args",
+        "--log-level",
+        "WARN",
+        "-p",
+        "can_port:=can0",
+        "-p",
+        "auto_enable:=false",
+        "-p",
+        "p4_gentle_gripper:=true",
+        "-p",
+        "gripper_exist:=true",
+        "-r",
+        "joint_states_single:=/joint_states",
+        "-r",
+        "joint_ctrl_single:=/joint_commands"
+      ],
+      "epoch": 1792220221.802623
+    },
+    {
+      "launch": "original_nodes",
+      "pid": 100242,
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/docs/evidence/piper_board_handeye_20261016/attempt01/run03/executed_launch.py"
+      ],
+      "epoch": 1792220221.8089004
+    },
+    {
+      "service": "/move_group/get_parameters",
+      "epoch": 1792220225.4299026
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792220225.5898407
+    },
+    {
+      "service": "/compute_fk",
+      "epoch": 1792220225.5927339
+    },
+    {
+      "service": "/compute_cartesian_path",
+      "epoch": 1792220225.6815777
+    },
+    {
+      "service": "/compute_fk",
+      "epoch": 1792220225.6851766
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792220225.6871772
+    },
+    {
+      "launch": "depth",
+      "pid": 100314,
+      "argv": [
+        "ros2",
+        "launch",
+        "astra_camera",
+        "astra.launch.py"
+      ],
+      "epoch": 1792220225.693961
+    },
+    {
+      "launch": "color",
+      "pid": 100350,
+      "argv": [
+        "/opt/ros/humble/lib/image_tools/cam2image",
+        "--ros-args",
+        "-p",
+        "burger_mode:=false",
+        "-p",
+        "device_id:=0",
+        "-p",
+        "frequency:=5.0",
+        "-p",
+        "width:=320",
+        "-p",
+        "height:=240",
+        "-p",
+        "frame_id:=camera_color_optical_frame",
+        "-r",
+        "image:=/camera/color/image_raw"
+      ],
+      "epoch": 1792220228.6634603
+    },
+    {
+      "service": "/enable_srv",
+      "epoch": 1792220230.6000779
+    },
+    {
+      "service": "/piper_jog_adapter/enable_motion",
+      "epoch": 1792220230.6085308
+    },
+    {
+      "service": "/piper_jog_adapter/arm",
+      "epoch": 1792220230.6118684
+    },
+    {
+      "trajectory_published": "model_tip15_localY_minus5",
+      "epoch": 1792220230.6130543
+    },
+    {
+      "service": "/compute_fk",
+      "epoch": 1792220267.4446042
+    },
+    {
+      "service": "/piper_jog_adapter/disarm",
+      "epoch": 1792220267.8918216
+    },
+    {
+      "source": "color",
+      "exit_code": 0
+    },
+    {
+      "source": "depth",
+      "exit_code": 0
+    },
+    {
+      "source": "original_nodes",
+      "exit_code": 0
+    },
+    {
+      "source": "driver",
+      "exit_code": -9
+    }
+  ],
+  "images": [
+    {
+      "phase": "before",
+      "path": "before_00.png",
+      "stamp_ns": 1792220229998581629,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220230.0035155,
+        "stamp_ns": 1792220230003060513,
+        "q": [
+          -0.18492384400000003,
+          2.071021456,
+          -1.3925021880000001,
+          -0.128178512,
+          0.6380143000000001,
+          0.166799528
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "96364202d04d932ef93367ed3a749853c1d51011317f7d1ae25fd1280e72cefc"
+    },
+    {
+      "phase": "before",
+      "path": "before_01.png",
+      "stamp_ns": 1792220230006741594,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220230.0493486,
+        "stamp_ns": 1792220230028027566,
+        "q": [
+          -0.18492384400000003,
+          2.071021456,
+          -1.3925021880000001,
+          -0.128178512,
+          0.6380143000000001,
+          0.166799528
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "d5a1086ae753407a1b145b6e09c8e03c2f4e70b2b00636d92a691981f0ed6a49"
+    },
+    {
+      "phase": "before",
+      "path": "before_02.png",
+      "stamp_ns": 1792220230080935640,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220230.07838,
+        "stamp_ns": 1792220230077973511,
+        "q": [
+          -0.18492384400000003,
+          2.071021456,
+          -1.3925021880000001,
+          -0.128178512,
+          0.6380143000000001,
+          0.166799528
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "60f54f1f58e44ffa75017cbad5bbe5f904cd2b82c9ead1dc4cedc9170167fdcb"
+    },
+    {
+      "phase": "during",
+      "path": "during_00.png",
+      "stamp_ns": 1792220230680960666,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220230.678397,
+        "stamp_ns": 1792220230677920963,
+        "q": [
+          -0.18492384400000003,
+          2.071021456,
+          -1.3925021880000001,
+          -0.128178512,
+          0.6380143000000001,
+          0.166799528
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "b575f481fe8cda901a171a987fcfd7f57ccc716ac207f880d74d3232a760292b"
+    },
+    {
+      "phase": "during",
+      "path": "during_01.png",
+      "stamp_ns": 1792220230880959706,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220230.8789725,
+        "stamp_ns": 1792220230878411055,
+        "q": [
+          -0.18492384400000003,
+          2.071021456,
+          -1.3925021880000001,
+          -0.128178512,
+          0.6380143000000001,
+          0.166799528
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "43da19aa611a60e7a0be0896812ef5e3cb9b32a6697f1a5ea5860b9bcbce924b"
+    },
+    {
+      "phase": "during",
+      "path": "during_02.png",
+      "stamp_ns": 1792220231080964138,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220231.0804954,
+        "stamp_ns": 1792220231079477924,
+        "q": [
+          -0.18492384400000003,
+          2.071021456,
+          -1.3925021880000001,
+          -0.128178512,
+          0.6380143000000001,
+          0.166799528
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "10a25001dbdb58160e1b6a6902c765f563d000b2d4bc7591506a9288dce5d0a6"
+    },
+    {
+      "phase": "after",
+      "path": "after_00.png",
+      "stamp_ns": 1792220267483896783,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220267.483583,
+        "stamp_ns": 1792220267483056623,
+        "q": [
+          -0.183214332,
+          2.07313218,
+          -1.364103356,
+          -0.165334232,
+          0.520930172,
+          0.20374592
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "e94d970f36289c3362b3e7b1e144bf1edacd54daa3915007a2059a703f7c6f77"
+    },
+    {
+      "phase": "after",
+      "path": "after_01.png",
+      "stamp_ns": 1792220267684043967,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220267.685594,
+        "stamp_ns": 1792220267683360893,
+        "q": [
+          -0.183214332,
+          2.07313218,
+          -1.364103356,
+          -0.165334232,
+          0.520930172,
+          0.20374592
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "4f522944c78393abf3e6edb7f897a9f15fa1eef3b93826f33a32638bda6c89c9"
+    },
+    {
+      "phase": "after",
+      "path": "after_02.png",
+      "stamp_ns": 1792220267883948206,
+      "latest_feedback_not_image_time": {
+        "epoch": 1792220267.8834417,
+        "stamp_ns": 1792220267882881318,
+        "q": [
+          -0.183214332,
+          2.07313218,
+          -1.364103356,
+          -0.165334232,
+          0.520930172,
+          0.20374592
+        ],
+        "gap_m": 0.0995
+      },
+      "sha256": "184b812fe382802504c50d41df82250134afa7d3e536c48cfc81b0a33e5c7406"
+    }
+  ],
+  "paths": [
+    {
+      "label": "model_tip15_localY_minus5",
+      "trajectory": {
+        "header": {
+          "stamp": {
+            "sec": 0,
+            "nanosec": 0
+          },
+          "frame_id": "world"
+        },
+        "joint_names": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5",
+          "joint6"
+        ],
+        "points": [
+          {
+            "positions": [
+              -0.18492384400000003,
+              2.071021456,
+              -1.3925021880000001,
+              -0.128178512,
+              0.6380143000000001,
+              0.166799528
+            ],
+            "velocities": [
+              0.0,
+              0.0,
+              0.0,
+              -0.0,
+              -0.0,
+              0.0
+            ],
+            "accelerations": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 0,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              -0.18481345396922907,
+              2.0710682793235238,
+              -1.3912287029064556,
+              -0.12956458231035078,
+              0.6330143000000001,
+              0.16812711888014875
+            ],
+            "velocities": [
+              4.415601230838239e-05,
+              1.8729329409508873e-05,
+              0.0005093940374178999,
+              -0.0005544281241403176,
+              -0.002000000000000003,
+              0.0005310363520595022
+            ],
+            "accelerations": [
+              8.831202461678925e-06,
+              3.7458658819028484e-06,
+              0.00010187880748360884,
+              -0.00011088562482809479,
+              -0.00040000000000011104,
+              0.00010620727041193181
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 5,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              -0.18448321650878244,
+              2.071222942359542,
+              -1.3874151729251258,
+              -0.13375447787023564,
+              0.6180144471015883,
+              0.1721415924270231
+            ],
+            "velocities": [
+              8.74215995844694e-05,
+              5.1018846785157305e-05,
+              0.0010121786645982418,
+              -0.0011391350449963433,
+              -0.003999886790337182,
+              0.0010923667326611397
+            ],
+            "accelerations": [
+              8.318218286589434e-06,
+              1.1570713066370713e-05,
+              9.807437814606197e-05,
+              -0.00012836726563896728,
+              -0.0003999713257724049,
+              0.00012369727164132868
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 10,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              -0.1839451494617939,
+              2.0716688769374287,
+              -1.3811513456609152,
+              -0.1411633123046535,
+              0.593015793765698,
+              0.1792582338256652
+            ],
+            "velocities": [
+              0.00012715485675675333,
+              0.00013746903021796732,
+              0.0014880653192059742,
+              -0.0018512650305295363,
+              -0.005999529844288708,
+              0.0017811441876935622
+            ],
+            "accelerations": [
+              7.523445113007513e-06,
+              2.3888609124832577e-05,
+              9.171812734857497e-05,
+              -0.00016014696257367185,
+              -0.0003999231592558083,
+              0.00015546738965807884
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 15,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              -0.18328704045526437,
+              2.0726008935902516,
+              -1.3734003620450048,
+              -0.15147376112868466,
+              0.5613377514452442,
+              0.1891982641692162
+            ],
+            "velocities": [
+              0.00011592270919645095,
+              0.00020484707890674897,
+              0.0013738286333213896,
+              -0.0019559762152170546,
+              -0.005694843293345383,
+              0.001889327652614817
+            ],
+            "accelerations": [
+              -9.018539334051407e-06,
+              -7.213593681803152e-07,
+              -0.00010376234656673786,
+              9.916742808491358e-05,
+              0.0004001502454761634,
+              -9.450876424655513e-05
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 20,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              -0.18281637534191653,
+              2.0735591755211633,
+              -1.3677985529474352,
+              -0.15988061156772643,
+              0.5378616495515494,
+              0.19733006032460237
+            ],
+            "velocities": [
+              7.29367205735225e-05,
+              0.00016901969081247568,
+              0.0008717653717754668,
+              -0.0013803449378743712,
+              -0.0036951466791317433,
+              0.0013369933704336762
+            ],
+            "accelerations": [
+              -8.266059270320063e-06,
+              -1.2458189759200229e-05,
+              -9.760559837508063e-05,
+              0.0001310277959314523,
+              0.0004001297501308306,
+              -0.00012635245658438362
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 25,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              -0.1825518964531101,
+              2.074199094945625,
+              -1.3646325920778728,
+              -0.16498849174991304,
+              0.5243872579355264,
+              0.2022797818929506
+            ],
+            "velocities": [
+              3.322301937534257e-05,
+              8.116694194889153e-05,
+              0.0003978375802354878,
+              -0.0006446039829076838,
+              -0.0016947895479037692,
+              0.000624708814308229
+            ],
+            "accelerations": [
+              -7.841214129805487e-06,
+              -1.9156819098600918e-05,
+              -9.38966329419618e-05,
+              0.00015213782353135533,
+              0.0003999999999979758,
+              -0.0001474422154839794
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 30,
+              "nanosec": 0
+            }
+          },
+          {
+            "positions": [
+              -0.1824815139206262,
+              2.0743710460516875,
+              -1.3637897783619397,
+              -0.16635407686587433,
+              0.5207968684209218,
+              0.20360321935416673
+            ],
+            "velocities": [
+              1.6093806003463513e-20,
+              3.9318672480122086e-20,
+              1.927194143573012e-19,
+              -3.122573337712838e-19,
+              -8.209854105224489e-19,
+              3.026197695201711e-19
+            ],
+            "accelerations": [
+              -7.841214129977215e-06,
+              -1.9156819099020436e-05,
+              -9.389663294401535e-05,
+              0.000152137823534686,
+              0.00040000000000673346,
+              -0.00014744221548720958
+            ],
+            "effort": [],
+            "time_from_start": {
+              "sec": 34,
+              "nanosec": 236973850
+            }
+          }
+        ]
+      },
+      "goal_q": [
+        -0.1824815139206262,
+        2.0743710460516875,
+        -1.3637897783619397,
+        -0.16635407686587433,
+        0.5207968684209218,
+        0.20360321935416673
+      ],
+      "validation": {
+        "points": 8,
+        "task_limits_passed": true,
+        "max_adjacent_step_rad": 0.03167804232045379
+      },
+      "timing_scale": 50
+    }
+  ],
+  "error": null,
+  "production_SHA_before": {
+    "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+  },
+  "gripper_commands": 0,
+  "hardware_disable_or_reset": false,
+  "automatic_return": false,
+  "passive_before_latest": {
+    "epoch": 1792220115.0878167,
+    "sdk_receipt_stamps": {
+      "joint": "1792220115.0855014",
+      "high": "1792220115.0815196",
+      "low": "1792220115.0809913",
+      "gripper": "1792220115.0856473"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -10601,
+      118724,
+      -79827,
+      -7348,
+      36575,
+      9562
+    ],
+    "q_driver_rad": [
+      -0.18492384400000003,
+      2.071021456,
+      -1.3925021880000001,
+      -0.128178512,
+      0.6380143000000001,
+      0.166799528
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 99500,
+    "gripper_mm": 99.5,
+    "gripper_effort_raw": 84,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "actual_start": {
+    "epoch": 1792220225.4234061,
+    "stamp_ns": 1792220225422983359,
+    "q": [
+      -0.18492384400000003,
+      2.071021456,
+      -1.3925021880000001,
+      -0.128178512,
+      0.6380143000000001,
+      0.166799528
+    ],
+    "gap_m": 0.0995
+  },
+  "model_SHA256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "start_validity": {
+    "valid": true,
+    "contacts": []
+  },
+  "requested_model_tip_delta_base_m": [
+    0.014696720100972211,
+    -0.0030010695216338076,
+    0.0
+  ],
+  "approved_tool_localY_rotation_deg": -5.0,
+  "model_tip_is_not_new_physical_TCP_calibration": true,
+  "goal_validity": {
+    "valid": true,
+    "contacts": []
+  },
+  "requested_delta_base_m": [
+    0.014696720100972211,
+    -0.0030010695216338076,
+    0.0
+  ],
+  "start_pose": {
+    "position": {
+      "x": 0.41195543395752393,
+      "y": -0.0841212793485514,
+      "z": 0.14534298067756574
+    },
+    "orientation": {
+      "x": 0.12852690409815148,
+      "y": 0.9760044323444241,
+      "z": -0.0478707040628384,
+      "w": 0.1691288818017524
+    }
+  },
+  "target_pose": {
+    "position": {
+      "x": 0.41604879567249653,
+      "y": -0.08441533540158508,
+      "z": 0.14080504229262125
+    },
+    "orientation": {
+      "x": 0.1263164841807119,
+      "y": 0.9676981941797307,
+      "z": -0.05343140657657478,
+      "w": 0.21154062398688525
+    }
+  },
+  "arrived_feedback": {
+    "epoch": 1792220267.4383252,
+    "stamp_ns": 1792220267437818216,
+    "q": [
+      -0.183214332,
+      2.07313218,
+      -1.364103356,
+      -0.165334232,
+      0.520930172,
+      0.20374592
+    ],
+    "gap_m": 0.0995
+  },
+  "actual_FK_delta_base_m": [
+    0.004067150241541695,
+    -0.0005609077184728362,
+    -0.003943362201698664
+  ],
+  "arrived_pose": {
+    "position": {
+      "x": 0.4160225841990656,
+      "y": -0.08468218706702424,
+      "z": 0.14139961847586707
+    },
+    "orientation": {
+      "x": 0.1271352110707998,
+      "y": 0.9674546500649523,
+      "z": -0.05319786734895223,
+      "w": 0.2122218770136746
+    }
+  },
+  "actual_model_tip_delta_base_m": [
+    0.014831705200521739,
+    -0.0032735850596535554,
+    0.0006662208324412916
+  ],
+  "actual_tool_rotation_magnitude_deg": 5.074143277393868,
+  "completed_original_feedback_tolerance": true,
+  "physical_motion_observed_in_feedback": true,
+  "all_owned_sources_exited": true,
+  "final_feedback": {
+    "epoch": 1792220267.890118,
+    "stamp_ns": 1792220267887934329,
+    "q": [
+      -0.183214332,
+      2.07313218,
+      -1.364103356,
+      -0.165334232,
+      0.520930172,
+      0.20374592
+    ],
+    "gap_m": 0.0995
+  },
+  "elapsed_s": 50.93307544098934,
+  "production_SHA_after": {
+    "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+  }
+}

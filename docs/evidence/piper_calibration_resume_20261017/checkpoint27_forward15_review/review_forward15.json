@@ -1,0 +1,488 @@
+{
+  "read_only": true,
+  "ROS_initialized": false,
+  "hardware_commands_sent": false,
+  "motion_or_collision_checked_by_MoveIt": false,
+  "production_changed": false,
+  "source_current_sdk_sha256": "0eedf784fdbb4aba9bf4ac1d89861046d9c0a636b9c5bb00c743f8457604114a",
+  "model_sha256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "task_sha256": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+  "actual_snapshot": {
+    "epoch": 1792219863.2842793,
+    "sdk_receipt_stamps": {
+      "joint": "1792219863.2838354",
+      "high": "1792219863.2841947",
+      "low": "1792219863.2744439",
+      "gripper": "1792219863.2839653"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -10601,
+      118724,
+      -79827,
+      -7348,
+      36575,
+      9562
+    ],
+    "q_driver_rad": [
+      -0.18492384400000003,
+      2.071021456,
+      -1.3925021880000001,
+      -0.128178512,
+      0.6380143000000001,
+      0.166799528
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 99500,
+    "gripper_mm": 99.5,
+    "gripper_effort_raw": 80,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "snapshot_quality_original": {
+    "samples": 60,
+    "fresh_samples": 60,
+    "span_s": 5.925638437271118,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "original_bounds_min_rad": [
+    -1.5,
+    -0.3,
+    -1.4,
+    -0.8,
+    -1.2,
+    -3.14159265359
+  ],
+  "original_bounds_max_rad": [
+    1.5,
+    3.14159265359,
+    0.4,
+    1.2,
+    1.22108,
+    3.14159265359
+  ],
+  "start_matrix": [
+    [
+      -0.909752512526867,
+      0.26707829344902584,
+      0.31783572977154223,
+      0.4119554339575239
+    ],
+    [
+      0.23469301885218408,
+      0.9623784612309455,
+      -0.1369192618326795,
+      -0.0841212793485514
+    ],
+    [
+      -0.34244642333232383,
+      -0.04996881554643384,
+      -0.9382076340660339,
+      0.1453429806775658
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "requested_horizontal_delta_base_m": [
+    0.014696720100972211,
+    -0.003001069521633808,
+    0.0
+  ],
+  "fixed_attitude_target_matrix": [
+    [
+      -0.909752512526867,
+      0.26707829344902584,
+      0.31783572977154223,
+      0.4266521540584961
+    ],
+    [
+      0.23469301885218408,
+      0.9623784612309455,
+      -0.1369192618326795,
+      -0.08712234887018522
+    ],
+    [
+      -0.34244642333232383,
+      -0.04996881554643384,
+      -0.9382076340660339,
+      0.1453429806775658
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "free_diagnostic_not_execution": {
+    "q_rad": [
+      -0.1855371121648919,
+      2.1182859560983056,
+      -1.4768525364311702,
+      -0.12184350326815271,
+      0.6747467493221468,
+      0.1583846766845506
+    ],
+    "position_error_m": 5.721958498152797e-17,
+    "orientation_error_rad": 8.860684955981729e-17,
+    "numeric_pose_matched": true,
+    "below_original_min_rad": [
+      0.0,
+      0.0,
+      0.07685253643117029,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "above_original_max_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "evaluations": 5
+  },
+  "original_bound_numeric_trials": [
+    {
+      "q_rad": [
+        -0.18566191462603723,
+        2.085573868342293,
+        -1.3999999999999997,
+        -0.14089512495557174,
+        0.5659816671200604,
+        0.1771377356572853
+      ],
+      "position_error_m": 0.007258539617818048,
+      "orientation_error_rad": 0.06530187146911061,
+      "numeric_pose_matched": false,
+      "below_original_min_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "above_original_max_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluations": 7
+    },
+    {
+      "q_rad": [
+        -0.18566191490583805,
+        2.085573868222962,
+        -1.3999999999999997,
+        -0.14089512535108512,
+        0.565981666551279,
+        0.17713773515859443
+      ],
+      "position_error_m": 0.007258539556039956,
+      "orientation_error_rad": 0.06530187215579722,
+      "numeric_pose_matched": false,
+      "below_original_min_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "above_original_max_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluations": 12
+    },
+    {
+      "q_rad": [
+        -0.18566191348505554,
+        2.085573868031752,
+        -1.3999999999999997,
+        -0.1408951330762188,
+        0.5659816693212247,
+        0.17713774315434253
+      ],
+      "position_error_m": 0.00725853973715339,
+      "orientation_error_rad": 0.06530187014265607,
+      "numeric_pose_matched": false,
+      "below_original_min_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "above_original_max_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluations": 11
+    },
+    {
+      "q_rad": [
+        -0.1856619139515672,
+        2.0855738682815663,
+        -1.3999999999999997,
+        -0.1408951337720251,
+        0.5659816681481292,
+        0.17713774382051684
+      ],
+      "position_error_m": 0.007258539654114944,
+      "orientation_error_rad": 0.06530187106565781,
+      "numeric_pose_matched": false,
+      "below_original_min_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "above_original_max_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "evaluations": 15
+    }
+  ],
+  "offline_same_model_tip_orientation_candidates": [
+    {
+      "local_Y_rotation_deg": -2.0,
+      "scope": "offline only; orientation change is NOT authorized for execution",
+      "target_origin_base_m": [
+        0.42236681016546757,
+        -0.08602138286404827,
+        0.14364239278070756
+      ],
+      "model_tip_goal_base_m": [
+        0.46981424616147155,
+        -0.1057159846270631,
+        0.017934383971398377
+      ],
+      "solution": {
+        "q_rad": [
+          -0.18436890804230266,
+          2.086740549175168,
+          -1.3999999999999997,
+          -0.14563011588410943,
+          0.5693439089130492,
+          0.18229241203957755
+        ],
+        "position_error_m": 0.002927679701369776,
+        "orientation_error_rad": 0.026351225798704848,
+        "numeric_pose_matched": false,
+        "below_original_min_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "above_original_max_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evaluations": 9
+      }
+    },
+    {
+      "local_Y_rotation_deg": 2.0,
+      "scope": "offline only; orientation change is NOT authorized for execution",
+      "target_origin_base_m": [
+        0.43099008431214153,
+        -0.0882459683573619,
+        0.14688834082512736
+      ],
+      "model_tip_goal_base_m": [
+        0.46981424616147155,
+        -0.1057159846270631,
+        0.017934383971398377
+      ],
+      "solution": {
+        "q_rad": [
+          -0.18693436342969452,
+          2.084834213690407,
+          -1.3999999999999997,
+          -0.1364214230118196,
+          0.5621733311901012,
+          0.17233757164022792
+        ],
+        "position_error_m": 0.011600268369649175,
+        "orientation_error_rad": 0.1043056017076889,
+        "numeric_pose_matched": false,
+        "below_original_min_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "above_original_max_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evaluations": 8
+      }
+    },
+    {
+      "local_Y_rotation_deg": -5.0,
+      "scope": "offline only; orientation change is NOT authorized for execution",
+      "target_origin_base_m": [
+        0.4160487956724965,
+        -0.0844153354015851,
+        0.1408050422926213
+      ],
+      "model_tip_goal_base_m": [
+        0.46981424616147155,
+        -0.1057159846270631,
+        0.017934383971398377
+      ],
+      "solution": {
+        "q_rad": [
+          -0.1824815141906203,
+          2.074371052396037,
+          -1.3637897851068148,
+          -0.1663540774349175,
+          0.520796907178739,
+          0.20360322217074744
+        ],
+        "position_error_m": 5.75574954517513e-13,
+        "orientation_error_rad": 1.6566045935548312e-11,
+        "numeric_pose_matched": true,
+        "below_original_min_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "above_original_max_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evaluations": 5
+      }
+    },
+    {
+      "local_Y_rotation_deg": 5.0,
+      "scope": "offline only; orientation change is NOT authorized for execution",
+      "target_origin_base_m": [
+        0.4375840020273832,
+        -0.0899708711340394,
+        0.14891126271016228
+      ],
+      "model_tip_goal_base_m": [
+        0.46981424616147155,
+        -0.1057159846270631,
+        0.017934383971398377
+      ],
+      "solution": {
+        "q_rad": [
+          -0.18880841869164705,
+          2.0844957219339424,
+          -1.3999999999999997,
+          -0.13011942788962233,
+          0.5557228891234542,
+          0.1657115232369961
+        ],
+        "position_error_m": 0.01812687506184007,
+        "orientation_error_rad": 0.16283305960729075,
+        "numeric_pose_matched": false,
+        "below_original_min_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "above_original_max_rad": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "evaluations": 7
+      }
+    }
+  ],
+  "limits": [
+    "Numeric single/multiple seed failures do not prove no global IK exists.",
+    "Free diagnostic is not a proposal to expand limits or an executable path.",
+    "Candidate endpoints are not full Cartesian paths/collision checks or actual calibrated finger positions.",
+    "Changing orientation requires separate scope approval; current request authorizes forward15mm and wait only.",
+    "The latest user requirement to wait before closure remains; do not close or lift."
+  ],
+  "elapsed_s": 2.9403003140032524,
+  "diagnostic_total_elapsed_s": null
+}
