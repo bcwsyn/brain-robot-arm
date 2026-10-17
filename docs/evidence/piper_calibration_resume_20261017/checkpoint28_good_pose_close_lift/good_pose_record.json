@@ -1,0 +1,116 @@
+{
+  "operator_confirmation": "这个位置就非常好非常适合闭爪",
+  "operator_request": "先不闭爪，记录此刻情况；记录完之后可以执行闭爪并抬升",
+  "scope": "camera-only recording before any new gripper or arm command",
+  "joint_snapshot": "pre_record_sdk.json",
+  "joint_snapshot_is_not_exact_image_stamp_synchronization": true,
+  "events": [
+    {
+      "launch": "record_depth",
+      "argv": [
+        "ros2",
+        "launch",
+        "astra_camera",
+        "astra.launch.py"
+      ],
+      "epoch": 1792220733.2439234
+    },
+    {
+      "launch": "record_capture",
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/capture_scale_frames.py",
+        "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture"
+      ],
+      "epoch": 1792220734.651516
+    },
+    {
+      "launch": "record_color",
+      "argv": [
+        "/opt/ros/humble/lib/image_tools/cam2image",
+        "--ros-args",
+        "-p",
+        "burger_mode:=false",
+        "-p",
+        "device_id:=0",
+        "-p",
+        "frequency:=5.0",
+        "-p",
+        "width:=320",
+        "-p",
+        "height:=240",
+        "-p",
+        "frame_id:=camera_color_optical_frame",
+        "-r",
+        "image:=/camera/color/image_raw"
+      ],
+      "epoch": 1792220734.6548684
+    },
+    {
+      "exit": "record_color",
+      "code": 0
+    },
+    {
+      "exit": "record_capture",
+      "code": 0
+    },
+    {
+      "exit": "record_depth",
+      "code": 0
+    }
+  ],
+  "error": null,
+  "rgb_frames": [
+    {
+      "kind": "rgb",
+      "stamp_ns": 1792220735561137530,
+      "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735561137530_rgb.png",
+      "epoch": 1792220735.5728984,
+      "latest_feedback_not_image_time": null,
+      "state": null
+    },
+    {
+      "kind": "rgb",
+      "stamp_ns": 1792220735565294575,
+      "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735565294575_rgb.png",
+      "epoch": 1792220735.5771043,
+      "latest_feedback_not_image_time": null,
+      "state": null
+    },
+    {
+      "kind": "rgb",
+      "stamp_ns": 1792220735644009874,
+      "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735644009874_rgb.png",
+      "epoch": 1792220735.6482828,
+      "latest_feedback_not_image_time": null,
+      "state": null
+    },
+    {
+      "kind": "rgb",
+      "stamp_ns": 1792220735843875599,
+      "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220735843875599_rgb.png",
+      "epoch": 1792220735.8486335,
+      "latest_feedback_not_image_time": null,
+      "state": null
+    },
+    {
+      "kind": "rgb",
+      "stamp_ns": 1792220736043896334,
+      "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220736043896334_rgb.png",
+      "epoch": 1792220736.049095,
+      "latest_feedback_not_image_time": null,
+      "state": null
+    }
+  ],
+  "selected_rgb": {
+    "kind": "rgb",
+    "stamp_ns": 1792220736043896334,
+    "path": "/home/johnwick/brain_robot_logs/close_lift_good_pose_20261017.50Xgjq/record_retry/before_close_capture/1792220736043896334_rgb.png",
+    "epoch": 1792220736.049095,
+    "latest_feedback_not_image_time": null,
+    "state": null
+  },
+  "selected_rgb_sha256": "e22276485372b3585facc3830691ab41e53edcc4c16815966ed6005b7faf7275",
+  "all_owned_sources_exited": true,
+  "record_completed_epoch": 1792220737.1131349
+}
