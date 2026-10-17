@@ -1,0 +1,66 @@
+{
+  "canonical_base_HEAD": "5404805",
+  "reference_tool_m": [
+    0,
+    0,
+    0.1358
+  ],
+  "reference_mode": "model_fingertip_midpoint_experiment",
+  "actual_calibration_approved": false,
+  "source_files_changed": 5,
+  "deployed_paths_verified": 21,
+  "configure": {
+    "returncode": 0,
+    "elapsed_s": 36.995397
+  },
+  "executor_build": {
+    "returncode": 0,
+    "elapsed_s": 171.785778,
+    "optimized": true,
+    "sha256": "0a86b8ede9ba291eb79b5cfab068011dcbb8304982596cc321db4d4f032d437d"
+  },
+  "method_test_build": {
+    "returncode": 0,
+    "elapsed_s": 166.487562,
+    "optimized": true,
+    "sha256": "8c6be4dc46522dc4e71c7163a55b7eb9e90bf2f989e9906a60ce66e3d6ddd477"
+  },
+  "method_tests": {
+    "returncode": 0,
+    "elapsed_s": 3.974477,
+    "testcases": 78,
+    "failures": 0,
+    "errors": 0,
+    "existing": 70,
+    "new": 8,
+    "ordinary_sandbox_attempt": {
+      "returncode": 1,
+      "elapsed_s": 0.642714,
+      "failures": 78,
+      "reason": "DDS UDP socket EPERM; same ELF passed with local socket access; not a CAN or physical failure"
+    }
+  },
+  "profile_tests": {
+    "initial_returncode": 1,
+    "initial_cases": 3,
+    "initial_failures": 1,
+    "cause": "Original task end_effector_link is link6, prior center gate only allowed gripper_base; fixed identity alias handling, no TF/semantic chain edit",
+    "final_returncode": 0,
+    "final_cases": 3,
+    "final_elapsed_s": 0.956544,
+    "deployed_repeat_returncode": 0,
+    "deployed_repeat_cases": 3,
+    "deployed_repeat_elapsed_s": 3.258085
+  },
+  "other_guarded_failures": [
+    "Initial private documentation cp failed because staging destination directory did not yet exist; created private directory and retried without original writes.",
+    "Overbroad test dependency baseline assertion found unrelated home calibration script mismatch; aborted before writes, then copied only five necessary matching/new test inputs."
+  ],
+  "original_entrypoint_unchanged": true,
+  "user_dirty_test_untouched": true,
+  "physical_motion_started": false,
+  "CAN_or_camera_opened": false,
+  "formal_calibration_or_grasp_acceptance": false,
+  "raw_logs_private_directory": "/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG",
+  "warning": "Pre-existing Eigen range-loop copy warning retained; negative fixture ERROR log lines are not failed JUnit cases."
+}

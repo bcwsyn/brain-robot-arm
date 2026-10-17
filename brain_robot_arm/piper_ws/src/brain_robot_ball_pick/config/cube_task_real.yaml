@@ -167,13 +167,15 @@ visual_search_controller:
 
 grasp_lift_executor:
   ros__parameters:
-    # Offline centre integration only; NOT deployed/approved for physical use.
-    # Missing actual jaw capture calibration fails closed, never uses nominal TIP.
+    # User-selected stock fingertip-line MIDPOINT -> measured cube CENTER.
+    # Explicit model-reference experiment, NOT accepted physical calibration.
     geometric_center_grasp_enabled: true
+    grasp_capture_reference_mode: model_fingertip_midpoint_experiment
     grasp_capture_reference_approved: false
-    grasp_capture_reference_id: ""
-    # Do NOT fill this from a historical single pair or average inconsistent pairs.
-    # grasp_capture_reference_tool_m: [x, y, z]  # accepted c_G only, metres
+    grasp_capture_reference_id: MODEL_FINGERTIP_MIDPOINT_NOT_CALIBRATED
+    # c_G=(0,0,gripper_tip_offset_m), currently (0,0,0.1358)m in gripper_base.
+    # No inner-face centroid (0.13059m), insertion or extra half-edge correction.
+    # grasp_capture_reference_tool_m is deliberately absent in this mode.
     nominal_cube_edge_m: 0.029
     # Real execution starts automatically when the visual controller reaches
     # GRASP_READY. The execute service/key 6 remains available for a manual

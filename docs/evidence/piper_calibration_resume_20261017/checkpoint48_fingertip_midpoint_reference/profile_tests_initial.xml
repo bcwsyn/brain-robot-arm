@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.143" timestamp="2026-10-17T21:16:51.524652" hostname="johnwick-virtual-machine"><testcase classname="brain_robot_logs.auto1_fingertip_midpoint_20261017.lxMoFG.pick.test.test_fingertip_midpoint_reference" name="test_explicit_tip_mode_does_not_claim_actual_calibration_or_accept_centroid" time="0.061"><failure message="AssertionError: assert 'link6' == 'gripper_base'&#10;  - gripper_base&#10;  + link6">def test_explicit_tip_mode_does_not_claim_actual_calibration_or_accept_centroid():
+        p = profile()
+        assert p['geometric_center_grasp_enabled']
+        assert p['grasp_capture_reference_mode'] == 'model_fingertip_midpoint_experiment'
+        assert p['grasp_capture_reference_approved'] is False
+        assert p['grasp_capture_reference_id'] == 'MODEL_FINGERTIP_MIDPOINT_NOT_CALIBRATED'
+        assert 'grasp_capture_reference_tool_m' not in p
+        assert p['gripper_tip_offset_m'] == .1358
+&gt;       assert p['end_effector_link'] == 'gripper_base'
+E       AssertionError: assert 'link6' == 'gripper_base'
+E         - gripper_base
+E         + link6
+
+brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/pick/test/test_fingertip_midpoint_reference.py:25: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_fingertip_midpoint_20261017.lxMoFG.pick.test.test_fingertip_midpoint_reference" name="test_original_route_and_safety_configuration_remain_enabled" time="0.027" /><testcase classname="brain_robot_logs.auto1_fingertip_midpoint_20261017.lxMoFG.pick.test.test_fingertip_midpoint_reference" name="test_center_planning_and_final_check_share_the_same_owning_anchor" time="0.001" /></testsuite></testsuites>

@@ -188,6 +188,7 @@ if(BUILD_TESTING)
   ament_target_dependencies(review_center_pipeline diagnostic_msgs geometry_msgs)
   ament_add_pytest_test(center_pipeline_test test/test_center_pipeline.py
     ENV "PYTHONNOUSERSITE=1" "AUTO1_CENTER_REPLAY_BIN=$<TARGET_FILE:review_center_pipeline>")
+  ament_add_pytest_test(fingertip_midpoint_reference_test test/test_fingertip_midpoint_reference.py)
   add_executable(review_target_directed_geometry test/review_target_directed_geometry.cpp)
   target_include_directories(review_target_directed_geometry PRIVATE include)
   ament_add_gtest(center_search_test test/test_center_search.cpp)

@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint48当前优先**：用户明确两指末端连线中点对准方块几何中心，随后批准“现在开始手术式修改”。撤回130.59mm内侧面质心提议；原AUTO1显式model_fingertip_midpoint_experiment采用现有模型c_G=[0,0,0.1358]m，正式approved仍false/来源明确，默认calibrated缺实际标定仍拒绝，不隐式回退。既有同C/c_G链和原门保留；原MoveIt末端link6与gripper_base在当前模型固定零变换，仅修此前中心代码名称不匹配，不改TF/模型/限位/力矩。旧06支线与量尺停止。本轮范围是代码与离线验证，不自动实机；部署/最终测试以[48记录](docs/evidence/piper_calibration_resume_20261017/checkpoint48_fingertip_midpoint_reference/README.md)及最新进度为准，不称实际标定/抓取通过。下方41“只能已标定参考”的单一模式限制已被本次明确模型试验范围替代，其他安全约束不变。
+
 **checkpoint41最新优先**：用户已明确“同意先离线贯通中心链路”。规范源普通AUTO1接原实测主面拟合→显式几何中心C/八顶点→同图精确TF/一次冻结→CenterDirectedApproach(t=C−R*c_G)→原最终门且同C/c_G检查；不再走surface+insertion，不切P4。实际c_G仍未验收，源配置approved=false/ID空/不填坐标，缺项明确拒绝，不借名义指尖/旧组均值退回。仅离线代码/测试，运行目录未部署、无设备/运动；保留原身份/覆盖/反馈/TF/物理指尖步界/碰撞/力矩和完整周期。共享算法及原七保护方法/既有任务参数不变，细节与验证见[41](docs/evidence/piper_calibration_resume_20261017/checkpoint41_auto1_center_offline/README.md)。正式夹持2/5+独立07、实机完整验收/CAN根治仍待；标定通过并获批前不部署/实机。40待代码授权已对此范围解除，下面blocked为历史；仅本地未推送。
 
 **checkpoint40最新优先**：用户重申计算后的几何中心，不是表面。实际普通AUTO1仍走轮廓测深点→精确TF→冻结surface+insertion；中心C/c_G及CenterDirectedApproach只接显式P4，尚未进普通自动链。此前根据8mm前向容差提出的“加既有入爪深度门”已撤回/未获批准/未实施，不能沿此继续。下一核对中心计算到原AUTO1同一目标/实际夹持参考的最小接线范围，先说明获批，不盲切P4/旧中心/未标定TCP，不改TF/限位/力矩、不新实机。详[40](docs/evidence/piper_calibration_resume_20261017/checkpoint40_center_route_audit/README.md)。安装9+1部署保持、实际夹持2/5+独立07/完整自动验收仍待；生产0改/无设备，39末状态仅历史。仅本地未推送。

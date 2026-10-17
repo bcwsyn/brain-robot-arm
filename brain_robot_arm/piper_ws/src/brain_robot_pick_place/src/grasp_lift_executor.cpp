@@ -536,6 +536,8 @@ private:
     p4_cube_edge_m_ = ParameterOr<double>("p4_cube_edge_m", 0.029);
     p4_target_provenance_ = ParameterOr<std::string>("p4_target_provenance", "");
     geometric_center_grasp_enabled_ = ParameterOr<bool>("geometric_center_grasp_enabled", false);
+    grasp_capture_reference_mode_ = ParameterOr<std::string>(
+      "grasp_capture_reference_mode", "calibrated");
     grasp_capture_reference_approved_ = ParameterOr<bool>("grasp_capture_reference_approved", false);
     grasp_capture_reference_id_ = ParameterOr<std::string>("grasp_capture_reference_id", "");
     grasp_capture_reference_tool_m_ = ParameterOr<std::vector<double>>("grasp_capture_reference_tool_m", {});
@@ -992,9 +994,17 @@ private:
       (!CenterReferenceReady() || !target_directed_grasp_enabled_ || !top_down_grasp_enabled_ ||
       candidate_grasp_enabled_ || depth_only_target_enabled_ || !static_target_lock_ ||
       !near_depth_rgb_tracking_enabled_ || !automatic_rgb_approach_enabled_ ||
-      !fresh_jaw_capture_required_ || end_effector_link_ != "gripper_base" || visual_microsteps_enabled_))
+      !fresh_jaw_capture_required_ || !CenterReferenceFrameSupported() || visual_microsteps_enabled_))
     {
       Fail("AUTO1_CENTER_REFERENCE_OR_ROUTE_UNACCEPTED_NO_OUTPUT"); return;
+    }
+    if (geometric_center_grasp_enabled_) {
+      const auto anchor = ApproachAnchor();
+      RCLCPP_WARN(get_logger(),
+        "AUTO1_CENTER_REFERENCE mode=%s id=%s calibrated=%d c_G_tool_m=(%.9f,%.9f,%.9f) "
+        "TARGET_IS_CUBE_CENTER_NO_SURFACE_INSERTION",
+        grasp_capture_reference_mode_.c_str(), grasp_capture_reference_id_.c_str(),
+        grasp_capture_reference_approved_, anchor[0], anchor[1], anchor[2]);
     }
     locked_center_valid_ = false;
     approach_locked_ = false;
@@ -4770,8 +4780,27 @@ private:
     return false;
   }
 
+  bool CenterReferenceFrameSupported() const
+  {
+    // The original MoveIt arm chain ends at link6. In the loaded stock model,
+    // gripper_base is its identity fixed child: same coordinates, no TF edit.
+    return end_effector_link_ == "gripper_base" || end_effector_link_ == "link6";
+  }
+
   bool CenterReferenceReady() const
   {
+    if (grasp_capture_reference_mode_ == "model_fingertip_midpoint_experiment") {
+      // Explicit user-selected reference, NOT an implicit calibration fallback.
+      // Symmetric stock fingers: their distal-line midpoint is (0,0,tip),
+      // independent of opening. Never substitute the inner-face centroid.
+      return !grasp_capture_reference_approved_ &&
+        grasp_capture_reference_id_ == "MODEL_FINGERTIP_MIDPOINT_NOT_CALIBRATED" &&
+        grasp_capture_reference_tool_m_.empty() && CenterReferenceFrameSupported() &&
+        std::isfinite(gripper_tip_offset_m_) && gripper_tip_offset_m_ > 0 &&
+        std::isfinite(nominal_cube_edge_m_) && nominal_cube_edge_m_ >= .01 &&
+        nominal_cube_edge_m_ <= .10;
+    }
+    if (grasp_capture_reference_mode_ != "calibrated") {return false;}
     return grasp_capture_reference_approved_ && !grasp_capture_reference_id_.empty() &&
       grasp_capture_reference_tool_m_.size() == 3 &&
       std::all_of(grasp_capture_reference_tool_m_.begin(), grasp_capture_reference_tool_m_.end(),
@@ -4794,7 +4823,10 @@ private:
     if (!geometric_center_grasp_enabled_ || p4_open_loop_enabled_) {
       return {0, 0, gripper_tip_offset_m_};
     }
-    if (!CenterReferenceReady()) {throw std::invalid_argument("Unaccepted capture reference; no nominal fallback");}
+    if (!CenterReferenceReady()) {throw std::invalid_argument("Unaccepted capture reference; no implicit fallback");}
+    if (grasp_capture_reference_mode_ == "model_fingertip_midpoint_experiment") {
+      return {0, 0, gripper_tip_offset_m_};
+    }
     return {grasp_capture_reference_tool_m_[0], grasp_capture_reference_tool_m_[1],
       grasp_capture_reference_tool_m_[2]};
   }
@@ -4864,10 +4896,11 @@ private:
         local, ApproachAnchor(), opening, grasp_landing_tolerance_m_);
       RCLCPP_INFO(get_logger(), "AUTO1_CENTER_CAPTURE measurement_stamp=%ld image_stamp=%ld "
         "center_tool=(%.9f,%.9f,%.9f) c_G=(%.9f,%.9f,%.9f) inside=%d "
-        "SAME_FROZEN_CENTER_NOT_NEW_DEPTH",
+        "SAME_FROZEN_CENTER_NOT_NEW_DEPTH mode=%s calibrated=%d",
         rclcpp::Time(frozen.source.header.stamp).nanoseconds(), image_stamp.nanoseconds(),
         local.center.x, local.center.y, local.center.z, ApproachAnchor()[0],
-        ApproachAnchor()[1], ApproachAnchor()[2], inside);
+        ApproachAnchor()[1], ApproachAnchor()[2], inside,
+        grasp_capture_reference_mode_.c_str(), grasp_capture_reference_approved_);
       return inside;
     } catch (const tf2::TransformException &) {
       PublishDiagnostic("AUTO1_CENTER_EXACT_IMAGE_TF_UNAVAILABLE_NO_CLOSE"); return false;
@@ -5703,6 +5736,7 @@ private:
   std::map<int64_t, std::pair<rgbd_observation::Snapshot, std::chrono::steady_clock::time_point>>
     rgbd_observations_;
   bool geometric_center_grasp_enabled_{false}, grasp_capture_reference_approved_{false};
+  std::string grasp_capture_reference_mode_{"calibrated"};
   std::string grasp_capture_reference_id_;
   std::vector<double> grasp_capture_reference_tool_m_;
   double nominal_cube_edge_m_{.029};

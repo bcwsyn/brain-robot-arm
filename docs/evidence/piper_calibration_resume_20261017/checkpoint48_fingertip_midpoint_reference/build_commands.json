@@ -1,0 +1,52 @@
+{
+  "configure": [
+    "cmake",
+    "-S",
+    "/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/pick",
+    "-B",
+    "/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/build_O3",
+    "-DBUILD_TESTING=ON",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O3 -DNDEBUG",
+    "-DCMAKE_INSTALL_PREFIX=/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/install_private"
+  ],
+  "build_executor": [
+    "cmake",
+    "--build",
+    "/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/build_O3",
+    "--target",
+    "grasp_lift_executor",
+    "--parallel",
+    "1"
+  ],
+  "build_test": [
+    "cmake",
+    "--build",
+    "/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/build_O3",
+    "--target",
+    "near_depth_executor_test",
+    "--parallel",
+    "1"
+  ],
+  "executor_test": [
+    "/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/build_O3/near_depth_executor_test",
+    "--gtest_output=xml:/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/executor_test_O3_udp_allowed.xml"
+  ],
+  "deployment": [
+    "python3",
+    "/home/johnwick/brain_robot_logs/auto1_fingertip_midpoint_20261017.lxMoFG/deploy_verified_reference.py"
+  ],
+  "wrapper": "/mnt/hgfs/ub/.agents/skills/summary-first-diagnostics/scripts/terminal_summary.py",
+  "environment": {
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ROS_DOMAIN_ID": "78",
+    "FASTRTPS_DEFAULT_PROFILES_FILE": "/home/johnwick/fastdds_udp_only.xml"
+  },
+  "bounded_timeouts_s": {
+    "configure": 120,
+    "build_each": 1500,
+    "test": 120
+  },
+  "deployment_followup": "Five CMake-required test files copied separately after exact baseline and backup guards; unrelated differing home calibration script not copied."
+}

@@ -1,0 +1,37 @@
+{
+  "phase": "pre_deployment_snapshot",
+  "final_deployment_state": "deployment_verified.json",
+  "protected_methods_identical": {
+    "GentleCloseGripper": true,
+    "CommandRealGripper": true,
+    "ExecuteArmTrajectory": true,
+    "RealTrajectoryWithinLimits": true,
+    "PlanArmCartesianFromState": true,
+    "PlanArmCartesianWaypointsFromState": true,
+    "FinishGraspAndLift": true,
+    "FreshFaceInsideJaws": true,
+    "CommitTerminalDepthLock": true,
+    "TargetDirectedPointGraspAndLift": true
+  },
+  "parameter_changes": {
+    "grasp_capture_reference_mode": {
+      "before": null,
+      "after": "model_fingertip_midpoint_experiment"
+    },
+    "grasp_capture_reference_id": {
+      "before": "",
+      "after": "MODEL_FINGERTIP_MIDPOINT_NOT_CALIBRATED"
+    }
+  },
+  "installed_model_sha256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "link6_to_gripper_base_fixed_identity": true,
+  "reference_m": [
+    0,
+    0,
+    0.1358
+  ],
+  "reference_not_actual_calibration": true,
+  "user_dirty_test_untouched": true,
+  "no_hardware_started": true,
+  "no_deployment": true
+}
