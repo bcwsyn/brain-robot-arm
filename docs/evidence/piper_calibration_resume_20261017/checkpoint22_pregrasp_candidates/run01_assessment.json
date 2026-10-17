@@ -1,0 +1,820 @@
+{
+  "approved_scope": "only original pregrasp failure paired same-tip local-Y 2/5 degree complete candidates",
+  "rollback_commit": "1fc9317",
+  "geometry_tests_passed": 20,
+  "wiring_tests_passed": 22,
+  "build_rc": 0,
+  "build_wrapper_s": 120.591288,
+  "executor_ELF_sha256": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6",
+  "pregrasp_failure_candidate_selected_lines": [],
+  "existing_descent_candidate_selected_lines": [
+    "[grasp_lift_executor-8] [INFO] [1792215420.160336850] [grasp_lift_executor]: TARGET_DIRECTED_DESCENT_ATTITUDE_-2 SELECTED local_y_deg=-2.0 SAME_CAPTURE_TIP_FULL_PATH_ORIGINAL_LIMITS"
+  ],
+  "fine_local_axis_candidate_lines": [],
+  "coarse_steps": [
+    {
+      "step": 0,
+      "measured_color_range_m": 0.488821
+    },
+    {
+      "step": 1,
+      "measured_color_range_m": 0.480835
+    },
+    {
+      "step": 2,
+      "measured_color_range_m": 0.473853
+    },
+    {
+      "step": 3,
+      "measured_color_range_m": 0.465868
+    },
+    {
+      "step": 4,
+      "measured_color_range_m": 0.459872
+    },
+    {
+      "step": 5,
+      "measured_color_range_m": 0.451901
+    },
+    {
+      "step": 6,
+      "measured_color_range_m": 0.44492
+    },
+    {
+      "step": 7,
+      "measured_color_range_m": 0.436945
+    },
+    {
+      "step": 8,
+      "measured_color_range_m": 0.429959
+    },
+    {
+      "step": 9,
+      "measured_color_range_m": 0.422966
+    },
+    {
+      "step": 10,
+      "measured_color_range_m": 0.414972
+    },
+    {
+      "step": 11,
+      "measured_color_range_m": 0.407991
+    },
+    {
+      "step": 12,
+      "measured_color_range_m": 0.401014
+    }
+  ],
+  "RGB_waypoints_reached": 76,
+  "RGB_motion_requests": 84,
+  "state_transitions": [
+    "[visual_search_controller-7] [INFO] [1792215369.414117554] [visual_search_controller]: STATE -> STOPPED (USER_STOP)",
+    "[visual_search_controller-7] [INFO] [1792215377.407414174] [visual_search_controller]: STATE -> PREPARE (START_AUTHORIZED)",
+    "[visual_search_controller-7] [INFO] [1792215404.390688508] [visual_search_controller]: STATE -> SEARCH (OBSERVE_POSE_REACHED)",
+    "[visual_search_controller-7] [INFO] [1792215404.409547886] [visual_search_controller]: STATE -> ALIGN (TARGET_ACQUIRED)",
+    "[visual_search_controller-7] [INFO] [1792215405.309340781] [visual_search_controller]: STATE -> GRASP_READY (DIRECT_VISUAL_ALIGN_ACQUIRED)",
+    "[visual_search_controller-7] [INFO] [1792215566.021057508] [visual_search_controller]: STATE -> STOPPED (USER_STOP)"
+  ],
+  "captured_states": [
+    {
+      "kind": "state",
+      "epoch": 1792215336.341592,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215405.312078,
+      "state": "WAITING_FOR_FRESH_TARGET_TF"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215407.3140848,
+      "state": "DEPTH_GUIDED_COARSE_APPROACH"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215419.970672,
+      "state": "TARGET_DIRECTED_PREGRASP_PLANNING"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215420.1658375,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215420.9938061,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215421.886476,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215422.7108195,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215423.6021254,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215425.6093755,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215426.7132533,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215427.7208292,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215428.832817,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215429.929689,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215430.9251745,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215432.001475,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215432.994481,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215434.0685456,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215435.1732168,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215436.2317522,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215437.3761697,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215438.4260137,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215439.7169309,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215440.836012,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215441.691543,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215442.6031106,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215443.6988418,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215444.6202734,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215445.6967385,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215446.7245216,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215447.631943,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215448.6686502,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215449.540315,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215451.3074439,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215452.2052484,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215453.0893917,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215454.0328147,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215454.9665987,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215455.8163142,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215456.8889658,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215457.9637413,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215458.8321762,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215459.9776902,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215460.9031303,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215461.7572076,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215462.6362357,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215463.519702,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215464.547049,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215465.5313547,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215466.4305885,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215467.4310284,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215468.2773721,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215469.133544,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215469.9692562,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215470.8116367,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215471.6971767,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215473.7609208,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215474.6303225,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215475.4877264,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215476.329152,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215477.376368,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215478.29837,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215479.0998528,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215479.9229975,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215480.8060353,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215481.6205363,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215482.4182622,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215483.1879883,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215483.964316,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215484.9297528,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215485.8279688,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215486.6885493,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215487.593151,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215488.4991283,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215489.4079902,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215490.3014848,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215491.1689818,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215492.0310702,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215492.90401,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215493.8942504,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215494.7800624,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215495.800556,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215496.7238247,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215497.8297122,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215498.9037192,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792215499.8381846,
+      "state": "FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE"
+    }
+  ],
+  "final_fault": "FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE",
+  "proved_immediate_rejection": "NEAR_RGB_REJECTED:LOCKED_TARGET_RGB_MISMATCH",
+  "preceding_correction_estimate_m": 0.041957,
+  "original_association_threshold_m": 0.04,
+  "exact_rejected_image_and_correction_not_logged": true,
+  "source_analysis": "LockedRgbCorrection permits bounded compensation; final FreshFaceInsideJaws invokes ObserveLockedTarget with default false, rejects norm > .04 before center/physical jaw-region check. No changed close condition this round.",
+  "closing_executed": false,
+  "lifting_executed": false,
+  "autonomous_grasp_success": false,
+  "raw_witnesses": {
+    "aligned": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792215405219051379,
+        "path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215405219051379_rgb.png",
+        "epoch": 1792215405.2290244,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792215405217126129,
+          "positions": {
+            "joint1": -0.210915404,
+            "joint2": 0.94520314,
+            "joint3": -1.263678248,
+            "joint4": -0.07197394400000001,
+            "joint5": 1.1218236400000001,
+            "joint6": 0.0867839,
+            "gripper": 0.0996
+          }
+        },
+        "state": "WAITING_FOR_LEVEL_ALIGN"
+      },
+      "public_files": {
+        "path": "aligned_rgb.png"
+      },
+      "same_stamp_records": [
+        {
+          "kind": "qualified_box",
+          "stamp_ns": 1792215405219051379,
+          "frame": "camera_color_optical_frame",
+          "corners": [
+            [
+              0.4625000059604645,
+              0.4333333373069763
+            ],
+            [
+              0.5249999761581421,
+              0.4333333373069763
+            ],
+            [
+              0.5249999761581421,
+              0.5249999761581421
+            ],
+            [
+              0.4625000059604645,
+              0.5249999761581421
+            ]
+          ]
+        },
+        {
+          "kind": "rgbd_observation",
+          "stamp_ns": 1792215405219051379,
+          "frame": "camera_depth_optical_frame",
+          "qualified": true,
+          "values": {
+            "qualified": "1",
+            "x": "0.023049983290586808",
+            "y": "0.015084805893953321",
+            "z": "0.48699999999999999",
+            "color_center_covered": "1",
+            "size_x": "0.039898991720548477",
+            "size_y": "0.043911881255889379",
+            "size_z": "0.48699999999999999",
+            "samples": "922",
+            "coverage": "0.88216560509554143",
+            "span": "0.95454545454545459",
+            "mad_m": "0.0030000000000000027"
+          }
+        },
+        {
+          "kind": "raw_point",
+          "stamp_ns": 1792215405219051379,
+          "frame": "camera_depth_optical_frame",
+          "xyz": [
+            0.023049983290586808,
+            0.01508480589395332,
+            0.487
+          ]
+        }
+      ]
+    },
+    "last_rgb_motion": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792215498822067627,
+        "path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215498822067627_rgb.png",
+        "epoch": 1792215498.8273718,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792215498822454294,
+          "positions": {
+            "joint1": -0.175521528,
+            "joint2": 1.983243248,
+            "joint3": -1.271109392,
+            "joint4": -0.16810782800000001,
+            "joint5": 0.616575624,
+            "joint6": 0.20271672400000001,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_DESCENT",
+        "depth_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215498806666817_depth_raw.png",
+        "depth_stamp_ns": 1792215498806666817
+      },
+      "public_files": {
+        "path": "last_rgb_motion_rgb.png",
+        "depth_path": "last_rgb_motion_depth.png"
+      },
+      "same_stamp_records": [
+        {
+          "kind": "qualified_box",
+          "stamp_ns": 1792215498822067627,
+          "frame": "camera_color_optical_frame",
+          "corners": [
+            [
+              0.37187498807907104,
+              0.34583333134651184
+            ],
+            [
+              0.628125011920929,
+              0.34583333134651184
+            ],
+            [
+              0.628125011920929,
+              0.6833333373069763
+            ],
+            [
+              0.37187498807907104,
+              0.6833333373069763
+            ]
+          ]
+        },
+        {
+          "kind": "rgbd_observation",
+          "stamp_ns": 1792215498822067627,
+          "frame": "camera_depth_optical_frame",
+          "qualified": false,
+          "values": {
+            "qualified": "0",
+            "x": "0",
+            "y": "0",
+            "z": "0",
+            "color_center_covered": "1",
+            "size_x": "0",
+            "size_y": "0",
+            "size_z": "0",
+            "samples": "0",
+            "coverage": "0",
+            "span": "0",
+            "mad_m": "0"
+          }
+        }
+      ]
+    },
+    "final_capture_failure": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792215499822096303,
+        "path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215499822096303_rgb.png",
+        "epoch": 1792215499.8283648,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792215499817209734,
+          "positions": {
+            "joint1": -0.18492384400000003,
+            "joint2": 1.9899940760000001,
+            "joint3": -1.2498102680000003,
+            "joint4": -0.14269192,
+            "joint5": 0.577780168,
+            "joint6": 0.17866144800000003,
+            "gripper": 0.0996
+          }
+        },
+        "state": "AUTOMATIC_RGB_DESCENT"
+      },
+      "public_files": {
+        "path": "final_capture_failure_rgb.png"
+      },
+      "same_stamp_records": [
+        {
+          "kind": "qualified_box",
+          "stamp_ns": 1792215499822096303,
+          "frame": "camera_color_optical_frame",
+          "corners": [
+            [
+              0.359375,
+              0.34166666865348816
+            ],
+            [
+              0.628125011920929,
+              0.34166666865348816
+            ],
+            [
+              0.628125011920929,
+              0.6958333253860474
+            ],
+            [
+              0.359375,
+              0.6958333253860474
+            ]
+          ]
+        }
+      ]
+    },
+    "after_failure": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792215573424430384,
+        "path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215573424430384_rgb.png",
+        "epoch": 1792215573.4304764,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792215573422149487,
+          "positions": {
+            "joint1": -0.18492384400000003,
+            "joint2": 1.9899940760000001,
+            "joint3": -1.2498102680000003,
+            "joint4": -0.140790524,
+            "joint5": 0.577780168,
+            "joint6": 0.178138128,
+            "gripper": 0.0996
+          }
+        },
+        "state": "FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE"
+      },
+      "public_files": {
+        "path": "after_failure_rgb.png"
+      },
+      "same_stamp_records": [
+        {
+          "kind": "qualified_box",
+          "stamp_ns": 1792215573424430384,
+          "frame": "camera_color_optical_frame",
+          "corners": [
+            [
+              0.36250001192092896,
+              0.34583333134651184
+            ],
+            [
+              0.628125011920929,
+              0.34583333134651184
+            ],
+            [
+              0.628125011920929,
+              0.699999988079071
+            ],
+            [
+              0.36250001192092896,
+              0.699999988079071
+            ]
+          ]
+        },
+        {
+          "kind": "debug",
+          "stamp_ns": 1792215573424430384,
+          "path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215573424430384_debug.png"
+        },
+        {
+          "kind": "rgbd_observation",
+          "stamp_ns": 1792215573424430384,
+          "frame": "camera_depth_optical_frame",
+          "qualified": false,
+          "values": {
+            "qualified": "0",
+            "x": "0",
+            "y": "0",
+            "z": "0",
+            "color_center_covered": "1",
+            "size_x": "0",
+            "size_y": "0",
+            "size_z": "0",
+            "samples": "0",
+            "coverage": "0",
+            "span": "0",
+            "mad_m": "0"
+          }
+        }
+      ]
+    }
+  },
+  "capture_counts": {
+    "rgb": 1184,
+    "qualified_box": 1187,
+    "rgbd_observation": 873,
+    "raw_point": 699,
+    "debug": 513,
+    "state": 86
+  },
+  "images_private_bytes": 198173124,
+  "main_rc": 143,
+  "main_wrapper_s": 293.137243,
+  "main_verified_owner_TERM_original_cleanup": true,
+  "capture_rc": 0,
+  "capture_wrapper_s": 294.230377,
+  "capture_verified_owner_SIGINT": true,
+  "capture_complete_row_present": false,
+  "can_health_log_bytes": 0,
+  "final_control_processes": [],
+  "no_Reset_Disable_or_firmware_commands": true,
+  "feedback_in_image_records_not_hardware_synchronized": true,
+  "calibration_training_groups": 2,
+  "calibration_independent_heldout": 1,
+  "calibration_accepted": false,
+  "diagnostic_total_s": "unknown",
+  "speedup_claim": false
+}

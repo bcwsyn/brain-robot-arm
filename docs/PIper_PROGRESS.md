@@ -1,3 +1,16 @@
+# checkpoint22完成：原一键实际走完76路点，末段最终关联失败尚未闭爪
+
+- **授权/修改**：用户明确同意仅原预抓取规划失败成组同指尖小角度候选并实测。原成功pre优先，仅失败时局部Y-2/+2/-5/+5°渐变预抓取/下降配对；原每个指尖点不变，两段完整规划/原限位碰撞检查均通过才同步两组geometry与plan交原RGB，不执行部分路径。旧下降失败候选、RGB执行、夹爪策略、TF/TCP/落点/关节边界全部保持。新增纯几何helper/3测试，源码仅原owner及header新增helper。
+- **验证/部署**：20几何gtest、22接线pytest通过；6源码范围检查通过；实际新helper编译输出与已验证原模型Y-2/-5°隔离几何逐点一致（位置≤1.12e-16m/四元数≤2.30e-16），不重复模型启动也不冒充实体精度。原URDF0b41516e…不变。定向构建grasp_geometry_test/grasp_lift_executor -j1 rc0/120.591288秒；canonical/home源一致，CPP7a7d87a0…/header8bf8ac8f…，安装ELF3b69c975…。旧99适配器/54执行器测试未重跑、不冒称覆盖新分支；22接线pytest本体.51秒。
+- **最小实测动作**：原/home/johnwick/start_brain_robot_cube_real.sh AUTO1/GENTLE1/P4=0/DEPTH_ONLY0/STOP_AFTER_TARGET0；同boot if10原ERROR-ACTIVE链路复用，仅继承已处理旧5条marker，不重载USB/CAN。实际观测→SEARCH→ALIGN→GRASP_READY，13粗段相机测距.488821→.401014m；原pre本次完整，新pre候选0；既有下降Y-2°完整候选选中，细RGB84运动请求，全部76预抓取/下降路点已到达。不能称本次新pre分支促成该实测。
+- **准确失败**：最后75/76（零基）路点1792215499.835740777到达，1792215499.837265004报NEAR_RGB_REJECTED:LOCKED_TARGET_RGB_MISMATCH，随即FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE；未闭爪/抬升。源码1834：靠近允许bounded纠偏，最终FreshFaceInsideJaws默认false重查冻结点残差>原.04m即拒绝；前帧估计.041957m/单次应用.03m。拒绝帧/精确残差没打印，不补造；尚未到两指区日志/检查，不是已证实两指inside=false，也不是目标已能夹到。最后原RGB完整可见方块；像素不直接换算15mm。
+- **终态/原始记录**：只TERM核实主85449/parent85448，原cleanup停控制但保持使能，rc143/293.137243秒，不是1800超时；采集85552主动SIGINT rc0/294.230377秒，1184RGB/1187框/873原子RGBD/699点/86状态，未有capture_complete行。CAN health0字节不是永不掉线承诺；最终自有控制进程0，未Reset/Disable/刷写。所有PNG私有保留，本轮Git仅4阶段原RGB原字节及32小原件归档957053B/完整索引/SHA；图与反馈非硬件同步。
+- **下一/回退**：[checkpoint22](evidence/piper_calibration_resume_20261017/checkpoint22_pregrasp_candidates/README.md)。当前已批范围做完；下一先只读核对最终确认与靠近是否使用同一实际视觉参考，再提出局部修复获批，不删除最终两指/中心、不改TF/落点、不重复基础诊断。父1fc9317源码+私有旧f287e312…ELF为回退，当前新3b69c975…。标定训练2/5+独立07 1/1未通过/自主抓起0保持；完整诊断总时长未知，不宣称提速，Git只本轮不push/不纳入其他dirty。下方22构建中仅历史。
+
+- 用户对“同指尖小角度、完整预抓取/下降同步原RGB、不改落点/TF/限位/碰撞/闭爪”明确同意局部修复并实测。停车修复已提交1fc9317并show--check通过，本轮回退源/header/几何测试/四文档及活动ELFf287e312…在/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6。
+- 新纯几何helper保持原所有预抓取/下降指尖位置，预段逐步加局部Y角、下降保持该角；仅原预规划失败且实体/自动RGB/目标冻结时依序-2/+2/-5/+5°尝试。每候选原完整预规划及RealTrajectoryWithinLimits通过，再从该预末状态完整下降及原界通过，才同时替换两组几何/plan；不混用旧朝向、不给半段发指令。原成功路径、原下降失败和细RGB候选、粗靠近/TF/TCP/限位/碰撞/闭爪门不动。
+- 已补3项纯几何回归（所有点及两端点/朝向渐变、零角、无效输入），定向构建grasp_geometry_test/grasp_lift_executor -j1进行中。下一对新helper与21隔离已成功几何逐点核对、通过后原home入口实测；当前不冒称部署或实机完成。
+
 # checkpoint21最终：已实际恢复对齐靠近，下一原预抓取失败候选已新获批
 
 - 仅原适配器100ms两点同位hold→新鲜非零Jog交接，按原.01rad到位，从真实反馈重锚定；99测试全部通过（pytest.72s/包装1.931144秒），17既有方法AST未改、仅_joint_jog加局部调用。规范/home/安装symlink SHA aa5ccbcf…一致，Python无需CPP重建，执行器仍f287e312…。原脚本/launch/任务/TF/TCP、普通1e-4移动轨迹/限位/碰撞/闭爪门不改。

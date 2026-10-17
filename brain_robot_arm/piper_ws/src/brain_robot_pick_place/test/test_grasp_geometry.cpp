@@ -55,6 +55,67 @@ TEST(GraspGeometry, DescentAttitudeRejectsNonfiniteOrUndefinedInput)
   EXPECT_THROW(gg::TipAnchoredDescentCandidate(bad, p, .1358, .02, .005), std::invalid_argument);
 }
 
+TEST(GraspGeometry, PairedApproachAttitudesKeepEveryOriginalTipAndBothEndpoints)
+{
+  const auto q = gg::AimTool({0, 0, 0, 1}, {.7, -.1, -.7});
+  const auto nominal = gg::TargetDirectedApproach({.3, -.05, .25}, q,
+    {.45, -.11, .03}, .1358, .024, .012, .005, .5, true);
+  for (double degrees : {-2., 2., -5., 5.}) {
+    const double angle = degrees * std::acos(-1.) / 180.;
+    const auto candidate = gg::TipAnchoredApproachCandidate(nominal, .1358, angle);
+    ASSERT_EQ(candidate.pregrasp.size(), nominal.pregrasp.size());
+    ASSERT_EQ(candidate.descent.size(), nominal.descent.size());
+    const auto check = [&](const auto & original, const auto & changed, bool ramp) {
+        for (std::size_t i = 0; i < original.size(); ++i) {
+          const auto tip = gg::Tip(original[i].origin,
+            gg::Rotate(original[i].orientation, {0, 0, 1}), .1358);
+          const auto actual = gg::Tip(changed[i].origin,
+            gg::Rotate(changed[i].orientation, {0, 0, 1}), .1358);
+          for (std::size_t k = 0; k < 3; ++k) {EXPECT_NEAR(actual[k], tip[k], 1e-12);}
+          const double s = ramp ? double(i+1)/original.size() : 1.;
+          EXPECT_NEAR(gg::QuaternionDistance(original[i].orientation,
+            changed[i].orientation), std::abs(angle*s), 1e-7);
+          const auto expected = gg::RotateOrientationAboutAxis(original[i].orientation,
+            gg::Rotate(original[i].orientation, {0, 1, 0}), angle*s);
+          EXPECT_NEAR(gg::QuaternionDistance(changed[i].orientation, expected), 0., 1e-7);
+        }
+      };
+    check(nominal.pregrasp, candidate.pregrasp, true);
+    check(nominal.descent, candidate.descent, false);
+    EXPECT_NEAR(gg::QuaternionDistance(candidate.pregrasp.back().orientation,
+      candidate.descent.front().orientation), 0., 1e-7);
+  }
+}
+
+TEST(GraspGeometry, ZeroPairedAttitudeLeavesNominalOriginsAndOrientations)
+{
+  const gg::DirectedApproach nominal{{{{.1, .2, .3}, {0, 0, 0, 1}}},
+    {{{.1, .2, .28}, {0, 0, 0, 1}}}};
+  const auto candidate = gg::TipAnchoredApproachCandidate(nominal, .1358, 0.);
+  for (std::size_t k = 0; k < 3; ++k) {
+    EXPECT_NEAR(candidate.pregrasp[0].origin[k], nominal.pregrasp[0].origin[k], 1e-12);
+    EXPECT_NEAR(candidate.descent[0].origin[k], nominal.descent[0].origin[k], 1e-12);
+  }
+  EXPECT_EQ(candidate.pregrasp[0].orientation, nominal.pregrasp[0].orientation);
+  EXPECT_EQ(candidate.descent[0].orientation, nominal.descent[0].orientation);
+}
+
+TEST(GraspGeometry, PairedAttitudeRejectsInvalidOrIncompleteGeometry)
+{
+  const gg::DirectedApproach nominal{{{{.1, .2, .3}, {0, 0, 0, 1}}},
+    {{{.1, .2, .28}, {0, 0, 0, 1}}}};
+  EXPECT_THROW(gg::TipAnchoredApproachCandidate(nominal, 0., .03), std::invalid_argument);
+  EXPECT_THROW(gg::TipAnchoredApproachCandidate(nominal, .1358, NAN), std::invalid_argument);
+  auto bad = nominal; bad.pregrasp.clear();
+  EXPECT_THROW(gg::TipAnchoredApproachCandidate(bad, .1358, .03), std::invalid_argument);
+  bad = nominal; bad.descent.clear();
+  EXPECT_THROW(gg::TipAnchoredApproachCandidate(bad, .1358, .03), std::invalid_argument);
+  bad = nominal; bad.pregrasp[0].origin[0] = NAN;
+  EXPECT_THROW(gg::TipAnchoredApproachCandidate(bad, .1358, .03), std::invalid_argument);
+  bad = nominal; bad.descent[0].orientation = {0, 0, 0, 0};
+  EXPECT_THROW(gg::TipAnchoredApproachCandidate(bad, .1358, .03), std::invalid_argument);
+}
+
 TEST(GraspGeometry, DirectedApproachAimsAtOneTargetWhileAttitudeChanges)
 {
   const gg::Point surface{0.43, -0.11, 0.08};

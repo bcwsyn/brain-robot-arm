@@ -210,6 +210,37 @@ inline DirectedApproach CenterDirectedApproach(
 // smoothly swing toward the tabletop entry direction while closing the gap.
 // The wrist is recomputed for every attitude, so the tip remains on a ray to
 // this same surface. Final insertion retains a nonzero wrist-to-surface ray.
+// Failure-only paired alternative. Preserve every original model tip point,
+// ramp the local-Y attitude through pregrasp and keep it during descent.
+// Both resulting paths must be completely planned/checked by the caller.
+inline DirectedApproach TipAnchoredApproachCandidate(
+  const DirectedApproach & nominal, double tip_offset_m, double local_y_angle_rad)
+{
+  if (!std::isfinite(tip_offset_m) || tip_offset_m <= 0 ||
+    !std::isfinite(local_y_angle_rad) || nominal.pregrasp.empty() || nominal.descent.empty())
+  {throw std::invalid_argument("Invalid paired attitude candidate");}
+  const auto rotate = [&](const std::vector<DirectedPose> & poses, bool ramp) {
+      std::vector<DirectedPose> result;
+      for (std::size_t i = 0; i < poses.size(); ++i) {
+        const auto & p = poses[i];
+        for (const double value : p.origin) {
+          if (!std::isfinite(value)) {throw std::invalid_argument("Invalid candidate origin");}
+        }
+        const auto q = UnitQuaternion(p.orientation);
+        const auto tip = Tip(p.origin, Rotate(q, {0, 0, 1}), tip_offset_m);
+        const double s = ramp ? double(i + 1) / poses.size() : 1.;
+        const auto turned = UnitQuaternion(RotateOrientationAboutAxis(
+          q, Rotate(q, {0, 1, 0}), local_y_angle_rad * s));
+        const auto axis = Rotate(turned, {0, 0, 1});
+        Point origin{};
+        for (std::size_t k = 0; k < 3; ++k) {origin[k] = tip[k] - tip_offset_m * axis[k];}
+        result.push_back({origin, turned});
+      }
+      return result;
+    };
+  return {rotate(nominal.pregrasp, true), rotate(nominal.descent, false)};
+}
+
 inline DirectedApproach TargetDirectedApproach(
   const Point & start_origin, const Quaternion & start_orientation,
   const Point & surface, double tip_offset_m, double pregrasp_gap_m,

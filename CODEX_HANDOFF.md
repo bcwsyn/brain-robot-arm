@@ -1,4 +1,13 @@
-# 最新：checkpoint21停车交接已实测恢复靠近；预抓取候选刚获新批准，待22实施
+# 当前checkpoint22已完成：全部76路点实测通过，最终旧冻结点关联拒绝，未闭爪
+
+- [checkpoint22完整交接](docs/evidence/piper_calibration_resume_20261017/checkpoint22_pregrasp_candidates/README.md)：原预抓取失败整组同指尖朝向候选已按新授权部署，20+22测试、6范围检查通过，CPP7a7d87a0…/header8bf8ac8f…/ELF3b69c975…。源码回退1fc9317，私有pregrasp_attitude_candidates_20261017.4JUvU6含旧源/ELF。原脚本/launch/task/适配器/TF/TCP/限位/碰撞/最终闭爪条件未改。
+- 实测原pre本次通过，新pre候选0；旧descent Y-2°选中，13粗段.488821→.401014m，原RGB84运动请求、76路点全部到达并进入下降。最终NEAR_RGB_REJECTED:LOCKED_TARGET_RGB_MISMATCH后FAULT，不是CAN或IK/路点精度。原靠近使用bounded补偿，最终ObserveLockedTarget默认不允许，原.04m关联门先拒绝；紧邻前帧残差.041957m。拒绝精确帧未打印，两指模型尚未核验，不能声称只差闭爪或已成功。
+- 最终原RGB/同帧索引/真实关节/全部小日志32原件SHA归档；原图可见完整方块、两指在画面下方，但无标定不能据像素断言还差多少毫米。主TERM/采集INT均终态，自有控制源0、无Reset/Disable、CAN守护无事件；主293.137243秒rc143/采集294.230377秒rc0，无capture_complete行。
+- 下一只读核对同一末段视觉参考在最终确认处如何延续；新生产改动需另说明同意，不放宽或绕过两指/中心条件，不重复观测/基本诊断去掩盖末段代码问题。训练2/5+独立07 1/1、自主0，未推送。下面构建中状态为历史。
+
+21已提交1fc9317/check通过、作为回退；本轮只原预抓取失败分支-2/+2/-5/+5°渐变局部Y、各原模型指尖点保持。完整预/降与原界/碰撞通过后两组几何和plan同步交原RGB，原成功/TF/TCP/限位/闭爪不改。新纯几何回归与定向构建进行中，部署实测待记录。私有pregrasp_attitude_candidates_20261017.4JUvU6保存前置源/header/test/四文档及旧ELFf287e312…。用户已明确同意，不再当待批准。
+
+# 前轮：checkpoint21停车交接已实测恢复靠近；预抓取候选刚获新批准，待22实施
 
 [checkpoint21](docs/evidence/piper_calibration_resume_20261017/checkpoint21_hold_jog_handoff/README.md)：99适配器测试通过，aa5ccbcf…已部署，原_tick/_apply_trajectory等17方法未改，CPP仍f287e312…。原一键实际hold交还→观测/SEARCH/ALIGN/GRASP_READY→13粗段.490850→.401014m，预抓取68点末点失败67/68=.985294，未进入下降/细RGB/闭爪。连续数值最后J3=-1.4087325<原-1.4，域78执行关闭/模型原12界实读相同，原碰撞开关均.985294；同指尖渐变Y-2/-5°预/降均1.0且原界内，不是实际桌面或抓取成功。PlanStart FK重建姿态非逐bit请求；不能扩J3或执行半段。
 

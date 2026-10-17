@@ -3162,15 +3162,69 @@ private:
     }
     moveit_msgs::msg::RobotTrajectory pre_plan;
     moveit_msgs::msg::RobotTrajectory descent_plan;
-    if (!PlanArmCartesianWaypointsFromState(
-        pre_waypoints, lift_reference_frame_, "TARGET_DIRECTED_PREGRASP", state, pre_plan))
+    bool paired_descent_ready = false;
+    bool pre_planned = PlanArmCartesianWaypointsFromState(
+        pre_waypoints, lift_reference_frame_, "TARGET_DIRECTED_PREGRASP", state, pre_plan);
+    if (!pre_planned && !simulation_only_ && automatic_rgb_approach_enabled_ &&
+      terminal_target_frozen_ && !pre_waypoints.empty() && !descent_waypoints.empty())
+    {
+      namespace gg = grasp_geometry;
+      gg::DirectedApproach nominal;
+      const auto save = [](const auto & source, auto & destination) {
+          for (const auto & p : source) {
+            destination.push_back({{p.position.x, p.position.y, p.position.z},
+              {p.orientation.x, p.orientation.y, p.orientation.z, p.orientation.w}});
+          }
+        };
+      save(pre_waypoints, nominal.pregrasp); save(descent_waypoints, nominal.descent);
+      const auto convert = [](const auto & source) {
+          std::vector<geometry_msgs::msg::Pose> result;
+          for (const auto & p : source) {
+            geometry_msgs::msg::Pose pose;
+            pose.position.x = p.origin[0]; pose.position.y = p.origin[1]; pose.position.z = p.origin[2];
+            pose.orientation.x = p.orientation[0]; pose.orientation.y = p.orientation[1];
+            pose.orientation.z = p.orientation[2]; pose.orientation.w = p.orientation[3];
+            result.push_back(pose);
+          }
+          return result;
+        };
+      for (const double degrees : {-2., 2., -5., 5.}) {
+        if (cancel_requested_ || !rclcpp::ok()) {break;}
+        const auto geometry = gg::TipAnchoredApproachCandidate(
+          nominal, gripper_tip_offset_m_, degrees * std::acos(-1.) / 180.);
+        auto candidate_pre = convert(geometry.pregrasp);
+        auto candidate_descent = convert(geometry.descent);
+        const auto stage = "TARGET_DIRECTED_PREGRASP_ATTITUDE_" +
+          std::to_string(static_cast<int>(degrees));
+        RCLCPP_INFO(get_logger(), "%s TRY local_y_deg=%.1f SAME_TIPS_PAIRED_PLANNING_ONLY",
+          stage.c_str(), degrees);
+        moveit_msgs::msg::RobotTrajectory candidate_pre_plan, candidate_descent_plan;
+        std::string candidate_rejection;
+        if (!PlanArmCartesianWaypointsFromState(candidate_pre, lift_reference_frame_, stage,
+          state, candidate_pre_plan) ||
+          !RealTrajectoryWithinLimits(candidate_pre_plan.joint_trajectory, candidate_rejection)) {continue;}
+        const auto candidate_start = StateAtTrajectoryEnd(candidate_pre_plan.joint_trajectory,
+          stage + "_DESCENT_START");
+        if (!candidate_start || !PlanArmCartesianWaypointsFromState(candidate_descent,
+          lift_reference_frame_, stage + "_DESCENT", candidate_start, candidate_descent_plan) ||
+          !RealTrajectoryWithinLimits(candidate_descent_plan.joint_trajectory, candidate_rejection)) {continue;}
+        // Never combine a candidate plan with the old unreachable geometry.
+        pre_waypoints = std::move(candidate_pre); descent_waypoints = std::move(candidate_descent);
+        pre_plan = std::move(candidate_pre_plan); descent_plan = std::move(candidate_descent_plan);
+        pre_planned = paired_descent_ready = true;
+        RCLCPP_INFO(get_logger(), "%s SELECTED local_y_deg=%.1f "
+          "SAME_PRE_AND_CAPTURE_TIPS_BOTH_FULL_PATHS_ORIGINAL_LIMITS", stage.c_str(), degrees);
+        break;
+      }
+    }
+    if (!pre_planned)
     {
       Fail("TARGET_DIRECTED_PREGRASP_PLAN_FAILED");
       return;
     }
     const auto predicted_pre = StateAtTrajectoryEnd(
       pre_plan.joint_trajectory, "TARGET_DIRECTED_DESCENT_START");
-    bool descent_planned = PlanArmCartesianWaypointsFromState(
+    bool descent_planned = paired_descent_ready || PlanArmCartesianWaypointsFromState(
         descent_waypoints, lift_reference_frame_, "TARGET_DIRECTED_DESCENT",
         predicted_pre, descent_plan);
     if (!descent_planned && !simulation_only_ && automatic_rgb_approach_enabled_ &&

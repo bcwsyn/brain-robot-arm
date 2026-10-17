@@ -1,5 +1,13 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**2026-10-17 checkpoint22已完成，以本段为最新状态**：[实测/回退/原件](docs/evidence/piper_calibration_resume_20261017/checkpoint22_pregrasp_candidates/README.md)。用户已批原预抓取失败分支成组同指尖Y±2/±5°候选；代码、20几何+22接线测试、6源码范围检查/定向构建/部署完成，活动ELF3b69c975…。原一键实测观测→SEARCH→ALIGN→GRASP_READY→13粗段→全部76预抓取/下降路点，未闭爪/抬升。新预抓取候选本次触发0（原pre通过），既有下降Y-2°完整候选被选中，不能把进度归因于本次新分支。
+
+**当前准确阻断**：最后路点之后立即 `NEAR_RGB_REJECTED:LOCKED_TARGET_RGB_MISMATCH`→`FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE`。源码证实靠近允许bounded RGB补偿，最终FreshFaceInsideJaws却以默认false调用ObserveLockedTarget，残差>原.04m即拒绝；紧邻前帧估计.041957m（实际拒绝帧/残差未打印，不冒充精确同帧）。尚未运行到两指模型夹持区检查，不称inside=false或目标已能夹住。最终原RGB仍完整见方块；不把旧15mm目测补偿套用新姿态，不删中心/两指门或擅改TF/落点。下一仅先用已有数据离线核对末段RGB与最终夹持参考，生产修复另说明获批，不重复已通过规划/CAN巡检。
+
+本轮控制/采集均已退出；主TERM走原保持使能清理rc143，记录器主动INT rc0，未Reset/Disable/刷写；CAN守护0触发。最后新鲜反馈只是历史，不冒称当前实时。标定训练2/5+独立07 1/1未验收、自主抓起0保持。当前源码回退1fc9317，旧ELF私有备份，Git只本轮不推送。下方“22构建中/未复测”已经过时。
+
+**checkpoint22当前获批实施**：用户已明确同意仅原预抓取失败整组同指尖朝向候选并实测。21停车修复已提交1fc9317，check通过，是本轮回退点（适配器aa5ccbcf…/CPP旧f287e312…）。正在仅原TargetDirected预抓取失败分支加入-2/+2/-5/+5°局部Y渐变候选，保持原每个指尖点，完整预抓取与下降/原界碰撞都通过后几何与plan一起交原RGB；原成功路径、旧下降失败候选/细RGB候选/最终夹持/TF/TCP/限位不改。纯几何测试已补、定向构建进行中，部署/实测待记录。私有pregrasp_attitude_candidates_20261017.4JUvU6含原源/header/test/四文档/ELF备份；下方“候选未批准”不再当前有效，不重复问同一授权。
+
 **2026-10-17最新checkpoint21已完成；下一预抓取候选已新获批**：[checkpoint21](docs/evidence/piper_calibration_resume_20261017/checkpoint21_hold_jog_handoff/README.md)。仅停车hold→新鲜Jog交接修复/99测试/部署aa5ccbcf…完成；普通轨迹17方法AST不变，CPP仍f287e312…。原入口实际hold交还、观测→SEARCH→ALIGN→GRASP_READY→13粗段测距.490850→.401014m，未闭爪。当前原68点预抓取67/68=.985294失败（不是下降或细RGB），最后连续解J3=-1.4087325<原-1.4；原界隔离碰撞开关均同失败，小角度同指尖Y-2/-5°预68/下降8均完整/原界内。隔离非真实桌面、姿态为PlanStart FK重建而非逐bit原请求。本轮source/采集/隔离均退，主TERM保持使能rc143/169.505秒，采集主动INT rc0/147.977秒493RGB，未Reset Disable。**用户现已明确回复“同意局部修复并实测”原预抓取失败分支同指尖小角度整组候选，先提交21为回退，再实施下一22，不再索要同一批准。** 仅完整预+下降及原界/碰撞/反馈通过才选，几何和plan同步原RGB；不改落点/TF/TCP/限位/闭爪门，不执行98.5%半段。候选当前未部署；下方“待批准预抓取”仅历史。训练2/5+独立07 1/1、自主0保持。
 
 **2026-10-17最新指示正在实施（checkpoint21）**：在checkpoint20明确提出仅修停车保持→Jog交接后，用户回复“没必要那么高的精度”。按该具体上下文仅实施原适配器100ms/两点同位SEARCH_HOLD在原.01rad反馈到位容差内、收到新鲜非零Jog后交还控制；从真实反馈重锚定，不修改普通运动轨迹1e-4到位或其他限位/TF/抓取门。已做原代码/固定数据对照：此前ALIGN确实实际移动J1/J5并1.05秒到GRASP_READY，不是本已居中；两轮适配器/控制器/检测器源相同，旧CAN轮转不含ALIGN段，释放精确时刻未知。局部代码/针对性测试已补，测试/部署/原入口复测待记录；不重复询问同一局部指示、不扩大成全局精度放宽。私有回退92c3376及源/docs在/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd，旧“待批准”仅本项失效。
