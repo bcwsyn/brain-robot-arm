@@ -1,3 +1,12 @@
+# 2026-10-18 checkpoint63：按用户要求，冻结后不再重复初识别形状门；源码/离线通过未部署
+
+- 上一目标轮为实机证据进展（62），不是只重复计划。本轮从2cb4a4f及现源码/运行SHA核对，先用原C++形状/关联/Cropped函数对5张旧实帧复现：后两帧连续/完整可见，却因aspect1.564338/1.4599998失去初识别形状资格。用户新增明确“已经靠近后就一定是同一个方块了，不用质疑，不用那么严格”，只据此局部修改，不扩成跳三维门/无反馈运动。
+- 规范三文件：detector增加独立当前raw_color_mask（原raw框同轮廓/同图戳，缺目标全零）；executor仅普通中心AUTO1且可靠中心/模型/seed已冻结时允许沿用raw轮廓，不反复等初识别形状，WaitApproach与Observe一致；当前视图标记决定最终覆盖用同帧raw或qualified mask，原frame/尺寸/数据/边界/真实像素/反馈校验不变。初识别阈值、原qualified输出、on_images、模型/中点/TF/限位碰撞/原缓闭和夹实才抬升保持。
+- 只私有隔离定向编译executor实际方法测试+detector，Release配置显式-O0 -g0 -DNDEBUG，202.896738秒/rc0。首次114中113过；新增覆盖测试清错(100,100)，日志原投影uv.4975/pixel99，修测试为(99,99)并保留EXPECT_FALSE/生产投影，重建162.168470秒/rc0；最终114/0失败/0错误，JUnit9.187秒/命令9.565142秒。旧失败原件照存。原103断言不削弱；无物理动作。
+- 独立私有detector域78合成回放（原合格帧、原形变帧、无目标；深度全零）3场景/4.274315秒/rc0；形变帧qualified仍空、新raw mask3215像素与raw框严格同帧一致，无目标0像素。请求停止后rc0，无SDK/控制/相机设备。scope核原八受保护executor方法、detector_on_images/ShapeCriteria、三头/CMake/用户脏测试逐字/哈希不变，只有三预期文件变化；生产源现同步而运行未动，scope的旧canonical断言是同步前历史。
+- 规范executor9f3e12f0…/detector0fedbd81…/test15ec11e7…；运行仍executor5e0a0de4…/ELF e15a3d36…，detector d524560a…/ELF e0901c3c…、入口9f56f39a…、用户cf1b8767…保持。不把私有O0测试产物当生产发布版，尚无新O3 executor/未部署。原configure活着时误发早build报no cache/rc1，等待原配置rc0后才真实构建；默认sandbox进程可见性不足经只读提升确认compiler活，未盲重启。
+- [63记录](evidence/piper_calibration_resume_20261017/checkpoint63_known_cube_continuation/README.md)及私有rgb_locked_identity_audit_20261018.xCm59f有before_canonical/完整日志/XML/回放/scope和SHA原件。三技能用于原行为拥有者与最小完整数据接线，不增全局阈值或重开硬件支线。62 J5失能/新q与现场静止仍未恢复/未证支撑，未重新使能/动臂/开闭/失能/Reset或采设备。下一部署需发布构建/明确范围，不自动实机；完整抓取/抬升/放置返回未验收，不complete，仅本地不push。
+
 # 2026-10-18 checkpoint62：一次原AUTO1实机跨过冻结交接，末RGB形状拒绝；收尾J5状态改变
 
 - 用户“确认进行”，基线bb37203；executor e15a3d36…/入口9f56f39a…保持，用户脏测试cf1b8767…未动。复用103离线/已部署产物，无代码/配置/阈值修改或重新构建。2秒被动SDK19fresh/六true/99.6mm，原rc2质量不作额外运动门；运行前完整六轴q/目标/界/速度/停止清单打印并留authorization_and_safety.json。

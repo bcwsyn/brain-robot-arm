@@ -1,0 +1,110 @@
+{
+  "baseline_commit": "2cb4a4f",
+  "canonical_promoted_only_three_files": true,
+  "runtime_modified": false,
+  "deployed": false,
+  "physical_grasp_verified": false,
+  "tests_final": {
+    "tests": "114",
+    "failures": "0",
+    "disabled": "0",
+    "errors": "0",
+    "time": "9.187",
+    "timestamp": "2026-10-18T01:50:39",
+    "name": "AllTests"
+  },
+  "first_tests_retained": {
+    "tests": "114",
+    "failures": "1",
+    "disabled": "0",
+    "errors": "0",
+    "time": "9.215",
+    "timestamp": "2026-10-18T01:46:55",
+    "name": "AllTests"
+  },
+  "fixture_correction": "201px calibration on 200px frame projects pixel99,99 not100,100; corrected test hole only, EXPECT_FALSE and production projection unchanged",
+  "detector_replay": {
+    "domain": 78,
+    "synthetic_saved_RGB_and_zero_depth": true,
+    "devices_opened": false,
+    "cases": [
+      {
+        "name": "qualified_before",
+        "exact_stamp_ns": "1792259268019307897",
+        "raw_contour_pixels": 3252,
+        "raw_box_points": 4,
+        "qualified_box_points": 4,
+        "raw_mask_bbox_matches_exact_raw_box": true,
+        "no_old_pixels_on_absence": null
+      },
+      {
+        "name": "changed_silhouette",
+        "exact_stamp_ns": "1792259268350451177",
+        "raw_contour_pixels": 3215,
+        "raw_box_points": 4,
+        "qualified_box_points": 0,
+        "raw_mask_bbox_matches_exact_raw_box": true,
+        "no_old_pixels_on_absence": null
+      },
+      {
+        "name": "absent",
+        "exact_stamp_ns": "1792259268514848515",
+        "raw_contour_pixels": 0,
+        "raw_box_points": 0,
+        "qualified_box_points": 0,
+        "raw_mask_bbox_matches_exact_raw_box": true,
+        "no_old_pixels_on_absence": true
+      }
+    ],
+    "passed": true,
+    "detector_returncode_after_requested_stop": 0
+  },
+  "scope_before_canonical_promotion": {
+    "checks": {
+      "FreshFaceInsideJaws": true,
+      "FrozenCenterInsideJaws": true,
+      "ProjectedCaptureReference": true,
+      "CenterForSurfaceLocked": true,
+      "CenterReferenceReady": true,
+      "ApproachAnchor": true,
+      "RealTrajectoryWithinLimits": true,
+      "ExecuteArmTrajectory": true,
+      "detector_on_images_unchanged": true,
+      "initial_shape_criteria_unchanged": true,
+      "unchanged_include/brain_robot_pick_place/rgbd_shape_geometry.hpp": true,
+      "unchanged_include/brain_robot_pick_place/visual_grasp_feedback.hpp": true,
+      "unchanged_include/brain_robot_pick_place/near_depth_tracking.hpp": true,
+      "unchanged_CMakeLists.txt": true,
+      "unchanged_test/test_near_depth_wiring.py": true,
+      "runtime_executor_unchanged": true,
+      "runtime_detector_unchanged": true,
+      "runtime_ELF_unchanged": true,
+      "user_dirty_test_unchanged": true,
+      "entry_unchanged": true,
+      "only_three_scoped_files_changed": true
+    },
+    "changed": [
+      "src/cup_detector_node.cpp",
+      "src/grasp_lift_executor.cpp",
+      "test/test_near_depth_executor.cpp"
+    ],
+    "all_passed": true,
+    "runtime_modified": false,
+    "devices_opened": false,
+    "deployed": false,
+    "physical_grasp_verified": false,
+    "new_hashes": {
+      "src/cup_detector_node.cpp": "0fedbd8111defb27c74c2a001cbe23b070f6d3a2e89d1fa85276559e39fca45a",
+      "src/grasp_lift_executor.cpp": "9f3e12f0c695ebb190b50c04fdc52e433811eb7d9a1a1ffc777a4962ce46f970",
+      "test/test_near_depth_executor.cpp": "15ec11e74a0d05be255176f4d3602900c2a47f53565ed90c494444e2696acfa6"
+    },
+    "baseline_hashes": {
+      "src/cup_detector_node.cpp": "d524560a5be17479f06349861b9922e50b078f89e3a49689a8364fb5b028a7cf",
+      "src/grasp_lift_executor.cpp": "5e0a0de45ed15598e37d0bfcc050ef56f6307d043813dedf9c4e034e71804212",
+      "test/test_near_depth_executor.cpp": "0de042c9e870459ec4da215c5634e9e77fa33c217d36684e7c51d5d3305bf772"
+    }
+  },
+  "build_scope": "private -O0 -g0 -DNDEBUG actual executor methods and detector; no O3 executor release build/deploy this turn",
+  "hardware_note": "No SDK/CAN/camera device/arm/gripper actions. Domain78 synthetic input only. J5 historical safety boundary unchanged.",
+  "goal_complete": false
+}

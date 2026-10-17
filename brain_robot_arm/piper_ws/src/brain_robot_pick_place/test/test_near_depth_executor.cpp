@@ -502,6 +502,39 @@ struct NearDepthReplayAccess
   }
   static auto Lock(GraspLiftExecutor & n) {return n.locked_target_reference_;}
   static void InvalidateCalibration(GraspLiftExecutor & n) {n.near_calibration_ready_ = false;}
+  static void KnownContour(GraspLiftExecutor & n) {
+    CenterHistory(n); ASSERT_TRUE(QualityFreeze(n)); Inputs(n, false);
+    n.raw_box_ = {.4,.4,.6,.6}; n.raw_box_valid_ = true;
+    n.raw_box_stamp_ns_ = rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds();
+    n.raw_box_received_ = n.qualified_box_received_;
+    n.near_last_command_image_stamp_ns_ = n.raw_box_stamp_ns_-1;
+    n.raw_masks_ = n.qualified_masks_; n.qualified_masks_.clear();
+    n.qualified_box_message_.polygon.points.clear();
+  }
+  static bool KnownReady(GraspLiftExecutor & n) {return n.LockedRgbContinuationReady();}
+  static bool WaitKnown(GraspLiftExecutor & n) {return n.WaitApproachVisualBox();}
+  static bool ObserveKnown(GraspLiftExecutor & n, bool & predicted, bool & known) {
+    geometry_msgs::msg::PointStamped p; rclcpp::Time t(0,0,n.get_clock()->get_clock_type());
+    GraspLiftExecutor::LockedRgbView view;
+    const bool ok=n.ObserveLockedTarget(p,t,predicted,nullptr,nullptr,nullptr,&view,true);
+    known=view.known_target_contour; return ok;
+  }
+  static bool CoveredKnown(GraspLiftExecutor & n) {
+    GraspLiftExecutor::LockedRgbView v;
+    v.valid=v.known_target_contour=true; v.stamp_ns=n.raw_box_stamp_ns_;
+    v.calibration=n.near_calibration_; v.width=v.height=200; v.box=n.raw_box_;
+    return n.FreshProjectedCaptureReferenceCovered(v,n.raw_image_info_);
+  }
+  static auto & RawMask(GraspLiftExecutor & n) {return n.raw_masks_.begin()->second;}
+  static void MissingRawMask(GraspLiftExecutor & n) {n.raw_masks_.clear();}
+  static void AdjacentRawMask(GraspLiftExecutor & n) {
+    auto entry=n.raw_masks_.extract(n.raw_masks_.begin()); entry.key()+=1;
+    n.raw_masks_.insert(std::move(entry));
+  }
+  static void UnfreezeKnown(GraspLiftExecutor & n) {n.terminal_target_frozen_=false;}
+  static void StaleKnown(GraspLiftExecutor & n) {n.raw_box_received_-=std::chrono::seconds(1);}
+  static void LostKnown(GraspLiftExecutor & n) {n.raw_box_valid_=false;}
+  static void OtherKnown(GraspLiftExecutor & n) {n.raw_box_={.75,.75,.95,.95};}
   static bool FactoryLoaded(GraspLiftExecutor & n) {
     std::lock_guard<std::mutex> lock(n.visual_mutex_);
     return n.near_calibration_ready_ && n.near_calibration_.width == 640 &&
@@ -2085,6 +2118,101 @@ TEST_F(NearDepthExecutor, CenterHandoffStillRequiresThreeReliableMeasurements)
   EXPECT_FALSE(NearDepthReplayAccess::QualityFreeze(*node));
   EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
   EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
+}
+
+TEST_F(NearDepthExecutor, KnownCubeContinuesWithoutRepeatingInitialShapeQualification)
+{
+  NearDepthReplayAccess::KnownContour(*node);
+  const auto center=NearDepthReplayAccess::CenterLock(*node);
+  const auto lock=NearDepthReplayAccess::Lock(*node);
+  const auto seed=NearDepthReplayAccess::SeedStamp(*node);
+  EXPECT_TRUE(NearDepthReplayAccess::KnownReady(*node));
+  EXPECT_TRUE(NearDepthReplayAccess::WaitKnown(*node));
+  bool predicted=false,known=false;
+  EXPECT_TRUE(NearDepthReplayAccess::ObserveKnown(*node,predicted,known));
+  EXPECT_TRUE(predicted); EXPECT_TRUE(known);
+  EXPECT_FALSE(NearDepthReplayAccess::DepthFlag(*node));
+  EXPECT_EQ(NearDepthReplayAccess::CenterLock(*node),center);
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node),lock);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),seed);
+}
+
+TEST_F(NearDepthExecutor, KnownCubeCannotBootstrapInitialRecognition)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::UnfreezeKnown(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::KnownReady(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
+  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeCannotBypassMissingReliableSeed)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::NoSeed(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::KnownReady(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeStillNeedsLiveColourRatherThanOldPixels)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::LostKnown(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
+  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeStillRejectsStaleColourReceipt)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::StaleKnown(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
+  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeDoesNotRelockOntoAnUnrelatedColourJump)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::OtherKnown(*node);
+  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeRetainsActualFeedbackAndExactTfGates)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::MissingAxis(*node);
+  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
+  NearDepthReplayAccess::Inputs(*node,false);
+  NearDepthReplayAccess::LostRGB(*node); NearDepthReplayAccess::MissingImageTf(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeCaptureUsesExactCurrentRawContourNotBoundingBox)
+{
+  NearDepthReplayAccess::KnownContour(*node);
+  EXPECT_TRUE(NearDepthReplayAccess::CoveredKnown(*node));
+  auto & mask=NearDepthReplayAccess::RawMask(*node).first;
+  // Original 201px calibration projected on 200px image gives uv=.4975,
+  // pixel(99,99), not the rounded image centre (100,100).
+  mask->data[99*200+99]=0;  // Bbox unchanged; actual projected pixel uncovered.
+  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeCaptureRejectsMissingCurrentMask)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::MissingRawMask(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeCaptureCannotBorrowAnAdjacentFrameMask)
+{
+  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::AdjacentRawMask(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
+}
+
+TEST_F(NearDepthExecutor, KnownCubeCaptureRejectsWrongMaskIdentityAndFrame)
+{
+  NearDepthReplayAccess::KnownContour(*node);
+  auto & mask=NearDepthReplayAccess::RawMask(*node).first;
+  mask->header.frame_id="other_frame";
+  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
+  mask->header.frame_id="camera_depth_optical_frame";
+  mask->data[80*200+80]=0; mask->data[80*200+79]=255; // changes mask bbox
+  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
 }
 
 TEST_F(NearDepthExecutor, CenterFrozenModelIgnoresLaterDepthAndKeepsFeedbackRequired)

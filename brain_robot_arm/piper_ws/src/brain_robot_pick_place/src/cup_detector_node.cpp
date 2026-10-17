@@ -54,6 +54,8 @@ public:
       "/brain_robot_vision/qualified_color_bbox", rclcpp::QoS(1).reliable());
     qualified_mask_publisher_ = create_publisher<sensor_msgs::msg::Image>(
       "/brain_robot_vision/qualified_color_mask", rclcpp::QoS(1).reliable());
+    raw_mask_publisher_ = create_publisher<sensor_msgs::msg::Image>(
+      "/brain_robot_vision/raw_color_mask", rclcpp::QoS(1).reliable());
     raw_info_publisher_ = create_publisher<sensor_msgs::msg::CameraInfo>(
       "/brain_robot_vision/raw_color_info", rclcpp::QoS(1).reliable());
     raw_debug_publisher_ = create_publisher<sensor_msgs::msg::Image>(
@@ -1093,10 +1095,13 @@ private:
     cv::findContours(mask, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE);
     cv::Rect selected;
     double best = 0;
+    std::vector<cv::Point> raw_selected_contour;
     for (const auto & contour : contours) {
       const auto box = cv::boundingRect(contour);
       const double area = cv::contourArea(contour);
-      if (area >= 10 && area > best) {best = area; selected = box;}
+      if (area >= 10 && area > best) {
+        best = area; selected = box; raw_selected_contour = contour;
+      }
     }
     geometry_msgs::msg::PolygonStamped observation;
     observation.header = header;
@@ -1122,6 +1127,15 @@ private:
       cv::Scalar(255, 0, 255), cv::MARKER_CROSS, 10, 1);
     cv::putText(debug, "CAPTURE REF", cv::Point(capture_pixel[0]+5, capture_pixel[1]-5),
       cv::FONT_HERSHEY_SIMPLEX, .3, cv::Scalar(255, 0, 255), 1);
+    // This is the exact current raw contour, NOT a newly qualified object.
+    // Only an already frozen AUTO1 identity may consume it for continuation.
+    // Publish zeros on absence; never retain or synthesize old colour pixels.
+    cv::Mat raw_mask = cv::Mat::zeros(image.size(), CV_8UC1);
+    if (!raw_selected_contour.empty()) {
+      std::vector<std::vector<cv::Point>> shapes{raw_selected_contour};
+      cv::drawContours(raw_mask, shapes, 0, cv::Scalar(255), cv::FILLED);
+    }
+    raw_mask_publisher_->publish(*cv_bridge::CvImage(header, "mono8", raw_mask).toImageMsg());
     raw_bbox_publisher_->publish(observation);  // Empty polygon explicitly invalidates old colour.
     raw_debug_publisher_->publish(*cv_bridge::CvImage(header, "bgr8", debug).toImageMsg());
 
@@ -1197,6 +1211,7 @@ private:
 
   rclcpp::Publisher<geometry_msgs::msg::PolygonStamped>::SharedPtr raw_bbox_publisher_;
   rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr qualified_mask_publisher_;
+  rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr raw_mask_publisher_;
   rclcpp::Publisher<geometry_msgs::msg::PolygonStamped>::SharedPtr qualified_bbox_publisher_;
   rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr raw_info_publisher_;
   rclcpp::Publisher<geometry_msgs::msg::PointStamped>::SharedPtr raw_target_projection_publisher_;

@@ -178,6 +178,14 @@ public:
           {message, std::chrono::steady_clock::now()};
         while (qualified_masks_.size() > 24) {qualified_masks_.erase(qualified_masks_.begin());}
       });
+    raw_mask_subscription_ = create_subscription<sensor_msgs::msg::Image>(
+      "/brain_robot_vision/raw_color_mask", rclcpp::QoS(1).reliable(),
+      [this](const sensor_msgs::msg::Image::SharedPtr message) {
+        std::lock_guard<std::mutex> lock(visual_mutex_);
+        raw_masks_[rclcpp::Time(message->header.stamp).nanoseconds()] =
+          {message, std::chrono::steady_clock::now()};
+        while (raw_masks_.size() > 24) {raw_masks_.erase(raw_masks_.begin());}
+      });
     if (near_depth_rgb_tracking_enabled_ && !simulation_only_) {
       detector_parameters_ = std::make_shared<rclcpp::AsyncParametersClient>(this, "/cube_detector");
       calibration_timer_ = create_wall_timer(std::chrono::milliseconds(500), [this]() {
@@ -1651,6 +1659,7 @@ private:
   struct LockedRgbView
   {
     bool valid{false}, recovering{false};
+    bool known_target_contour{false};
     bool measured_rgbd{false};
     double measured_color_range_m{0}, measured_size_m{0}, measured_min_size_m{0};
     visual_grasp::Box box{};
@@ -1671,6 +1680,18 @@ private:
     rgbd_observation::Snapshot quality;
   };
 
+  bool LockedRgbContinuationReady() const
+  {
+    // Initial recognition/coarse depth still require their original shape gate.
+    // After the deliberate world-model freeze this is the SAME known cube;
+    // perspective changing its silhouette must not force re-identification.
+    return geometric_center_grasp_enabled_ && automatic_rgb_approach_enabled_ &&
+      near_depth_rgb_tracking_enabled_ && static_target_lock_ &&
+      !p4_open_loop_enabled_ && target_model_locked_ && terminal_target_frozen_ &&
+      !coarse_depth_tracking_ && locked_center_valid_ && near_seed_.valid &&
+      near_last_full_rgb_view_.valid;
+  }
+
   bool ObserveLockedTarget(
     geometry_msgs::msg::PointStamped & reference, rclcpp::Time & image_time,
     bool & predicted,
@@ -1686,16 +1707,35 @@ private:
     sensor_msgs::msg::CameraInfo info;
     near_depth::Calibration calibration;
     bool recovering = false;
+    bool known_target_contour = false;
     std::chrono::steady_clock::time_point received;
     {
       std::lock_guard<std::mutex> lock(visual_mutex_);
       if (!near_calibration_ready_) {return false;}
       message = qualified_box_message_; info = raw_image_info_;
       received = qualified_box_received_; calibration = near_calibration_;
+      if (LockedRgbContinuationReady() && raw_box_valid_ &&
+        (message.polygon.points.empty() ||
+        rclcpp::Time(message.header.stamp).nanoseconds() != raw_box_stamp_ns_))
+      {
+        message.header = info.header;
+        message.header.stamp = rclcpp::Time(raw_box_stamp_ns_);
+        message.polygon.points.clear();
+        for (const auto & xy : {std::pair<double, double>{raw_box_.left, raw_box_.top},
+          {raw_box_.right, raw_box_.top}, {raw_box_.right, raw_box_.bottom},
+          {raw_box_.left, raw_box_.bottom}})
+        {
+          geometry_msgs::msg::Point32 point;
+          point.x = xy.first; point.y = xy.second; message.polygon.points.push_back(point);
+        }
+        received = raw_box_received_;
+        known_target_contour = true;
+        recovering = near_depth::Cropped(raw_box_, info.width, info.height);
+      }
       // A clipped raw contour may recover an ALREADY qualified identity. Never
       // bootstrap from it or use its truncated centre as depth. Closure still
       // needs the same-image capture reference and the original 3-D jaw check.
-      if (message.polygon.points.empty() && near_seed_.valid &&
+      if (!known_target_contour && message.polygon.points.empty() && near_seed_.valid &&
         near_last_full_rgb_view_.valid && raw_box_valid_ &&
         near_depth::Cropped(raw_box_, info.width, info.height) &&
         visual_grasp::Associated(near_last_visible_rgb_box_, raw_box_))
@@ -2159,6 +2199,7 @@ private:
       }
       LockedRgbView view;
       view.valid = true; view.recovering = recovering; view.box = box;
+      view.known_target_contour = known_target_contour;
       view.measured_rgbd = measured_same_image;
       if (need_measured_center) {
         view.geometric_center = measured_center;
@@ -2245,7 +2286,7 @@ private:
           near_last_full_rgb_view_.valid && near_depth::Cropped(raw_box_,
           raw_image_info_.width, raw_image_info_.height);
         if (raw_box_stamp_ns_ > near_last_command_image_stamp_ns_ &&
-          (qualified_same_frame || clipped_known_frame)) {return true;}
+          (qualified_same_frame || clipped_known_frame || LockedRgbContinuationReady())) {return true;}
       }
       std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
@@ -4904,8 +4945,9 @@ private:
       sensor_msgs::msg::Image::SharedPtr mask;
       {
         std::lock_guard<std::mutex> lock(visual_mutex_);
-        const auto it = qualified_masks_.find(view.stamp_ns);
-        if (it != qualified_masks_.end() && std::chrono::duration<double>(
+        const auto & masks = view.known_target_contour ? raw_masks_ : qualified_masks_;
+        const auto it = masks.find(view.stamp_ns);
+        if (it != masks.end() && std::chrono::duration<double>(
             std::chrono::steady_clock::now()-it->second.second).count() <= target_timeout_s_) {
           mask = it->second.first;
         }
@@ -6147,8 +6189,11 @@ private:
   rclcpp::Subscription<geometry_msgs::msg::PolygonStamped>::SharedPtr qualified_bbox_subscription_;
   rclcpp::Subscription<sensor_msgs::msg::CameraInfo>::SharedPtr raw_info_subscription_;
   rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr qualified_mask_subscription_;
+  rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr raw_mask_subscription_;
   std::map<int64_t, std::pair<sensor_msgs::msg::Image::SharedPtr,
     std::chrono::steady_clock::time_point>> qualified_masks_;
+  std::map<std::int64_t, std::pair<sensor_msgs::msg::Image::SharedPtr,
+    std::chrono::steady_clock::time_point>> raw_masks_;
   rclcpp::Subscription<geometry_msgs::msg::PointStamped>::SharedPtr target_point_subscription_;
   rclcpp::Subscription<geometry_msgs::msg::Vector3Stamped>::SharedPtr target_size_subscription_;
   rclcpp::Subscription<geometry_msgs::msg::Vector3Stamped>::SharedPtr target_error_subscription_;

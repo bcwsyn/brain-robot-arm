@@ -1,4 +1,12 @@
-# checkpoint62当前：本次实机模型冻结交接通过，57/64因RGB形状门停止；J5收尾新状态禁止自动续动
+# checkpoint63当前：已知方块不再重复初识别形状门；规范源码/离线已过，运行未部署
+
+用户明确“已经靠近后就一定是同一个方块了，不用质疑，不用那么严格”。据此仅普通几何中心AUTO1在可靠模型/中心/seed已冻结后，可沿用当前raw颜色轮廓继续原RGB靠近，不再每帧用初识别长宽比否定身份。初识别规则/qualified框/mask与1.45等阈值不变；新raw_color_mask是当前raw框同一真实颜色轮廓，缺目标即全零，不能当初始身份/新中心。最终覆盖选择同帧原轮廓mask，保留原frame/尺寸/边界/像素/反馈校验，不能只凭框闭爪。原FreshFaceInsideJaws/FrozenCenterInsideJaws/指尖中点投影/中心来源/限位/轨迹方法逐字不变。
+
+只同步规范detector源0fedbd81…、executor源9f3e12f0…、实际方法测试15ec11e7…三文件；无运行部署。原103+新增11=114/0失败/0错误、JUnit9.187秒；实际新detector域78零深度/原RGB两帧加无目标共3场景通过，形变帧qualified仍空但raw轮廓正常、缺目标立即清零。第一轮113/114唯一失败为测试清错投影像素100而实际99，已改测试像素/原失败保留，不改生产投影或EXPECT_FALSE。私有-O0定向构建202.896738秒/重建162.168470秒均rc0，不是生产O3发布ELF。
+
+详[63](docs/evidence/piper_calibration_resume_20261017/checkpoint63_known_cube_continuation/README.md)，私有rgb_locked_identity_audit_20261018.xCm59f有before_canonical、构建、XML、实际C++帧回放/域78检测器回放和scope。scope在同步规范前核旧canonical，仅历史证据；同步后不要按旧baseline误判。运行executor源码仍5e0a0de4…/ELF e15a3d36…、detector源码d524560a…/ELF e0901c3c…、入口9f56f39a…/用户脏测试cf1b8767…保持。不重复实机/采CAN/相机/量尺标定、不复制测试ELF发布。新部署需相应发布构建/备份/安装核对并明确部署范围；62 J5=false/−1.319219944与用户“静止的”不证恢复/可靠支撑，不据旧数据使能回位/失能/Reset或试抓。本轮无设备/运动，完整目标未验收、不complete，仅本地不push。
+
+# checkpoint62历史：本次实机模型冻结交接通过，57/64因RGB形状门停止；J5收尾新状态禁止自动续动
 
 用户“确认进行”已实际沿原入口只按一次1（AUTO_START=0/P4=0），11点39.0771766s观测→SEARCH/ALIGN/GRASP_READY→21段粗靠近。1792258127.599 QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN：当前RGBD质量下降后用旧可靠模型继续RGB，不再等新中心；修复58/部署59已实测跨过56阻断。末细靠近step146/57of64、90/131命令和146/195循环，未耗尽；1792258216.906 FAULT_AUTOMATIC_RGB_FRESH_TARGET_UNAVAILABLE，无闭爪抬升。原RGB仍见方块，独立RGB合格框变空；现HSV/旋转形状纯离线复算末aspect1.564338>1.45，矩形填充.677742>.58。不是新深度门，不直接放宽形状/重复试抓。
 
