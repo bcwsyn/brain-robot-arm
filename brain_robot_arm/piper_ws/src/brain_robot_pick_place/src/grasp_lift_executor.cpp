@@ -1635,7 +1635,8 @@ private:
       message = qualified_box_message_; info = raw_image_info_;
       received = qualified_box_received_; calibration = near_calibration_;
       // A clipped raw contour may recover an ALREADY qualified identity. Never
-      // bootstrap from it, use its truncated centre as depth, or authorize close.
+      // bootstrap from it or use its truncated centre as depth. Closure still
+      // needs the same-image capture reference and the original 3-D jaw check.
       if (message.polygon.points.empty() && near_seed_.valid &&
         near_last_full_rgb_view_.valid && raw_box_valid_ &&
         near_depth::Cropped(raw_box_, info.width, info.height) &&
@@ -2672,8 +2673,10 @@ private:
     // Same original RGB grid as ALIGN and final capture, with a path-progress
     // reference supplied by the approach. Coarse/ALIGN keep the centre default.
     const double desired_x = desired[0], desired_y = desired[1];
+    const bool terminal_rgb = automatic_rgb_approach_enabled_ && terminal_target_frozen_ &&
+      !coarse_depth_tracking_;
     if (std::max(std::abs(x-desired_x), std::abs(y-desired_y)) <= grasp_alignment_error_ratio_ &&
-      !view.recovering && visual_grasp::FullView(view.box)) {return false;}
+      (terminal_rgb || (!view.recovering && visual_grasp::FullView(view.box)))) {return false;}
     double ray_u = desired_x*view.width*(c.width-1)/(view.width-1);
     const double ray_v = desired_y*view.height*(c.height-1)/(view.height-1);
     if (c.mirror) {ray_u = c.width - 1 - ray_u;}
@@ -2786,6 +2789,7 @@ private:
       final_capture_reference_uv_[1] != .5;
     trajectory_msgs::msg::JointTrajectory last_trajectory;
     geometry_msgs::msg::PoseStamped last_goal;
+    bool capture_confirmed = false;
     gg::DirectedPose completed_reachable;
     std::size_t completed_reachable_cursor = waypoints.size() + 1;
     for (std::size_t step = 0; rclcpp::ok() && !cancel_requested_ &&
@@ -2804,10 +2808,15 @@ private:
       const gg::DirectedPose current{{fk.translation().x(), fk.translation().y(), fk.translation().z()},
         {q.x(), q.y(), q.z(), q.w()}};
       const bool capture_phase = cursor == waypoints.size();
-      // The original final checks, not exhausted waypoint indices, decide
-      // closure. No new depth, target or motion allowance is created here.
-      if (capture_phase && view.valid && visual_grasp::FullView(view.box) &&
-        FreshFaceInsideJaws()) {break;}
+      // Stop approaching as soon as the original capture checks pass, even
+      // before the last waypoint or with a partially clipped, associated cube.
+      // A nonempty executed trajectory retains the original landing review.
+      if (view.valid && !last_trajectory.points.empty() && FreshFaceInsideJaws()) {
+        capture_confirmed = true;
+        RCLCPP_INFO(get_logger(), "AUTOMATIC_RGB_EARLY_CAPTURE_CONFIRMED waypoint=%zu/%zu "
+          "ORIGINAL_JAW_CHECKS_NO_FULL_VIEW_REQUIREMENT", cursor, waypoints.size());
+        break;
+      }
       const auto desired = visual_grasp::ApproachReference(
         {final_capture_reference_uv_[0], final_capture_reference_uv_[1]},
         cursor, waypoints.size());
@@ -2819,15 +2828,13 @@ private:
         RCLCPP_INFO(get_logger(), "RGB_CORRECTION_CLAMPED estimate=%.6f applied=%.6f "
           "REPLAN_FROM_ACTUAL_NEXT_FRAME", correction.norm(), extra);
       }
-      const bool recovery = view.valid &&
+      const bool partial_view = view.valid &&
         (view.recovering || !visual_grasp::FullView(view.box));
-      if (recovery) {
-        nominal = current;  // Restore view, not blind forward motion.
-        completed_reachable_cursor = waypoints.size() + 1;
-      }
-      else {
-        for (int i = 0; i < 3; ++i) {nominal.origin[i] += correction[i]*scale;}
-      }
+      // LockedRgbCorrection has already checked live identity, exact image TF,
+      // actual feedback and the existing prediction budget. A clipped centroid
+      // is not used as new depth; keep the checked path and bounded correction
+      // instead of replacing forward motion with full-view restoration.
+      for (int i = 0; i < 3; ++i) {nominal.origin[i] += correction[i]*scale;}
       const bool gaze = GuardApproachView(nominal, tool_to_camera, view, desired);
       gg::DirectedPose goal;
       try {
@@ -2840,7 +2847,7 @@ private:
       const auto * selected = completed_reachable_cursor == cursor ? &completed_reachable : nullptr;
       // A view correction is an active pose command, not a path waypoint that
       // may be skipped under the original 10mm/0.12rad landing tolerance.
-      const bool view_motion = (recovery || capture_phase) && gaze && !RgbWaypointReached(current, goal,
+      const bool view_motion = capture_phase && gaze && !RgbWaypointReached(current, goal,
         gripper_tip_offset_m_, 1e-6, 1e-6);
       if (!view_motion && RgbWaypointReached(current, nominal, gripper_tip_offset_m_,
         grasp_landing_tolerance_m_, grasp_landing_orientation_tolerance_rad_, selected)) {
@@ -2849,16 +2856,11 @@ private:
           // fresh image within the SAME finite cycle/motion/travel budgets.
           PublishDiagnostic("AUTOMATIC_RGB_CAPTURE_REFERENCE_WAITING_FOR_NEXT_FRAME");
           near_last_command_image_stamp_ns_ = view.stamp_ns;
-        } else if (!recovery) {
+        } else {
           RCLCPP_INFO(get_logger(), "AUTOMATIC_RGB_WAYPOINT_REACHED waypoint=%zu/%zu "
             "orientation=%s FRESH_FEEDBACK_ORIGINAL_TIP_TOLERANCE", cursor, waypoints.size(),
             selected ? "COMPLETED_REACHABLE" : "NOMINAL");
           ++cursor; completed_reachable_cursor = waypoints.size() + 1;
-        }
-        else {
-          // Report a genuinely unavailable recovery once, rather than pretend
-          // current->current restored the view and burn the whole path budget.
-          Fail("AUTOMATIC_RGB_VIEW_RECOVERY_NO_POSE_STEP"); return;
         }
         continue;
       }
@@ -2877,8 +2879,8 @@ private:
       RCLCPP_INFO(get_logger(), "AUTOMATIC_RGB_STEP=%zu waypoint=%zu/%zu correction=%.4f "
         "LOCKED_RANGE_ESTIMATE_NOT_NEW_DEPTH", step, cursor, waypoints.size(), correction.norm());
       RCLCPP_INFO(get_logger(), "RGB_VIEW image_stamp=%ld box=(%.3f,%.3f,%.3f,%.3f) "
-        "gaze=%s recovery=%s", view.stamp_ns, view.box.left, view.box.top,
-        view.box.right, view.box.bottom, gaze ? "true" : "false", recovery ? "true" : "false");
+        "gaze=%s partial_view=%s", view.stamp_ns, view.box.left, view.box.top,
+        view.box.right, view.box.bottom, gaze ? "true" : "false", partial_view ? "true" : "false");
       near_last_command_image_stamp_ns_ = view.valid ? view.stamp_ns : near_last_image_stamp_ns_;
       bool selected_reachable = false;
       ++motion_steps;
@@ -2889,7 +2891,7 @@ private:
         Fail("AUTOMATIC_RGB_STEP_EXECUTION_FAILED"); return;
       }
       completed_reachable_cursor = waypoints.size() + 1;
-      if (selected_reachable && !recovery) {
+      if (selected_reachable) {
         const auto & p = last_goal.pose;
         completed_reachable = {{p.position.x, p.position.y, p.position.z},
           {p.orientation.x, p.orientation.y, p.orientation.z, p.orientation.w}};
@@ -2897,8 +2899,8 @@ private:
       }
     }
     if (cancel_requested_) {return;}
-    if (cursor != waypoints.size() || last_trajectory.points.empty() ||
-      !WaitFullVisualBox() || !FreshFaceInsideJaws() ||
+    if (!capture_confirmed || last_trajectory.points.empty() ||
+      !WaitApproachVisualBox() || !FreshFaceInsideJaws() ||
       !EnsureRealTopDownLanding(last_goal, last_trajectory)) {
       Fail("AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE"); return;
     }
@@ -4684,7 +4686,10 @@ private:
       // Use one autonomous identity check for BOTH fresh-depth and RGB-only
       // modes. A newly detected purple point cannot replace the locked cube
       // at the final closure decision.
-      if (!ObserveLockedTarget(face, capture_stamp, predicted) || near_view_recovery_ ||
+      const bool partial_approach_capture = automatic_rgb_approach_enabled_ &&
+        terminal_target_frozen_ && !coarse_depth_tracking_;
+      if (!ObserveLockedTarget(face, capture_stamp, predicted) ||
+        (near_view_recovery_ && !partial_approach_capture) ||
         near_rgb_association_bad_frames_seen_ != 0)
       {
         PublishDiagnostic("JAW_CAPTURE_LOCKED_OBJECT_UNCONFIRMED_NO_CLOSE");

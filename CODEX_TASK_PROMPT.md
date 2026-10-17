@@ -1,5 +1,9 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**32离线与部署通过**：63实际方法测试0失败/6.484096秒，两target构建rc0/336.867505秒；10方法/原entry等5路径不变，ELF74f1e59f…。新鲜SDK59/60、q波动0、末六true/速度0/99.6mm，全窗rc2保留。echo18已处理/当前18，复用链路，先提交后原AUTO1实测，尚无本轮实体抓取结果。
+
+**checkpoint32新批准优先**：用户“同意局部修改并实测”，仅原细RGB允许同一方块部分出画继续原路径/有界纠偏，不再恢复完整视野才推进；原三维夹持检查通过即提前结束靠近。原同帧闭爪参考轮廓覆盖/三维两指/真实反馈/TF/限位碰撞/0.5N·m/预算不变，不要求中心重合、不换三维点。仅执行器和实际方法测试，定向构建中，尚未实体运行/抓起；回退2cbd96c。详[32](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)。31旧“新RGB须批准”已仅对此范围解除，其他freeze保持。
+
 **checkpoint31最终优先**：代码5dd85aa、177离线回归/构建部署通过后原AUTO1实测。原adapter实际接受真实J4-.800226056起点的16点向内观测轨迹并实际到位→SEARCH→ALIGN→GRASP_READY，继续下降并完成64/70细路点；原起点问题已通过该实体接管验证。新停在cursor64视野恢复，54命令中51次recovery=true、末框bottom1.0，141/141原预算耗尽，未闭爪抬升。并非本轮CAN守护/新增限位。原主FAULT后主动TERM保持使能退出rc143，记录器主动INT，源全退、末六true/99.6mm，未Reset Disable。下一仅离线核对恢复视野几何/实际图像方向，新的RGB策略修改须另说明获批，不增加预算/盲重跑或让用户重采已批准板标定；[31完整证据](docs/evidence/piper_calibration_resume_20261017/checkpoint31_inward_start_recovery/README.md)。下方待实测/旧blocked为历史，完整目标未完成。
 
 **31离线已过、准备同原入口实测**：177项回归0失败，两target构建rc0/244.330451秒；四源部署一致，adapter运行符号链接仍指活动源。原entry/launch/YAML/TF/TCP/限位数值/候选几何/夹持/力矩不改，原接管输出速率等AST保持。echo18已处理/累计18，无新事件，复用链路。先提交再原AUTO1实测，不重置机械臂或重做相机标定；实体回界/抓取结果尚待，正式总目标未完成。

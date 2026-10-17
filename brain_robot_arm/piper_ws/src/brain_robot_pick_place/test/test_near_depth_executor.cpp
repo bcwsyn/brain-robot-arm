@@ -205,6 +205,18 @@ struct NearDepthReplayAccess
     n.raw_box_stamp_ns_ = n.now().nanoseconds()-1000000;
     n.raw_box_received_ = std::chrono::steady_clock::now();
   }
+  static void ClippedCaptureFrame(GraspLiftExecutor & n, bool covered = true) {
+    ClippedRaw(n);
+    n.raw_box_ = {.4, .7, .6, 1};
+    rgbd_observation::Snapshot s;
+    s.header = n.raw_image_info_.header;
+    s.header.stamp = rclcpp::Time(n.raw_box_stamp_ns_);
+    s.capture_reference_present = true;
+    s.capture_reference_u = n.final_capture_reference_uv_[0];
+    s.capture_reference_v = n.final_capture_reference_uv_[1];
+    s.capture_reference_covered = covered;
+    n.rgbd_observations_[n.raw_box_stamp_ns_] = {s, std::chrono::steady_clock::now()};
+  }
   static void NoSeed(GraspLiftExecutor & n) {n.near_seed_.valid = false;}
   static void Automatic(GraspLiftExecutor & n) {
     n.automatic_rgb_approach_enabled_ = true;
@@ -1156,6 +1168,57 @@ TEST_F(NearDepthExecutor, PartialViewRecoversKnownIdentityButCannotAuthorizeClos
   EXPECT_TRUE(predicted);
   EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed_stamp);
   EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+}
+
+TEST_F(NearDepthExecutor, FrozenAutomaticCaptureAcceptsPartialCubeWithOriginalJawChecks)
+{
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  NearDepthReplayAccess::Inputs(*node, false);
+  NearDepthReplayAccess::ReviewedAllowance(*node, .15);
+  NearDepthReplayAccess::ShiftCameraY(*node, -.075);
+  NearDepthReplayAccess::ColourBoxY(*node, .70f, .90f);
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  const auto seed_stamp = NearDepthReplayAccess::SeedStamp(*node);
+  NearDepthReplayAccess::FrozenApproach(*node);
+  NearDepthReplayAccess::SetCaptureReference(*node, .5375, .825);
+  NearDepthReplayAccess::ClippedCaptureFrame(*node);
+  EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed_stamp);
+  // Visible contour overlap is a range, not equality of the two centres.
+  NearDepthReplayAccess::ClippedCaptureFrame(*node, false);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::ClippedCaptureFrame(*node);
+  NearDepthReplayAccess::BadOpening(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+}
+
+TEST_F(NearDepthExecutor, PartialCaptureStillRejectsStaleFeedbackAndUnseededIdentity)
+{
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  NearDepthReplayAccess::FrozenApproach(*node);
+  NearDepthReplayAccess::ClippedCaptureFrame(*node);
+  NearDepthReplayAccess::AgeFeedback(*node, 10);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::Inputs(*node, false);
+  NearDepthReplayAccess::ClippedCaptureFrame(*node);
+  NearDepthReplayAccess::NoSeed(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+}
+
+TEST_F(NearDepthExecutor, FrozenPartialViewWithinExistingAlignmentRangeNeedsNoExtraAim)
+{
+  NearDepthReplayAccess::FrozenApproach(*node);
+  grasp_geometry::DirectedPose nominal{{0, 0, 0}, {0, 0, 0, 1}};
+  Eigen::Isometry3d camera = Eigen::Isometry3d::Identity();
+  const double y = (.81*200-100)/100*.2;
+  EXPECT_FALSE(NearDepthReplayAccess::ViewGoal(*node, nominal, camera,
+    {.4, .7, .6, 1}, {0, y, .2}, true, {.5, .81}));
+  EXPECT_DOUBLE_EQ(nominal.origin[0], 0);
+  EXPECT_DOUBLE_EQ(nominal.origin[1], 0);
+  EXPECT_DOUBLE_EQ(nominal.origin[2], 0);
+  EXPECT_DOUBLE_EQ(nominal.orientation[3], 1);
 }
 
 TEST_F(NearDepthExecutor, CheckedPathAllowanceCanExceed30mmButRemainsFinite)
