@@ -1,0 +1,325 @@
+{
+  "operator_authorization_initial": "允许（下放→张爪→新图定位→同高度再前进5至10mm→缓闭并小幅抬升）",
+  "operator_new_request": "再前进5mm再进行闭爪",
+  "operator_latest_instruction": "你前进之后先让我观察一下，我发布命令再决定要不要闭爪",
+  "latest_scope": "full-open, attempt extra5mm, then await explicit user command; no automatic close/lift",
+  "scope_changes_honored": true,
+  "private_root": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ",
+  "base_commit": "65a23ca",
+  "production_changed": false,
+  "production_SHA_verified_unchanged": {
+    "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+  },
+  "return_down": {
+    "terminal_rc": 0,
+    "wrapper_s": 55.246147,
+    "delta_actual_m": [
+      0.00018721236843388667,
+      2.045629292390938e-05,
+      -0.018418153885050054
+    ]
+  },
+  "initial_open": {
+    "terminal_rc": 0,
+    "wrapper_s": 43.714692,
+    "opened_feedback": {
+      "epoch": 1792218791.6964166,
+      "q": [
+        -0.18492384400000003,
+        2.0477511600000002,
+        -1.3506889200000003,
+        -0.131928972,
+        0.619418996,
+        0.17068954
+      ],
+      "gap_m": 0.0994,
+      "source_stamp_ns": "1792218791695777925"
+    },
+    "q_delta_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "first5_pre_rgb_failure": {
+    "terminal_rc": 2,
+    "wrapper_s": 28.456421,
+    "error": "TimeoutError('three original pre-move RGB frames')",
+    "trajectory_published": false
+  },
+  "first5_executed": {
+    "terminal_rc": 0,
+    "wrapper_s": 31.240899,
+    "actual_delta_m": [
+      0.004741405738807547,
+      -0.0008983996614747858,
+      1.0909309791279354e-05
+    ]
+  },
+  "second3_pre_rgb_failure": {
+    "terminal_rc": 2,
+    "wrapper_s": 25.185579,
+    "error": "TimeoutError('three original pre-move RGB frames')",
+    "trajectory_published": false
+  },
+  "second3_executed": {
+    "terminal_rc": 0,
+    "wrapper_s": 28.091577,
+    "actual_delta_m": [
+      0.0029355367838854174,
+      -0.0004986674072690461,
+      0.00022140091055353195
+    ]
+  },
+  "cumulative_forward_before_close": {
+    "requested_mm": 8,
+    "actual_delta_m": [
+      0.007676942522692964,
+      -0.001397067068743832,
+      0.0002323102203448113
+    ],
+    "actual_horizontal_mm": 7.803027802801929
+  },
+  "original_entry_close": {
+    "terminal_rc": 1,
+    "wrapper_s": 141.032877,
+    "terminal_state": "P4_GRIPPER_TEST_CONTACT_CANDIDATE_NO_LIFT",
+    "torque_command_Nm": 0.5,
+    "feedback_gap_mm": 36.6,
+    "lift_executed": false,
+    "physical_contact_confirmed_by_operator": false,
+    "same_original_entry": true,
+    "new_events_suppressed": false,
+    "echo_preflight": {
+      "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+      "old_handled_echo": 5,
+      "current_cumulative_echo": 13,
+      "unhandled_echo_events_left_for_original_entry_recovery": 8,
+      "carried_only_verified_same_boot_handled_events": true,
+      "new_events_suppressed": false,
+      "CAN_or_USB_recovery_done": false,
+      "original_script_SHA256": {
+        "/home/johnwick/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+        "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54"
+      },
+      "scope": "existing P4_GRIPPER_TEST_ONLY branch, no visual/start, six-axis trajectory, return, reset, disable or lift"
+    }
+  },
+  "late_termination": {
+    "pid": 97244,
+    "ownership_cmdline_and_LOG_DIR_verified": true,
+    "SIGTERM_sent": true,
+    "captured_terminal_already_contact_candidate": true,
+    "did_not_prevent_already_completed_close": true,
+    "entry_final_rc": 1,
+    "exact_message_arrival_timestamp_available": false,
+    "chronology_limit": "Contact candidate already observed when processing the new request and checking the process; exact close-vs-message-arrival ordering not established."
+  },
+  "reopened_for_latest_request": {
+    "terminal_rc": 0,
+    "wrapper_s": 34.887999,
+    "opened_feedback": {
+      "epoch": 1792219419.3987296,
+      "q": [
+        -0.18492384400000003,
+        2.071021456,
+        -1.3925021880000001,
+        -0.128178512,
+        0.6380143000000001,
+        0.166799528
+      ],
+      "gap_m": 0.0994,
+      "source_stamp_ns": "1792219419398029683"
+    },
+    "q_delta_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "latest_extra5_attempt": {
+    "terminal_rc": 2,
+    "wrapper_s": 11.394841,
+    "cartesian_fraction": 0.0,
+    "cartesian_error_code": {
+      "val": 1
+    },
+    "trajectory_points": 1,
+    "trajectory_published": false,
+    "actual_additional5mm_executed": false,
+    "error": "AssertionError('Original complete Cartesian plan failed')",
+    "last_feedback": {
+      "epoch": 1792219458.7743602,
+      "stamp_ns": 1792219458773337968,
+      "q": [
+        -0.18492384400000003,
+        2.071021456,
+        -1.3925021880000001,
+        -0.128178512,
+        0.6380143000000001,
+        0.166799528
+      ],
+      "gap_m": 0.0994
+    },
+    "q3_rad": -1.3925021880000001,
+    "task_q3_min_rad": -1.4,
+    "limit_proximity_is_clue_not_confirmed_unique_cause": true
+  },
+  "last_hardware_enable_snapshot": {
+    "epoch": 1792219425.6552896,
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "opening_mm": 99.4,
+    "q_driver_rad": [
+      -0.18492384400000003,
+      2.071021456,
+      -1.3925021880000001,
+      -0.128178512,
+      0.6380143000000001,
+      0.166799528
+    ]
+  },
+  "no_hardware_disable_reset_firmware_master_slave_actions": true,
+  "no_close_after_latest_observe_instruction": true,
+  "no_new_lift_this_trial": true,
+  "no_active_matched_control_camera_or_capture_sources_at_packaging": true,
+  "final_original_RGB": {
+    "kind": "rgb",
+    "stamp_ns": 1792219514429246808,
+    "path": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/final_observation_capture/1792219514429246808_rgb.png",
+    "epoch": 1792219514.436441,
+    "latest_feedback_not_image_time": null,
+    "state": null
+  },
+  "raw_capture": {
+    "close_RGB_count": 286,
+    "close_states": [
+      {
+        "kind": "state",
+        "epoch": 1792219261.5435402,
+        "state": "P4_WAITING_FOR_EXPLICIT_EXECUTE"
+      },
+      {
+        "kind": "state",
+        "epoch": 1792219272.6211998,
+        "state": "P4_READY_FOR_EXPLICIT_EXECUTE"
+      },
+      {
+        "kind": "state",
+        "epoch": 1792219291.2631133,
+        "state": "P4_GRIPPER_TEST_OPENING"
+      },
+      {
+        "kind": "state",
+        "epoch": 1792219293.2728941,
+        "state": "P4_GRIPPER_TEST_CLOSING"
+      },
+      {
+        "kind": "state",
+        "epoch": 1792219304.8792458,
+        "state": "P4_GRIPPER_TEST_CONTACT_CANDIDATE_NO_LIFT"
+      }
+    ],
+    "final_RGB_count": 40
+  },
+  "camera_findings": {
+    "default_source_only_one_frame_then_stalled": true,
+    "direct_V4L2_10frames_probe_s": [
+      0.882762,
+      0.880727
+    ],
+    "process_only_OPENCV_VIDEOIO_PRIORITY_GSTREAMER": 0,
+    "first_V4L2_run_RGB_publications": 105,
+    "V4L2_reopen_also_timed_out_once": true,
+    "V4L2_priming_followed_by_second_success": true,
+    "permanent_root_cause_or_fix_proven": false,
+    "production_camera_script_modified": false,
+    "official_environment_reference": "https://docs.opencv.org/4.11.0/d6/dea/tutorial_env_reference.html"
+  },
+  "transcribed_early_diagnostic_failures_not_raw_log_files": [
+    "ordinary sandbox ip/libusb/sudo permission denied (no-new-privileges); host SDK then60fresh, not hardware disconnect",
+    "original private preflight asserted current echo count5 but actual13; updated only private check to carry old5 and leave8 unhandled for original entry",
+    "one read-only contour command omitted PYTHONNOUSERSITE and failed NumPy2/systemcv2 import; rerun with existing env succeeded; no dependencies changed"
+  ],
+  "cleanup_limitations": "Some owned sources needed SIGKILL/-9; MoveGroup child teardown SIGSEGV/-11 retained in original logs; do not claim all-child rc0.",
+  "not_completed": {
+    "new_confirmed_lift_this_trial": true,
+    "full_original_autonomous_cycle": true,
+    "three_trial_acceptance": true,
+    "5fit1heldout_calibration_approved": true
+  },
+  "calibration_qualified_train": 2,
+  "calibration_required_train": 5,
+  "heldout_independent_records": 1,
+  "next_action": "Hold fully open; wait for user observation/explicit next command. Do not execute partial5mm, close, lift, change attitude/limits/TF or repeat same failed plan.",
+  "selected_original_images": [
+    {
+      "name": "before_lower.png",
+      "source": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/return_down/before_02.png",
+      "sha256": "68938c37bd28a4d2f02933223d3d7a82d9ae4f1af5bedd35f8df96c7d262418b",
+      "bytes": 82894
+    },
+    {
+      "name": "after_lower.png",
+      "source": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/return_down/after_02.png",
+      "sha256": "c1b26428393a7d016b0a1c9ed87690698944f76339149e35725ce4722558a1d7",
+      "bytes": 84977
+    },
+    {
+      "name": "released_before_forward.png",
+      "source": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/released_rgb_capture/1792218836650854930_rgb.png",
+      "sha256": "b5bda722d21f405eac8a4ebb31ece65235042dbc6f3279521a3dbd4e4a4333c6",
+      "bytes": 83974
+    },
+    {
+      "name": "after_first5mm.png",
+      "source": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/forward5_v4l2/after_02.png",
+      "sha256": "77afe5b80dc296d85f60fb5af2e92177bb09dc3b399fb103b2864e0e9c69af5d",
+      "bytes": 85659
+    },
+    {
+      "name": "after_cumulative8mm.png",
+      "source": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/forward3_reopen/after_02.png",
+      "sha256": "b937eb162cc702b289abd4370b959997f89e818a935b5a800c296908324cddc1",
+      "bytes": 85076
+    },
+    {
+      "name": "closed_at_stop_check.png",
+      "source": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/close_capture/1792219305063004438_rgb.png",
+      "sha256": "8bbd9d7614cf51f3ef9e96a655924dd7f7e7609c6607b5af4dc3e03064aeb618",
+      "bytes": 86813
+    },
+    {
+      "name": "final_open_waiting_for_user.png",
+      "source": "/home/johnwick/brain_robot_logs/deeper_grasp_retry_20261017.aGBiWZ/final_observation_capture/1792219514429246808_rgb.png",
+      "sha256": "cf69728c3027bb9d29048dfd1fa5427fad224307a9d7bc026aae9fb0081b7a68",
+      "bytes": 84763
+    }
+  ],
+  "archive_members": 167,
+  "all_archive_member_SHA_verified": true,
+  "private_large_logs_or_bags_not_in_archive": [
+    {
+      "path": "original_close/gripper_can.log",
+      "bytes": 9651070,
+      "sha256": "247eb3c32739053290365d5c35139071f74afee9fb39b56305d14a07e7b73c69"
+    }
+  ],
+  "diagnostic_total_elapsed_s": null
+}
