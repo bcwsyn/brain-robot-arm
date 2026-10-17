@@ -52,6 +52,8 @@ public:
       "/brain_robot_vision/raw_color_bbox", rclcpp::QoS(1).reliable());
     qualified_bbox_publisher_ = create_publisher<geometry_msgs::msg::PolygonStamped>(
       "/brain_robot_vision/qualified_color_bbox", rclcpp::QoS(1).reliable());
+    qualified_mask_publisher_ = create_publisher<sensor_msgs::msg::Image>(
+      "/brain_robot_vision/qualified_color_mask", rclcpp::QoS(1).reliable());
     raw_info_publisher_ = create_publisher<sensor_msgs::msg::CameraInfo>(
       "/brain_robot_vision/raw_color_info", rclcpp::QoS(1).reliable());
     raw_debug_publisher_ = create_publisher<sensor_msgs::msg::Image>(
@@ -1139,6 +1141,7 @@ private:
     cv::findContours(mask, contours, cv::RETR_EXTERNAL, cv::CHAIN_APPROX_SIMPLE);
     best = 0;
     selected = {};
+    std::vector<cv::Point> qualified_contour;
     for (const auto & contour : contours) {
       double area = 0, rectangularity = 0, aspect = 0;
       if (brain_robot_pick_place::qualified_color_shape(
@@ -1147,6 +1150,7 @@ private:
       {
         best = area;
         selected = cv::boundingRect(contour);
+        qualified_contour = contour;
       }
     }
     observation.polygon.points.clear();
@@ -1178,10 +1182,21 @@ private:
         0, color_fy_ * sy, color_cy_ * sy, 0, 0, 1};
     }
     raw_info_publisher_->publish(info);  // Original grid; D->C is read via detector parameters.
+    // Exact filled ORIGINAL-RGB contour used for this frame's qualified box.
+    // Keep clipped contours: existing locked-identity recovery owns whether
+    // they may be used. An empty mask explicitly invalidates this frame.
+    cv::Mat qualified_mask = cv::Mat::zeros(image.size(), CV_8UC1);
+    if (!qualified_contour.empty()) {
+      std::vector<std::vector<cv::Point>> shapes{qualified_contour};
+      cv::drawContours(qualified_mask, shapes, 0, cv::Scalar(255), cv::FILLED);
+    }
+    qualified_mask_publisher_->publish(
+      *cv_bridge::CvImage(header, "mono8", qualified_mask).toImageMsg());
     qualified_bbox_publisher_->publish(observation);
   }
 
   rclcpp::Publisher<geometry_msgs::msg::PolygonStamped>::SharedPtr raw_bbox_publisher_;
+  rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr qualified_mask_publisher_;
   rclcpp::Publisher<geometry_msgs::msg::PolygonStamped>::SharedPtr qualified_bbox_publisher_;
   rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr raw_info_publisher_;
   rclcpp::Publisher<geometry_msgs::msg::PointStamped>::SharedPtr raw_target_projection_publisher_;

@@ -28,6 +28,7 @@
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp/parameter_client.hpp>
 #include <sensor_msgs/msg/camera_info.hpp>
+#include <sensor_msgs/msg/image.hpp>
 #include <sensor_msgs/msg/joint_state.hpp>
 #include <std_msgs/msg/bool.hpp>
 #include <std_msgs/msg/string.hpp>
@@ -168,6 +169,14 @@ public:
       [this](const sensor_msgs::msg::CameraInfo::SharedPtr message) {
         std::lock_guard<std::mutex> lock(visual_mutex_);
         raw_image_info_ = *message;
+      });
+    qualified_mask_subscription_ = create_subscription<sensor_msgs::msg::Image>(
+      "/brain_robot_vision/qualified_color_mask", rclcpp::QoS(1).reliable(),
+      [this](const sensor_msgs::msg::Image::SharedPtr message) {
+        std::lock_guard<std::mutex> lock(visual_mutex_);
+        qualified_masks_[rclcpp::Time(message->header.stamp).nanoseconds()] =
+          {message, std::chrono::steady_clock::now()};
+        while (qualified_masks_.size() > 24) {qualified_masks_.erase(qualified_masks_.begin());}
       });
     if (near_depth_rgb_tracking_enabled_ && !simulation_only_) {
       detector_parameters_ = std::make_shared<rclcpp::AsyncParametersClient>(this, "/cube_detector");
@@ -2810,7 +2819,15 @@ private:
     candidate.linear() = Eigen::Quaterniond(nominal.orientation[3], nominal.orientation[0],
       nominal.orientation[1], nominal.orientation[2]).normalized().toRotationMatrix();
     candidate.translation() = Eigen::Vector3d(nominal.origin[0], nominal.origin[1], nominal.origin[2]);
-    const auto color = (candidate * tool_to_color).inverse() * view.target_reference;
+    Eigen::Vector3d gaze_target = view.target_reference;
+    if (geometric_center_grasp_enabled_ && terminal_target_frozen_ && !coarse_depth_tracking_) {
+      std::lock_guard<std::mutex> lock(target_mutex_);
+      if (!locked_center_valid_ || !SameCenterSurface(locked_target_reference_, locked_center_.source)) {
+        return false;
+      }
+      gaze_target = {locked_center_.center.x, locked_center_.center.y, locked_center_.center.z};
+    }
+    const auto color = (candidate * tool_to_color).inverse() * gaze_target;
     if (color.z() <= .001) {return false;}
     double u = c.fx*color.x()/color.z() + c.cx;
     const double v = c.fy*color.y()/color.z() + c.cy;
@@ -2831,7 +2848,7 @@ private:
       // View-only turns preserve c_G; never translate away from C merely to
       // centre the image or restore full view. Original identity checks stay.
       return visual_grasp::AimCameraAtFixedTip(nominal, camera_pose,
-        {view.target_reference.x(), view.target_reference.y(), view.target_reference.z()},
+        {gaze_target.x(), gaze_target.y(), gaze_target.z()},
         {(ray_u-c.cx)/c.fx, (ray_v-c.cy)/c.fy, 1}, ApproachAnchor());
     }
     bool translated = false;
@@ -2949,7 +2966,11 @@ private:
     std::size_t motion_steps = 0;
     const auto motion_limit = static_cast<std::size_t>(iterations);
     const auto cycle_limit = near_depth::FiniteRgbCycleLimit(motion_limit, waypoints.size());
-    const bool continue_capture = final_capture_reference_uv_[0] != .5 ||
+    const bool center_capture = geometric_center_grasp_enabled_ && !p4_open_loop_enabled_;
+    std::array<double, 2> capture_reference{
+      final_capture_reference_uv_[0], final_capture_reference_uv_[1]};
+    bool capture_reference_ready = !center_capture;
+    const bool continue_capture = center_capture || final_capture_reference_uv_[0] != .5 ||
       final_capture_reference_uv_[1] != .5;
     trajectory_msgs::msg::JointTrajectory last_trajectory;
     geometry_msgs::msg::PoseStamped last_goal;
@@ -2981,9 +3002,14 @@ private:
           "ORIGINAL_JAW_CHECKS_NO_FULL_VIEW_REQUIREMENT", cursor, waypoints.size());
         break;
       }
-      const auto desired = visual_grasp::ApproachReference(
-        {final_capture_reference_uv_[0], final_capture_reference_uv_[1]},
-        cursor, waypoints.size());
+      if (center_capture && view.valid) {
+        if (!ProjectedCaptureReference(view, capture_reference)) {
+          Fail("AUTOMATIC_RGB_CAPTURE_PROJECTION_UNAVAILABLE"); return;
+        }
+        capture_reference_ready = true;
+      }
+      if (!capture_reference_ready) {Fail("AUTOMATIC_RGB_CAPTURE_PROJECTION_UNAVAILABLE"); return;}
+      const auto desired = visual_grasp::ApproachReference(capture_reference, cursor, waypoints.size());
       const auto & pose = waypoints[std::min(cursor, waypoints.size() - 1)];
       gg::DirectedPose nominal{{pose.position.x, pose.position.y, pose.position.z},
         {pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w}};
@@ -4827,6 +4853,99 @@ private:
     return JointPosition(latest_gripper_feedback_, "gripper");
   }
 
+  bool ProjectedCaptureReference(const LockedRgbView & view, std::array<double, 2> & uv)
+  {
+    if (!view.valid || view.stamp_ns <= 0 || !CenterReferenceReady()) {return false;}
+    try {
+      geometry_msgs::msg::PointStamped anchor, depth;
+      anchor.header.frame_id = end_effector_link_;
+      anchor.header.stamp = rclcpp::Time(view.stamp_ns, get_clock()->get_clock_type());
+      const auto c = ApproachAnchor();
+      anchor.point.x = c[0]; anchor.point.y = c[1]; anchor.point.z = c[2];
+      const auto transform = tf_buffer_->lookupTransform(camera_optical_frame_,
+        end_effector_link_, rclcpp::Time(view.stamp_ns, get_clock()->get_clock_type()));
+      tf2::doTransform(anchor, depth, transform);
+      near_depth::Projection projected;
+      if (!near_depth::Project(view.calibration, {depth.point.x, depth.point.y, depth.point.z},
+          view.width, view.height, projected)) {return false;}
+      uv = {projected.x, projected.y}; return true;
+    } catch (const tf2::TransformException &) {
+      PublishDiagnostic("AUTO1_CAPTURE_REFERENCE_EXACT_TF_UNAVAILABLE_NO_CLOSE"); return false;
+    }
+  }
+
+  bool FreshProjectedCaptureReferenceCovered(
+    const LockedRgbView & view, const sensor_msgs::msg::CameraInfo & info)
+  {
+    std::array<double, 2> uv;
+    if (!ProjectedCaptureReference(view, uv)) {
+      PublishDiagnostic("AUTO1_CAPTURE_REFERENCE_PROJECTION_INVALID_NO_CLOSE"); return false;
+    }
+    const auto deadline = std::chrono::steady_clock::now() +
+      std::chrono::duration<double>(target_timeout_s_);
+    while (rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now() < deadline) {
+      const double age = (now()-rclcpp::Time(view.stamp_ns, get_clock()->get_clock_type())).seconds();
+      if (age < 0 || age > target_timeout_s_) {break;}
+      sensor_msgs::msg::Image::SharedPtr mask;
+      {
+        std::lock_guard<std::mutex> lock(visual_mutex_);
+        const auto it = qualified_masks_.find(view.stamp_ns);
+        if (it != qualified_masks_.end() && std::chrono::duration<double>(
+            std::chrono::steady_clock::now()-it->second.second).count() <= target_timeout_s_) {
+          mask = it->second.first;
+        }
+      }
+      if (mask) {
+        if (rclcpp::Time(mask->header.stamp).nanoseconds() != view.stamp_ns ||
+          mask->header.frame_id != info.header.frame_id || mask->width != info.width ||
+          int(mask->width) != view.width || int(mask->height) != view.height ||
+          mask->height != info.height || mask->encoding != "mono8" ||
+          mask->step < mask->width || mask->width <= 1 || mask->height <= 1 ||
+          mask->data.size() != std::size_t(mask->step)*mask->height) {return false;}
+        int left = mask->width, top = mask->height, right = -1, bottom = -1;
+        for (unsigned y = 0; y < mask->height; ++y) {
+          for (unsigned x = 0; x < mask->width; ++x) {
+            if (!mask->data[y*mask->step+x]) {continue;}
+            left = std::min(left, int(x)); top = std::min(top, int(y));
+            right = std::max(right, int(x)); bottom = std::max(bottom, int(y));
+          }
+        }
+        const auto & b = view.box;
+        if (right < left || bottom < top ||
+          std::abs(double(left)/mask->width-b.left) > 1e-6 ||
+          std::abs(double(top)/mask->height-b.top) > 1e-6 ||
+          std::abs(double(right+1)/mask->width-b.right) > 1e-6 ||
+          std::abs(double(bottom+1)/mask->height-b.bottom) > 1e-6) {
+          PublishDiagnostic("AUTO1_CAPTURE_MASK_IDENTITY_MISMATCH_NO_CLOSE"); return false;
+        }
+        const auto pixel = rgbd_observation::ColorReferencePixel(uv[0], uv[1], mask->width, mask->height);
+        const bool covered = mask->data[pixel[1]*mask->step+pixel[0]] != 0;
+        {
+          std::lock_guard<std::mutex> lock(feedback_mutex_);
+          const auto current = std::chrono::steady_clock::now();
+          const double q_age = (now()-rclcpp::Time(
+            latest_joint_state_.header.stamp, get_clock()->get_clock_type())).seconds();
+          if (joint_state_received_time_ == std::chrono::steady_clock::time_point{} ||
+            std::chrono::duration<double>(current-joint_state_received_time_).count() > target_timeout_s_ ||
+            q_age < 0 || q_age > target_timeout_s_) {return false;}
+          for (int axis = 1; axis <= 6; ++axis) {
+            if (!std::isfinite(JointPosition(latest_joint_state_, "joint"+std::to_string(axis)))) {
+              return false;
+            }
+          }
+        }
+        RCLCPP_INFO(get_logger(), "AUTO1_PROJECTED_CAPTURE image_stamp=%ld uv=(%.9f,%.9f) "
+          "pixel=(%d,%d) covered=%d SAME_APPROACH_ANCHOR_NOT_LEGACY_PIXEL",
+          view.stamp_ns, uv[0], uv[1], pixel[0], pixel[1], covered);
+        PublishDiagnostic(covered ? "AUTO1_PROJECTED_CAPTURE_REFERENCE_COVERED" :
+          "AUTO1_PROJECTED_CAPTURE_REFERENCE_OUTSIDE_NO_CLOSE");
+        return covered;
+      }
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    PublishDiagnostic("AUTO1_CAPTURE_SAME_FRAME_MASK_UNAVAILABLE_NO_CLOSE"); return false;
+  }
+
   bool FreshColorCaptureReferenceCovered(const rclcpp::Time & image_stamp)
   {
     const auto deadline = std::chrono::steady_clock::now() +
@@ -5018,6 +5137,8 @@ private:
       }
     }
     bool predicted = false;
+    LockedRgbView capture_view;
+    sensor_msgs::msg::CameraInfo capture_info;
     rclcpp::Time capture_stamp(0, 0, get_clock()->get_clock_type());
     if (near_depth_rgb_tracking_enabled_) {
       // Use one autonomous identity check for BOTH fresh-depth and RGB-only
@@ -5030,15 +5151,17 @@ private:
       // policy here, not the preview's strict metric-residual threshold.
       // ObserveLockedTarget still returns the immutable world lock; neither
       // the RGB residual nor an outlier depth replaces the 3-D capture point.
-      if (!ObserveLockedTarget(face, capture_stamp, predicted, nullptr, nullptr, nullptr,
-          nullptr, partial_approach_capture) ||
+      if (!ObserveLockedTarget(face, capture_stamp, predicted, nullptr, &capture_info, nullptr,
+          &capture_view, partial_approach_capture) ||
         (near_view_recovery_ && !partial_approach_capture) ||
         near_rgb_association_bad_frames_seen_ != 0)
       {
         PublishDiagnostic("JAW_CAPTURE_LOCKED_OBJECT_UNCONFIRMED_NO_CLOSE");
         return false;
       }
-      if (!FreshColorCaptureReferenceCovered(capture_stamp)) {return false;}
+      if (geometric_center_grasp_enabled_ && !p4_open_loop_enabled_) {
+        if (!FreshProjectedCaptureReferenceCovered(capture_view, capture_info)) {return false;}
+      } else if (!FreshColorCaptureReferenceCovered(capture_stamp)) {return false;}
       if (partial_approach_capture) {
         PublishDiagnostic("JAW_CAPTURE_AUTOMATIC_ASSOCIATION_CONFIRMED_LOCK_UNCHANGED");
       }
@@ -6008,6 +6131,9 @@ private:
   rclcpp::Subscription<geometry_msgs::msg::PointStamped>::SharedPtr raw_projection_subscription_;
   rclcpp::Subscription<geometry_msgs::msg::PolygonStamped>::SharedPtr qualified_bbox_subscription_;
   rclcpp::Subscription<sensor_msgs::msg::CameraInfo>::SharedPtr raw_info_subscription_;
+  rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr qualified_mask_subscription_;
+  std::map<int64_t, std::pair<sensor_msgs::msg::Image::SharedPtr,
+    std::chrono::steady_clock::time_point>> qualified_masks_;
   rclcpp::Subscription<geometry_msgs::msg::PointStamped>::SharedPtr target_point_subscription_;
   rclcpp::Subscription<geometry_msgs::msg::Vector3Stamped>::SharedPtr target_size_subscription_;
   rclcpp::Subscription<geometry_msgs::msg::Vector3Stamped>::SharedPtr target_error_subscription_;

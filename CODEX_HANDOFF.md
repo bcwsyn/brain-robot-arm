@@ -1,4 +1,14 @@
-# checkpoint54最新：唯一实机完成67路点，最终彩色闭爪参考拒绝；已停止、未闭爪
+# checkpoint55当前：主线局部修正末段彩色参考，离线验证/部署结果见55
+
+用户要求不要偏离主线、继续修复推进。仅普通几何中心AUTO1把靠近末段与闭爪彩色覆盖统一到原ApproachAnchor指尖连线中点c_G=[0,0,.1358]m的同图精确TF/原厂D→C投影；冻结末段看同一冻结中心C，不拿可见表面点当中心。检测器复用原生产选中轮廓发布同戳原RGB mono8，执行器核同戳/frame/尺寸/同框身份与实际轮廓覆盖，原预算内有限等待，不用矩形覆盖、邻帧、latestTF或旧固定像素回退。legacy/P4原彩色门保持；模型仍明确未标定，非物理标定验收。
+
+原最终三维两指/中心、缓闭、抬升、轨迹执行及限位等方法逐字不变，YAML/TF/锁点/0.5N·m/路径预算不改，仅detector/executor/方法测试三源路径。54停止后原图中旧点(172,198)轮廓外，原模型投影像素(215,130)轮廓内；域78新实际detector逐像素轮廓重放一致，仅保存RGB+合成零depth配对，自有进程已退，无驱动/SDK。不是54故障同戳物理验证，更不证明3D门合格。
+
+最终O3两目标构建rc0/390.940635s，93实际方法回归0失败/错误（JUnit7.489s），包含原89+新增4，不重复计总数。备份后规范3源和运行3源+2ELF已同步、安装链接/依赖通过；新grasp ELF87ddb3d7…/detector e0901c3c…，原入口9f56f39a…/controller320985da…和用户脏测试cf1b8767…保持。详[55记录](docs/evidence/piper_calibration_resume_20261017/checkpoint55_projected_capture_reference/README.md)，私有projected_capture_fix_20261017.kLa6sm含before_canonical/before_runtime及全部原失败/最终日志。原始93项测试8失败因新增时间构造默认clock类型不一致，已按节点原类型修正，未放宽门或更改预期；初次RGB-only离线夹具未满足原同步回调及发布前系统/proc权限拒绝均保留，均未据失败启动设备。
+
+本轮不再实机、不重开CAN/量尺/标定支线。下一在用户批准一次实机后，只核当时反馈及原安全门，用原一键入口一次看新彩色门与原3D门；不重编译/重复部署已经验过版本。完整真实抓取/正式标定仍未完成，仅本地不push（历史待推送全量审查未完成）。
+
+# checkpoint54历史：唯一实机完成67路点，最终彩色闭爪参考拒绝；已停止、未闭爪
 
 用户“现在开始实机测试”，4b1fc44后同原入口9f56f39a…/controller320985da…/grasp6dd5afc4…，AUTO_START=0看原RGB/debug后仅键1一次，不P4/代码修改/恢复/重试。can0 if19原配置复用，预检59fresh/静止true/rc0。23:00:01.117+08 PREPARE、23:00:19.930 OBSERVE_POSE_REACHED→SEARCH/ALIGN/GRASP_READY，START_REPLY_FAILED/START_ACK_FAILED均0，越过52阻断。中心配对52次恢复26.666–272.456ms；另1次CENTER_CACHE_MISSING过原.6秒边界拒绝后原流程继续，未放宽门。23:01:57.457原67路点0–66全到达。
 

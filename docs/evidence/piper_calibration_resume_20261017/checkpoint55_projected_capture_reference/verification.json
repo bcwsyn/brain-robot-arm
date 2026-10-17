@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-10-17T23:40:22+08:00",
+  "base_commit": "78a1348",
+  "runtime": "ROS 2 Humble / Release -O3 -DNDEBUG / synthetic domain 78",
+  "private_artifacts": "/home/johnwick/brain_robot_logs/projected_capture_fix_20261017.kLa6sm",
+  "build_initial": {"returncode": 0, "elapsed_s": 452.993931},
+  "build_final": {"returncode": 0, "elapsed_s": 390.940635},
+  "tests_initial": {"tests": 93, "failures": 8, "errors": 0, "returncode": 1, "reason": "new clock-type mismatch; retained and fixed in production code"},
+  "tests_final": {"tests": 93, "failures": 0, "errors": 0, "junit_s": 7.489, "command_s": 8.147682, "returncode": 0},
+  "test_command": "ROS_DOMAIN_ID=78 build/near_depth_executor_test --gtest_output=xml:method_tests_final.xml",
+  "build_command": "cmake --build build --target grasp_lift_executor near_depth_executor_test -j 2",
+  "deployment": {"returncode": 0, "backups": ["before_canonical", "before_runtime"], "canonical_source_paths": 3, "runtime_source_paths": 3, "runtime_ELFs": 2, "links_verified": true, "ldd_missing": 0},
+  "sha256": {
+    "cup_detector_node.cpp": "d524560a5be17479f06349861b9922e50b078f89e3a49689a8364fb5b028a7cf",
+    "grasp_lift_executor.cpp": "c52ff7403ca3f904c2dc87c1ab3dad8ce224168027ce273d5ed86673a428c6d2",
+    "test_near_depth_executor.cpp": "5388cd58dade8f0c160a94ab1c1c193c9c6145100736be9b5172a6620f662c35",
+    "cup_detector_node_ELF": "e0901c3cde25833088893ca736d8f975f924ec2be9667d3a927197e075a27088",
+    "grasp_lift_executor_ELF": "87ddb3d750b55b26bdba14cc75c82923de8741318442c46d4b7f8f7443ffd001",
+    "unchanged_start_script": "9f56f39af22d48fe88c1a32e9d4ee97842d20c70e1ee690e272c46198734842d",
+    "unchanged_visual_search_controller_ELF": "320985da18c2bfb6464d7219421e81e7ecdd24c1a5ab3de7780a1c3d6f02804f",
+    "unchanged_user_dirty_test": "cf1b8767eca54ebca4e47c4986b60a2c8c42e1ba66417652b16fbc83476618cd"
+  },
+  "hardware_started": false,
+  "physical_capture_verified": false,
+  "physical_calibration_accepted": false,
+  "github_synced": false,
+  "push_blocker": "previous accumulated history not fully audited; no push"
+}

@@ -167,6 +167,15 @@ struct NearDepthReplayAccess
     n.qualified_box_received_ = receipt;
     n.raw_image_info_.header = n.qualified_box_message_.header;
     n.raw_image_info_.width = n.raw_image_info_.height = 200;
+    auto mask = std::make_shared<sensor_msgs::msg::Image>();
+    mask->header = n.qualified_box_message_.header;
+    mask->width = mask->height = mask->step = 200; mask->encoding = "mono8";
+    mask->data.resize(40000, 0);
+    for (int y = 80; y < 120; ++y) {
+      for (int x = 80; x < 120; ++x) {mask->data[y*200+x] = 255;}
+    }
+    n.qualified_masks_.clear();
+    n.qualified_masks_[stamp.nanoseconds()] = {mask, receipt};
     n.latest_joint_state_.header.stamp = stamp;
     n.latest_joint_state_.name = {"joint1", "joint2", "joint3", "joint4", "joint5", "joint6"};
     n.latest_joint_state_.position = {0, 0, 0, 0, 0, 0};
@@ -196,6 +205,22 @@ struct NearDepthReplayAccess
     return n.ObserveLockedTarget(p, stamp, predicted);
   }
   static bool Capture(GraspLiftExecutor & n) {return n.FreshFaceInsideJaws();}
+  static bool ProjectedCovered(GraspLiftExecutor & n) {
+    GraspLiftExecutor::LockedRgbView v;
+    v.valid = true; v.stamp_ns = rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds();
+    v.calibration = n.near_calibration_; v.width = v.height = 200; v.box = {.4,.4,.6,.6};
+    return n.FreshProjectedCaptureReferenceCovered(v, n.raw_image_info_);
+  }
+  static auto & Mask(GraspLiftExecutor & n) {return n.qualified_masks_.begin()->second;}
+  static void MissingMask(GraspLiftExecutor & n) {n.qualified_masks_.clear();}
+  static void BadProjection(GraspLiftExecutor & n, bool outside = false) {
+    if (outside) {n.near_calibration_.translation[0] = 1.;}
+    else {n.near_calibration_.fx = NAN;}
+  }
+  static void AdjacentMask(GraspLiftExecutor & n) {
+    auto entry = n.qualified_masks_.extract(n.qualified_masks_.begin());
+    entry.key() += 1; n.qualified_masks_.insert(std::move(entry));
+  }
   static bool TrajectoryLimits(GraspLiftExecutor & n, const std::vector<double> & j4,
     double actual_j4, bool recovery, std::string & reason, bool future_start = false) {
     n.real_trajectory_joint_min_ = {-1.5, -.3, -1.4, -.8, -1.2, -3.14159};
@@ -1596,6 +1621,65 @@ TEST_F(NearDepthExecutor, ExplicitTipReferenceFeedsOriginalFrozenCenterAndFeedba
   EXPECT_TRUE(predicted); EXPECT_EQ(NearDepthReplayAccess::CenterLock(*node), center);
   EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
   EXPECT_FALSE(NearDepthReplayAccess::TerminalCommit(*node));
+  NearDepthReplayAccess::CenterTooFar(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+}
+
+TEST_F(NearDepthExecutor, ProjectedAnchorCoverageDoesNotUseLegacyFixedPixel)
+{
+  NearDepthReplayAccess::Reference(*node);
+  NearDepthReplayAccess::SetCaptureReference(*node, .9, .9);
+  EXPECT_TRUE(NearDepthReplayAccess::ProjectedCovered(*node));
+  // The projected anchor is around (.5,.5), not the legacy (.9,.9).
+  auto & mask = NearDepthReplayAccess::Mask(*node).first;
+  for (int y = 95; y < 120; ++y) {
+    for (int x = 95; x < 120; ++x) {mask->data[y*200+x] = 0;}
+  }
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));  // Still inside bbox, outside contour.
+}
+
+TEST_F(NearDepthExecutor, ProjectedCoverageRejectsMissingAdjacentStaleOrWrongFrameMask)
+{
+  NearDepthReplayAccess::Reference(*node);
+  NearDepthReplayAccess::MissingMask(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+  NearDepthReplayAccess::Inputs(*node); NearDepthReplayAccess::AdjacentMask(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+  NearDepthReplayAccess::Inputs(*node);
+  NearDepthReplayAccess::Mask(*node).second -= std::chrono::seconds(2);
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+  NearDepthReplayAccess::Inputs(*node);
+  NearDepthReplayAccess::Mask(*node).first->header.frame_id = "other_camera";
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+}
+
+TEST_F(NearDepthExecutor, ProjectedCoverageRejectsInvalidCalibrationIdentityAndFeedback)
+{
+  NearDepthReplayAccess::Reference(*node);
+  NearDepthReplayAccess::Mask(*node).first->data[20*200+20] = 255;
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+  NearDepthReplayAccess::Inputs(*node); NearDepthReplayAccess::AgeFeedback(*node, 2);
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+  NearDepthReplayAccess::Inputs(*node); NearDepthReplayAccess::BadProjection(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+  NearDepthReplayAccess::Inputs(*node); NearDepthReplayAccess::BadProjection(*node, true);
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+  NearDepthReplayAccess::Inputs(*node); NearDepthReplayAccess::Reference(*node, "unknown_mode");
+  EXPECT_FALSE(NearDepthReplayAccess::ProjectedCovered(*node));
+}
+
+TEST_F(NearDepthExecutor, ProjectedColorSuccessStillRequiresOriginalThreeDimensionalCenterGate)
+{
+  NearDepthReplayAccess::Automatic(*node); NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::CenterInput(*node, false); NearDepthReplayAccess::Reference(*node);
+  NearDepthReplayAccess::CenterAtReference(*node);
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  ASSERT_TRUE(NearDepthReplayAccess::TerminalCommit(*node));
+  NearDepthReplayAccess::AtomicObservation(*node, true, .1238);
+  NearDepthReplayAccess::SetCaptureReference(*node, .9, .9);
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .9, .9, false);
+  EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
   NearDepthReplayAccess::CenterTooFar(*node);
   EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
 }
