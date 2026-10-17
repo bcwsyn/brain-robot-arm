@@ -1,4 +1,12 @@
-# checkpoint48当前：按用户指定指尖连线中点实施局部修改，非130.59mm候选
+# checkpoint49当前：已做一次实机，首段粗靠近发布前同帧中心门拒绝；不重试
+
+用户明确“现在先实机测试一次”，只触发一次原入口键1，AUTO_START=0先核当前原RGB/深度/debug，非P4。真实15点观测运动＋视觉对齐已完成，GRASP_READY后确认c_G=(0,0,.1358)m/model_fingertip_midpoint_experiment/calibrated0生效，原位开100mm。第一段COARSE_0笛卡尔规划100%且5点，但21:42:39.057+08输出前SAME_IMAGE_GEOMETRIC_CENTER_UNAVAILABLE→FAULT_TERMINAL_DEPTH_STAGE_FAILED，未发布靠近、未闭爪/抬升或重试。中心节点本次631消息不等于执行器当次缓存/精确TF可用，具体内部返回分支未知，不能先称异步竞态已证。详[49](docs/evidence/piper_calibration_resume_20261017/checkpoint49_center_real_once/README.md)。
+
+故障后Ctrl+C入口130却残子，已原stop/stop_servo/disarm各success true，按精确本轮ROS_LOG_DIR清理TERM/必要KILL，最后自有进程/旧残PID均无，观察器已退出；无Reset/Disable/回位。21:44:54.829+08 SDK末q[-.220910816,.950575892,-1.269626652,-.073195024,1.076870452,.086993228]rad、六true/末速度0/99.6mm，q全窗范围0、59fresh；原静止false及两个±5速度瞬态保留，不冒标定合格或永久当前态。末图紫块在桌面，两指张开。未安全回位，不自动失能。
+
+21运行SHA仍48，生产0改；原CAN/相机守护未触发不当根治，未CAN重建。原入口自带维护删除263张旧日志PNG/29,081,963B，不进回收站、归档恢复未核实，用户已告知；本轮新图保存。私有center_auto1_real_once_20261017.frqLlw保存完整索引/原日志/SDK/原图。下一仅离线定位同帧中心检查内部来源/缓存/TF分支，不原样再实机、放宽门/用邻帧或latest TF；新的代码或第二次试验须明确范围。原78+3测试复用，正式标定/完整实机目标未完成，仅本地不push，用户及其他工作树修改保持。
+
+# checkpoint48历史：按用户指定指尖连线中点实施局部修改，非130.59mm候选
 
 用户指出此前已指定“两指末端连线中点”，并批准“现在开始手术式修改”。唯一参考采用既有gripper_tip_offset_m=.1358，即原装模型c_G=[0,0,.1358]m；130.5896mm内侧面质心提议撤回，未采用。默认calibrated参考门保持；任务YAML显式选择model_fingertip_midpoint_experiment，ID明确NOT_CALIBRATED、approved=false、坐标向量不填。普通AUTO1继续同C/c_G贯穿规划与最终门，t=C−R*c_G，无表面插入/二次半边长、不切P4。
 

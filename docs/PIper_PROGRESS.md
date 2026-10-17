@@ -1,3 +1,11 @@
+# 2026-10-17 checkpoint49：用户批准的一次中心版原AUTO1实机未成功
+
+- 用户“现在先实机测试一次”；21部署SHA匹配8b6831e。普通沙箱netlink EPERM后宿主只读确认can0 if17 ERROR-ACTIVE/原位时序；SDK6秒60/59fresh、六true、末速度0/99.6mm，q范围0，原静止false保留。用原入口AUTO_START=0先查原RGB/原生深度/debug，再只发一次键1；正常AUTO1/非P4/原门。原15点53.782s观测轨迹及实际对齐完成；21:42:36.893+08日志确认模型指尖中点c_G=(0,0,.1358)m/calibrated0/NO_SURFACE_INSERTION已生效。
+- 21:42:38.970 COARSE_0、首段规划100%/5轨迹点，21:42:39.057 SAME_IMAGE_GEOMETRIC_CENTER_UNAVAILABLE，随后LOCKED_RGB_OBSERVATION_UNAVAILABLE_BEFORE_ARM_OUTPUT/FAULT_TERMINAL_DEPTH_STAGE_FAILED。首段没有发布，未闭爪/抬升/释放/重试；六个arm_trajectory消息只有一次实际观测与同位hold，对齐另为原Jog，不能称全程没运动。旁路631中心消息不证明执行器当次同戳缓存/年龄/来源/TF通过，精确内部失败分支尚未打印，不先认定根因为异步延迟。
+- Ctrl+C入口130、子源未全退，另原stop/stop_servo/disarm均rc0/success true，精确本轮ROS_LOG_DIR组TERM及必要自有PID KILL；最终自有源/旧残PID0、记录器SIGINT正常退出，未Disable/Reset/回位。末SDK21:44:54.829+08：60/59fresh、q[-.220910816,.950575892,-1.269626652,-.073195024,1.076870452,.086993228]rad、六true/末速度0/开99.6mm；q范围0但两个速度瞬态±5使原静止false，按原件保留。末图仍桌面紫块/张爪；历史末快照不是未来新鲜状态，未回安全位不能自动失能。
+- 原入口自带维护删除旧PNG263张/29,081,963B，journal0B、根分区60%→60%，用户已告知；不进回收站、归档恢复未核实，本轮新证据独立保留。历史echo19/最后内核行仍39同值，继承有效marker无CAN重建/不忽略新事件；CAN/相机guard0B未触发不证明根治。原candump29.5MB私有保存，未做逐请求完整性保证。索引231RGB/170debug/226rawdebug/631center为统计，不冒逐图看完；查看了初始原RGB/深度/debug及末RGB。
+- 生产0改、21运行SHA仍48；原78+3构建结果复用，正式标定/完整实机目标未完成。只读旁路首个错误中心话题在启栈前修正、旧空目录保留；两次本地派生检查因用户NumPy环境及可选depth字段失败，系统环境及带字段原件核验后完成，非实机重试。[49证据](evidence/piper_calibration_resume_20261017/checkpoint49_center_real_once/README.md)含安全清单/状态/信号/代表原图/原件SHA，私有center_auto1_real_once_20261017.frqLlw。下一只离线定位同帧中心门，不自动修代码/第二次试抓或用邻帧/latest TF/放宽时间。技能约束真实来源/单次范围及有限输出；用户脏改不动，仅本地提交，历史推送审查未完成，不push。
+
 # 2026-10-17 checkpoint48：指尖连线中点对准方块中心的局部修改
 
 - 用户明确指定两指末端连线中点，并批准“现在开始手术式修改”。撤回130.59mm内侧面质心候选，不续06支撑面/量尺/CAN根因支线。本轮仅5代码/配置路径；新显式model_fingertip_midpoint_experiment直接复用原tip=.1358，c_G=[0,0,.1358]m，NOT_CALIBRATED来源与approved=false保持。默认calibrated仍缺项拒绝；混填模式/坐标/验收、缺来源/非法数值拒绝，不把模型点作为隐式后备。
