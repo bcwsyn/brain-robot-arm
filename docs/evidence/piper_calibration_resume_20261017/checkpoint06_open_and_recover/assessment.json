@@ -1,0 +1,178 @@
+{
+  "epoch": 1792200120.554976,
+  "parent_commit": "4d52784",
+  "user_current_same_point_onsite_quote": "始终未移动，现在可到场配合",
+  "original_driver_adapter_only": true,
+  "existing_p4_gentle_gripper_parameter": true,
+  "production_sources_modified": false,
+  "production_freeze_checks_passed": 8,
+  "active_binary_sha256": "61c8e5d185a0778960f591cd63dc35fa731db40e1f4989a6999db327d1996cf5",
+  "original_static_window_before_control": {
+    "indices": [
+      1,
+      85
+    ],
+    "quality": {
+      "samples": 84,
+      "fresh_samples": 84,
+      "span_s": 8.336831092834473,
+      "static_three_seconds_and_thirty_samples": true,
+      "freshness_not_per_motor_verified": true,
+      "q_spread_mdeg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "original_workflow_full_rc": 2,
+  "original_workflow_elapsed_s": 33.014519,
+  "opened_feedback": {
+    "epoch": 1792199975.8154507,
+    "q": [
+      -0.049872396000000006,
+      1.6527841120000002,
+      -1.009274952,
+      0.044953188000000005,
+      0.7789443760000001,
+      0.088894624
+    ],
+    "gap_m": 0.0994,
+    "source_stamp_ns": "1792199975814865940"
+  },
+  "original_workflow_error": "RuntimeError('sdk_after_open: no actual fresh feedback')",
+  "driver_cleanup_rc": -9,
+  "driver_original_2s_grace_then_SIGKILL": true,
+  "all_owned_control_sources_exited": true,
+  "bag_counts": {
+    "/brain_robot_grasp/gripper_command": 1,
+    "/joint_states_feedback": 1658,
+    "/joint_commands": 86
+  },
+  "arm_trajectory_topic_recorded": false,
+  "new_arm_pose_requested": false,
+  "hold_joint_commands": 86,
+  "max_hold_target_delta_rad": 0.0,
+  "original_gripper_request_m": 0.1,
+  "gripper_effort_Nm": 0.5,
+  "measured_handshake_micrometers": 25700,
+  "legacy_zero_handshake_not_used": true,
+  "new_post_open_stall_counter": {
+    "interface": "can0",
+    "ifindex": 8,
+    "observed_s": 4.000744,
+    "rx_delta": 0,
+    "tx_delta": 0,
+    "rx_error_delta": 0,
+    "tx_error_delta": 0
+  },
+  "one_scoped_interface_recovery_after_new_stall": true,
+  "recovery_usb_identity": {
+    "idVendor": "1d50",
+    "idProduct": "606f",
+    "busnum": "3",
+    "devnum": "8"
+  },
+  "recovery_counter": {
+    "status": "ok",
+    "scope": "counter_only",
+    "receiving": true,
+    "requested_s": 4.0,
+    "elapsed_s": 4.008565,
+    "samples": 17,
+    "deltas": {
+      "rx": 9704,
+      "tx": 0,
+      "rx_errors": 0,
+      "tx_errors": 0
+    },
+    "reason": "growth_observed",
+    "proves_joint_freshness_or_motion": false,
+    "identity": {
+      "boot_id": "efdf87b5-a207-4b61-8a75-afc6f9337c97",
+      "ifindex": 9,
+      "interface": "can0",
+      "netns": "net:[4026531840]"
+    },
+    "observed_s": 4.000791
+  },
+  "endpoint_halt_unknown_EPIPE_no_clear_performed": true,
+  "no_USB_device_reset_module_reload_controller_or_camera_rebuild": true,
+  "SDK_after_recovery_rc": 2,
+  "SDK_after_recovery_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.825206756591797,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "last_fresh_after_recovery": {
+    "epoch": 1792200078.0924752,
+    "sdk_receipt_stamps": {
+      "joint": "1792200078.0888011",
+      "high": "1792200078.0852578",
+      "low": "1792200078.0852585",
+      "gripper": "1792200078.0889208"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -2859,
+      94748,
+      -57858,
+      2577,
+      44654,
+      5096
+    ],
+    "q_driver_rad": [
+      -0.049872396000000006,
+      1.6527841120000002,
+      -1.009274952,
+      0.044953188000000005,
+      0.7789443760000001,
+      0.088894624
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 99400,
+    "gripper_mm": 99.4,
+    "gripper_effort_raw": 134,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "no_DisableArm_ResetPiper_firmware_or_new_arm_trajectory": true,
+  "B_not_yet_collected": true,
+  "newA_preserved_and_same_point_confirmed": true,
+  "manual_positioning_requested_not_yet_confirmed_completed": true,
+  "no_automatic_followup_open_close_or_arm_motion": true,
+  "physical_grasp_successes": 0,
+  "next": "User supported manual placement around same stationary cube; read-only B only after actual placement/contact facts. Do not hard-drag enabled joints or remote-disable unsupported arm."
+}
