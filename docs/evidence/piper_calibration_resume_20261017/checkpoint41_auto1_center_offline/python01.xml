@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="11" skipped="1" tests="12" time="2.389" timestamp="2026-10-17T19:29:28.163877" hostname="johnwick-virtual-machine"><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_node_uses_identical_shared_face_algorithm_not_surface_ray" time="0.008"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">def test_node_uses_identical_shared_face_algorithm_not_surface_ray():
+&gt;       observation, cloud, known, points = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x743727860a40&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[coverage-0.1]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">field = 'coverage', value = 0.1
+
+    @pytest.mark.parametrize('field,value', [
+        ('coverage', .1), ('qualified', 0), ('samples', 99),
+        ('depth_stamp_sec', 0), ('depth_stamp_nanosec', 999999999), ('x', float('nan'))])
+    def test_bad_or_unpaired_measurement_has_no_center(field, value):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e4149f0&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[qualified-0]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">field = 'qualified', value = 0
+
+    @pytest.mark.parametrize('field,value', [
+        ('coverage', .1), ('qualified', 0), ('samples', 99),
+        ('depth_stamp_sec', 0), ('depth_stamp_nanosec', 999999999), ('x', float('nan'))])
+    def test_bad_or_unpaired_measurement_has_no_center(field, value):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e458040&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[samples-99]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">field = 'samples', value = 99
+
+    @pytest.mark.parametrize('field,value', [
+        ('coverage', .1), ('qualified', 0), ('samples', 99),
+        ('depth_stamp_sec', 0), ('depth_stamp_nanosec', 999999999), ('x', float('nan'))])
+    def test_bad_or_unpaired_measurement_has_no_center(field, value):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e415cb0&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[depth_stamp_sec-0]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">field = 'depth_stamp_sec', value = 0
+
+    @pytest.mark.parametrize('field,value', [
+        ('coverage', .1), ('qualified', 0), ('samples', 99),
+        ('depth_stamp_sec', 0), ('depth_stamp_nanosec', 999999999), ('x', float('nan'))])
+    def test_bad_or_unpaired_measurement_has_no_center(field, value):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e45bf60&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[depth_stamp_nanosec-999999999]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">field = 'depth_stamp_nanosec', value = 999999999
+
+    @pytest.mark.parametrize('field,value', [
+        ('coverage', .1), ('qualified', 0), ('samples', 99),
+        ('depth_stamp_sec', 0), ('depth_stamp_nanosec', 999999999), ('x', float('nan'))])
+    def test_bad_or_unpaired_measurement_has_no_center(field, value):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e4162a0&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[x-nan]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">field = 'x', value = nan
+
+    @pytest.mark.parametrize('field,value', [
+        ('coverage', .1), ('qualified', 0), ('samples', 99),
+        ('depth_stamp_sec', 0), ('depth_stamp_nanosec', 999999999), ('x', float('nan'))])
+    def test_bad_or_unpaired_measurement_has_no_center(field, value):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e45a390&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_adjacent_stamp_wrong_frame_duplicate_field_and_partial_face_rejected" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">def test_adjacent_stamp_wrong_frame_duplicate_field_and_partial_face_rejected():
+&gt;       observation, cloud, _, points = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e440590&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_exact_join_both_orders_preserves_original_stamps[False]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">cloud_first = False
+
+    @pytest.mark.parametrize('cloud_first', [False, True])
+    def test_exact_join_both_orders_preserves_original_stamps(cloud_first):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e4585e0&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_exact_join_both_orders_preserves_original_stamps[True]" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">cloud_first = True
+
+    @pytest.mark.parametrize('cloud_first', [False, True])
+    def test_exact_join_both_orders_preserves_original_stamps(cloud_first):
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74370e441260&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_exact_join_never_uses_adjacent_frame_and_remains_bounded" time="0.001"><failure message="AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1">def test_exact_join_never_uses_adjacent_frame_and_remains_bounded():
+&gt;       observation, cloud, _, _ = inputs()
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:34: in inputs
+    observation = DiagnosticArray(header=header, status=[DiagnosticStatus(
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:125: in __init__
+    self.level = kwargs.get('level', bytes([0]))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;[AttributeError("'DiagnosticStatus' object has no attribute '_level'") raised in repr()] DiagnosticStatus object at 0x74372844d080&gt;
+value = 0
+
+    @level.setter
+    def level(self, value):
+        if __debug__:
+            from collections.abc import ByteString
+            assert \
+                (isinstance(value, (bytes, ByteString)) and
+&gt;                len(value) == 1), \
+                "The 'level' field must be of type 'bytes' or 'ByteString' with length 1"
+E           AssertionError: The 'level' field must be of type 'bytes' or 'ByteString' with length 1
+
+/opt/ros/humble/local/lib/python3.10/dist-packages/diagnostic_msgs/msg/_diagnostic_status.py:188: AssertionError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_python_face_to_cpp_decode_plan_capture_and_missing_field_rejection" time="0.010"><skipped type="pytest.skip" message="Isolated C++ replay binary not supplied">/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:124: Isolated C++ replay binary not supplied</skipped></testcase></testsuite></testsuites>

@@ -1,0 +1,311 @@
+Running main() from /opt/ros/humble/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 70 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 70 tests from NearDepthExecutor
+[ RUN      ] NearDepthExecutor.ActualLimitsAllowMeasuredMonotoneInwardStartNotNewBounds
+[ERROR] [1792237829.163686921] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualLimitsAllowMeasuredMonotoneInwardStartNotNewBounds (212 ms)
+[ RUN      ] NearDepthExecutor.ActualLimitsRejectOutwardRecoveryReexitAndOutsideEndpoint
+[ERROR] [1792237829.263948377] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualLimitsRejectOutwardRecoveryReexitAndOutsideEndpoint (31 ms)
+[ RUN      ] NearDepthExecutor.ActualLimitsRequireMeasuredSmallStartAtTimeZero
+[ERROR] [1792237829.290542942] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualLimitsRequireMeasuredSmallStartAtTimeZero (28 ms)
+[ RUN      ] NearDepthExecutor.ActualLimitsStillRejectNewOutsideDestinationFromBoundedStart
+[ERROR] [1792237829.318087871] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualLimitsStillRejectNewOutsideDestinationFromBoundedStart (25 ms)
+[ RUN      ] NearDepthExecutor.RealMethodsSwitchToRGBPredictionWithoutRefreshingDepthOrLock
+[ERROR] [1792237829.342654549] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237829.377463612] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237829349897042 lock_stamp=1792237829349897042 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.RealMethodsSwitchToRGBPredictionWithoutRefreshingDepthOrLock (56 ms)
+[ RUN      ] NearDepthExecutor.ActualGuardCentresRgbBeforeTheObjectReachesImageEdge
+[ERROR] [1792237829.398642048] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualGuardCentresRgbBeforeTheObjectReachesImageEdge (26 ms)
+[ RUN      ] NearDepthExecutor.ActualGuardUsesCaptureReferenceWithoutChangingLockedTarget
+[ERROR] [1792237829.423877531] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualGuardUsesCaptureReferenceWithoutChangingLockedTarget (24 ms)
+[ RUN      ] NearDepthExecutor.ActualReviewedReservationPreservesLockAndEpisodeSlack
+[ERROR] [1792237829.448667824] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237829.454990855] [grasp_lift_executor]: AUTOMATIC_RGB_STEP_52 REVIEWED_CAMERA_TRAVEL segment_arc=0.250000000 reviewed_total=0.260000000 measured_total=0.000000000 allowance=0.290000000 ORIGINAL_EPISODE_SLACK_NOT_NEW_DEPTH
+[INFO] [1792237829.455070139] [grasp_lift_executor]: AUTOMATIC_RGB_STEP_52 REVIEWED_CAMERA_TRAVEL segment_arc=0.000000000 reviewed_total=0.260000000 measured_total=0.000000000 allowance=0.290000000 ORIGINAL_EPISODE_SLACK_NOT_NEW_DEPTH
+[       OK ] NearDepthExecutor.ActualReviewedReservationPreservesLockAndEpisodeSlack (24 ms)
+[ RUN      ] NearDepthExecutor.ReservationDoesNotChangePreviewOrCoarseEpisode
+[ERROR] [1792237829.473795652] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ReservationDoesNotChangePreviewOrCoarseEpisode (25 ms)
+[ RUN      ] NearDepthExecutor.InvalidReviewedPathCannotGrantCameraTravel
+[ERROR] [1792237829.497225151] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[ERROR] [1792237829.505479891] [grasp_lift_executor]: AUTOMATIC_RGB_STEP_52 camera review failed: Empty reviewed camera path
+[ERROR] [1792237829.505562339] [grasp_lift_executor]: AUTOMATIC_RGB_STEP_52 camera review failed: Nonfinite reviewed camera path
+[       OK ] NearDepthExecutor.InvalidReviewedPathCannotGrantCameraTravel (25 ms)
+[ RUN      ] NearDepthExecutor.ActualGuardImpossibleFixedTipDoesNotReturnStationaryRecovery
+[ERROR] [1792237829.520062268] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualGuardImpossibleFixedTipDoesNotReturnStationaryRecovery (20 ms)
+[ RUN      ] NearDepthExecutor.ArchivedLowerEdgeGetsARealBoundedPoseRequest
+[ERROR] [1792237829.541857195] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+AUTOMATIC_RGB_STEP_900 POSE_REQUEST frame=base_link xyz=(0.361331254179,-0.118136186469,0.224373489578) q=(0.125048023846,0.979045044501,-0.0109737978213,0.160353884681)
+AUTOMATIC_RGB_STEP_900 PLAN_START joint1=-0.330947568
+AUTOMATIC_RGB_STEP_900 PLAN_START joint2=1.846586952
+AUTOMATIC_RGB_STEP_900 PLAN_START joint3=-1.37955874
+AUTOMATIC_RGB_STEP_900 PLAN_START joint4=0.046627812
+AUTOMATIC_RGB_STEP_900 PLAN_START joint5=0.855750308
+AUTOMATIC_RGB_STEP_900 PLAN_START joint6=-0.100355332
+[       OK ] NearDepthExecutor.ArchivedLowerEdgeGetsARealBoundedPoseRequest (24 ms)
+[ RUN      ] NearDepthExecutor.NoInitialDepthCannotBootstrapPrediction
+[ERROR] [1792237829.566948495] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[WARN] [1792237829.574033268] [grasp_lift_executor]: NEAR_RGB_REJECTED:NO_RELIABLE_RGBD_LOCK
+[       OK ] NearDepthExecutor.NoInitialDepthCannotBootstrapPrediction (25 ms)
+[ RUN      ] NearDepthExecutor.ScaleDiagnosticsExposeOriginalRatiosWithoutChangingRejectionOrSeed
+[ERROR] [1792237829.591246410] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237829.598274137] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237829597204559 lock_stamp=1792237829597204559 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.ScaleDiagnosticsExposeOriginalRatiosWithoutChangingRejectionOrSeed (29 ms)
+[ RUN      ] NearDepthExecutor.AutomaticScaleMismatchContinuesVisualCorrectionWithoutRelockOrClose
+[ERROR] [1792237829.616147188] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237829.622451937] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237829621374323 lock_stamp=1792237829621374323 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[WARN] [1792237829.624095099] [grasp_lift_executor]: NEAR_RGB_SCALE_DETAIL image_stamp=1792237829621522130 seed_image_stamp=1792237829621374323 lock_stamp=1792237829621374323 seed_box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) seed_color_z=0.123800000000 box=(0.430000007153,0.400000005960,0.629999995232,0.600000023842) model_color_z=0.053800000000 growth=2.301115241636 width_ratio=0.434571825389 height_ratio=0.434571890145 width_clipped=0 height_clipped=0 recovery=0 image_size=(200,200) original_bounds=(0.65,1.5)
+[WARN] [1792237829.624139021] [grasp_lift_executor]: NEAR_RGB_SCALE_GEOMETRY image_stamp=1792237829621522130 tf_stamp=1792237829621522130 tf_parent=camera_depth_optical_frame tf_child=base_link tf_xyz=(0.000000000000,0.000000000000,-0.070000000000) tf_q=(0.000000000000,0.000000000000,0.000000000000,1.000000000000) locked_base=(0.000000000000,0.000000000000,0.123800000000) model_depth=(0.000000000000,0.000000000000,0.053800000000) raw_point_stamp=1792237829621522130 raw_point_frame=camera_depth_optical_frame raw_point=(0.000000000000,0.000000000000,0.123800000000) depth_used=0 raw_same_stamp=1
+[WARN] [1792237829.624160367] [grasp_lift_executor]: NEAR_RGB_SCALE_LATEST_FEEDBACK_NOT_IMAGE_TIME_Q stamp=1792237829621522130 q=(0.000000000000,0.000000000000,0.000000000000,0.000000000000,0.000000000000,0.000000000000)
+[       OK ] NearDepthExecutor.AutomaticScaleMismatchContinuesVisualCorrectionWithoutRelockOrClose (22 ms)
+[ RUN      ] NearDepthExecutor.DelayedExactTfRecoversSameFrameWithoutRelock
+[ERROR] [1792237829.637688949] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237829.643621949] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237829642555502 lock_stamp=1792237829642555502 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.DelayedExactTfRecoversSameFrameWithoutRelock (376 ms)
+[ RUN      ] NearDepthExecutor.OldLatestTfCannotSubstituteForExactImageAfterFiniteRetries
+[ERROR] [1792237830.012550012] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237830.018869850] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237830017755536 lock_stamp=1792237830017755536 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.OldLatestTfCannotSubstituteForExactImageAfterFiniteRetries (425 ms)
+[ RUN      ] NearDepthExecutor.FeedbackAgingDuringExactTfWaitStillBlocksCorrection
+[ERROR] [1792237830.438593661] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237830.446146640] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237830445054188 lock_stamp=1792237830445054188 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[WARN] [1792237830.755299365] [grasp_lift_executor]: NEAR_RGB_EXACT_TF_WAIT target=delayed_camera_fixture source=base_link image_stamp=1792237830445269271 attempt=1 image_age_s=0.310029 elapsed_s=0.308902 error="delayed_camera_fixture" passed to lookupTransform argument target_frame does not exist. 
+[WARN] [1792237830.755410451] [grasp_lift_executor]: NEAR_RGB_EXACT_TF_FAILED image_stamp=1792237830445269271 error="delayed_camera_fixture" passed to lookupTransform argument target_frame does not exist. 
+[       OK ] NearDepthExecutor.FeedbackAgingDuringExactTfWaitStillBlocksCorrection (351 ms)
+[ RUN      ] NearDepthExecutor.ReducedVisualAttitudesPreserveTipAndKeepTurningTowardTarget
+[ERROR] [1792237830.789278876] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ReducedVisualAttitudesPreserveTipAndKeepTurningTowardTarget (17 ms)
+[ RUN      ] NearDepthExecutor.ReducedVisualAttitudeRejectsZeroFractionAndInvalidQuaternion
+[ERROR] [1792237830.816512055] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ReducedVisualAttitudeRejectsZeroFractionAndInvalidQuaternion (31 ms)
+[ RUN      ] NearDepthExecutor.ReverseVisualAttitudesPreserveTipAndStayWithinRequestedAngularStep
+[ERROR] [1792237830.837379735] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ReverseVisualAttitudesPreserveTipAndStayWithinRequestedAngularStep (18 ms)
+[ RUN      ] NearDepthExecutor.LocalVisualAttitudesPreserveRequestedTipAndRotateInToolAxes
+[ERROR] [1792237830.857561032] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.LocalVisualAttitudesPreserveRequestedTipAndRotateInToolAxes (21 ms)
+[ RUN      ] NearDepthExecutor.LocalVisualAttitudeRejectsInvalidGeometry
+[ERROR] [1792237830.875747734] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.LocalVisualAttitudeRejectsInvalidGeometry (18 ms)
+[ RUN      ] NearDepthExecutor.ReducedAttitudeRetryIsOnlyAutomaticApproachPlanning
+[ERROR] [1792237830.894572056] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ReducedAttitudeRetryIsOnlyAutomaticApproachPlanning (18 ms)
+[ RUN      ] NearDepthExecutor.CompletedReachableAttitudeAdvancesAtOriginalNominalTip
+[ERROR] [1792237830.911458351] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.CompletedReachableAttitudeAdvancesAtOriginalNominalTip (17 ms)
+[ RUN      ] NearDepthExecutor.ReachableAttitudeCannotSkipAnUnreachedTipOrChangedCorrection
+[ERROR] [1792237830.928985083] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ReachableAttitudeCannotSkipAnUnreachedTipOrChangedCorrection (17 ms)
+[ RUN      ] NearDepthExecutor.ReachableAttitudeStillRequiresActualOrientationArrival
+[ERROR] [1792237830.946624670] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ReachableAttitudeStillRequiresActualOrientationArrival (18 ms)
+[ RUN      ] NearDepthExecutor.WithoutCompletedCandidateOriginalOrientationRuleRemains
+[ERROR] [1792237830.964530380] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.WithoutCompletedCandidateOriginalOrientationRuleRemains (19 ms)
+[ RUN      ] NearDepthExecutor.TranslationPrefixesKeepTurnAndReduceTipNotWristTravel
+[ERROR] [1792237830.984169952] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.TranslationPrefixesKeepTurnAndReduceTipNotWristTravel (19 ms)
+[ RUN      ] NearDepthExecutor.TranslationPrefixRejectsZeroOrExpandedMovementAndInvalidPose
+[ERROR] [1792237831.002186868] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.TranslationPrefixRejectsZeroOrExpandedMovementAndInvalidPose (19 ms)
+[ RUN      ] NearDepthExecutor.TranslationRetryOnlyUsesFrozenAutomaticTerminalSegments
+[ERROR] [1792237831.021453129] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.TranslationRetryOnlyUsesFrozenAutomaticTerminalSegments (18 ms)
+[ RUN      ] NearDepthExecutor.JointTravelReplansAfterOnlyTheAlreadyCheckedMovingPrefix
+[ERROR] [1792237831.039209991] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.JointTravelReplansAfterOnlyTheAlreadyCheckedMovingPrefix (18 ms)
+[ RUN      ] NearDepthExecutor.JointTravelCannotClipPreviewOrAnInsufficientCheckedPrefix
+[ERROR] [1792237831.056735113] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.JointTravelCannotClipPreviewOrAnInsufficientCheckedPrefix (17 ms)
+[ RUN      ] NearDepthExecutor.CoarseDepthRefreshesSameIdentityDespiteLongRangeModelBias
+[ERROR] [1792237831.075265033] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.081574854] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831080495300 lock_stamp=1792237831080495300 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.220000000000
+[       OK ] NearDepthExecutor.CoarseDepthRefreshesSameIdentityDespiteLongRangeModelBias (18 ms)
+[ RUN      ] NearDepthExecutor.CoarseDepthCannotAdvanceWithoutSameFrameDepthOrContinuousIdentity
+[ERROR] [1792237831.094272795] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.100509946] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831099428872 lock_stamp=1792237831099428872 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.CoarseDepthCannotAdvanceWithoutSameFrameDepthOrContinuousIdentity (20 ms)
+[ RUN      ] NearDepthExecutor.TerminalCommitOnceIgnoresLaterDepthWithoutChangingTheLock
+[ERROR] [1792237831.112728778] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.118749953] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831117667862 lock_stamp=1792237831117667862 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237831.118897937] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1792237831117667862 range=0.123800 base=(0.000000000,0.000000000,0.123800000) size=0.033000 NO_LATER_DEPTH_RELOCK
+[       OK ] NearDepthExecutor.TerminalCommitOnceIgnoresLaterDepthWithoutChangingTheLock (19 ms)
+[ RUN      ] NearDepthExecutor.CoarseMotionKeepsStepPointAndAllowsAsynchronousDepth
+[ERROR] [1792237831.131646421] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.138328461] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831137243931 lock_stamp=1792237831137243931 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.CoarseMotionKeepsStepPointAndAllowsAsynchronousDepth (20 ms)
+[ RUN      ] NearDepthExecutor.FreshCoarseDepthRefreshesOnlyItsOwnStepPredictionAllowance
+[ERROR] [1792237831.152275930] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.158611175] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831157480848 lock_stamp=1792237831157480848 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.FreshCoarseDepthRefreshesOnlyItsOwnStepPredictionAllowance (18 ms)
+[ RUN      ] NearDepthExecutor.FrozenTerminalUsesRGBWithoutDepthButStillRequiresActualFeedback
+[ERROR] [1792237831.170209363] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.176860616] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831175781909 lock_stamp=1792237831175781909 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237831.176935370] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1792237831175781909 range=0.123800 base=(0.000000000,0.000000000,0.123800000) size=0.033000 NO_LATER_DEPTH_RELOCK
+[       OK ] NearDepthExecutor.FrozenTerminalUsesRGBWithoutDepthButStillRequiresActualFeedback (20 ms)
+[ RUN      ] NearDepthExecutor.TerminalCommitRejectsWrongFrameOrOutsideTheStagingRange
+[ERROR] [1792237831.189543573] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.TerminalCommitRejectsWrongFrameOrOutsideTheStagingRange (17 ms)
+[ RUN      ] NearDepthExecutor.AtomicQualityRejectsAdjacentFrameBoolAndKeepsLastWorldModel
+[ERROR] [1792237831.208666385] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.215726373] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831214192097 lock_stamp=1792237831214192097 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.215915287] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831214873384 lock_stamp=1792237831214873384 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.215988832] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831214960062 lock_stamp=1792237831214960062 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.216022481] [grasp_lift_executor]: COARSE_RGBD_QUALITY_HANDOFF stamp=1792237831215012588 qualified=0 samples=16 coverage=0.040000 span=0.030000 KEEP_LAST_RELIABLE_WORLD_MODEL
+[INFO] [1792237831.216085238] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1792237831214960062 range=0.230000 base=(0.000000000,0.000000000,0.230000000) size=0.033000 NO_LATER_DEPTH_RELOCK
+[INFO] [1792237831.216101282] [grasp_lift_executor]: QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN reason=TEST_QUALITY_DROP measurement_stamp=1792237831214960062 current_rgb_stamp=1792237831215012588 measurement_age_s=0.001141 range_at_measurement=0.230000 NOT_NEW_DEPTH_NO_FIXED_SWITCH_RANGE
+[       OK ] NearDepthExecutor.AtomicQualityRejectsAdjacentFrameBoolAndKeepsLastWorldModel (21 ms)
+[ RUN      ] NearDepthExecutor.QualifiedButShrunkenDepthStripCannotReplaceTarget
+[ERROR] [1792237831.231273057] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.238323502] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831237258882 lock_stamp=1792237831237258882 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.238434862] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831237405026 lock_stamp=1792237831237405026 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.238505410] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831237474712 lock_stamp=1792237831237474712 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.238594303] [grasp_lift_executor]: COARSE_RGBD_QUALITY_HANDOFF stamp=1792237831237579188 qualified=1 samples=1800 coverage=0.040000 span=0.030000 KEEP_LAST_RELIABLE_WORLD_MODEL
+[INFO] [1792237831.238643377] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1792237831237474712 range=0.230000 base=(0.000000000,0.000000000,0.230000000) size=0.033000 NO_LATER_DEPTH_RELOCK
+[INFO] [1792237831.238658708] [grasp_lift_executor]: QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN reason=TEST_QUALITY_DROP measurement_stamp=1792237831237474712 current_rgb_stamp=1792237831237579188 measurement_age_s=0.001184 range_at_measurement=0.230000 NOT_NEW_DEPTH_NO_FIXED_SWITCH_RANGE
+[       OK ] NearDepthExecutor.QualifiedButShrunkenDepthStripCannotReplaceTarget (23 ms)
+[ RUN      ] NearDepthExecutor.QualityFreezeCompensatesCameraMotionAndDoesNotRequireTwentyCm
+[ERROR] [1792237831.251974418] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.257997604] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831256935938 lock_stamp=1792237831256935938 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.300000000000
+[INFO] [1792237831.258102977] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831257072750 lock_stamp=1792237831257072750 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.300000000000
+[INFO] [1792237831.258150129] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831257126219 lock_stamp=1792237831257126219 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.300000000000
+[INFO] [1792237831.258220178] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1792237831257126219 range=0.300000 base=(0.000000000,0.000000000,0.300000000) size=0.033000 NO_LATER_DEPTH_RELOCK
+[INFO] [1792237831.258250073] [grasp_lift_executor]: QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN reason=TEST_QUALITY_DROP measurement_stamp=1792237831257126219 current_rgb_stamp=1792237831257189393 measurement_age_s=0.001124 range_at_measurement=0.300000 NOT_NEW_DEPTH_NO_FIXED_SWITCH_RANGE
+[       OK ] NearDepthExecutor.QualityFreezeCompensatesCameraMotionAndDoesNotRequireTwentyCm (19 ms)
+[ RUN      ] NearDepthExecutor.QualityFreezeStillNeedsLiveSameObjectAndActualSixAxisFeedback
+[ERROR] [1792237831.272671217] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.278611103] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831277552246 lock_stamp=1792237831277552246 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.278714386] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831277685276 lock_stamp=1792237831277685276 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[INFO] [1792237831.279045589] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831278000695 lock_stamp=1792237831278000695 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.230000000000
+[       OK ] NearDepthExecutor.QualityFreezeStillNeedsLiveSameObjectAndActualSixAxisFeedback (21 ms)
+[ RUN      ] NearDepthExecutor.MissingAtomicObservationCannotUseRawBoolToBuildReliableHistory
+[ERROR] [1792237831.293642233] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.MissingAtomicObservationCannotUseRawBoolToBuildReliableHistory (22 ms)
+[ RUN      ] NearDepthExecutor.ChangingSilhouetteCentreDoesNotRelockOrStopSurfacePointInsideCube
+[ERROR] [1792237831.315087390] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.320852637] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831319752144 lock_stamp=1792237831319752144 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.ChangingSilhouetteCentreDoesNotRelockOrStopSurfacePointInsideCube (20 ms)
+[ RUN      ] NearDepthExecutor.DepthRecoveryDoesNotReplaceTargetOrRefreshSeed
+[ERROR] [1792237831.339177268] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.347268456] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831346187230 lock_stamp=1792237831346187230 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.DepthRecoveryDoesNotReplaceTargetOrRefreshSeed (30 ms)
+[ RUN      ] NearDepthExecutor.FreshDepthCannotBypassLockedIdentityAtClosure
+[ERROR] [1792237831.378950728] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.391218963] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831390099913 lock_stamp=1792237831390099913 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[WARN] [1792237831.391406013] [grasp_lift_executor]: NEAR_RGB_TARGET_ASSOCIATION distance=0.0600 threshold=0.0400 locked=(0.0000,0.0000,0.1238) measured=(0.0600,0.0000,0.1238) image_stamp=1792237831.390357256
+[       OK ] NearDepthExecutor.FreshDepthCannotBypassLockedIdentityAtClosure (43 ms)
+[ RUN      ] NearDepthExecutor.ProgramComputesRgbCorrectionWhenCurrentDepthIsMissing
+[ERROR] [1792237831.414288695] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.421521715] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831420440803 lock_stamp=1792237831420440803 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.ProgramComputesRgbCorrectionWhenCurrentDepthIsMissing (28 ms)
+[ RUN      ] NearDepthExecutor.ProjectionOutsideSilhouetteCanActuallyProduceBoundedCorrection
+[ERROR] [1792237831.440310861] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.446603731] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831445523457 lock_stamp=1792237831445523457 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.ProjectionOutsideSilhouetteCanActuallyProduceBoundedCorrection (25 ms)
+[ RUN      ] NearDepthExecutor.LargeRgbCorrectionContinuesSameIdentityWithoutRelocking
+[ERROR] [1792237831.464272913] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.471518194] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831470438317 lock_stamp=1792237831470438317 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.LargeRgbCorrectionContinuesSameIdentityWithoutRelocking (25 ms)
+[ RUN      ] NearDepthExecutor.RecoveredDepthOutlierDoesNotAbortRgbApproachOrAuthorizeClose
+[ERROR] [1792237831.488805382] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.495440927] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831494367540 lock_stamp=1792237831494367540 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[WARN] [1792237831.495584652] [grasp_lift_executor]: NEAR_RGB_TARGET_ASSOCIATION distance=0.0600 threshold=0.0400 locked=(0.0000,0.0000,0.1238) measured=(0.0600,0.0000,0.1238) image_stamp=1792237831.494530201
+[       OK ] NearDepthExecutor.RecoveredDepthOutlierDoesNotAbortRgbApproachOrAuthorizeClose (24 ms)
+[ RUN      ] NearDepthExecutor.FrozenAutomaticCaptureReusesApproachAssociationButKeepsOriginalWorldPoint
+[ERROR] [1792237831.512120298] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.519973672] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831518900404 lock_stamp=1792237831518900404 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237831.520148748] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237831.518900394 image_stamp=1792237831.519106627 tf_stamp=1792237831.519106627 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[INFO] [1792237831.520216447] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237831.518900394 image_stamp=1792237831.519106627 tf_stamp=1792237831.519106627 face=(-0.0400,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=false MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[       OK ] NearDepthExecutor.FrozenAutomaticCaptureReusesApproachAssociationButKeepsOriginalWorldPoint (24 ms)
+[ RUN      ] NearDepthExecutor.FrozenAutomaticCaptureStillRejectsLiveIdentityJump
+[ERROR] [1792237831.544371927] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.552856357] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831551779308 lock_stamp=1792237831551779308 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.FrozenAutomaticCaptureStillRejectsLiveIdentityJump (33 ms)
+[ RUN      ] NearDepthExecutor.PartialViewRecoversKnownIdentityButCannotAuthorizeClose
+[ERROR] [1792237831.569739295] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.576179769] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831575110797 lock_stamp=1792237831575110797 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.PartialViewRecoversKnownIdentityButCannotAuthorizeClose (23 ms)
+[ RUN      ] NearDepthExecutor.FrozenAutomaticCaptureAcceptsPartialCubeWithOriginalJawChecks
+[ERROR] [1792237831.595359174] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.602959686] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831601885735 lock_stamp=1792237831601885735 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237831.603295844] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237831.601885796 image_stamp=1792237831.602050066 tf_stamp=1792237831.602050066 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[       OK ] NearDepthExecutor.FrozenAutomaticCaptureAcceptsPartialCubeWithOriginalJawChecks (27 ms)
+[ RUN      ] NearDepthExecutor.PartialCaptureStillRejectsStaleFeedbackAndUnseededIdentity
+[ERROR] [1792237831.621441555] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.630359171] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831629276480 lock_stamp=1792237831629276480 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[WARN] [1792237831.630447410] [grasp_lift_executor]: NEAR_RGB_REJECTED:COLOR_SHAPE_UNAVAILABLE
+[       OK ] NearDepthExecutor.PartialCaptureStillRejectsStaleFeedbackAndUnseededIdentity (28 ms)
+[ RUN      ] NearDepthExecutor.FrozenPartialViewWithinExistingAlignmentRangeNeedsNoExtraAim
+[ERROR] [1792237831.648535944] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.FrozenPartialViewWithinExistingAlignmentRangeNeedsNoExtraAim (25 ms)
+[ RUN      ] NearDepthExecutor.CheckedPathAllowanceCanExceed30mmButRemainsFinite
+[ERROR] [1792237831.672901838] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.680971704] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831679897236 lock_stamp=1792237831679897236 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.CheckedPathAllowanceCanExceed30mmButRemainsFinite (25 ms)
+[ RUN      ] NearDepthExecutor.ActualLostRGBAndMissingAxisAreRejected
+[ERROR] [1792237831.700865668] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.707859918] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831706783701 lock_stamp=1792237831706783701 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[       OK ] NearDepthExecutor.ActualLostRGBAndMissingAxisAreRejected (27 ms)
+[ RUN      ] NearDepthExecutor.ActualJawCheckSupportsBothModesButRejectsImpossibleOpening
+[ERROR] [1792237831.725628893] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.731917448] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831730844678 lock_stamp=1792237831730844678 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237831.732019079] [grasp_lift_executor]: JAW_CAPTURE mode=FRESH_RGBD source=base_link measurement_stamp=1792237831.730844736 image_stamp=1792237831.730844736 tf_stamp=1792237831.730844736 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[INFO] [1792237831.732088221] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237831.730844736 image_stamp=1792237831.731053829 tf_stamp=1792237831.731053829 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[       OK ] NearDepthExecutor.ActualJawCheckSupportsBothModesButRejectsImpossibleOpening (24 ms)
+[ RUN      ] NearDepthExecutor.FinalCenterIsNecessaryButDoesNotBlockIntermediateRgbObservation
+[ERROR] [1792237831.748917333] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.755660264] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831754585471 lock_stamp=1792237831754585471 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237831.755794267] [grasp_lift_executor]: JAW_CAPTURE mode=FRESH_RGBD source=base_link measurement_stamp=1792237831.754585266 image_stamp=1792237831.754585266 tf_stamp=1792237831.754585266 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[       OK ] NearDepthExecutor.FinalCenterIsNecessaryButDoesNotBlockIntermediateRgbObservation (24 ms)
+[ RUN      ] NearDepthExecutor.FinalCenterRequiresExactFrameRatherThanAnOlderTrueFlag
+[ERROR] [1792237831.775020611] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237831.781086319] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237831780016802 lock_stamp=1792237831780016802 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237832.385439999] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237831.780016899 image_stamp=1792237832.384340525 tf_stamp=1792237832.384340525 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[       OK ] NearDepthExecutor.FinalCenterRequiresExactFrameRatherThanAnOlderTrueFlag (630 ms)
+[ RUN      ] NearDepthExecutor.SeparateFinalCaptureReferenceDoesNotRequireImageCentre
+[ERROR] [1792237832.403690950] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237832.410376486] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237832409304433 lock_stamp=1792237832409304433 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237832.410560603] [grasp_lift_executor]: JAW_CAPTURE mode=FRESH_RGBD source=base_link measurement_stamp=1792237832.409304380 image_stamp=1792237832.409304380 tf_stamp=1792237832.409304380 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[       OK ] NearDepthExecutor.SeparateFinalCaptureReferenceDoesNotRequireImageCentre (24 ms)
+[ RUN      ] NearDepthExecutor.CenterInputRejectsMissingCalibrationWithoutNominalTipFallback
+[ERROR] [1792237832.429935209] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.CenterInputRejectsMissingCalibrationWithoutNominalTipFallback (27 ms)
+[ RUN      ] NearDepthExecutor.ActualAttitudeRetriesAndTranslationPrefixPreserveOffAxisCaptureReference
+[ERROR] [1792237832.454112660] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.ActualAttitudeRetriesAndTranslationPrefixPreserveOffAxisCaptureReference (24 ms)
+[ RUN      ] NearDepthExecutor.CenterInputRequiresExactSameFrameSameObjectAndFreshReceipt
+[ERROR] [1792237832.478461951] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.CenterInputRequiresExactSameFrameSameObjectAndFreshReceipt (24 ms)
+[ RUN      ] NearDepthExecutor.CenterTerminalCommitFeedsOriginalFinalCheckAndNeverRelocks
+[ERROR] [1792237832.501212676] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237832.507589235] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237832506498079 lock_stamp=1792237832506498079 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237832.507666125] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1792237832506498079 range=0.123800 base=(0.000000000,0.000000000,0.123800000) size=0.033000 NO_LATER_DEPTH_RELOCK
+[INFO] [1792237832.507711472] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237832.506498098 image_stamp=1792237832.506498098 tf_stamp=1792237832.506498098 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[INFO] [1792237832.507755475] [grasp_lift_executor]: AUTO1_CENTER_CAPTURE measurement_stamp=1792237832506498079 image_stamp=1792237832506498079 center_tool=(0.005000000,-0.002000000,0.134800000) c_G=(0.005000000,-0.002000000,0.134800000) inside=1 SAME_FROZEN_CENTER_NOT_NEW_DEPTH
+[INFO] [1792237832.507879865] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237832.506498098 image_stamp=1792237832.506828308 tf_stamp=1792237832.506828308 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[INFO] [1792237832.507923236] [grasp_lift_executor]: AUTO1_CENTER_CAPTURE measurement_stamp=1792237832506498079 image_stamp=1792237832506828224 center_tool=(0.005000000,-0.002000000,0.134800000) c_G=(0.005000000,-0.002000000,0.134800000) inside=1 SAME_FROZEN_CENTER_NOT_NEW_DEPTH
+[       OK ] NearDepthExecutor.CenterTerminalCommitFeedsOriginalFinalCheckAndNeverRelocks (23 ms)
+[ RUN      ] NearDepthExecutor.PermissiveOldFaceGateCannotCloseBeforeFrozenCenterReachesCaptureReference
+[ERROR] [1792237832.524726381] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[INFO] [1792237832.533129798] [grasp_lift_executor]: NEAR_RGB_SCALE_SEED image_stamp=1792237832532023679 lock_stamp=1792237832532023679 box=(0.400000005960,0.400000005960,0.600000023842,0.600000023842) color_z=0.123800000000
+[INFO] [1792237832.533229580] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1792237832532023679 range=0.123800 base=(0.000000000,0.000000000,0.123800000) size=0.033000 NO_LATER_DEPTH_RELOCK
+[INFO] [1792237832.533280714] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237832.532023668 image_stamp=1792237832.532023668 tf_stamp=1792237832.532023668 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[INFO] [1792237832.533309207] [grasp_lift_executor]: AUTO1_CENTER_CAPTURE measurement_stamp=1792237832532023679 image_stamp=1792237832532023679 center_tool=(0.005000000,-0.002000000,0.134800000) c_G=(0.005000000,-0.002000000,0.134800000) inside=1 SAME_FROZEN_CENTER_NOT_NEW_DEPTH
+[INFO] [1792237832.533392096] [grasp_lift_executor]: JAW_CAPTURE mode=LOCKED_3D_FRESH_RGB_PREDICTION source=base_link measurement_stamp=1792237832.532023668 image_stamp=1792237832.532023668 tf_stamp=1792237832.532023668 face=(0.0000,0.0000,0.1238) tip_z=0.1358 size=0.0330 opening=0.0500 inside=true MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION
+[INFO] [1792237832.533435721] [grasp_lift_executor]: AUTO1_CENTER_CAPTURE measurement_stamp=1792237832532023679 image_stamp=1792237832532023679 center_tool=(0.005000000,-0.002000000,0.153100000) c_G=(0.005000000,-0.002000000,0.134800000) inside=0 SAME_FROZEN_CENTER_NOT_NEW_DEPTH
+[       OK ] NearDepthExecutor.PermissiveOldFaceGateCannotCloseBeforeFrozenCenterReachesCaptureReference (26 ms)
+[ RUN      ] NearDepthExecutor.FactoryCalibrationReadThroughStandardROSParameterService
+[ERROR] [1792237832.552428274] [grasp_lift_executor]: Grasp execution is locked. Enable the selected simulation/real profile and all motion parameters.
+[       OK ] NearDepthExecutor.FactoryCalibrationReadThroughStandardROSParameterService (563 ms)
+[----------] 70 tests from NearDepthExecutor (4068 ms total)
+
+[----------] Global test environment tear-down
+[==========] 70 tests from 1 test suite ran. (4148 ms total)
+[  PASSED  ] 70 tests.

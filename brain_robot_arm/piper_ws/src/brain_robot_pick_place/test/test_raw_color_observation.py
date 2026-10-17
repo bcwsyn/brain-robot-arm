@@ -20,7 +20,9 @@ def test_raw_rgb_survives_zero_depth_and_clipped_bbox_is_distinct():
     import rclpy
     from cv_bridge import CvBridge
     from geometry_msgs.msg import PointStamped, PolygonStamped
-    from sensor_msgs.msg import CameraInfo, Image
+    from diagnostic_msgs.msg import DiagnosticArray
+    from sensor_msgs.msg import CameraInfo, Image, PointCloud2
+    from sensor_msgs_py import point_cloud2
     from std_msgs.msg import Bool
 
     config = Path(__file__).parents[2] / "brain_robot_ball_pick/config/cube_detector.yaml"
@@ -32,6 +34,7 @@ def test_raw_rgb_survives_zero_depth_and_clipped_bbox_is_distinct():
     node = rclpy.create_node("raw_colour_zero_depth_replay")
     bridge = CvBridge()
     rows, debug, valid, projection, qualified, stamps = [], [], [], [], [], set()
+    clouds, qualities = [], []
     subscriptions = [
         node.create_subscription(PolygonStamped, "/brain_robot_vision/raw_color_bbox",
                                  lambda m: rows.append(m), 10),
@@ -43,6 +46,10 @@ def test_raw_rgb_survives_zero_depth_and_clipped_bbox_is_distinct():
                                  lambda m: projection.append(m), 10),
         node.create_subscription(PolygonStamped, "/brain_robot_vision/qualified_color_bbox",
                                  lambda m: qualified.append(m), 10),
+        node.create_subscription(PointCloud2, "/brain_robot_vision/selected_face_points",
+                                 lambda m: clouds.append(m), 10),
+        node.create_subscription(DiagnosticArray, "/brain_robot_vision/rgbd_observation",
+                                 lambda m: qualities.append(m), 10),
     ]
     rgb_pub = node.create_publisher(Image, "/camera/color/image_raw", 10)
     depth_pub = node.create_publisher(Image, "/camera/depth/image_raw", 10)
@@ -77,6 +84,7 @@ def test_raw_rgb_survives_zero_depth_and_clipped_bbox_is_distinct():
                     break
             assert len(rows) >= 3 and debug and valid
             assert not any(valid), "Colour-only replay must not authorize real ALIGN/grasp"
+            assert not clouds, "Zero native depth cannot fabricate centre-fitting points"
             points = rows[-1].polygon.points
             assert len(points) == 4
             assert abs(points[0].x - 100 / 320) < .02
@@ -92,6 +100,7 @@ def test_raw_rgb_survives_zero_depth_and_clipped_bbox_is_distinct():
                   "bbox", [(p.x, p.y) for p in points], "target_valid=false depth=all_zero")
         # A registered target uses the original RGB grid, not 640x400 debug pixels.
         rows.clear(); projection.clear(); valid.clear(); stamps.clear()
+        clouds.clear(); qualities.clear()
         image = np.zeros((240, 320, 3), np.uint8)
         image[90:130, 100:140] = [180, 40, 150]
         deadline = time.monotonic() + 12
@@ -107,7 +116,8 @@ def test_raw_rgb_survives_zero_depth_and_clipped_bbox_is_distinct():
             until = time.monotonic() + .2
             while time.monotonic() < until:
                 rclpy.spin_once(node, timeout_sec=.02)
-            if projection and any(valid):
+            if projection and any(valid) and clouds and qualities and any(
+                    q.header == clouds[-1].header for q in qualities):
                 break
         current = [m for m in projection if (m.header.stamp.sec, m.header.stamp.nanosec) in stamps]
         assert current and any(valid), "Valid synthetic depth should exercise projection association"
@@ -116,6 +126,21 @@ def test_raw_rgb_survives_zero_depth_and_clipped_bbox_is_distinct():
         assert box.polygon.points[0].x <= p.point.x <= box.polygon.points[2].x
         assert box.polygon.points[0].y <= p.point.y <= box.polygon.points[2].y
         assert p.point.z > .25 and p.point.z < .35
+        assert clouds, "Qualified native depth must feed the centre fitter"
+        cloud = clouds[-1]
+        quality = next(q for q in reversed(qualities) if q.header == cloud.header)
+        fields = {v.key: float(v.value) for v in quality.status[0].values}
+        xyz = np.array([tuple(row) for row in point_cloud2.read_points(
+            cloud, field_names=('x', 'y', 'z'), skip_nans=False)], dtype=float)
+        assert fields['qualified'] == 1
+        assert len(xyz) == fields['samples'] >= 100
+        assert np.isfinite(xyz).all()
+        assert np.max(np.abs(xyz[:, 2] - .3)) < 1e-7
+        assert cloud.header.frame_id == "camera_depth_optical_frame"
+        assert (cloud.header.stamp.sec, cloud.header.stamp.nanosec) in stamps
+        assert fields['depth_stamp_sec'] == cloud.header.stamp.sec
+        assert fields['depth_stamp_nanosec'] == cloud.header.stamp.nanosec
+        print("RAW_REPLAY NATIVE_CENTER_INPUT", len(xyz), "exact RGB/depth stamp, z=0.300m")
         print("RAW_REPLAY ASSOCIATED_RGBD", p.point.x, p.point.y, p.point.z)
     finally:
         child.terminate()

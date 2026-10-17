@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="2" skipped="1" tests="12" time="3.400" timestamp="2026-10-17T19:30:02.194586" hostname="johnwick-virtual-machine"><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_node_uses_identical_shared_face_algorithm_not_surface_ray" time="0.014"><failure message="TypeError: Cannot cast array data from dtype([('x', '&lt;f4'), ('y', '&lt;f4'), ('z', '&lt;f4')]) to dtype('float64').">def test_node_uses_identical_shared_face_algorithm_not_surface_ray():
+        observation, cloud, known, points = inputs()
+        old = deepcopy(observation)
+&gt;       output = center_observation(observation, cloud, .029)
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+observation = diagnostic_msgs.msg.DiagnosticArray(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=101, nanosec=1234...key='capture_reference_v', value='0.825'), diagnostic_msgs.msg.KeyValue(key='capture_reference_covered', value='1')])])
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=101, nanosec=123456789), ...1, 151, 60, 205, 204, 76, 60, 217, 95, 246, 61, 119, 190, 159, 60, 205, 204, 76, 60, 217, 95, 246, 61], is_dense=False)
+edge_m = 0.029
+
+    def center_observation(observation, cloud, edge_m):
+        """Single immutable snapshot; ROS receipt time is NOT measurement time."""
+        if (len(observation.status) != 1 or
+                observation.status[0].name != 'purple_cube_rgbd_observation/v2' or
+                observation.status[0].level not in (bytes([0]), 0) or
+                stamp_ns(observation.header) &lt;= 0 or not observation.header.frame_id or
+                observation.header != cloud.header):
+            raise ValueError('Qualified exact-stamp/frame RGB-D/cloud pair required')
+        values = {}
+        for item in observation.status[0].values:
+            number = float(item.value)
+            if item.key in values or not math.isfinite(number):
+                raise ValueError('Duplicate/nonfinite observation field')
+            values[item.key] = number
+        if (values['qualified'] != 1 or values['coverage'] &lt; .5 or
+                values['samples'] &lt; 100 or values['z'] &lt;= 0):
+            raise ValueError('Insufficient same-frame measured support')
+        sec, ns = values['depth_stamp_sec'], values['depth_stamp_nanosec']
+        if (sec &lt; 0 or ns &lt; 0 or ns &gt;= 1000000000 or sec != int(sec) or ns != int(ns) or
+                sec * 1000000000 + ns &lt;= 0 or
+                abs(stamp_ns(observation.header) - (sec * 1000000000 + ns)) &gt; 40000000):
+            raise ValueError('Missing/unpaired native depth timestamp')
+&gt;       points = np.asarray(list(point_cloud2.read_points(
+            cloud, field_names=('x', 'y', 'z'), skip_nans=False)), dtype=float)
+E       TypeError: Cannot cast array data from dtype([('x', '&lt;f4'), ('y', '&lt;f4'), ('z', '&lt;f4')]) to dtype('float64').
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/scripts/cube_center_node.py:50: TypeError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[coverage-0.1]" time="0.002" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[qualified-0]" time="0.001" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[samples-99]" time="0.001" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[depth_stamp_sec-0]" time="0.002" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[depth_stamp_nanosec-999999999]" time="0.001" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_bad_or_unpaired_measurement_has_no_center[x-nan]" time="0.002" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_adjacent_stamp_wrong_frame_duplicate_field_and_partial_face_rejected" time="0.003"><failure message="TypeError: Cannot cast array data from dtype([('x', '&lt;f4'), ('y', '&lt;f4'), ('z', '&lt;f4')]) to dtype('float64').">def test_adjacent_stamp_wrong_frame_duplicate_field_and_partial_face_rejected():
+        observation, cloud, _, points = inputs()
+        cloud.header.stamp.nanosec += 1
+        with pytest.raises(ValueError):
+            center_observation(observation, cloud, .029)
+        observation, cloud, _, _ = inputs()
+        cloud.header.frame_id = 'camera_color_optical_frame'
+        with pytest.raises(ValueError):
+            center_observation(observation, cloud, .029)
+        observation, cloud, _, _ = inputs()
+        observation.status[0].values.append(KeyValue(key='x', value='0'))
+        with pytest.raises(ValueError):
+            center_observation(observation, cloud, .029)
+        observation, cloud, _, _ = inputs()
+        partial = points[points[:, 0] &gt; .005]
+        set_field(observation, 'samples', len(partial))
+        cloud = point_cloud2.create_cloud_xyz32(observation.header, partial)
+        with pytest.raises(ValueError, match='complete nominal square'):
+&gt;           center_observation(observation, cloud, .029)
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:93: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+observation = diagnostic_msgs.msg.DiagnosticArray(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=101, nanosec=1234...key='capture_reference_v', value='0.825'), diagnostic_msgs.msg.KeyValue(key='capture_reference_covered', value='1')])])
+cloud = sensor_msgs.msg.PointCloud2(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=101, nanosec=123456789), ...1, 151, 60, 205, 204, 76, 60, 217, 95, 246, 61, 119, 190, 159, 60, 205, 204, 76, 60, 217, 95, 246, 61], is_dense=False)
+edge_m = 0.029
+
+    def center_observation(observation, cloud, edge_m):
+        """Single immutable snapshot; ROS receipt time is NOT measurement time."""
+        if (len(observation.status) != 1 or
+                observation.status[0].name != 'purple_cube_rgbd_observation/v2' or
+                observation.status[0].level not in (bytes([0]), 0) or
+                stamp_ns(observation.header) &lt;= 0 or not observation.header.frame_id or
+                observation.header != cloud.header):
+            raise ValueError('Qualified exact-stamp/frame RGB-D/cloud pair required')
+        values = {}
+        for item in observation.status[0].values:
+            number = float(item.value)
+            if item.key in values or not math.isfinite(number):
+                raise ValueError('Duplicate/nonfinite observation field')
+            values[item.key] = number
+        if (values['qualified'] != 1 or values['coverage'] &lt; .5 or
+                values['samples'] &lt; 100 or values['z'] &lt;= 0):
+            raise ValueError('Insufficient same-frame measured support')
+        sec, ns = values['depth_stamp_sec'], values['depth_stamp_nanosec']
+        if (sec &lt; 0 or ns &lt; 0 or ns &gt;= 1000000000 or sec != int(sec) or ns != int(ns) or
+                sec * 1000000000 + ns &lt;= 0 or
+                abs(stamp_ns(observation.header) - (sec * 1000000000 + ns)) &gt; 40000000):
+            raise ValueError('Missing/unpaired native depth timestamp')
+&gt;       points = np.asarray(list(point_cloud2.read_points(
+            cloud, field_names=('x', 'y', 'z'), skip_nans=False)), dtype=float)
+E       TypeError: Cannot cast array data from dtype([('x', '&lt;f4'), ('y', '&lt;f4'), ('z', '&lt;f4')]) to dtype('float64').
+
+brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/scripts/cube_center_node.py:50: TypeError</failure></testcase><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_exact_join_both_orders_preserves_original_stamps[False]" time="0.001" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_exact_join_both_orders_preserves_original_stamps[True]" time="0.001" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_exact_join_never_uses_adjacent_frame_and_remains_bounded" time="0.003" /><testcase classname="brain_robot_logs.auto1_center_offline_20261017.RxmRTv.pick.test.test_center_pipeline" name="test_python_face_to_cpp_decode_plan_capture_and_missing_field_rejection" time="0.016"><skipped type="pytest.skip" message="Isolated C++ replay binary not supplied">/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_center_pipeline.py:124: Isolated C++ replay binary not supplied</skipped></testcase></testsuite></testsuites>

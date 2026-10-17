@@ -122,10 +122,11 @@ inline grasp_geometry::DirectedPose TipMicrostep(
 inline grasp_geometry::DirectedPose CorrectedPoseStep(
   const grasp_geometry::DirectedPose & current,
   const grasp_geometry::DirectedPose & nominal_goal,
-  const grasp_geometry::Point & correction, double tip_offset,
+  const grasp_geometry::Point & correction, const grasp_geometry::Point & local_reference,
   double maximum_tip_step, double maximum_angle, double maximum_correction)
 {
   namespace gg = grasp_geometry;
+  const double tip_offset = std::sqrt(gg::Dot(local_reference, local_reference));
   for (double value : {tip_offset, maximum_tip_step, maximum_angle, maximum_correction}) {
     if (!std::isfinite(value) || value <= 0) {
       throw std::invalid_argument("Invalid RGB pose-step bounds");
@@ -134,8 +135,8 @@ inline grasp_geometry::DirectedPose CorrectedPoseStep(
   for (double value : correction) {
     if (!std::isfinite(value)) {throw std::invalid_argument("Invalid RGB correction");}
   }
-  const auto old_tip = gg::Tip(current.origin, gg::Rotate(current.orientation, {0, 0, 1}), tip_offset);
-  auto goal_tip = gg::Tip(nominal_goal.origin, gg::Rotate(nominal_goal.orientation, {0, 0, 1}), tip_offset);
+  const auto old_tip = gg::ReferencePoint(current, local_reference);
+  auto goal_tip = gg::ReferencePoint(nominal_goal, local_reference);
   const double correction_length = std::sqrt(gg::Dot(correction, correction));
   const double bounded = correction_length > maximum_correction ?
     maximum_correction / correction_length : 1.;
@@ -151,12 +152,21 @@ inline grasp_geometry::DirectedPose CorrectedPoseStep(
   const double tip_fraction = distance > maximum_tip_step ? maximum_tip_step / distance : 1.;
   const double angle_fraction = angle > maximum_angle ? maximum_angle / angle : 1.;
   const auto q = gg::Slerp(current.orientation, nominal_goal.orientation, angle_fraction);
-  const auto axis = gg::Rotate(q, {0, 0, 1});
+  const auto offset = gg::Rotate(q, local_reference);
   gg::Point origin{};
   for (std::size_t i = 0; i < 3; ++i) {
-    origin[i] = old_tip[i] + delta[i] * tip_fraction - axis[i] * tip_offset;
+    origin[i] = old_tip[i] + delta[i] * tip_fraction - offset[i];
   }
   return {origin, q};
+}
+
+inline grasp_geometry::DirectedPose CorrectedPoseStep(
+  const grasp_geometry::DirectedPose & current, const grasp_geometry::DirectedPose & goal,
+  const grasp_geometry::Point & correction, double tip, double step, double angle, double bound)
+{
+  if (!std::isfinite(tip) || tip <= 0) {throw std::invalid_argument("Invalid tip");}
+  return CorrectedPoseStep(current, goal, correction, grasp_geometry::Point{0, 0, tip},
+    step, angle, bound);
 }
 
 // Rotate the tool/camera about the desired TIP, not about the wrist. Solve the
@@ -166,12 +176,12 @@ inline bool AimCameraAtFixedTip(
   grasp_geometry::DirectedPose & goal,
   const grasp_geometry::DirectedPose & tool_from_camera,
   const grasp_geometry::Point & target, const grasp_geometry::Point & camera_ray,
-  double tip_offset)
+  const grasp_geometry::Point & local_reference)
 {
   namespace gg = grasp_geometry;
-  const auto tip = gg::Tip(goal.origin, gg::Rotate(goal.orientation, {0, 0, 1}), tip_offset);
-  const gg::Point lever{tool_from_camera.origin[0], tool_from_camera.origin[1],
-    tool_from_camera.origin[2] - tip_offset};
+  const auto tip = gg::ReferencePoint(goal, local_reference);
+  const gg::Point lever{tool_from_camera.origin[0]-local_reference[0],
+    tool_from_camera.origin[1]-local_reference[1], tool_from_camera.origin[2]-local_reference[2]};
   const auto bearing = gg::Rotate(tool_from_camera.orientation, gg::Unit(camera_ray));
   const gg::Point wanted{target[0] - tip[0], target[1] - tip[1], target[2] - tip[2]};
   const double ab = gg::Dot(lever, bearing);
@@ -191,9 +201,17 @@ inline bool AimCameraAtFixedTip(
     goal.orientation = gg::UnitQuaternion(gg::RotateOrientationAboutAxis(
       goal.orientation, gg::Unit(axis), angle));
   }
-  const auto axis = gg::Rotate(goal.orientation, {0, 0, 1});
-  for (int i = 0; i < 3; ++i) {goal.origin[i] = tip[i] - tip_offset*axis[i];}
+  const auto offset = gg::Rotate(goal.orientation, local_reference);
+  for (int i = 0; i < 3; ++i) {goal.origin[i] = tip[i] - offset[i];}
   return true;
+}
+
+inline bool AimCameraAtFixedTip(grasp_geometry::DirectedPose & goal,
+  const grasp_geometry::DirectedPose & camera, const grasp_geometry::Point & target,
+  const grasp_geometry::Point & ray, double tip)
+{
+  if (!std::isfinite(tip) || tip <= 0) {throw std::invalid_argument("Invalid tip");}
+  return AimCameraAtFixedTip(goal, camera, target, ray, grasp_geometry::Point{0, 0, tip});
 }
 
 // If the camera lever arm makes a fixed-tip ray impossible, recover with a

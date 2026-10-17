@@ -10,6 +10,60 @@ namespace brain_robot_pick_place
 {
 struct NearDepthReplayAccess
 {
+  static void CenterInput(GraspLiftExecutor & n, bool approved = true) {
+    n.geometric_center_grasp_enabled_ = true;
+    n.grasp_capture_reference_approved_ = approved;
+    n.grasp_capture_reference_id_ = "SYNTHETIC_OFFLINE_NOT_PHYSICAL_CALIBRATION";
+    n.grasp_capture_reference_tool_m_ = {.005, -.002, .1348};
+    center_observation::Snapshot s; s.edge_m = .029;
+    s.source.header = n.target_point_camera_.header; s.source.point = n.target_point_camera_.point;
+    s.center.x = .005; s.center.y = -.002; s.center.z = .1348;
+    for (int i = 0; i < 8; ++i) {
+      s.corners[i].x = s.center.x+(i&1 ? .0145 : -.0145);
+      s.corners[i].y = s.center.y+(i&2 ? .0145 : -.0145);
+      s.corners[i].z = s.center.z+(i&4 ? .0145 : -.0145);
+    }
+    n.center_observations_[rclcpp::Time(s.source.header.stamp).nanoseconds()] =
+      {s, std::chrono::steady_clock::now()};
+  }
+  static bool CenterForSurface(GraspLiftExecutor & n) {
+    center_observation::Snapshot s;
+    return n.CenterForSurfaceLocked(n.locked_target_reference_, s);
+  }
+  static void CenterCacheStampMismatch(GraspLiftExecutor & n) {
+    auto entry = *n.center_observations_.begin();
+    n.center_observations_.clear();
+    n.center_observations_.emplace(entry.first+1, entry.second);
+  }
+  static void CenterCacheWrongObject(GraspLiftExecutor & n) {
+    n.center_observations_.begin()->second.first.source.point.x += .03;
+  }
+  static void CenterCacheStale(GraspLiftExecutor & n) {
+    n.center_observations_.begin()->second.second -= std::chrono::seconds(2);
+  }
+  static void CenterCacheMissingTf(GraspLiftExecutor & n) {
+    n.center_observations_.begin()->second.first.source.header.frame_id = "no_fixture_tf";
+  }
+  static auto CenterLock(GraspLiftExecutor & n) {return n.locked_center_.center;}
+  static void CenterTooFar(GraspLiftExecutor & n) {
+    n.locked_center_.center.z += .0183;
+    for (auto & p : n.locked_center_.corners) {p.z += .0183;}
+  }
+  static bool UnacceptedAnchorThrows(GraspLiftExecutor & n) {
+    try {n.ApproachAnchor(); return false;} catch (const std::invalid_argument &) {return true;}
+  }
+  static auto CenterReduced(const geometry_msgs::msg::PoseStamped & p,
+    const Eigen::Isometry3d & current, const grasp_geometry::Point & c) {
+    return GraspLiftExecutor::ReducedVisualOrientationAtSameTip(p, current, .1358, .5, &c);
+  }
+  static auto CenterLocal(const geometry_msgs::msg::PoseStamped & p,
+    const grasp_geometry::Point & c) {
+    return GraspLiftExecutor::LocalVisualAttitudeAtSameTip(p, .1358, Eigen::Vector3d::UnitY(), .03, &c);
+  }
+  static auto CenterPrefix(const geometry_msgs::msg::PoseStamped & p,
+    const Eigen::Isometry3d & current, const grasp_geometry::Point & c) {
+    return GraspLiftExecutor::VisualTranslationPrefix(p, current, .1358, .5, &c);
+  }
   static void Inputs(GraspLiftExecutor & n, bool depth = true)
   {
     const auto receipt = std::chrono::steady_clock::now();
@@ -272,6 +326,9 @@ struct NearDepthReplayAccess
     view.measured_color_range_m = range;
     view.measured_size_m = view.measured_min_size_m = .033;
     auto reference = n.locked_target_reference_; reference.header.frame_id = frame;
+    if (n.geometric_center_grasp_enabled_) {
+      view.geometric_center_valid = n.CenterForSurfaceLocked(reference, view.geometric_center);
+    }
     return n.CommitTerminalDepthLock(reference, view);
   }
   static void LostRGB(GraspLiftExecutor & n) {n.qualified_box_message_.polygon.points.clear();}
@@ -1351,6 +1408,86 @@ TEST_F(NearDepthExecutor, SeparateFinalCaptureReferenceDoesNotRequireImageCentre
   NearDepthReplayAccess::CaptureReferenceEvidence(*node, .5375, .825, true);
   NearDepthReplayAccess::BadOpening(*node);
   EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));  // Geometry/opening checks remain.
+}
+
+TEST_F(NearDepthExecutor, CenterInputRejectsMissingCalibrationWithoutNominalTipFallback)
+{
+  NearDepthReplayAccess::CenterInput(*node, false);
+  EXPECT_FALSE(NearDepthReplayAccess::CenterForSurface(*node));
+  EXPECT_TRUE(NearDepthReplayAccess::UnacceptedAnchorThrows(*node));
+}
+
+TEST_F(NearDepthExecutor, ActualAttitudeRetriesAndTranslationPrefixPreserveOffAxisCaptureReference)
+{
+  const grasp_geometry::Point reference{.019, -.011, .128};
+  geometry_msgs::msg::PoseStamped target;
+  target.pose.position.x = .1; target.pose.position.y = .2; target.pose.position.z = .3;
+  target.pose.orientation.y = std::sin(.02); target.pose.orientation.w = std::cos(.02);
+  const auto current = Eigen::Isometry3d::Identity();
+  const auto anchor = [&](const auto & p) {
+      return grasp_geometry::ReferencePoint({{p.pose.position.x, p.pose.position.y, p.pose.position.z},
+        {p.pose.orientation.x, p.pose.orientation.y, p.pose.orientation.z, p.pose.orientation.w}},
+        reference);
+    };
+  const auto expected = anchor(target);
+  for (const auto & p : {NearDepthReplayAccess::CenterReduced(target, current, reference),
+      NearDepthReplayAccess::CenterLocal(target, reference)}) {
+    const auto actual = anchor(p);
+    for (int i = 0; i < 3; ++i) {EXPECT_NEAR(actual[i], expected[i], 1e-12);}
+  }
+  const auto prefix = anchor(NearDepthReplayAccess::CenterPrefix(target, current, reference));
+  for (int i = 0; i < 3; ++i) {EXPECT_NEAR(prefix[i], (reference[i]+expected[i])*.5, 1e-12);}
+}
+
+TEST_F(NearDepthExecutor, CenterInputRequiresExactSameFrameSameObjectAndFreshReceipt)
+{
+  NearDepthReplayAccess::CenterInput(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::CenterForSurface(*node));
+  NearDepthReplayAccess::CenterCacheStampMismatch(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::CenterForSurface(*node));
+  NearDepthReplayAccess::CenterInput(*node);
+  NearDepthReplayAccess::CenterCacheWrongObject(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::CenterForSurface(*node));
+  NearDepthReplayAccess::CenterInput(*node);
+  NearDepthReplayAccess::CenterCacheMissingTf(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::CenterForSurface(*node));
+  NearDepthReplayAccess::CenterInput(*node);
+  NearDepthReplayAccess::CenterCacheStale(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::CenterForSurface(*node));
+}
+
+TEST_F(NearDepthExecutor, CenterTerminalCommitFeedsOriginalFinalCheckAndNeverRelocks)
+{
+  NearDepthReplayAccess::Automatic(*node); NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::CenterInput(*node);
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  ASSERT_TRUE(NearDepthReplayAccess::TerminalCommit(*node));
+  NearDepthReplayAccess::AtomicObservation(*node, true, .1238);
+  const auto center = NearDepthReplayAccess::CenterLock(*node);
+  EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::Inputs(*node, false);
+  NearDepthReplayAccess::AtomicObservation(*node, false, .1238);
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  EXPECT_TRUE(predicted);
+  EXPECT_EQ(NearDepthReplayAccess::CenterLock(*node), center);
+  EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::TerminalCommit(*node));
+  NearDepthReplayAccess::AgeFeedback(*node, 2);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+}
+
+TEST_F(NearDepthExecutor, PermissiveOldFaceGateCannotCloseBeforeFrozenCenterReachesCaptureReference)
+{
+  NearDepthReplayAccess::Automatic(*node); NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::CenterInput(*node);
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  ASSERT_TRUE(NearDepthReplayAccess::TerminalCommit(*node));
+  NearDepthReplayAccess::AtomicObservation(*node, true, .1238);
+  EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::CenterTooFar(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
 }
 
 TEST_F(NearDepthExecutor, FactoryCalibrationReadThroughStandardROSParameterService)

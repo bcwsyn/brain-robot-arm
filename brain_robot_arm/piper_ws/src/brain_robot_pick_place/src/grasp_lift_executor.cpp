@@ -49,6 +49,7 @@
 #include "brain_robot_pick_place/visual_grasp_feedback.hpp"
 #include "brain_robot_pick_place/near_depth_tracking.hpp"
 #include "brain_robot_pick_place/rgbd_observation.hpp"
+#include "brain_robot_pick_place/center_observation.hpp"
 
 namespace brain_robot_pick_place
 {
@@ -94,6 +95,18 @@ public:
         rgbd_observations_[rclcpp::Time(observation.header.stamp).nanoseconds()] =
           {observation, std::chrono::steady_clock::now()};
         while (rgbd_observations_.size() > 24) {rgbd_observations_.erase(rgbd_observations_.begin());}
+      });
+    center_observation_subscription_ = create_subscription<diagnostic_msgs::msg::DiagnosticArray>(
+      "/brain_robot_vision/geometric_center_observation", rclcpp::QoS(1).reliable(),
+      [this](const diagnostic_msgs::msg::DiagnosticArray::SharedPtr message) {
+        center_observation::Snapshot observation;
+        if (!center_observation::Decode(*message, observation)) {return;}
+        const auto age = (now()-rclcpp::Time(observation.source.header.stamp)).seconds();
+        if (age < 0 || age > target_timeout_s_) {return;}
+        std::lock_guard<std::mutex> lock(target_mutex_);
+        center_observations_[rclcpp::Time(observation.source.header.stamp).nanoseconds()] =
+          {observation, std::chrono::steady_clock::now()};
+        while (center_observations_.size() > 24) {center_observations_.erase(center_observations_.begin());}
       });
     visual_state_subscription_ = create_subscription<std_msgs::msg::String>(
       visual_state_topic_, rclcpp::QoS(1).transient_local(),
@@ -522,6 +535,11 @@ private:
     p4_grasp_center_tool_m_ = ParameterOr<std::vector<double>>("p4_grasp_center_tool_m", {});
     p4_cube_edge_m_ = ParameterOr<double>("p4_cube_edge_m", 0.029);
     p4_target_provenance_ = ParameterOr<std::string>("p4_target_provenance", "");
+    geometric_center_grasp_enabled_ = ParameterOr<bool>("geometric_center_grasp_enabled", false);
+    grasp_capture_reference_approved_ = ParameterOr<bool>("grasp_capture_reference_approved", false);
+    grasp_capture_reference_id_ = ParameterOr<std::string>("grasp_capture_reference_id", "");
+    grasp_capture_reference_tool_m_ = ParameterOr<std::vector<double>>("grasp_capture_reference_tool_m", {});
+    nominal_cube_edge_m_ = ParameterOr<double>("nominal_cube_edge_m", .029);
     auto_execute_ = ParameterOr<bool>("auto_execute", true);
     prepare_on_grasp_ready_ = ParameterOr<bool>("prepare_on_grasp_ready", false);
     candidate_grasp_enabled_ = ParameterOr<bool>("candidate_grasp_enabled", false);
@@ -970,6 +988,15 @@ private:
       P4OpenLoopGraspAndLift();
       return;
     }
+    if (geometric_center_grasp_enabled_ &&
+      (!CenterReferenceReady() || !target_directed_grasp_enabled_ || !top_down_grasp_enabled_ ||
+      candidate_grasp_enabled_ || depth_only_target_enabled_ || !static_target_lock_ ||
+      !near_depth_rgb_tracking_enabled_ || !automatic_rgb_approach_enabled_ ||
+      !fresh_jaw_capture_required_ || end_effector_link_ != "gripper_base" || visual_microsteps_enabled_))
+    {
+      Fail("AUTO1_CENTER_REFERENCE_OR_ROUTE_UNACCEPTED_NO_OUTPUT"); return;
+    }
+    locked_center_valid_ = false;
     approach_locked_ = false;
     target_model_locked_ = false;
     near_seed_ = {};
@@ -1604,6 +1631,8 @@ private:
     Eigen::Vector3d target_reference{Eigen::Vector3d::Zero()};
     Eigen::Vector3d correction{Eigen::Vector3d::Zero()};
     Eigen::Vector3d camera_origin_reference{Eigen::Vector3d::Zero()};
+    bool geometric_center_valid{false};
+    center_observation::Snapshot geometric_center;
   };
 
   struct ReliableDepthModel
@@ -1788,6 +1817,18 @@ private:
         std::chrono::duration<double>(std::chrono::steady_clock::now()-received).count() >
         target_timeout_s_) {return reject("STALE_RGB");}
       if (!feedback_fresh()) {return false;}
+      center_observation::Snapshot measured_center;
+      const bool need_measured_center = geometric_center_grasp_enabled_ &&
+        measured_same_image && !terminal_target_frozen_;
+      if (need_measured_center) {
+        geometry_msgs::msg::PointStamped source_reference;
+        const auto transform = exact_transform(lift_reference_frame_, measured.header.frame_id);
+        tf2::doTransform(measured, source_reference, transform);
+        std::lock_guard<std::mutex> lock(target_mutex_);
+        if (!CenterForSurfaceLocked(source_reference, measured_center)) {
+          return reject("SAME_IMAGE_GEOMETRIC_CENTER_UNAVAILABLE");
+        }
+      }  // Resolve centre BEFORE any coarse lock/seed/history mutation.
       if (coarse_depth_tracking_ && !coarse_motion_in_progress_) {
         const double width = std::max(measured_size.vector.x, measured_size.vector.y);
         const double edge = std::min(measured_size.vector.x, measured_size.vector.y);
@@ -2004,6 +2045,10 @@ private:
       LockedRgbView view;
       view.valid = true; view.recovering = recovering; view.box = box;
       view.measured_rgbd = measured_same_image;
+      if (need_measured_center) {
+        view.geometric_center = measured_center;
+        view.geometric_center_valid = true;
+      }
       if (measured_same_image) {
         geometry_msgs::msg::PointStamped measured_camera;
         const auto reference_from_measurement = exact_transform(lift_reference_frame_,
@@ -2134,7 +2179,7 @@ private:
 
   static geometry_msgs::msg::PoseStamped ReducedVisualOrientationAtSameTip(
     const geometry_msgs::msg::PoseStamped & target, const Eigen::Isometry3d & current,
-    double tip_offset, double fraction)
+    double tip_offset, double fraction, const grasp_geometry::Point * capture_reference = nullptr)
   {
     const Eigen::Quaterniond desired(target.pose.orientation.w, target.pose.orientation.x,
       target.pose.orientation.y, target.pose.orientation.z);
@@ -2143,7 +2188,9 @@ private:
       !std::isfinite(tip_offset) || tip_offset <= 0 || !origin.allFinite() ||
       !desired.coeffs().allFinite() || desired.norm() < 1e-12 || !current.matrix().allFinite())
     {throw std::invalid_argument("Invalid reduced visual attitude");}
-    const Eigen::Vector3d local_tip(0, 0, tip_offset);
+    const auto local = capture_reference ? *capture_reference : grasp_geometry::Point{0, 0, tip_offset};
+    const Eigen::Vector3d local_tip(local[0], local[1], local[2]);
+    if (!local_tip.allFinite()) {throw std::invalid_argument("Invalid capture reference");}
     const Eigen::Vector3d fixed_tip = origin + desired.normalized() * local_tip;
     const auto orientation = Eigen::Quaterniond(current.rotation()).slerp(
       fraction, desired.normalized()).normalized();
@@ -2158,7 +2205,8 @@ private:
 
   static geometry_msgs::msg::PoseStamped LocalVisualAttitudeAtSameTip(
     const geometry_msgs::msg::PoseStamped & target, double tip_offset,
-    const Eigen::Vector3d & local_axis, double angle)
+    const Eigen::Vector3d & local_axis, double angle,
+    const grasp_geometry::Point * capture_reference = nullptr)
   {
     const Eigen::Quaterniond desired(target.pose.orientation.w, target.pose.orientation.x,
       target.pose.orientation.y, target.pose.orientation.z);
@@ -2167,7 +2215,9 @@ private:
       !local_axis.allFinite() || local_axis.norm() < 1e-12 || !origin.allFinite() ||
       !desired.coeffs().allFinite() || desired.norm() < 1e-12)
     {throw std::invalid_argument("Invalid local visual attitude");}
-    const Eigen::Vector3d local_tip(0, 0, tip_offset);
+    const auto local = capture_reference ? *capture_reference : grasp_geometry::Point{0, 0, tip_offset};
+    const Eigen::Vector3d local_tip(local[0], local[1], local[2]);
+    if (!local_tip.allFinite()) {throw std::invalid_argument("Invalid capture reference");}
     const Eigen::Vector3d fixed_tip = origin + desired.normalized() * local_tip;
     const Eigen::Quaterniond orientation = (desired.normalized() *
       Eigen::Quaterniond(Eigen::AngleAxisd(angle, local_axis.normalized()))).normalized();
@@ -2188,7 +2238,7 @@ private:
 
   static geometry_msgs::msg::PoseStamped VisualTranslationPrefix(
     const geometry_msgs::msg::PoseStamped & target, const Eigen::Isometry3d & current,
-    double tip_offset, double fraction)
+    double tip_offset, double fraction, const grasp_geometry::Point * capture_reference = nullptr)
   {
     const Eigen::Quaterniond desired(target.pose.orientation.w, target.pose.orientation.x,
       target.pose.orientation.y, target.pose.orientation.z);
@@ -2197,7 +2247,9 @@ private:
       !std::isfinite(tip_offset) || tip_offset <= 0 || !origin.allFinite() ||
       !desired.coeffs().allFinite() || desired.norm() < 1e-12 || !current.matrix().allFinite())
     {throw std::invalid_argument("Invalid visual translation prefix");}
-    const Eigen::Vector3d local_tip(0, 0, tip_offset);
+    const auto local = capture_reference ? *capture_reference : grasp_geometry::Point{0, 0, tip_offset};
+    const Eigen::Vector3d local_tip(local[0], local[1], local[2]);
+    if (!local_tip.allFinite()) {throw std::invalid_argument("Invalid capture reference");}
     const Eigen::Vector3d start_tip = current * local_tip;
     const Eigen::Vector3d wanted_tip = origin + desired.normalized() * local_tip;
     const Eigen::Vector3d prefix_origin = start_tip + fraction * (wanted_tip - start_tip) -
@@ -2265,6 +2317,7 @@ private:
       target.pose.position.y, target.pose.position.z, target.pose.orientation.x,
       target.pose.orientation.y, target.pose.orientation.z, target.pose.orientation.w);
     auto planned_goal = target;
+    const auto anchor = ApproachAnchor();
     bool used_reachable_attitude = false;
     if (reachable_attitude_selected) {*reachable_attitude_selected = false;}
     bool planned = PlanArmCartesianFromState(target, stage, state, plan);
@@ -2287,7 +2340,7 @@ private:
       // All candidates preserve the requested capture tip; no joint edits.
       for (const double fraction : {.75, .50, .25, -.25, -.50, -.75, -1.0}) {
         const auto candidate = ReducedVisualOrientationAtSameTip(
-          target, current, gripper_tip_offset_m_, fraction);
+          target, current, gripper_tip_offset_m_, fraction, &anchor);
         const auto candidate_stage = stage + "_ORIENTATION_" +
           std::to_string(static_cast<int>(fraction * 100));
         target_pose_publisher_->publish(candidate);
@@ -2318,7 +2371,7 @@ private:
           const Eigen::Vector3d local_axis = axis == 0 ?
             Eigen::Vector3d::UnitX().eval() : Eigen::Vector3d::UnitY().eval();
           const auto candidate = LocalVisualAttitudeAtSameTip(
-            target, gripper_tip_offset_m_, local_axis, degrees * std::acos(-1.) / 180.);
+            target, gripper_tip_offset_m_, local_axis, degrees * std::acos(-1.) / 180., &anchor);
           const auto candidate_stage = stage + "_LOCAL_" + (axis == 0 ? "X_" : "Y_") +
             std::to_string(static_cast<int>(degrees));
           target_pose_publisher_->publish(candidate);
@@ -2346,7 +2399,7 @@ private:
       const Eigen::Isometry3d current = state->getGlobalLinkTransform(target.header.frame_id).inverse() *
         state->getGlobalLinkTransform(end_effector_link_);
       for (const double fraction : {.50, .25}) {
-        const auto candidate = VisualTranslationPrefix(target, current, gripper_tip_offset_m_, fraction);
+        const auto candidate = VisualTranslationPrefix(target, current, gripper_tip_offset_m_, fraction, &anchor);
         const auto candidate_stage = stage + "_TRANSLATION_" +
           std::to_string(static_cast<int>(fraction * 100));
         target_pose_publisher_->publish(candidate);
@@ -2371,6 +2424,7 @@ private:
     if (!planned) {return false;}
     const auto start_pose = state->getGlobalLinkTransform(end_effector_link_);
     const Eigen::Vector3d local_tip(0, 0, gripper_tip_offset_m_);
+    const Eigen::Vector3d local_capture(anchor[0], anchor[1], anchor[2]);
     const Eigen::Vector3d camera_offset(near_checked_camera_offset_[0],
       near_checked_camera_offset_[1], near_checked_camera_offset_[2]);
     const auto start_camera = start_pose * camera_offset;
@@ -2403,6 +2457,8 @@ private:
           (pose.translation() - start_pose.translation()).norm(), wrist_limit, completed != nullptr) ||
         !visual_grasp::DistanceStepWithin(
           (pose * local_tip - start_pose * local_tip).norm(), tip_limit, completed != nullptr) ||
+        !visual_grasp::DistanceStepWithin(
+          (pose * local_capture - start_pose * local_capture).norm(), tip_limit, completed != nullptr) ||
         Eigen::Quaterniond(start_pose.rotation()).angularDistance(
           Eigen::Quaterniond(pose.rotation())) > angle_limit + (completed ? 1e-6 : 0.0)) {
         RCLCPP_WARN(get_logger(),
@@ -2680,6 +2736,13 @@ private:
     double ray_u = desired_x*view.width*(c.width-1)/(view.width-1);
     const double ray_v = desired_y*view.height*(c.height-1)/(view.height-1);
     if (c.mirror) {ray_u = c.width - 1 - ray_u;}
+    if (geometric_center_grasp_enabled_) {
+      // View-only turns preserve c_G; never translate away from C merely to
+      // centre the image or restore full view. Original identity checks stay.
+      return visual_grasp::AimCameraAtFixedTip(nominal, camera_pose,
+        {view.target_reference.x(), view.target_reference.y(), view.target_reference.z()},
+        {(ray_u-c.cx)/c.fx, (ray_v-c.cy)/c.fy, 1}, ApproachAnchor());
+    }
     bool translated = false;
     const bool aimed = visual_grasp::AimCameraWithTranslation(nominal, camera_pose,
       {view.target_reference.x(), view.target_reference.y(), view.target_reference.z()},
@@ -2692,18 +2755,27 @@ private:
 
   static bool RgbWaypointReached(
     const grasp_geometry::DirectedPose & current,
-    const grasp_geometry::DirectedPose & nominal, double tip_offset,
+    const grasp_geometry::DirectedPose & nominal, const grasp_geometry::Point & anchor,
     double position_tolerance, double angle_tolerance,
     const grasp_geometry::DirectedPose * completed_reachable = nullptr)
   {
     namespace gg = grasp_geometry;
-    const auto current_tip = gg::Tip(current.origin, gg::Rotate(current.orientation, {0, 0, 1}), tip_offset);
-    const auto nominal_tip = gg::Tip(nominal.origin, gg::Rotate(nominal.orientation, {0, 0, 1}), tip_offset);
+    const auto current_tip = gg::ReferencePoint(current, anchor);
+    const auto nominal_tip = gg::ReferencePoint(nominal, anchor);
     double gap_squared = 0;
     for (int i = 0; i < 3; ++i) {gap_squared += std::pow(nominal_tip[i] - current_tip[i], 2);}
     return std::sqrt(gap_squared) <= position_tolerance &&
       gg::QuaternionDistance(current.orientation,
       completed_reachable ? completed_reachable->orientation : nominal.orientation) <= angle_tolerance;
+  }
+
+  static bool RgbWaypointReached(
+    const grasp_geometry::DirectedPose & current, const grasp_geometry::DirectedPose & nominal,
+    double tip, double position, double angle,
+    const grasp_geometry::DirectedPose * completed = nullptr)
+  {
+    return RgbWaypointReached(current, nominal, grasp_geometry::Point{0, 0, tip},
+      position, angle, completed);
   }
 
   void AutomaticRgbApproach(
@@ -2737,7 +2809,8 @@ private:
         tool_to_camera.translation()[row] = camera_tf.getOrigin()[row];
       }
       moveit::core::RobotState state(*start);
-      const Eigen::Vector3d local_tip(0, 0, gripper_tip_offset_m_);
+      const auto anchor = ApproachAnchor();
+      const Eigen::Vector3d local_tip(anchor[0], anchor[1], anchor[2]);
       auto previous = state.getGlobalLinkTransform(end_effector_link_);
       for (const auto * plan : {&pre_plan, &descent_plan}) {
         const auto & jt = plan->joint_trajectory;
@@ -2839,7 +2912,7 @@ private:
       gg::DirectedPose goal;
       try {
         goal = visual_grasp::CorrectedPoseStep(current, nominal,
-          {0, 0, 0}, gripper_tip_offset_m_,
+          {0, 0, 0}, ApproachAnchor(),
           approach_microstep_m_, angle_limit, extra);
       } catch (const std::invalid_argument &) {
         Fail("AUTOMATIC_RGB_CORRECTION_INVALID"); return;
@@ -2848,8 +2921,8 @@ private:
       // A view correction is an active pose command, not a path waypoint that
       // may be skipped under the original 10mm/0.12rad landing tolerance.
       const bool view_motion = capture_phase && gaze && !RgbWaypointReached(current, goal,
-        gripper_tip_offset_m_, 1e-6, 1e-6);
-      if (!view_motion && RgbWaypointReached(current, nominal, gripper_tip_offset_m_,
+        ApproachAnchor(), 1e-6, 1e-6);
+      if (!view_motion && RgbWaypointReached(current, nominal, ApproachAnchor(),
         grasp_landing_tolerance_m_, grasp_landing_orientation_tolerance_rad_, selected)) {
         if (capture_phase) {
           // No unverified forward distance is invented. Wait for another
@@ -2946,6 +3019,14 @@ private:
       view.measured_min_size_m < min_object_size_m_) {return false;}
     {
       std::lock_guard<std::mutex> lock(target_mutex_);
+      if (geometric_center_grasp_enabled_) {
+        if (!CenterReferenceReady() || !view.geometric_center_valid ||
+          view.geometric_center.source.header.frame_id != lift_reference_frame_ ||
+          rclcpp::Time(view.geometric_center.source.header.stamp).nanoseconds() != view.stamp_ns ||
+          !SameCenterSurface(reference, view.geometric_center.source)) {return false;}
+        locked_center_ = view.geometric_center;
+        locked_center_valid_ = true;
+      }
       locked_target_reference_ = reference;
       locked_target_reference_.header.stamp = rclcpp::Time(view.stamp_ns);
       locked_object_size_m_ = view.measured_size_m;
@@ -3040,9 +3121,11 @@ private:
           return values[1];
         };
       auto reference = points.back();
-      reference.point.x = median(points[0].point.x, points[1].point.x, points[2].point.x);
-      reference.point.y = median(points[0].point.y, points[1].point.y, points[2].point.y);
-      reference.point.z = median(points[0].point.z, points[1].point.z, points[2].point.z);
+      if (!geometric_center_grasp_enabled_) {
+        reference.point.x = median(points[0].point.x, points[1].point.x, points[2].point.x);
+        reference.point.y = median(points[0].point.y, points[1].point.y, points[2].point.y);
+        reference.point.z = median(points[0].point.z, points[1].point.z, points[2].point.z);
+      }  // Centre route freezes one actual snapshot, never a median labelled as the last frame.
       view.measured_color_range_m = median(views[0].measured_color_range_m,
         views[1].measured_color_range_m, views[2].measured_color_range_m);
       view.measured_size_m = median(views[0].measured_size_m,
@@ -3089,10 +3172,14 @@ private:
       const auto state = FreshMeasuredState("COARSE_DEPTH_APPROACH");
       if (!state) {return false;}
       const auto & fk = state->getGlobalLinkTransform(end_effector_link_);
-      const double wrist_gap = (Eigen::Vector3d(reference.point.x, reference.point.y,
-        reference.point.z)-fk.translation()).norm();
+      const auto target_point = geometric_center_grasp_enabled_ ?
+        view.geometric_center.center : reference.point;
+      if (geometric_center_grasp_enabled_ && !view.geometric_center_valid) {return false;}
+      const double wrist_gap = (Eigen::Vector3d(target_point.x, target_point.y,
+        target_point.z)-fk.translation()).norm();
       if (quality_driven_depth_stage_enabled_ && reliable_depth_models_.size() >= 3 &&
-        wrist_gap <= gripper_tip_offset_m_ + top_down_pregrasp_clearance_m_ +
+        wrist_gap <= std::sqrt(grasp_geometry::Dot(ApproachAnchor(), ApproachAnchor())) +
+        top_down_pregrasp_clearance_m_ +
         grasp_height_offset_m_ + 2*approach_microstep_m_) {
         return FreezeReliableDepthModel("MEASURED_PREGRASP_GEOMETRY_REACHED");
       }
@@ -3100,7 +3187,7 @@ private:
       const grasp_geometry::DirectedPose current{{fk.translation().x(), fk.translation().y(), fk.translation().z()},
         {q.x(), q.y(), q.z(), q.w()}};
       auto nominal = current;
-      const Eigen::Vector3d ray = Eigen::Vector3d(reference.point.x, reference.point.y, reference.point.z) -
+      const Eigen::Vector3d ray = Eigen::Vector3d(target_point.x, target_point.y, target_point.z) -
         (fk * tool_to_camera).translation();
       if (!ray.allFinite() || ray.norm() <= .001) {return false;}
       // Move along the measured ray, not a long-range guessed grasp landing.
@@ -3109,7 +3196,7 @@ private:
       for (int i = 0; i < 3; ++i) {nominal.origin[i] += shift[i];}
       GuardApproachView(nominal, tool_to_camera, view);
       const auto step_pose = visual_grasp::CorrectedPoseStep(current, nominal, {0, 0, 0},
-        gripper_tip_offset_m_, approach_microstep_m_, .01745329252, near_depth_prediction_max_travel_m_);
+        ApproachAnchor(), approach_microstep_m_, .01745329252, near_depth_prediction_max_travel_m_);
       geometry_msgs::msg::PoseStamped target;
       target.header.frame_id = lift_reference_frame_; target.header.stamp = now();
       target.pose.position.x = step_pose.origin[0]; target.pose.position.y = step_pose.origin[1];
@@ -3160,11 +3247,25 @@ private:
     std::vector<geometry_msgs::msg::Pose> pre_waypoints;
     std::vector<geometry_msgs::msg::Pose> descent_waypoints;
     try {
-      const double insertion = grasp_geometry::SurfaceInsertion(
-        locked_object_min_size_m_, surface_insertion_fraction_, surface_insertion_max_m_);
       const bool synchronized_turn = !simulation_only_ && automatic_rgb_approach_enabled_ &&
         terminal_target_frozen_;
-      const auto path = grasp_geometry::TargetDirectedApproach(
+      grasp_geometry::DirectedApproach path;
+      if (geometric_center_grasp_enabled_) {
+        if (!locked_center_valid_ || !CenterReferenceReady()) {
+          Fail("AUTO1_FROZEN_GEOMETRIC_CENTER_UNAVAILABLE_NO_SURFACE_FALLBACK"); return;
+        }
+        path = grasp_geometry::CenterDirectedApproach(
+          {start.pose.position.x, start.pose.position.y, start.pose.position.z},
+          {start.pose.orientation.x, start.pose.orientation.y, start.pose.orientation.z,
+            start.pose.orientation.w},
+          {locked_center_.center.x, locked_center_.center.y, locked_center_.center.z},
+          ApproachAnchor(), top_down_pregrasp_clearance_m_ + grasp_height_offset_m_,
+          cartesian_eef_step_m_, target_directed_downward_fraction_);
+        PublishDiagnostic("AUTO1_GEOMETRIC_CENTER_PLAN_NO_INSERTION");
+      } else {
+        const double insertion = grasp_geometry::SurfaceInsertion(
+          locked_object_min_size_m_, surface_insertion_fraction_, surface_insertion_max_m_);
+        path = grasp_geometry::TargetDirectedApproach(
         {start.pose.position.x, start.pose.position.y, start.pose.position.z},
         {start.pose.orientation.x, start.pose.orientation.y, start.pose.orientation.z,
           start.pose.orientation.w},
@@ -3172,6 +3273,7 @@ private:
         top_down_pregrasp_clearance_m_ + grasp_height_offset_m_,
         insertion - grasp_height_offset_m_, cartesian_eef_step_m_,
         target_directed_downward_fraction_, synchronized_turn);
+      }
       const auto convert = [](const auto & poses, auto & waypoints) {
           for (const auto & p : poses) {
             geometry_msgs::msg::Pose pose;
@@ -3188,10 +3290,10 @@ private:
       convert(path.pregrasp, pre_waypoints);
       convert(path.descent, descent_waypoints);
       RCLCPP_INFO(get_logger(),
-        "TARGET_DIRECTED_VARIABLE_ATTITUDE surface=(%.4f,%.4f,%.4f) insertion=%.4f "
+        "TARGET_DIRECTED_VARIABLE_ATTITUDE identity_surface=(%.4f,%.4f,%.4f) center_mode=%d "
         "pre_waypoints=%zu descent_waypoints=%zu downward_fraction=%.3f synchronized_turn=%d "
         "NO_JOINT_TRAJECTORY_EDIT",
-        surface.point.x, surface.point.y, surface.point.z, insertion,
+        surface.point.x, surface.point.y, surface.point.z, geometric_center_grasp_enabled_,
         pre_waypoints.size(), descent_waypoints.size(), target_directed_downward_fraction_,
         synchronized_turn);
     } catch (const std::invalid_argument & error) {
@@ -3230,7 +3332,7 @@ private:
       for (const double degrees : {-2., 2., -5., 5.}) {
         if (cancel_requested_ || !rclcpp::ok()) {break;}
         const auto geometry = gg::TipAnchoredApproachCandidate(
-          nominal, gripper_tip_offset_m_, degrees * std::acos(-1.) / 180.);
+          nominal, ApproachAnchor(), degrees * std::acos(-1.) / 180.);
         auto candidate_pre = convert(geometry.pregrasp);
         auto candidate_descent = convert(geometry.descent);
         const auto stage = "TARGET_DIRECTED_PREGRASP_ATTITUDE_" +
@@ -3286,7 +3388,7 @@ private:
         std::vector<geometry_msgs::msg::Pose> candidate_waypoints;
         try {
           for (const auto & p : gg::TipAnchoredDescentCandidate(pre, nominal_end,
-            gripper_tip_offset_m_, degrees*std::acos(-1.)/180., cartesian_eef_step_m_))
+            ApproachAnchor(), degrees*std::acos(-1.)/180., cartesian_eef_step_m_))
           {
             geometry_msgs::msg::Pose pose;
             pose.position.x = p.origin[0]; pose.position.y = p.origin[1];
@@ -3617,7 +3719,8 @@ private:
     const tf2::Vector3 landing_reference =
       p4_open_loop_enabled_ && p4_target_kind_ == "cube_center" ?
       tf2::Vector3(p4_grasp_center_tool_m_[0], p4_grasp_center_tool_m_[1],
-        p4_grasp_center_tool_m_[2]) : tf2::Vector3(0.0, 0.0, gripper_tip_offset_m_);
+        p4_grasp_center_tool_m_[2]) : tf2::Vector3(
+        ApproachAnchor()[0], ApproachAnchor()[1], ApproachAnchor()[2]);
     const auto expected_tip = expected_transform * landing_reference;
     for (int attempt = 0; attempt < 2 && !cancel_requested_; ++attempt) {
       const auto state = FreshMeasuredState("GRASP_LANDING");
@@ -4312,6 +4415,13 @@ private:
       locked_object_min_size_m_ = face_edge_m;
     }
     locked_target_reference_ = target_point_reference_;
+    if (geometric_center_grasp_enabled_) {
+      center_observation::Snapshot center;
+      if (!CenterReferenceReady() || !CenterForSurfaceLocked(locked_target_reference_, center)) {
+        return false;  // No gripper/pregrasp output and no nominal-TCP fallback.
+      }
+      locked_center_ = center; locked_center_valid_ = true;
+    }
     target_model_locked_ = true;
     PublishDiagnostic("GRASP_TARGET_MODEL_LOCKED_BASE_FRAME");
     RCLCPP_INFO(
@@ -4660,6 +4770,110 @@ private:
     return false;
   }
 
+  bool CenterReferenceReady() const
+  {
+    return grasp_capture_reference_approved_ && !grasp_capture_reference_id_.empty() &&
+      grasp_capture_reference_tool_m_.size() == 3 &&
+      std::all_of(grasp_capture_reference_tool_m_.begin(), grasp_capture_reference_tool_m_.end(),
+        [](double x) {return std::isfinite(x);}) &&
+      std::hypot(std::hypot(grasp_capture_reference_tool_m_[0], grasp_capture_reference_tool_m_[1]),
+        grasp_capture_reference_tool_m_[2]) > 1e-6 &&
+      std::isfinite(nominal_cube_edge_m_) && nominal_cube_edge_m_ >= .01 && nominal_cube_edge_m_ <= .10;
+  }
+
+  static bool SameCenterSurface(const geometry_msgs::msg::PointStamped & surface,
+    const rgbd_observation::Snapshot & source)
+  {
+    const double distance = std::hypot(std::hypot(surface.point.x-source.point.x,
+      surface.point.y-source.point.y), surface.point.z-source.point.z);
+    return surface.header == source.header && std::isfinite(distance) && distance <= 1e-6;
+  }
+
+  grasp_geometry::Point ApproachAnchor() const
+  {
+    if (!geometric_center_grasp_enabled_ || p4_open_loop_enabled_) {
+      return {0, 0, gripper_tip_offset_m_};
+    }
+    if (!CenterReferenceReady()) {throw std::invalid_argument("Unaccepted capture reference; no nominal fallback");}
+    return {grasp_capture_reference_tool_m_[0], grasp_capture_reference_tool_m_[1],
+      grasp_capture_reference_tool_m_[2]};
+  }
+
+  static center_observation::Snapshot TransformCenter(
+    const center_observation::Snapshot & source,
+    const geometry_msgs::msg::TransformStamped & transform)
+  {
+    auto result = source;
+    const auto point = [&](const geometry_msgs::msg::Point & input) {
+        geometry_msgs::msg::PointStamped p, out;
+        p.header = source.source.header; p.point = input;
+        tf2::doTransform(p, out, transform); return out.point;
+      };
+    result.center = point(source.center);
+    result.source.point = point(source.source.point);
+    for (std::size_t i = 0; i < result.corners.size(); ++i) {
+      result.corners[i] = point(source.corners[i]);
+    }
+    result.source.header.frame_id = transform.header.frame_id;
+    // Keep original measurement stamp even when a later RGB TF projects this
+    // frozen WORLD cube into the tool. No relabelled fresh depth.
+    return result;
+  }
+
+  // Caller holds target_mutex_. Match the original visible point AND stamp;
+  // an adjacent or different purple observation cannot donate its centre.
+  bool CenterForSurfaceLocked(const geometry_msgs::msg::PointStamped & surface,
+    center_observation::Snapshot & result)
+  {
+    if (!CenterReferenceReady() || surface.header.frame_id != lift_reference_frame_) {return false;}
+    const auto stamp = rclcpp::Time(surface.header.stamp);
+    const auto found = center_observations_.find(stamp.nanoseconds());
+    if (found == center_observations_.end()) {return false;}
+    const auto & input = found->second.first;
+    const double age = (now()-stamp).seconds();
+    if (age < 0 || age > target_timeout_s_ ||
+      std::chrono::duration<double>(std::chrono::steady_clock::now()-found->second.second).count() >
+      target_timeout_s_ || std::abs(input.edge_m-nominal_cube_edge_m_) > 1e-9) {return false;}
+    try {
+      const auto transform = tf_buffer_->lookupTransform(lift_reference_frame_,
+        input.source.header.frame_id, stamp);  // EXACT original image TF, never latest.
+      auto candidate = TransformCenter(input, transform);
+      const auto & p = candidate.source.point;
+      if (std::hypot(std::hypot(p.x-surface.point.x, p.y-surface.point.y),
+          p.z-surface.point.z) > 1e-6) {return false;}
+      result = candidate; return true;
+    } catch (const tf2::TransformException &) {return false;}
+  }
+
+  bool FrozenCenterInsideJaws(const rclcpp::Time & image_stamp, double opening)
+  {
+    center_observation::Snapshot frozen;
+    {
+      std::lock_guard<std::mutex> lock(target_mutex_);
+      if (!CenterReferenceReady() || !locked_center_valid_ || !terminal_target_frozen_ ||
+        !SameCenterSurface(locked_target_reference_, locked_center_.source)) {
+        PublishDiagnostic("AUTO1_CENTER_LOCK_MISMATCH_NO_CLOSE"); return false;
+      }
+      frozen = locked_center_;
+    }
+    try {
+      const auto transform = tf_buffer_->lookupTransform(end_effector_link_,
+        frozen.source.header.frame_id, image_stamp);  // Current exact RGB-time physical pose.
+      const auto local = TransformCenter(frozen, transform);
+      const bool inside = center_observation::InsideJaws(
+        local, ApproachAnchor(), opening, grasp_landing_tolerance_m_);
+      RCLCPP_INFO(get_logger(), "AUTO1_CENTER_CAPTURE measurement_stamp=%ld image_stamp=%ld "
+        "center_tool=(%.9f,%.9f,%.9f) c_G=(%.9f,%.9f,%.9f) inside=%d "
+        "SAME_FROZEN_CENTER_NOT_NEW_DEPTH",
+        rclcpp::Time(frozen.source.header.stamp).nanoseconds(), image_stamp.nanoseconds(),
+        local.center.x, local.center.y, local.center.z, ApproachAnchor()[0],
+        ApproachAnchor()[1], ApproachAnchor()[2], inside);
+      return inside;
+    } catch (const tf2::TransformException &) {
+      PublishDiagnostic("AUTO1_CENTER_EXACT_IMAGE_TF_UNAVAILABLE_NO_CLOSE"); return false;
+    }
+  }
+
   bool FreshFaceInsideJaws()
   {
     geometry_msgs::msg::PointStamped face;
@@ -4761,7 +4975,8 @@ private:
         opening, inside ? "true" : "false");
       // Model jaw geometry/opening checks are identical in both modes. A
       // prediction is not a fresh depth measurement or external calibration.
-      return inside;
+      return inside && (!geometric_center_grasp_enabled_ ||
+        FrozenCenterInsideJaws(capture_stamp, opening));
     } catch (const tf2::TransformException & error) {
       RCLCPP_ERROR(get_logger(),
         "Fresh jaw-capture transform unavailable: gripper_base<- %s at image_stamp=%.9f; "
@@ -5487,6 +5702,15 @@ private:
   std::vector<ReliableDepthModel> reliable_depth_models_;
   std::map<int64_t, std::pair<rgbd_observation::Snapshot, std::chrono::steady_clock::time_point>>
     rgbd_observations_;
+  bool geometric_center_grasp_enabled_{false}, grasp_capture_reference_approved_{false};
+  std::string grasp_capture_reference_id_;
+  std::vector<double> grasp_capture_reference_tool_m_;
+  double nominal_cube_edge_m_{.029};
+  std::map<int64_t, std::pair<center_observation::Snapshot, std::chrono::steady_clock::time_point>>
+    center_observations_;
+  center_observation::Snapshot locked_center_;
+  bool locked_center_valid_{false};
+  rclcpp::Subscription<diagnostic_msgs::msg::DiagnosticArray>::SharedPtr center_observation_subscription_;
   rclcpp::Subscription<diagnostic_msgs::msg::DiagnosticArray>::SharedPtr rgbd_observation_subscription_;
   double terminal_depth_lock_range_m_{.20};
   bool coarse_depth_tracking_{false}, coarse_motion_in_progress_{false};

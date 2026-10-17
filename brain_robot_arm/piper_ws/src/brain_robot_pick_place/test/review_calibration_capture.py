@@ -11,6 +11,9 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from cube_center_geometry import cube_center_from_face
 
 from review_depth_registration import calibration, color_mask, project_measured, read_config
 
@@ -32,15 +35,6 @@ def temporal_summary(frames, minimum_frames=30):
             'warning': 'Static precision is not absolute accuracy. No low-coverage frame is silently removed.'}
 
 
-def cube_center_from_face(face_center, outward_normal, edge_m):
-    """Only valid for an identified physical face CENTER, not any surface sample."""
-    point, normal = np.asarray(face_center, float), np.asarray(outward_normal, float)
-    if point.shape != (3,) or normal.shape != (3,) or not np.isfinite(point).all() or not np.isfinite(normal).all():
-        raise ValueError('Expected finite 3D face center and outward normal')
-    norm = np.linalg.norm(normal)
-    if not np.isfinite(edge_m) or edge_m <= 0 or norm < 1e-12:
-        raise ValueError('Invalid cube edge or face normal')
-    return (point - float(edge_m) / 2 * normal / norm).tolist()
 
 
 def frame_review(row, params, camera):

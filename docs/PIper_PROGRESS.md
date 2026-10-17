@@ -1,3 +1,10 @@
+# 2026-10-17 checkpoint41：获批普通 AUTO1 中心链路仅离线贯通
+
+- 用户明确“同意先离线贯通中心链路”，40代码许可缺口对此范围解除。共享现有实测主面/方形拟合，原detector同图原生选点→有界精确戳配对中心消息→原AUTO1粗靠近/一次冻结→中心规划t=C−R*c_G→原最终门及同C/c_G检查；无P4/旧surface insertion捷径。
+- 只改规范源和定向回归，完整差异、构建、测试、失败修正与哈希报告见[41](evidence/piper_calibration_resume_20261017/checkpoint41_auto1_center_offline/README.md)。私有隔离目录auto1_center_offline_20261017.RxmRTv；构建不写运行build/install。初次诊断level的Humble byte表示与read_points结构化行兼容性失败均保存并修正，不能只挑成功日志。
+- AST确认三个拟合函数计算未变；原GentleCloseGripper/CommandRealGripper/ExecuteArmTrajectory/RealTrajectoryWithinLimits/两Cartesian规划/FinishGraspAndLift七方法和所有既有任务参数未改。新actual c_G合同approved=false/ID空/不填坐标，缺项拒绝；用户预先脏改test_near_depth_wiring.py未碰、不提交。运行八路径SHA仍与39基线相同，无部署/设备/控制动作。
+- 当前只完成离线范围，不以编译/合成测试宣称真实夹起、标定精度或CAN根治；正式仍2/5+独立07，39末姿态/使能/开口仅历史。下一须补实际夹持参考和剩余正式配对；标定通过且另获部署/实机批准前不运行原入口。三技能用于原拥有者定位、完整局部修改与有界验证，不重复旧CAN/实机调查；总诊断耗时未知，不宣称费用节省。仅本地提交，未push/历史待推送审查仍未完成；提交号以本段所在Git记录为准。
+
 # 2026-10-17 checkpoint40阻断审计：没有新批准或合格配对，不继续重复续跑
 
 - 前轮25fd6d2完成中心数据/P4行为/参考充分性审计，是progress，不冒称验证等待。本轮只读核对HEAD仍25fd6d2、相关文档/40证据路径干净；已知new_pair04/05/06经rg枚举823文件，无上次提交之后变更，范围不冒称全文件系统。当前center_contract_audit仍2/5训练、c_G未验收、39正式输入缺项；新具体局部离线中心链路请求未获答复。没有新设备/ROS/SDK/相机/运动/代码修改，不复跑已完成分析/回归/实机。

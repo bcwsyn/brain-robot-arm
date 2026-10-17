@@ -110,13 +110,23 @@ struct DirectedApproach
   std::vector<DirectedPose> descent;
 };
 
+inline Point ReferencePoint(const DirectedPose & pose, const Point & local)
+{
+  for (double v : local) {
+    if (!std::isfinite(v)) {throw std::invalid_argument("Invalid local capture reference");}
+  }
+  const auto offset = Rotate(pose.orientation, local);
+  return {pose.origin[0]+offset[0], pose.origin[1]+offset[1], pose.origin[2]+offset[2]};
+}
+
 // Failure-only descent alternative: preserve the nominal final capture TIP,
 // not the wrist origin. Blend a small local-Y attitude change with tip travel;
 // the caller must still collision/limit-check the entire candidate before use.
 inline std::vector<DirectedPose> TipAnchoredDescentCandidate(
   const DirectedPose & start, const DirectedPose & nominal_end,
-  double tip_offset_m, double local_y_angle_rad, double step_m)
+  const Point & local_reference, double local_y_angle_rad, double step_m)
 {
+  const double tip_offset_m = std::sqrt(Dot(local_reference, local_reference));
   if (!std::isfinite(tip_offset_m) || tip_offset_m <= 0 ||
     !std::isfinite(local_y_angle_rad) || !std::isfinite(step_m) || step_m < 1e-4)
   {
@@ -131,8 +141,8 @@ inline std::vector<DirectedPose> TipAnchoredDescentCandidate(
   const auto nominal_q = UnitQuaternion(nominal_end.orientation);
   const auto final_q = UnitQuaternion(RotateOrientationAboutAxis(
     nominal_q, Rotate(nominal_q, {0, 1, 0}), local_y_angle_rad));
-  const auto first_tip = Tip(start.origin, Rotate(q0, {0, 0, 1}), tip_offset_m);
-  const auto last_tip = Tip(nominal_end.origin, Rotate(nominal_q, {0, 0, 1}), tip_offset_m);
+  const auto first_tip = ReferencePoint(start, local_reference);
+  const auto last_tip = ReferencePoint(nominal_end, local_reference);
   const Point travel{last_tip[0]-first_tip[0], last_tip[1]-first_tip[1],
     last_tip[2]-first_tip[2]};
   const double angle = QuaternionDistance(q0, final_q);
@@ -143,14 +153,22 @@ inline std::vector<DirectedPose> TipAnchoredDescentCandidate(
   for (std::size_t i = 1; i <= count; ++i) {
     const double s = double(i)/count;
     const auto orientation = Slerp(q0, final_q, s);
-    const auto axis = Rotate(orientation, {0, 0, 1});
+    const auto offset = Rotate(orientation, local_reference);
     Point origin{};
     for (std::size_t k = 0; k < 3; ++k) {
-      origin[k] = first_tip[k] + s*travel[k] - tip_offset_m*axis[k];
+      origin[k] = first_tip[k] + s*travel[k] - offset[k];
     }
     result.push_back({origin, orientation});
   }
   return result;
+}
+
+inline std::vector<DirectedPose> TipAnchoredDescentCandidate(
+  const DirectedPose & start, const DirectedPose & end, double tip,
+  double angle, double step)
+{
+  if (!std::isfinite(tip) || tip <= 0) {throw std::invalid_argument("Invalid tip");}
+  return TipAnchoredDescentCandidate(start, end, Point{0, 0, tip}, angle, step);
 }
 
 // Explicit volume CENTER and local jaw capture reference. Unlike a surface
@@ -214,8 +232,9 @@ inline DirectedApproach CenterDirectedApproach(
 // ramp the local-Y attitude through pregrasp and keep it during descent.
 // Both resulting paths must be completely planned/checked by the caller.
 inline DirectedApproach TipAnchoredApproachCandidate(
-  const DirectedApproach & nominal, double tip_offset_m, double local_y_angle_rad)
+  const DirectedApproach & nominal, const Point & local_reference, double local_y_angle_rad)
 {
+  const double tip_offset_m = std::sqrt(Dot(local_reference, local_reference));
   if (!std::isfinite(tip_offset_m) || tip_offset_m <= 0 ||
     !std::isfinite(local_y_angle_rad) || nominal.pregrasp.empty() || nominal.descent.empty())
   {throw std::invalid_argument("Invalid paired attitude candidate");}
@@ -227,18 +246,25 @@ inline DirectedApproach TipAnchoredApproachCandidate(
           if (!std::isfinite(value)) {throw std::invalid_argument("Invalid candidate origin");}
         }
         const auto q = UnitQuaternion(p.orientation);
-        const auto tip = Tip(p.origin, Rotate(q, {0, 0, 1}), tip_offset_m);
+        const auto tip = ReferencePoint(p, local_reference);
         const double s = ramp ? double(i + 1) / poses.size() : 1.;
         const auto turned = UnitQuaternion(RotateOrientationAboutAxis(
           q, Rotate(q, {0, 1, 0}), local_y_angle_rad * s));
-        const auto axis = Rotate(turned, {0, 0, 1});
+        const auto offset = Rotate(turned, local_reference);
         Point origin{};
-        for (std::size_t k = 0; k < 3; ++k) {origin[k] = tip[k] - tip_offset_m * axis[k];}
+        for (std::size_t k = 0; k < 3; ++k) {origin[k] = tip[k] - offset[k];}
         result.push_back({origin, turned});
       }
       return result;
     };
   return {rotate(nominal.pregrasp, true), rotate(nominal.descent, false)};
+}
+
+inline DirectedApproach TipAnchoredApproachCandidate(
+  const DirectedApproach & path, double tip, double angle)
+{
+  if (!std::isfinite(tip) || tip <= 0) {throw std::invalid_argument("Invalid tip");}
+  return TipAnchoredApproachCandidate(path, Point{0, 0, tip}, angle);
 }
 
 inline DirectedApproach TargetDirectedApproach(

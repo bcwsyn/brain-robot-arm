@@ -28,6 +28,7 @@ inline std::array<int, 2> ColorReferencePixel(double u, double v, int width, int
 struct Snapshot
 {
   std_msgs::msg::Header header;
+  builtin_interfaces::msg::Time depth_stamp;  // Native paired depth, never relabelled as RGB time.
   bool qualified{false};
   bool color_center_covered{false};  // Original RGB contour; independent of depth quality.
   bool capture_reference_present{false};
@@ -48,6 +49,7 @@ inline diagnostic_msgs::msg::DiagnosticArray Encode(const Snapshot & s)
   status.message = s.qualified ? "QUALIFIED_SAME_FRAME_RGBD" : "RGBD_NOT_QUALIFIED";
   for (const auto & entry : std::vector<std::pair<std::string, double>>{
     {"qualified", s.qualified ? 1. : 0.}, {"x", s.point.x}, {"y", s.point.y}, {"z", s.point.z},
+    {"depth_stamp_sec", s.depth_stamp.sec}, {"depth_stamp_nanosec", s.depth_stamp.nanosec},
     {"color_center_covered", s.color_center_covered ? 1. : 0.},
     {"size_x", s.size.x}, {"size_y", s.size.y}, {"size_z", s.size.z},
     {"samples", s.samples}, {"coverage", s.coverage}, {"span", s.span}, {"mad_m", s.mad_m}})
@@ -85,6 +87,13 @@ inline bool Decode(const diagnostic_msgs::msg::DiagnosticArray & m, Snapshot & o
         !values.emplace(entry.key, number).second) {return false;}
     }
     Snapshot s; s.header = m.header;
+    if (values.count("depth_stamp_sec") || values.count("depth_stamp_nanosec")) {
+      const double sec = values.at("depth_stamp_sec"), ns = values.at("depth_stamp_nanosec");
+      if (sec < 0 || sec > 2147483647 || ns < 0 || ns >= 1000000000 ||
+        sec != std::floor(sec) || ns != std::floor(ns)) {return false;}
+      s.depth_stamp.sec = static_cast<int32_t>(sec);
+      s.depth_stamp.nanosec = static_cast<uint32_t>(ns);
+    }
     const double qualified = values.at("qualified");
     if (qualified != 0 && qualified != 1) {return false;}
     s.qualified = qualified == 1;

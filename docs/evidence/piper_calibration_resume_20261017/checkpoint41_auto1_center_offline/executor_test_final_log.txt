@@ -1,0 +1,12 @@
+[ 33%] Built target gtest
+[ 83%] Built target gtest_main
+Consolidate compiler generated dependencies of target near_depth_executor_test
+[116%] Building CXX object CMakeFiles/near_depth_executor_test.dir/test/test_near_depth_executor.cpp.o
+/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_near_depth_executor.cpp: In member function ‘virtual void NearDepthExecutor_LocalVisualAttitudesPreserveRequestedTipAndRotateInToolAxes_Test::TestBody()’:
+/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_near_depth_executor.cpp:787:30: warning: loop variable ‘axis’ creates a copy from type ‘const Vector3d’ {aka ‘const Eigen::Matrix<double, 3, 1>’} [-Wrange-loop-construct]
+  787 |   for (const Eigen::Vector3d axis : {Eigen::Vector3d(1, 0, 0), Eigen::Vector3d(0, 1, 0)}) {
+      |                              ^~~~
+/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick/test/test_near_depth_executor.cpp:787:30: note: use reference type to prevent copying
+  787 |   for (const Eigen::Vector3d axis : {Eigen::Vector3d(1, 0, 0), Eigen::Vector3d(0, 1, 0)}) {
+      |                              ^~~~
+      |                              &

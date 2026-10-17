@@ -133,6 +133,7 @@ install(TARGETS pick_place_node cup_detector_node visual_search_controller grasp
 )
 
 install(PROGRAMS
+  scripts/cube_center_node.py
   scripts/scene_manager_node.py
   scripts/cup_follow_node.py
   scripts/wrist_camera_viewer.py
@@ -143,6 +144,7 @@ install(PROGRAMS
   scripts/prepare_p4_center_target.py
   DESTINATION lib/${PROJECT_NAME}
 )
+install(FILES scripts/cube_center_geometry.py DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY config launch models urdf
   DESTINATION share/${PROJECT_NAME}
@@ -153,6 +155,7 @@ ament_environment_hooks(
 )
 
 if(BUILD_TESTING)
+  find_package(ament_cmake_pytest REQUIRED)
   find_package(ament_cmake_gtest REQUIRED)
   ament_add_gtest(rgbd_shape_geometry_test test/test_rgbd_shape_geometry.cpp)
   target_include_directories(rgbd_shape_geometry_test PRIVATE include ${OpenCV_INCLUDE_DIRS})
@@ -177,13 +180,20 @@ if(BUILD_TESTING)
   ament_add_gtest(rgbd_observation_test test/test_rgbd_observation.cpp)
   target_include_directories(rgbd_observation_test PRIVATE include)
   ament_target_dependencies(rgbd_observation_test diagnostic_msgs geometry_msgs)
+  ament_add_gtest(center_observation_test test/test_center_observation.cpp)
+  target_include_directories(center_observation_test PRIVATE include)
+  ament_target_dependencies(center_observation_test diagnostic_msgs geometry_msgs)
+  add_executable(review_center_pipeline test/review_center_pipeline.cpp)
+  target_include_directories(review_center_pipeline PRIVATE include)
+  ament_target_dependencies(review_center_pipeline diagnostic_msgs geometry_msgs)
+  ament_add_pytest_test(center_pipeline_test test/test_center_pipeline.py
+    ENV "PYTHONNOUSERSITE=1" "AUTO1_CENTER_REPLAY_BIN=$<TARGET_FILE:review_center_pipeline>")
   add_executable(review_target_directed_geometry test/review_target_directed_geometry.cpp)
   target_include_directories(review_target_directed_geometry PRIVATE include)
   ament_add_gtest(center_search_test test/test_center_search.cpp)
   target_include_directories(center_search_test PRIVATE include)
   ament_add_gtest(target_model_wait_test test/test_target_model_wait.cpp)
   target_include_directories(target_model_wait_test PRIVATE include)
-  find_package(ament_cmake_pytest REQUIRED)
   ament_add_pytest_test(
     piper_jog_adapter_test
     test/test_piper_jog_adapter.py

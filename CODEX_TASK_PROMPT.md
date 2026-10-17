@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint41最新优先**：用户已明确“同意先离线贯通中心链路”。规范源普通AUTO1接原实测主面拟合→显式几何中心C/八顶点→同图精确TF/一次冻结→CenterDirectedApproach(t=C−R*c_G)→原最终门且同C/c_G检查；不再走surface+insertion，不切P4。实际c_G仍未验收，源配置approved=false/ID空/不填坐标，缺项明确拒绝，不借名义指尖/旧组均值退回。仅离线代码/测试，运行目录未部署、无设备/运动；保留原身份/覆盖/反馈/TF/物理指尖步界/碰撞/力矩和完整周期。共享算法及原七保护方法/既有任务参数不变，细节与验证见[41](docs/evidence/piper_calibration_resume_20261017/checkpoint41_auto1_center_offline/README.md)。正式夹持2/5+独立07、实机完整验收/CAN根治仍待；标定通过并获批前不部署/实机。40待代码授权已对此范围解除，下面blocked为历史；仅本地未推送。
+
 **checkpoint40最新优先**：用户重申计算后的几何中心，不是表面。实际普通AUTO1仍走轮廓测深点→精确TF→冻结surface+insertion；中心C/c_G及CenterDirectedApproach只接显式P4，尚未进普通自动链。此前根据8mm前向容差提出的“加既有入爪深度门”已撤回/未获批准/未实施，不能沿此继续。下一核对中心计算到原AUTO1同一目标/实际夹持参考的最小接线范围，先说明获批，不盲切P4/旧中心/未标定TCP，不改TF/限位/力矩、不新实机。详[40](docs/evidence/piper_calibration_resume_20261017/checkpoint40_center_route_audit/README.md)。安装9+1部署保持、实际夹持2/5+独立07/完整自动验收仍待；生产0改/无设备，39末状态仅历史。仅本地未推送。
 
 **checkpoint39最新优先**：用户确认继续三步路线，唯一实际原AUTO1试验已在61/65路点通过新关联/原覆盖和三维两指检查并立即原0.5N·m缓闭；99.6→25.3mm/15.281秒后原EMPTY_NO_LIFT→FAULT，用户确认仍在桌上/未夹实，无抬升/释放。CAN本轮约360秒无原守护触发但未证明根治，USB文本丢482不能全量精确计数。实际运动前另有一次代理环境缺can启动失败，生产0改，原件保留。全源退/自有usbmon卸，末六true/速度0/25.3mm、未回安全位；没有新张爪/挤压/抬升/回位/Disable/Reset/重试许可。下一只离线核对模型夹持区与实际两指接触，不能靠放宽门/增力矩/旧15mm重跑；详[39](docs/evidence/piper_calibration_resume_20261017/checkpoint39_original_early_capture_empty/README.md)。正式总目标待，仅本地未推送，下面37无反馈/宿主待条件为历史。

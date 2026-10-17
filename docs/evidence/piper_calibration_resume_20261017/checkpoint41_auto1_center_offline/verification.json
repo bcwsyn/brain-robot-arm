@@ -1,0 +1,332 @@
+{
+  "schema": "auto1_center_offline_verification/v1",
+  "baseline_commit": "96b4240",
+  "user_authorization": "同意先离线贯通中心链路",
+  "offline_only": true,
+  "hardware_started": false,
+  "deployed": false,
+  "recorded_commands": [
+    [
+      "cmake",
+      "-S",
+      "/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/pick",
+      "-B",
+      "/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/build",
+      "-DBUILD_TESTING=ON",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_CXX_FLAGS_RELEASE=-O0 -DNDEBUG",
+      "-DCMAKE_INSTALL_PREFIX=/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/install"
+    ],
+    [
+      "cmake",
+      "--build",
+      "/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/build",
+      "--target",
+      "grasp_lift_executor",
+      "--parallel",
+      "2"
+    ],
+    [
+      "cmake",
+      "--build",
+      "/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/build",
+      "--target",
+      "near_depth_executor_test",
+      "--parallel",
+      "2"
+    ],
+    [
+      "ROS_DOMAIN_ID=78",
+      "/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/build/near_depth_executor_test",
+      "--gtest_output=xml:/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/near_depth_executor_final.xml"
+    ],
+    [
+      "ROS_DOMAIN_ID=78",
+      "PYTHONNOUSERSITE=1",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "PIPER_RAW_DETECTOR_BIN=/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/build/cup_detector_node",
+      "AUTO1_CENTER_REPLAY_BIN=/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/build/review_center_pipeline",
+      "/usr/bin/python3",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "test/test_cube_center_estimation.py",
+      "test/test_p4_center_target.py",
+      "test/test_raw_color_observation.py",
+      "test/test_center_pipeline.py"
+    ]
+  ],
+  "physical_success": false,
+  "actual_capture_reference_accepted": false,
+  "native_detector_synthetic_points": 5862,
+  "build": {
+    "initial_release_O3_exit": 0,
+    "initial_release_superseded_by_later_source_edits": true,
+    "final_O3_executor_and_test_exit": [
+      124,
+      124
+    ],
+    "O3_deadline_seconds_each": 480,
+    "O3_timeout_is_not_build_success": true,
+    "final_executor_O0_exit": 0,
+    "final_test_target_O0_exit": 0,
+    "O0_is_not_deployed_performance_validation": true,
+    "final_detector_release_exit": 0,
+    "final_geometry_build_exit": 0
+  },
+  "tests": {
+    "canonical_pytest_v2.xml": {
+      "cases": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "detector_replay_final.xml": {
+      "cases": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "near_depth_executor_final.xml": {
+      "cases": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build/test_results/brain_robot_pick_place/center_gentle_test.gtest.xml": {
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build/test_results/brain_robot_pick_place/center_observation_test.gtest.xml": {
+      "cases": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build/test_results/brain_robot_pick_place/center_pipeline_test.xunit.xml": {
+      "cases": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build/test_results/brain_robot_pick_place/grasp_geometry_test.gtest.xml": {
+      "cases": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build/test_results/brain_robot_pick_place/rgbd_observation_test.gtest.xml": {
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build/test_results/brain_robot_pick_place/visual_grasp_feedback_test.gtest.xml": {
+      "cases": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "initial_failure_reports_retained": {
+    "python01.xml": {
+      "cases": 12,
+      "failures": 11,
+      "errors": 0,
+      "skipped": 1
+    },
+    "python02.xml": {
+      "cases": 12,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 1
+    },
+    "python03.xml": {
+      "cases": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    }
+  },
+  "unique_final_checks": {
+    "actual_executor": 70,
+    "cpp_geometry_and_messages": 55,
+    "python_and_synthetic_detector": 35,
+    "total": 160
+  },
+  "duplicate_counting_excluded": "Centre-pipeline and raw-detector cases ran in multiple commands; final 35-case canonical suite has no skip and is counted once.",
+  "binaries": {
+    "grasp_lift_executor": {
+      "sha256": "2aa1403bb9c01d680ed36777722d110c3df3b12e1500b5bfb86423a2d9ee71cb",
+      "private_only": true
+    },
+    "near_depth_executor_test": {
+      "sha256": "e7d19a3c50c1baf76bc928013e6ea3e6b472e9b4faf5a4fb487b629e8c9bcd8f",
+      "private_only": true
+    },
+    "cup_detector_node": {
+      "sha256": "4dfafa7b41d276d363a3fb3b6b21c5d5f9e3135a52e94ac40c13837d727989b3",
+      "private_only": true
+    },
+    "review_center_pipeline": {
+      "sha256": "82a3a06206012d70a304a334bb00cf70e85ddca252d8a79e839b09bf1fded72c",
+      "private_only": true
+    }
+  },
+  "invariants": {
+    "offline_only": true,
+    "deployment_performed": false,
+    "hardware_started": false,
+    "physical_success": false,
+    "actual_capture_reference_accepted": false,
+    "shared_algorithm_AST_unchanged": {
+      "fit_plane": true,
+      "square_hypothesis": true,
+      "cube_center_from_face": true
+    },
+    "protected_original_methods_unchanged": {
+      "GentleCloseGripper": true,
+      "CommandRealGripper": true,
+      "ExecuteArmTrajectory": true,
+      "RealTrajectoryWithinLimits": true,
+      "PlanArmCartesianFromState": true,
+      "PlanArmCartesianWaypointsFromState": true,
+      "FinishGraspAndLift": true
+    },
+    "original_parameters_unchanged_except_explicit_center_contract": true,
+    "P4_override_function_unchanged": true,
+    "preexisting_user_wiring_test_untouched": true,
+    "active_runtime_SHA256_unchanged": {
+      "/home/johnwick/start_brain_robot_cube_real.sh": {
+        "expected": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+        "actual": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54"
+      },
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": {
+        "expected": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+        "actual": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e"
+      },
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml": {
+        "expected": "947a28564618b58f58b60de86beace27fd4b56832a6acaec23f3aaba97878cdc",
+        "actual": "947a28564618b58f58b60de86beace27fd4b56832a6acaec23f3aaba97878cdc"
+      },
+      "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": {
+        "expected": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+        "actual": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9"
+      },
+      "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": {
+        "expected": "7c25ddcc4df8baa227953e39e4b7765e5bc377e56ab852c9f0148e8ff8298bec",
+        "actual": "7c25ddcc4df8baa227953e39e4b7765e5bc377e56ab852c9f0148e8ff8298bec"
+      },
+      "/home/johnwick/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp": {
+        "expected": "c009c80e26085a45e2b388e792377fe85bd0a0293d03456532016b67aa560399",
+        "actual": "c009c80e26085a45e2b388e792377fe85bd0a0293d03456532016b67aa560399"
+      },
+      "/home/johnwick/piper_ws/src/brain_robot_pick_place/test/test_near_depth_executor.cpp": {
+        "expected": "5ddf2886457c077c8a14f568ae8bbcb664f92023190d15b33139897caee5feba",
+        "actual": "5ddf2886457c077c8a14f568ae8bbcb664f92023190d15b33139897caee5feba"
+      },
+      "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": {
+        "expected": "5b435ecb37664baef50ee0a3e1cf425bf30edeefc652f346ab8d317cee71ef43",
+        "actual": "5b435ecb37664baef50ee0a3e1cf425bf30edeefc652f346ab8d317cee71ef43"
+      }
+    },
+    "changes": {
+      "pick/package.xml": {
+        "before": "c309f848a4f9edc1d3b491a30b746cba09f49c53df42d2ea4a595b8a8cddff65",
+        "after": "607f657557e8646d1ca300321ea5470e83333c79033fcce6ea48908b2e8d2381"
+      },
+      "pick/CMakeLists.txt": {
+        "before": "ea8d2e20f257f28436a1ec4ec11628b7fa6169a97890e2d892cb0bf1e954a91e",
+        "after": "7f5cedaaf708e35ac1a84a29fae998dbc9a05581343b26be2e0dc56faf688363"
+      },
+      "pick/src/cup_detector_node.cpp": {
+        "before": "151f10db2e2ce9a17d7a9ac5d38b357215e155435da2ac97ff1ec8e0eff065ec",
+        "after": "964c84d7de6252842d61e7ce40df1e20a3f24143e542c1b3576db994a1206d9d"
+      },
+      "pick/src/grasp_lift_executor.cpp": {
+        "before": "c009c80e26085a45e2b388e792377fe85bd0a0293d03456532016b67aa560399",
+        "after": "eeae293eda24532d90ac830ce78eb6c4509243a0fb62ef8274aeade76456a002"
+      },
+      "pick/include/brain_robot_pick_place/target_directed_grasp.hpp": {
+        "before": "8bf8ac8fc7cb5b4fe8c95c1a2d7e76557c57664499f41465cd61e000ddca5ee3",
+        "after": "be939b1f940b21f5f69bf265daff411b98cb12dcf87e5a82c60c8fc7a7ca7875"
+      },
+      "pick/include/brain_robot_pick_place/center_observation.hpp": {
+        "before": null,
+        "after": "d01e06ab25f91fd6161c20b0adcfb375ebf195b5348474a208a7115ff1d5cc99"
+      },
+      "pick/include/brain_robot_pick_place/rgbd_observation.hpp": {
+        "before": "d3b04d9f5c55fed952f786ab4792f190a804f20cae68e589408bc755a172f374",
+        "after": "55f8838202a2656aeecd8f8dbcb7f577752d2dbbe0f116ce49227f3ef1543e84"
+      },
+      "pick/include/brain_robot_pick_place/visual_grasp_feedback.hpp": {
+        "before": "fab0ff73d23413bf20d981c2b5aa7548fe16d44cd1cf767ebe5c7705bf1fe087",
+        "after": "76788ded1bc09b6a042eb8324d9c1c20775c057d324e375514ed76ed62d7b6d0"
+      },
+      "pick/scripts/cube_center_node.py": {
+        "before": null,
+        "after": "6a2f2063ac1ffbed530edaa35bc3dc22d0c5681b9d51f067353781a1a5f07a91"
+      },
+      "pick/scripts/cube_center_geometry.py": {
+        "before": null,
+        "after": "b38d706e0df4db365e312a0a794918a9aa14e1d90f37428f68675341147d65cd"
+      },
+      "pick/test/test_center_observation.cpp": {
+        "before": null,
+        "after": "a16dc048a88abe011dfadf5518d9841aeb50292cb67457d30f28b0d1021b544f"
+      },
+      "pick/test/review_center_pipeline.cpp": {
+        "before": null,
+        "after": "aec6ed70bbfd0452a1bc782addee066c1c1c2e80bf8f1994bc4ae7eb9ddab31b"
+      },
+      "pick/test/estimate_calibration_cube_center.py": {
+        "before": "1571fc692a3f6bd1754188feed729c7d27d9a5759c15086c87f52468bead92a4",
+        "after": "0f2159562d8998b47658c98ed1a462055458e3b329cf69c6c6435437bf800b83"
+      },
+      "pick/test/test_near_depth_executor.cpp": {
+        "before": "5ddf2886457c077c8a14f568ae8bbcb664f92023190d15b33139897caee5feba",
+        "after": "281d3a795204e1b76f59ccad927b3bbef3c5dacf5168c0488057d09a39c3ebad"
+      },
+      "pick/test/review_calibration_capture.py": {
+        "before": "12d0f76c0c2578e5dfe4a6e6da628b1e9a1b269fdb37650a345291fcf22f3701",
+        "after": "0e4f6371080aca09e3bb463ab7ce8622f1145af802b95b06647bd856c117f7ae"
+      },
+      "pick/test/test_raw_color_observation.py": {
+        "before": "f8bc7172d3a06ad2ffdbf2a36aa88a49169de801add9fc6d6b7a0ef73aefe697",
+        "after": "1f71f3db0e3cb0dd06e592679edccbe5677441cbc5137c545c424e0e1197c6d0"
+      },
+      "pick/test/test_center_pipeline.py": {
+        "before": null,
+        "after": "85ed4b540f63a83a6a36509c8d49844a0014e54f2edd9adb81efe2e8cee5551c"
+      },
+      "ball/config/cube_task_real.yaml": {
+        "before": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+        "after": "770277b857821048e905b2001d43009be54b2fac5b9cc59201f9273c5b8cc1b2"
+      },
+      "ball/launch/cube_visual_search.launch.py": {
+        "before": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+        "after": "34ba09ab13730efeeceb15dbce13d64f03b4a0ecdcc00493d03054f38b361cec"
+      }
+    }
+  },
+  "missing_physical_evidence": [
+    "accepted actual c_G calibration",
+    "remaining formal 5fit+1heldout acceptance",
+    "fresh live centre availability/TF/feedback and approved deployment",
+    "original same-location physical grasp/release/return acceptance",
+    "CAN permanent root-cause resolution"
+  ],
+  "git_lock_recovery": {
+    "original_empty_inode": 17620,
+    "original_mtime_epoch": 1792235248,
+    "stable_observed_seconds": 86.4,
+    "linux_git_processes": 0,
+    "fuser_returncode": 1,
+    "backup": "/home/johnwick/brain_robot_logs/auto1_center_offline_20261017.RxmRTv/index.lock.empty-backup",
+    "material_data_deleted": false
+  }
+}

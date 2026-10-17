@@ -28,6 +28,8 @@
 
 #include "brain_robot_pick_place/rgbd_shape_geometry.hpp"
 #include "brain_robot_pick_place/rgbd_observation.hpp"
+#include <sensor_msgs/msg/point_cloud2.hpp>
+#include <sensor_msgs/point_cloud2_iterator.hpp>
 #include "brain_robot_pick_place/visual_grasp_feedback.hpp"
 
 class CupDetectorNode final : public rclcpp::Node
@@ -58,6 +60,8 @@ public:
       "/brain_robot_vision/raw_target_projection", rclcpp::QoS(1).reliable());
     rgbd_observation_publisher_ = create_publisher<diagnostic_msgs::msg::DiagnosticArray>(
       "/brain_robot_vision/rgbd_observation", rclcpp::QoS(1).reliable());
+    face_points_publisher_ = create_publisher<sensor_msgs::msg::PointCloud2>(
+      "/brain_robot_vision/selected_face_points", rclcpp::QoS(1).reliable());
     target_topic_ = declare_parameter<std::string>(
       "target_topic", "/brain_robot_vision/target_pixel");
     target_point_camera_topic_ = declare_parameter<std::string>(
@@ -169,6 +173,7 @@ public:
         camera_fy_ = message->k[4];
         camera_cx_ = message->k[2];
         camera_cy_ = message->k[5];
+        native_info_ = *message;
         camera_info_ready_ = true;
       });
 
@@ -575,6 +580,7 @@ private:
     brain_robot_pick_place::rgbd_observation::Snapshot observation;
     observation.header = rgb_message->header;
     observation.header.frame_id = camera_optical_frame_;
+    observation.depth_stamp = depth_message->header.stamp;
     // Exactly one final quality result per RGB frame, including early failures.
     struct PublishScope {std::function<void()> send; ~PublishScope() {send();}} observation_scope{
       [this, &observation]() {
@@ -907,6 +913,38 @@ private:
       observation.size.x = target_width_m; observation.size.y = target_height_m;
       observation.size.z = depth.meters;
     }
+    // Native measured pixels selected by the SAME original-colour contour.
+    // No filled pixels, centroid ray, surface insertion or robot TF enters the fitter.
+    if (observation.qualified && face_points_publisher_->get_subscription_count() > 0 &&
+      software_registration_enabled_ &&
+      native_info_.width == depth_message->width && native_info_.height == depth_message->height &&
+      native_info_.header.frame_id == depth_message->header.frame_id &&
+      depth_message->header.frame_id == camera_optical_frame_)
+    {
+      const auto native = cv_bridge::toCvShare(depth_message);
+      std::vector<cv::Vec3d> measured;
+      for (int row = 0; row < support.rows; ++row) {
+        for (int col = 0; col < support.cols; ++col) {
+          if (!support.at<std::uint8_t>(row, col)) {continue;}
+          double z = 0;
+          if (depth_message->encoding == sensor_msgs::image_encodings::TYPE_16UC1) {
+            z = native->image.at<std::uint16_t>(row, col)*.001;
+          } else if (depth_message->encoding == sensor_msgs::image_encodings::TYPE_32FC1) {
+            z = native->image.at<float>(row, col);
+          }
+          if (std::isfinite(z) && z > 0 && z >= min_depth_m_ && z <= max_depth_m_) {
+            measured.push_back({(col-camera_cx_)*z/camera_fx_, (row-camera_cy_)*z/camera_fy_, z});
+          }
+        }
+      }
+      sensor_msgs::msg::PointCloud2 cloud;
+      cloud.header = observation.header;  // Exact RGB association; native depth stamp is in v2.
+      sensor_msgs::PointCloud2Modifier modifier(cloud);
+      modifier.setPointCloud2FieldsByString(1, "xyz"); modifier.resize(measured.size());
+      sensor_msgs::PointCloud2Iterator<float> x(cloud, "x"), y(cloud, "y"), z(cloud, "z");
+      for (const auto & p : measured) {*x = p[0]; *y = p[1]; *z = p[2]; ++x; ++y; ++z;}
+      face_points_publisher_->publish(cloud);
+    }
 
     geometry_msgs::msg::PointStamped target_message;
     target_message.header = rgb_message->header;
@@ -1231,6 +1269,8 @@ private:
   rclcpp::Publisher<geometry_msgs::msg::PointStamped>::SharedPtr target_publisher_;
   rclcpp::Publisher<geometry_msgs::msg::PointStamped>::SharedPtr target_point_camera_publisher_;
   rclcpp::Publisher<diagnostic_msgs::msg::DiagnosticArray>::SharedPtr rgbd_observation_publisher_;
+  rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr face_points_publisher_;
+  sensor_msgs::msg::CameraInfo native_info_;
   rclcpp::Publisher<geometry_msgs::msg::Vector3Stamped>::SharedPtr target_size_publisher_;
   rclcpp::Publisher<geometry_msgs::msg::Vector3Stamped>::SharedPtr error_publisher_;
   rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr valid_publisher_;

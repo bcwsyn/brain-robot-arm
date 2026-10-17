@@ -252,6 +252,14 @@ def generate_launch_description():
                  task_config_path,
                  {'use_sim_time': False}, p4_grasp],
              remappings=[('/joint_states', '/piper_moveit_joint_states')]),
+        # Perception only; same measured-face fitter as offline calibration.
+        # The executor retains original AUTO1/close/lift/release control ownership.
+        *([Node(package='brain_robot_pick_place', executable='cube_center_node.py',
+             name='cube_center_estimator', output='screen', parameters=[{
+                 'nominal_cube_edge_m': grasp_parameters.get('nominal_cube_edge_m', .029),
+                 'target_timeout_s': grasp_parameters['target_timeout_s'],
+                 'use_sim_time': False}])]
+          if grasp_parameters.get('geometric_center_grasp_enabled', False) and not p4_grasp else []),
         # Depth geometry gate. It publishes only candidate geometry/validity;
         # the existing controller and grasp executor remain the sole motion
         # command paths.

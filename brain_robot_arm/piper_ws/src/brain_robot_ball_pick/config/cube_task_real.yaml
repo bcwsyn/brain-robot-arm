@@ -167,6 +167,14 @@ visual_search_controller:
 
 grasp_lift_executor:
   ros__parameters:
+    # Offline centre integration only; NOT deployed/approved for physical use.
+    # Missing actual jaw capture calibration fails closed, never uses nominal TIP.
+    geometric_center_grasp_enabled: true
+    grasp_capture_reference_approved: false
+    grasp_capture_reference_id: ""
+    # Do NOT fill this from a historical single pair or average inconsistent pairs.
+    # grasp_capture_reference_tool_m: [x, y, z]  # accepted c_G only, metres
+    nominal_cube_edge_m: 0.029
     # Real execution starts automatically when the visual controller reaches
     # GRASP_READY. The execute service/key 6 remains available for a manual
     # retry after a stopped sequence.
