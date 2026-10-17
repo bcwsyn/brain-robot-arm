@@ -1,0 +1,144 @@
+{
+  "scope": "saved actual snapshot J4 inward to0.7rad planning ONLY, no hardware freshness claim",
+  "domain": 78,
+  "CAN_accessed": false,
+  "execution_client_or_command_publisher_created": false,
+  "production_modified": false,
+  "events": [
+    {
+      "launch": "isolated_original_nodes",
+      "pid": 53812,
+      "argv": [
+        "/usr/bin/python3",
+        "/mnt/hgfs/ub/docs/evidence/piper_board_handeye_20261016/attempt01/run03/executed_launch.py"
+      ],
+      "epoch": 1792203028.3101501
+    },
+    {
+      "service": "/move_group/get_parameters",
+      "epoch": 1792203034.2649887
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792203034.5233853
+    },
+    {
+      "service": "/check_state_validity",
+      "epoch": 1792203034.527071
+    },
+    {
+      "service": "/plan_kinematic_path",
+      "epoch": 1792203034.5385635
+    },
+    {
+      "source": "isolated_original_nodes",
+      "rc": 0
+    }
+  ],
+  "paths": [
+    {
+      "label": "J4_inward_snapshot_only",
+      "response": {
+        "trajectory_start": {
+          "joint_state": {
+            "header": {
+              "stamp": {
+                "sec": 0,
+                "nanosec": 0
+              },
+              "frame_id": ""
+            },
+            "name": [],
+            "position": [],
+            "velocity": [],
+            "effort": []
+          },
+          "multi_dof_joint_state": {
+            "header": {
+              "stamp": {
+                "sec": 0,
+                "nanosec": 0
+              },
+              "frame_id": ""
+            },
+            "joint_names": [],
+            "transforms": [],
+            "twist": [],
+            "wrench": []
+          },
+          "attached_collision_objects": [],
+          "is_diff": false
+        },
+        "group_name": "",
+        "trajectory": {
+          "joint_trajectory": {
+            "header": {
+              "stamp": {
+                "sec": 0,
+                "nanosec": 0
+              },
+              "frame_id": ""
+            },
+            "joint_names": [],
+            "points": []
+          },
+          "multi_dof_joint_trajectory": {
+            "header": {
+              "stamp": {
+                "sec": 0,
+                "nanosec": 0
+              },
+              "frame_id": ""
+            },
+            "joint_names": [],
+            "points": []
+          }
+        },
+        "planning_time": 0.000216212,
+        "error_code": {
+          "val": -17
+        }
+      }
+    }
+  ],
+  "error": "RuntimeError('J4_inward_snapshot_only plan failed -17')",
+  "current_q_snapshot": [
+    0.19191888800000004,
+    2.263638104,
+    -0.895609848,
+    1.0034661,
+    -1.13333668,
+    -0.222916876
+  ],
+  "goal_q_hypothesis": [
+    0.19191888800000004,
+    2.263638104,
+    -0.895609848,
+    0.7,
+    -1.13333668,
+    -0.222916876
+  ],
+  "opening_snapshot_m": 0.0994,
+  "goal_not_authorized_for_execution": true,
+  "model_SHA256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "URDF_J4_limit": {
+    "effort": "100",
+    "lower": "-1.745",
+    "upper": "1.745",
+    "velocity": "5"
+  },
+  "unchanged_task_J4_limit": [
+    -0.8,
+    0.8
+  ],
+  "start_validity": {
+    "valid": true,
+    "contacts": []
+  },
+  "goal_validity": {
+    "valid": true,
+    "contacts": []
+  },
+  "all_owned_sources_exited": true,
+  "elapsed_s": 8.077922250988195
+}
