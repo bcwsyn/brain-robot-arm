@@ -1,5 +1,18 @@
 # 最新记录（2026-10-17 09:21）：原100mm张爪实到99.4mm，张爪后新停流已单接口恢复，等待同点手摆
 
+**09:35本轮结果：已摆好未夹紧，原一键7/7后在首Servo终端应答退出；待局部批准。** 用户新事实已解除旧manual blocked，未调用blocked。前SDK59fresh/整窗rc2，新实q_mdeg[1872,98829,-43430,-2772,9987,5235]，末六true99.4mm；不使用旧观测q，不计夹紧B。原8冻结源/活动副本及原限位预检通过。
+
+- 原入口第一次P4仅夹爪调用rc1/75.524074秒：代理环境PYTHONNOUSERSITE漏用户既有python-can，driver导入失败；原日志完整保留，没到闭爪。原脚本累计5个未处理echo执行can0 down/up，随后有RX；不是代理另做USB/控制器重绑。后尝试INT原PID46302时已不存在，复查同原session确认实际已退出，不伪报由INT终止。
+- 只修调用环境，PYTHONPATH系统/usr/lib/python3/dist-packages优先、既有用户site追加，import can及NumPy1.21.5成功，不装包/改DDS/源码。首日志目录移import_failed保留；同一链路原echo marker复制延续，避免重复处理旧累计数。第二次原入口rc1/73.766022秒，达到7/7、原TF/反馈及图像首帧通过，但首stop_servo CLI应答未满足；服务器记录failed to send response(timeout)/client will not receive。此证据定位首终端应答，不唯一断言DDS/网络根因，也非新CAN停流。startup短缺流0.08秒自行恢复另记，不当持续断流。
+- 原driver无Calling GripperCtrl；第二次原CAN日志114089行/5,247,702B，记录窗内150—157/159均0，未到enable/adapter arm/test服务，不闭爪/六轴新轨迹/抬升/失能。原入口清理导致driver ExternalShutdownException留原，不误称新驱动崩溃根因。只读3秒4MiB见证rc0但图0，时处清理，无RGB可分析，不当新相机故障。原清理脚本PNG删除计数0/日志与apt缓存常规维护照存，未安装升级依赖。
+- 所有原入口/采集会话已终止；末被动SDK六秒rc0/59fresh/5.818428秒/原静止通过，六q峰峰0/相同手摆姿态/末六true99.4mm/速度0，当前夹紧未发生。无须用户重摆/重连接口，暂不再控制。新A仍待实际夹紧B，旧heldout/冻结保持。
+- 已请求仅run_p4_gripper_test首stop_servo CLI应答6→18秒＋打印真实返回的批准；未批准前不修改或重试。保留原执行器StopServo内部3秒、全部反馈/限位/碰撞/TF/TCP/缓闭和六轴目标不变，不将本次许可扩至靠近。依据是当前实测客户端消失/服务端应答失败，不保证此修复就完成夹紧。
+- [checkpoint07](evidence/piper_calibration_resume_20261017/checkpoint07_placed_unclamped/README.md)：64原件639,755B逐项SHA回读，含两原入口日志/driver失败/完整CAN/新q与末反馈；原代码和二进制未改。Git仅本地，未拟合/部署，标定/真实抓取0。
+
+**用户新事实优先：** c7727f2提交期间收到“已摆好，但尚未夹紧”，此前拟设blocked的人工摆位缺口已解除，未调用blocked，目标保持active。索引锁0字节原件已按记录保留，c7727f2实际提交成功。新6秒SDK59fresh/q峰峰0、末六true/99.4mm、实q_mdeg[1872,98829,-43430,-2772,9987,5235]，原全窗rc2保持；这只是夹紧前摆位，不计B或接触。告诉用户继续托稳，同点不动。
+
+**原链夹紧准备已启动、结果待核：** 8冻结源/活动副本SHA不变，实际q在原限位；已说明复用唯一一键入口已有P4仅夹爪分支（P4=1/PLAN_ONLY=0/GRIPPER_TEST_ONLY=1/AUTO1），原100mm确认→.5Nm缓闭，不搜索/新六轴轨迹/抬升/自动失能。run wrapper180秒、原session85890；home`calibration_pair03_B_ready_20261017.wW5zb3`保存原前置SDK/日志。无代码/TF/TCP/靠近/门改动，原入口需要的只读相机/MoveIt组件仍按原启动，不凭尚无日志判终止或重复启动。夹紧/接触/正式B仍未验证，以下旧三轮阻断审计不再适用。
+
 **本轮Git收尾：** 首次git add被已存在index.lock拒绝；两次只读检查无本机git进程/lsof持有，锁为0字节/inode13734/09:25:52。未删除锁或索引，仅在再次确认无持有/相同inode后将该单文件移到`/home/johnwick/brain_robot_logs/index_lock_20261017_092552.zero-byte.bak`保留，再重试原四规范提交。没有reset或纳入既有用户改动；这仅为提交收尾，不算实体进展或改变人工B阻断。
 
 **三轮阻断审计（本轮）：** 实查HEAD9ae0183、规范/证据路径干净，仍没有手摆完成/实际夹紧新回复或新B/确认文件。原62ad706提出人工步骤、第2轮9ae0183、本轮第3轮，同一人工实体缺口持续；上一轮仅复核/记录，属于no progress，不是verified wait。没有活控制或采集任务可等待，也不重复已完成的离线补救/坐标FK/合成验证。完整目标要求真实配对与10mm留出验证，缺B不能用旧观测q、旧B或合成点替代；现范围无其他能推进这一缺口的自主动作。故本轮文档提交后调用update_goal(blocked)，不继续无限活跃，不冒称完成或用户暂停。当前无设备访问/采集/运动/开闭/使能失能/Reset/生产变更。待用户给出本次实际摆位/夹紧/仍贴桌同点状态后从原工具继续；不重问已确认到场或要求重连。99.4mm/六true仅旧末快照，不作为现态。

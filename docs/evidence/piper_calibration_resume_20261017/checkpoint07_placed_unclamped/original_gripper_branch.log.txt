@@ -1,0 +1,34 @@
+==================================================
+ PiPER 实体紫色方块 RGB-D 视觉抓取（一键保护模式）
+ 自动启动 CAN、PiPER 驱动、相机、MoveIt、Servo 和检测器
+ DDS 使用 UDPv4（禁用易残留锁的 Fast DDS 共享内存传输）
+==================================================
+清理前根分区使用率：57%
+[1/4] 清理 ROS 日志...
+{"scope": "/home/johnwick/brain_robot_logs", "apply": true, "png_count": 101025, "png_bytes_before": 7091632974, "limit_mb": 8192, "planned_count": 0, "projected_bytes": 7091632974, "deleted_count": 0, "deleted_bytes": 0, "protected": "Canonical referenced basenames, <24h files, first/last3 and every1000th per stream", "warning": "Budget may remain exceeded when all remaining images are protected"}
+[2/4] 清理超大的轮转系统日志...
+Vacuuming done, freed 0B of archived journals from /run/log/journal.
+Vacuuming done, freed 0B of archived journals from /var/log/journal.
+Vacuuming done, freed 0B of archived journals from /var/log/journal/f8eef60d0e2b451bafe90a21acecf50b.
+Vacuuming done, freed 0B of archived journals from /run/log/journal.
+Vacuuming done, freed 0B of archived journals from /var/log/journal/f8eef60d0e2b451bafe90a21acecf50b.
+Vacuuming done, freed 0B of archived journals from /var/log/journal.
+[系统日志] 已通过受限免密维护助手完成。
+[3/4] systemd 日志已包含在上一步受限维护中（若已安装）。
+[4/4] 清理 apt 缓存...
+
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+[apt] 已清理缓存。
+清理后根分区使用率：57%
+清理完成，当前低于 85% 阈值。
+[磁盘] 根分区可用 33205 MB（使用率 57%）。
+[1/7] 检查并初始化实体 CAN/机械臂...
+[CAN] 检测到 5 个未处理的 gs_usb echo 异常；在运动启动前重建 can0。
+[CAN] 复用已处于 1 Mbps/0.75 且 RX 持续增长的 can0。
+[后台] piper_driver 日志：/home/johnwick/brain_robot_logs/calibration_pair03_B_ready_20261017.wW5zb3/original_control_logs/piper_driver.log
+[错误] 等待 /joint_states 超时。
+
+[保持] 未收到 Ctrl+C；不发送 PiPER 失能命令。
+[关闭] 停止本脚本启动的视觉、相机和驱动进程...
+[完成] 一键流程已停止。

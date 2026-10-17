@@ -1,4 +1,18 @@
-# 当前断点（2026-10-17）：三轮审计满足blocked，待用户实际完成同点手摆B
+# 当前断点（2026-10-17 09:35）：已摆好未夹紧；原入口7/7后首stop_servo应答退出，等局部调用修复批准
+
+用户已实际摆好但未夹紧，旧c7727f2拟blocked已撤销/未调用；不再要求重摆或重复同点确认。新实q_mdeg[1872,98829,-43430,-2772,9987,5235]，末原SDK59fresh/静止通过rc0/六true99.4mm，q未变；B/实际接触仍无。
+
+原入口仅夹爪尝试1：代理调用PYTHONNOUSERSITE漏既有python-can路径，driver ModuleNotFoundError/rc1/75.524秒；保留原日志，原入口累计5echo触发can0 down/up如实记，不称全轮未CAN配置。尝试2仅修调用PYTHONPATH/复用同链原marker，源/包/DDS不改；原入口到7/7、TF/RGB首帧通过，首stop_servo终端应答退出rc1/73.766秒，服务端timeout/client will not receive。尚未enable/arm/test或缓闭；driver无GripperCtrl，原窗口CAN150—157/159均0。3秒订阅见证0图处于清理窗口，不据此断言图像故障。两原会话均已退出，不是仍在运行/可轮询。
+
+已请求**仅原run_p4_gripper_test首stop_servo CLI应答6→18秒并打印实际返回**，原执行器内部3秒/运动反馈/限位碰撞/TF/TCP/缓闭不变。尚待用户答复，不先改或重启控制。8源/binary61c8e5d…不变；[checkpoint07原失败/新姿态/末反馈/原CAN/SHA](docs/evidence/piper_calibration_resume_20261017/checkpoint07_placed_unclamped/README.md)，64原件639,755B。当前无需用户再摆/重连，下一批准后仅该局部修复/原模式重试，再核实际接触并只读采B。Git仅本地，标定/真实抓取未完成。
+
+# 历史断点（2026-10-17用户新回复）：已摆好未夹紧，旧blocked审计失效，原仅夹爪分支已启动
+
+新回复“已摆好，但尚未夹紧”解除旧人工摆位未知；未执行update_goal(blocked)，目标保持active。只读59fresh实q_mdeg[1872,98829,-43430,-2772,9987,5235]、末六true99.4mm/q峰峰0，完整rc2保留，不冒充已夹紧B。用户已被要求继续托稳/同点不动，不能用旧观测q接管或要求重新摆位。
+
+未改原入口P4=1/PLAN_ONLY=0/GRIPPER_TEST_ONLY=1/AUTO1仅夹爪分支已启动，原100mm确认→.5Nm缓闭，不搜索/新六轴轨迹/抬升/自动失能。当前执行原session85890，runtime`/home/johnwick/brain_robot_logs/calibration_pair03_B_ready_20261017.wW5zb3`，结果待实际核验；日志空不代表停止，先查原会话，不重启。8源SHA/当前q原限位通过，生产/TF/TCP/靠近/门未改；B/实际接触尚未采。以下c7727f2的拟blocked条件因新回复已解除。
+
+# 历史断点（2026-10-17）：三轮审计满足blocked，待用户实际完成同点手摆B
 
 HEAD9ae0183复核后仍无新手摆/接触回复、无新B。原62ad706提出人工摆位→9ae0183第一次接续→本轮同一缺口第三轮；前轮文档提交不算实质进展，无活采集/控制会话可等待。已有工具/可补救性/坐标FK工作复用，缺失的实体B无法在现有证据和冻结范围内自主补齐。按goal规则，本轮记录提交后设置blocked，不宣称目标完成或用户要求暂停。
 

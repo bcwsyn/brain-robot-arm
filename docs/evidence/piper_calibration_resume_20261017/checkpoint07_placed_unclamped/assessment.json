@@ -1,0 +1,133 @@
+{
+  "epoch": 1792200871.4610953,
+  "parent_commit": "c7727f2",
+  "user_quote": "已摆好，但尚未夹紧",
+  "old_manual_blocker_resolved_and_update_goal_blocked_not_called": true,
+  "pre_close_sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.829365968704224,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "post_attempt_sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.818427562713623,
+    "static_three_seconds_and_thirty_samples": true,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "post_attempt_sdk_rc": 0,
+  "last_fresh_after_attempts": {
+    "epoch": 1792200831.9421108,
+    "sdk_receipt_stamps": {
+      "joint": "1792200831.940131",
+      "high": "1792200831.936114",
+      "low": "1792200831.9359715",
+      "gripper": "1792200831.940276"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 110.0,
+    "joint_hz": 210.0,
+    "q_mdeg": [
+      1872,
+      98829,
+      -43430,
+      -2772,
+      9987,
+      5235
+    ],
+    "q_driver_rad": [
+      0.032655168000000005,
+      1.723973076,
+      -0.75759292,
+      -0.048354768,
+      0.17421322800000003,
+      0.09131934000000001
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 99400,
+    "gripper_mm": 99.4,
+    "gripper_effort_raw": 1,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "first_original_entry_rc": 1,
+  "first_original_entry_elapsed_s": 75.524074,
+  "first_failure": "ModuleNotFoundError: No module named 'can'; invocation PYTHONNOUSERSITE omitted existing python-can path",
+  "corrected_invocation_only": "system /usr/lib/python3/dist-packages first; existing user site appended; no package install or DDS changes",
+  "first_failed_logs_preserved_in": "original_control_logs_import_failed",
+  "existing_echo_marker_copied_to_same_link_retry_no_new_bypass": true,
+  "first_script_historical_echo_branch_may_reconfigure_CAN": "See original_gripper_branch.log; original script behavior, not a new USB rebind",
+  "SIGINT_cleanup_attempt_target_already_gone": true,
+  "second_original_entry_rc": 1,
+  "second_original_entry_elapsed_s": 73.766022,
+  "second_reached_7_of_7": true,
+  "second_failure_stage": "run_p4_gripper_test first stop_servo CLI acknowledgement before enable/arm/test service",
+  "server_observation": "failed to send response to /servo_node/stop_servo (timeout): client will not receive response",
+  "deadline_cause_is_inference_not_full_DDS_root_cause": true,
+  "current_stop_CLI_ack_deadline_s": 6,
+  "proposed_stop_CLI_ack_deadline_s": 18,
+  "proposal_not_implemented_await_user_approval": true,
+  "executor_internal_stop_wait_3s_not_proposed_to_change": true,
+  "CAN_witness_lines": 114089,
+  "CAN_witness_selected_ID_counts": {
+    "150": 0,
+    "151": 0,
+    "152": 0,
+    "153": 0,
+    "154": 0,
+    "155": 0,
+    "156": 0,
+    "157": 0,
+    "159": 0
+  },
+  "witness_counts_scope": "recorded second startup only; not all prior activity",
+  "gripper_command_called": false,
+  "actual_closing_or_lift": false,
+  "physical_grasp_successes": 0,
+  "RGB_witness_capture_rc": 0,
+  "RGB_witness_frames": 0,
+  "RGB_witness_duration_s": 3,
+  "RGB_zero_after_cleanup_not_camera_mirror_or_target_absence_evidence": true,
+  "B_complete": false,
+  "physical_contact": false,
+  "production_modified": false,
+  "production_freeze_checks_passed": 8,
+  "active_binary_sha256": "61c8e5d185a0778960f591cd63dc35fa731db40e1f4989a6999db327d1996cf5",
+  "newA_and_previous_heldout_preserved": true,
+  "next": "Await scoped approval for first stop_servo CLI acknowledgement deadline/output only; no automatic restart, closure, disable or re-placement. Then actual contact and original read-only B."
+}
