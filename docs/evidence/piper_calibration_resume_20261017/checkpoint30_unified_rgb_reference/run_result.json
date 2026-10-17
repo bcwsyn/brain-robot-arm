@@ -1,0 +1,131 @@
+{
+  "source": "fixed original_run01 log + received diagnostic messages + passive final SDK",
+  "states_verified_in_controller_log": [
+    "OBSERVE_POSE_REACHED",
+    "SEARCH",
+    "ALIGN",
+    "GRASP_READY"
+  ],
+  "fine_waypoints_reached": 54,
+  "fine_waypoint_count": 72,
+  "last_zero_based_waypoint": 53,
+  "last_reference_uv": [
+    0.528521,
+    0.747183
+  ],
+  "terminal_capture_continuation_reached": false,
+  "last_requested_joint4_endpoint_rad": -0.8,
+  "actual_joint4_rad": -0.8002260560000001,
+  "actual_below_task_min_rad": 0.00022605600000003,
+  "actual_below_task_min_deg": 0.012952054733611057,
+  "point0_joint4_diagnostic_rejection_count": 6,
+  "received_rejections": [
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792224123.1051803,
+      "diagnostic": "AUTOMATIC_RGB_STEP_109_ORIENTATION_-25:point 0 joint4=-0.800226 outside [-0.8,1.2] start=-0.800226 end=-0.793161"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792224123.1064942,
+      "diagnostic": "AUTOMATIC_RGB_STEP_109_ORIENTATION_-50:point 0 joint4=-0.800226 outside [-0.8,1.2] start=-0.800226 end=-0.663617"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792224123.1080167,
+      "diagnostic": "AUTOMATIC_RGB_STEP_109_ORIENTATION_-75:point 0 joint4=-0.800226 outside [-0.8,1.2] start=-0.800226 end=-0.551726"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792224123.10888,
+      "diagnostic": "AUTOMATIC_RGB_STEP_109_ORIENTATION_-100:point 0 joint4=-0.800226 outside [-0.8,1.2] start=-0.800226 end=-0.456439"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792224123.1367116,
+      "diagnostic": "AUTOMATIC_RGB_STEP_109_LOCAL_Y_2:point 0 joint4=-0.800226 outside [-0.8,1.2] start=-0.800226 end=-0.594603"
+    },
+    {
+      "kind": "grasp_diagnostic",
+      "epoch": 1792224123.167924,
+      "diagnostic": "AUTOMATIC_RGB_STEP_109_LOCAL_Y_5:point 0 joint4=-0.800226 outside [-0.8,1.2] start=-0.800226 end=-0.213285"
+    }
+  ],
+  "rejection_explanation": "Several full-planned candidates stopped at their measured first point; some other candidates had incomplete Cartesian paths. No claim all suffix points were in bounds.",
+  "fault": "FAULT_AUTOMATIC_RGB_STEP_EXECUTION_FAILED",
+  "new_close_or_lift": false,
+  "guardian_log_bytes": 0,
+  "last_motion_budget_log": "AUTOMATIC_RGB_MOTION_BUDGET commands=56/144 cycle=109/216 WAYPOINT_CHECKS_NOT_MOTION",
+  "final_feedback": {
+    "epoch": 1792224210.7159028,
+    "sdk_receipt_stamps": {
+      "joint": "1792224210.7128592",
+      "high": "1792224210.713089",
+      "low": "1792224210.7130866",
+      "gripper": "1792224210.712861"
+    },
+    "timestamp_scope": "SDK aggregate receipt times; no per-motor time is invented",
+    "high_hz": 100.0,
+    "joint_hz": 200.0,
+    "q_mdeg": [
+      -10044,
+      98673,
+      -49494,
+      -45874,
+      3061,
+      51988
+    ],
+    "q_driver_rad": [
+      -0.17520753600000002,
+      1.7212518120000002,
+      -0.8633733360000001,
+      -0.8002260560000001,
+      0.053396084,
+      0.906878672
+    ],
+    "driver_unit_conversion": "q_mdeg / 1000 * 0.017444; original deployed driver",
+    "speed_millirad_s": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "gripper_raw_micrometers": 99600,
+    "gripper_mm": 99.6,
+    "gripper_effort_raw": 84,
+    "gripper_status": "    voltage_too_low : False\n    motor_overheating: False\n    driver_overcurrent: False\n    driver_overheating: False\n    sensor_status: False\n    driver_error_status: False\n    driver_enable_status: True\n    homing_status: False\n",
+    "fresh_after_passive_connection": true,
+    "physical_contact_verified_by_sdk": false
+  },
+  "final_sdk_quality": {
+    "samples": 60,
+    "fresh_samples": 59,
+    "span_s": 5.820852994918823,
+    "static_three_seconds_and_thirty_samples": false,
+    "freshness_not_per_motor_verified": true,
+    "q_spread_mdeg": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "all_owned_sources_exited_verified_by_process_check": true,
+  "entry_stop": "operator-agent TERM after recorded FAULT, original enable-hold cleanup",
+  "recorder_stop": "own recorder SIGINT after physical sources exited; not duration/size budget",
+  "diagnostic_total_elapsed_s": null,
+  "speedup_claim": false,
+  "next_unapproved_scope": "inward-only takeover from tiny measured start-bound deviation; no production change made"
+}

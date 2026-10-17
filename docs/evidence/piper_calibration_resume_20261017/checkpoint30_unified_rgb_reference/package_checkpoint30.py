@@ -9,15 +9,15 @@ report={'phase':phase,'rollback':'4704482','private_root':str(root),
  'approval':'同意统一末段纠偏参考并实测','final_capture_reference_uv':[.5375,.825],
  'formal_calibration_accepted':False,'confirmed_new_automatic_grasp':False,
  'diagnostic_total_elapsed_s':None,'speedup_claim':False}
-for name in ['check_scope.json','deployment_verified.json','command_results.json','current_sdk.json']:
+for name in ['check_scope.json','deployment_verified.json','command_results.json','current_sdk.json','final_sdk.json','run_result.json']:
     p=root/name
     if p.exists():
         d=json.loads(p.read_text())
-        if name=='current_sdk.json':
+        if name.endswith('sdk.json'):
             fresh=[s for s in d['samples'] if s['fresh_after_passive_connection']]
             d={'error':d['error'],'quality':d['quality'],'last':fresh[-1] if fresh else None}
         report[name]=d
-for name in ['check_scope.py','check_scope.json','prepare_original_entry.py','capture_repeat_frames.py','package_checkpoint30.py']:
+for name in ['check_scope.py','check_scope.json','prepare_original_entry.py','capture_repeat_frames.py','package_checkpoint30.py','analyze_run.py','run_result.json']:
     p=root/name
     if p.exists():shutil.copyfile(p,public/name)
 idx=root/'capture/frames.jsonl'
