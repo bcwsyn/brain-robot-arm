@@ -6,6 +6,55 @@
 
 namespace gg = brain_robot_pick_place::grasp_geometry;
 
+TEST(GraspGeometry, DescentAttitudeCandidatesKeepCaptureTipAndOriginalStepBounds)
+{
+  const auto q = gg::AimTool({0, 0, 0, 1}, {.8, -.2, -.7});
+  const gg::DirectedPose pre{{.30, -.08, .15}, q};
+  const gg::DirectedPose end{{.32, -.09, .12}, q};
+  const auto final_tip = gg::Tip(end.origin, gg::Rotate(q, {0, 0, 1}), .1358);
+  for (double degrees : {-2., 2., -5., 5.}) {
+    const double angle = degrees*std::acos(-1.)/180.;
+    const auto path = gg::TipAnchoredDescentCandidate(pre, end, .1358, angle, .005);
+    ASSERT_FALSE(path.empty());
+    auto previous = pre;
+    for (const auto & p : path) {
+      const gg::Point d{p.origin[0]-previous.origin[0], p.origin[1]-previous.origin[1],
+        p.origin[2]-previous.origin[2]};
+      EXPECT_LE(std::sqrt(gg::Dot(d, d)), .005+1e-10);
+      EXPECT_LE(gg::QuaternionDistance(p.orientation, previous.orientation), .02+1e-10);
+      previous = p;
+    }
+    const auto tip = gg::Tip(path.back().origin,
+      gg::Rotate(path.back().orientation, {0, 0, 1}), .1358);
+    for (std::size_t i = 0; i < 3; ++i) {EXPECT_NEAR(tip[i], final_tip[i], 1e-12);}
+    EXPECT_NEAR(gg::QuaternionDistance(q, path.back().orientation), std::abs(angle), 1e-10);
+    const auto expected_q = gg::RotateOrientationAboutAxis(q, gg::Rotate(q, {0, 1, 0}), angle);
+    EXPECT_NEAR(gg::QuaternionDistance(expected_q, path.back().orientation), 0., 1e-7);
+  }
+  EXPECT_EQ(pre.orientation, q); EXPECT_EQ(end.orientation, q);
+}
+
+TEST(GraspGeometry, ZeroDescentAttitudePreservesNominalEndpoint)
+{
+  const gg::DirectedPose start{{.1, .2, .3}, {0, 0, 0, 1}};
+  const gg::DirectedPose end{{.1, .2, .26}, {0, 0, 0, 1}};
+  const auto path = gg::TipAnchoredDescentCandidate(start, end, .1358, 0., .005);
+  for (std::size_t i = 0; i < 3; ++i) {EXPECT_NEAR(path.back().origin[i], end.origin[i], 1e-12);}
+  EXPECT_EQ(path.back().orientation, end.orientation);
+}
+
+TEST(GraspGeometry, DescentAttitudeRejectsNonfiniteOrUndefinedInput)
+{
+  const gg::DirectedPose p{{.1, .2, .3}, {0, 0, 0, 1}};
+  EXPECT_THROW(gg::TipAnchoredDescentCandidate(p, p, .1358, NAN, .005), std::invalid_argument);
+  EXPECT_THROW(gg::TipAnchoredDescentCandidate(p, p, .1358, .02, 0.), std::invalid_argument);
+  EXPECT_THROW(gg::TipAnchoredDescentCandidate(p, p, 0., .02, .005), std::invalid_argument);
+  auto bad = p; bad.origin[0] = NAN;
+  EXPECT_THROW(gg::TipAnchoredDescentCandidate(p, bad, .1358, .02, .005), std::invalid_argument);
+  bad = p; bad.orientation = {0, 0, 0, 0};
+  EXPECT_THROW(gg::TipAnchoredDescentCandidate(bad, p, .1358, .02, .005), std::invalid_argument);
+}
+
 TEST(GraspGeometry, DirectedApproachAimsAtOneTargetWhileAttitudeChanges)
 {
   const gg::Point surface{0.43, -0.11, 0.08};

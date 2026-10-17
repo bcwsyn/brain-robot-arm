@@ -3113,9 +3113,63 @@ private:
     }
     const auto predicted_pre = StateAtTrajectoryEnd(
       pre_plan.joint_trajectory, "TARGET_DIRECTED_DESCENT_START");
-    if (!PlanArmCartesianWaypointsFromState(
+    bool descent_planned = PlanArmCartesianWaypointsFromState(
         descent_waypoints, lift_reference_frame_, "TARGET_DIRECTED_DESCENT",
-        predicted_pre, descent_plan))
+        predicted_pre, descent_plan);
+    if (!descent_planned && !simulation_only_ && automatic_rgb_approach_enabled_ &&
+      terminal_target_frozen_ && predicted_pre && !descent_waypoints.empty())
+    {
+      namespace gg = grasp_geometry;
+      const Eigen::Isometry3d pre_pose =
+        predicted_pre->getGlobalLinkTransform(lift_reference_frame_).inverse() *
+        predicted_pre->getGlobalLinkTransform(end_effector_link_);
+      const Eigen::Quaterniond pre_q(pre_pose.rotation());
+      const gg::DirectedPose pre{{pre_pose.translation().x(), pre_pose.translation().y(),
+          pre_pose.translation().z()}, {pre_q.x(), pre_q.y(), pre_q.z(), pre_q.w()}};
+      const auto & nominal = descent_waypoints.back();
+      const gg::DirectedPose nominal_end{{nominal.position.x, nominal.position.y, nominal.position.z},
+        {nominal.orientation.x, nominal.orientation.y, nominal.orientation.z, nominal.orientation.w}};
+      // Planning-only search, smallest changes first. Never execute a partial
+      // candidate or hand-edit joint points to get around an original bound.
+      for (const double degrees : {-2., 2., -5., 5.}) {
+        if (cancel_requested_ || !rclcpp::ok()) {break;}
+        std::vector<geometry_msgs::msg::Pose> candidate_waypoints;
+        try {
+          for (const auto & p : gg::TipAnchoredDescentCandidate(pre, nominal_end,
+            gripper_tip_offset_m_, degrees*std::acos(-1.)/180., cartesian_eef_step_m_))
+          {
+            geometry_msgs::msg::Pose pose;
+            pose.position.x = p.origin[0]; pose.position.y = p.origin[1];
+            pose.position.z = p.origin[2]; pose.orientation.x = p.orientation[0];
+            pose.orientation.y = p.orientation[1]; pose.orientation.z = p.orientation[2];
+            pose.orientation.w = p.orientation[3]; candidate_waypoints.push_back(pose);
+          }
+        } catch (const std::invalid_argument & error) {
+          RCLCPP_ERROR(get_logger(), "Descent attitude candidate rejected: %s", error.what());
+          break;
+        }
+        const auto stage = "TARGET_DIRECTED_DESCENT_ATTITUDE_" +
+          std::to_string(static_cast<int>(degrees));
+        RCLCPP_INFO(get_logger(), "%s TRY local_y_deg=%.1f waypoints=%zu "
+          "SAME_CAPTURE_TIP_PLANNING_ONLY", stage.c_str(), degrees, candidate_waypoints.size());
+        moveit_msgs::msg::RobotTrajectory candidate_plan;
+        if (!PlanArmCartesianWaypointsFromState(candidate_waypoints, lift_reference_frame_,
+          stage, predicted_pre, candidate_plan)) {continue;}
+        std::string candidate_rejection;
+        if (!RealTrajectoryWithinLimits(candidate_plan.joint_trajectory, candidate_rejection)) {
+          PublishDiagnostic(stage + ":" + candidate_rejection); continue;
+        }
+        // The selected geometry and its checked plan must travel together into
+        // AutomaticRgbApproach, rather than chasing the old unreachable attitude.
+        descent_waypoints = std::move(candidate_waypoints);
+        descent_plan = std::move(candidate_plan);
+        descent_planned = true;
+        RCLCPP_INFO(get_logger(), "%s SELECTED local_y_deg=%.1f "
+          "SAME_CAPTURE_TIP_FULL_PATH_ORIGINAL_LIMITS", stage.c_str(), degrees);
+        break;
+      }
+    }
+    if (!descent_planned)
     {
       Fail("TARGET_DIRECTED_DESCENT_PLAN_FAILED");
       return;

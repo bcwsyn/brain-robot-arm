@@ -110,6 +110,49 @@ struct DirectedApproach
   std::vector<DirectedPose> descent;
 };
 
+// Failure-only descent alternative: preserve the nominal final capture TIP,
+// not the wrist origin. Blend a small local-Y attitude change with tip travel;
+// the caller must still collision/limit-check the entire candidate before use.
+inline std::vector<DirectedPose> TipAnchoredDescentCandidate(
+  const DirectedPose & start, const DirectedPose & nominal_end,
+  double tip_offset_m, double local_y_angle_rad, double step_m)
+{
+  if (!std::isfinite(tip_offset_m) || tip_offset_m <= 0 ||
+    !std::isfinite(local_y_angle_rad) || !std::isfinite(step_m) || step_m < 1e-4)
+  {
+    throw std::invalid_argument("Invalid tip-anchored descent parameters");
+  }
+  for (const auto & p : {start.origin, nominal_end.origin}) {
+    for (const double value : p) {
+      if (!std::isfinite(value)) {throw std::invalid_argument("Non-finite descent origin");}
+    }
+  }
+  const auto q0 = UnitQuaternion(start.orientation);
+  const auto nominal_q = UnitQuaternion(nominal_end.orientation);
+  const auto final_q = UnitQuaternion(RotateOrientationAboutAxis(
+    nominal_q, Rotate(nominal_q, {0, 1, 0}), local_y_angle_rad));
+  const auto first_tip = Tip(start.origin, Rotate(q0, {0, 0, 1}), tip_offset_m);
+  const auto last_tip = Tip(nominal_end.origin, Rotate(nominal_q, {0, 0, 1}), tip_offset_m);
+  const Point travel{last_tip[0]-first_tip[0], last_tip[1]-first_tip[1],
+    last_tip[2]-first_tip[2]};
+  const double angle = QuaternionDistance(q0, final_q);
+  const double wrist_bound = std::sqrt(Dot(travel, travel)) + tip_offset_m*angle;
+  const auto count = static_cast<std::size_t>(std::max(1.,
+      std::ceil(std::max(wrist_bound/step_m, angle/.02))));
+  std::vector<DirectedPose> result;
+  for (std::size_t i = 1; i <= count; ++i) {
+    const double s = double(i)/count;
+    const auto orientation = Slerp(q0, final_q, s);
+    const auto axis = Rotate(orientation, {0, 0, 1});
+    Point origin{};
+    for (std::size_t k = 0; k < 3; ++k) {
+      origin[k] = first_tip[k] + s*travel[k] - tip_offset_m*axis[k];
+    }
+    result.push_back({origin, orientation});
+  }
+  return result;
+}
+
 // Explicit volume CENTER and local jaw capture reference. Unlike a surface
 // input, this has NO half-edge/insertion correction. Do not replace center_tool
 // with the nominal free fingertip or modify the production TCP to hide it.
