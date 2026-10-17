@@ -1,0 +1,158 @@
+{
+  "started_epoch": 1792233186.4934635,
+  "scope": "One unchanged original AUTO1 entry, frozen association build, no USB recovery loops",
+  "user_confirmed": true,
+  "entry": "/home/johnwick/start_brain_robot_cube_real.sh",
+  "events": [
+    {
+      "label": "usb_observer",
+      "argv": [
+        "sudo",
+        "-n",
+        "/usr/bin/python3",
+        "/home/johnwick/brain_robot_logs/association_can_rootcause_20261017.QicLU9/observe_usb_can.py",
+        "--seconds",
+        "900",
+        "--device",
+        "011",
+        "--output",
+        "/home/johnwick/brain_robot_logs/original_association_verify_20261017.rhs6a6to/usb_observation.jsonl"
+      ],
+      "pid": 138490,
+      "pgid": 138490,
+      "started_epoch": 1792233186.6972933
+    },
+    {
+      "label": "frame_capture",
+      "argv": [
+        "bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "set +u; source /opt/ros/humble/setup.bash; source /home/johnwick/piper_ros/install/setup.bash; source /home/johnwick/piper_ws/install/setup.bash; exec /usr/bin/python3 /home/johnwick/brain_robot_logs/partial_capture_20261017.NQgLqF/capture_repeat_frames.py /home/johnwick/brain_robot_logs/original_association_verify_20261017.rhs6a6to/capture"
+      ],
+      "pid": 138499,
+      "pgid": 138499,
+      "started_epoch": 1792233186.8069088
+    },
+    {
+      "label": "original_entry",
+      "argv": [
+        "bash",
+        "/home/johnwick/start_brain_robot_cube_real.sh"
+      ],
+      "pid": 138506,
+      "pgid": 138506,
+      "started_epoch": 1792233187.8098972
+    }
+  ],
+  "usbmon_loaded_by_this_run": true,
+  "can_before": {
+    "args": [
+      "ip",
+      "-j",
+      "-s",
+      "-d",
+      "link",
+      "show",
+      "dev",
+      "can0"
+    ],
+    "rc": 0,
+    "stdout": "[{\"ifindex\":17,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":14730440,\"packets\":1841685,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+    "stderr": ""
+  },
+  "usbmon_load": {
+    "args": [
+      "sudo",
+      "-n",
+      "modprobe",
+      "usbmon"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "usbmon_stats_before": {
+    "args": [
+      "sudo",
+      "-n",
+      "cat",
+      "/sys/kernel/debug/usb/usbmon/3s"
+    ],
+    "rc": 0,
+    "stdout": "nreaders 0 events 0 text_lost 0\n",
+    "stderr": ""
+  },
+  "original_entry_rc": 1,
+  "original_entry_ended_epoch": 1792233254.920208,
+  "cleanup": [
+    {
+      "label": "usb_observer",
+      "rc": -2,
+      "forced_TERM": false
+    },
+    {
+      "label": "frame_capture",
+      "rc": 0,
+      "forced_TERM": false
+    },
+    {
+      "label": "original_entry",
+      "rc": 1,
+      "forced_TERM": false
+    }
+  ],
+  "can_after": {
+    "args": [
+      "ip",
+      "-j",
+      "-s",
+      "-d",
+      "link",
+      "show",
+      "dev",
+      "can0"
+    ],
+    "rc": 0,
+    "stdout": "[{\"ifindex\":17,\"ifname\":\"can0\",\"flags\":[\"NOARP\",\"UP\",\"LOWER_UP\",\"ECHO\"],\"mtu\":16,\"qdisc\":\"pfifo_fast\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"can\",\"promiscuity\":0,\"min_mtu\":0,\"max_mtu\":0,\"linkinfo\":{\"info_kind\":\"can\",\"info_data\":{\"state\":\"ERROR-ACTIVE\",\"restart_ms\":0,\"bittiming\":{\"bitrate\":1000000,\"sample_point\":0.750,\"tq\":62,\"prop_seg\":5,\"phase_seg1\":6,\"phase_seg2\":4,\"sjw\":2},\"bittiming_const\":{\"name\":\"gs_usb\",\"tseg1\":{\"min\":1,\"max\":16},\"tseg2\":{\"min\":1,\"max\":8},\"sjw\":{\"min\":1,\"max\":4},\"brp\":{\"min\":1,\"max\":1024},\"brp_inc\":1},\"clock\":48000000},\"info_xstats\":{\"restarts\":0,\"bus_error\":0,\"arbitration_lost\":0,\"error_warning\":0,\"error_passive\":0,\"bus_off\":0}},\"num_tx_queues\":1,\"num_rx_queues\":1,\"gso_max_size\":65536,\"gso_max_segs\":65535,\"parentbus\":\"usb\",\"parentdev\":\"3-2:1.0\",\"stats64\":{\"rx\":{\"bytes\":16058400,\"packets\":2007714,\"errors\":0,\"dropped\":0,\"over_errors\":0,\"multicast\":0},\"tx\":{\"bytes\":0,\"packets\":0,\"errors\":0,\"dropped\":0,\"carrier_errors\":0,\"collisions\":0}}}]\n",
+    "stderr": ""
+  },
+  "usbmon_stats_after": {
+    "args": [
+      "sudo",
+      "-n",
+      "cat",
+      "/sys/kernel/debug/usb/usbmon/3s"
+    ],
+    "rc": 0,
+    "stdout": "nreaders 0 events 328764 text_lost 0\n",
+    "stderr": ""
+  },
+  "all_usbmon_stats_after": {
+    "args": [
+      "sudo",
+      "-n",
+      "sh",
+      "-c",
+      "for p in /sys/kernel/debug/usb/usbmon/*s; do cat \"$p\"; done"
+    ],
+    "rc": 0,
+    "stdout": "nreaders 0 events 328764 text_lost 0\nnreaders 0 events 0 text_lost 0\nnreaders 0 events 0 text_lost 0\nnreaders 0 events 328764 text_lost 0\nnreaders 0 events 0 text_lost 0\n",
+    "stderr": ""
+  },
+  "usbmon_unload": {
+    "args": [
+      "sudo",
+      "-n",
+      "modprobe",
+      "-r",
+      "usbmon"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "finished_epoch": 1792233255.480648,
+  "all_owned_sources_exited": true
+}

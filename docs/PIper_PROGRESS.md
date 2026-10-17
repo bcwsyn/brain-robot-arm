@@ -1,3 +1,13 @@
+# 2026-10-17 checkpoint39：新关联及提前捕获已实机生效，原缓闭判空不抬升
+
+- 用户确认继续原三步路线；原生产59d1c06/入口八SHA未变，65实际方法测试/构建部署复用，生产0改。先6秒被动SDK59fresh/60、末六true/速度0/99.6mm，原质量false/rc2保留；有效配置J4上界1.2（不是adapter未覆盖默认.8），起点在原界内。旧echo18→19新增发生于用户USB枚举之前，保存时序理由后标已处理，不重连/重绑/停启CAN。
+- 有一次代理启动环境失败：PYTHONNOUSERSITE使原driver找不到用户目录can，原主自然rc1/67.110秒/joint_states等待，无运动/TX0。仅本次环境PYTHONPATH系统dist-packages优先、用户site其次，验证系统NumPy1.21.5/cv2与can4.6.1/SDK后，才跑唯一实际运动试验，未安装包/改生产。RGB曾无首帧，原输入恢复1/3后收到帧；未根治相机。原入口自带磁盘维护仍执行，前后59%/journal0B，未额外清盘。
+- 实际原AUTO1：观测30点113.2秒→SEARCH→ALIGN→GRASP_READY→细61/65，`JAW_CAPTURE_AUTOMATIC_ASSOCIATION_CONFIRMED_LOCK_UNCHANGED`及原覆盖/三维两指/真实反馈通过，`AUTOMATIC_RGB_EARLY_CAPTURE_CONFIRMED`即结束靠近。锁点戳3541.876870632未变，图像/TF同3612.877172232；MODEL_MOUNT_NOT_EXTERNAL_CALIBRATION。闭爪3612.986989→3628.268424原`P4_GRIPPER_EMPTY_NO_LIFT`，随后故障，99.6→25.3mm/15.281秒，无接触候选/抬升/释放。用户确认仍在桌上/未夹实，不算成功。
+- 本轮CANif17不变，入口前后RX+874097/TX+38172，361tick无不增长区间，最大采样间隔1.186秒/采样所见USB末龄.187秒；原CAN守护日志0字节。USB文本丢482，不宣称全量无漏/逐帧间隔或历史根治。闭爪窗2A8全量3076条/状态64，最大绝对effort.374N·m（不只取正号最大值）；并非执行器精确20ms消费样本，不伪造接触重放。
+- 原主故障后代理TERM rc143/360.029904秒，非原守护/超时；原保持使能清理，无Reset/Disable/安全回位。记录器INT rc0、USB观察INT rc-2，未强制TERM兜底，全部源退/全USB读者0后卸自有usbmon rc0。末SDK60/59fresh、qspread0、末六true/速度0/25.3mm，全窗质量false/rc2保留，末q=[-.252257684,2.018113804,-1.307724348,.119892612,.480494980,-.115217620]rad，18:41:39.528+08历史快照。
+- 只离线对比本次闭前原图与28成功样本：本次方块更靠上，姿态/场景/图戳不同，当前保存图比实际决策早.400秒，不换算补偿毫米、不伪称精确同帧。模型允许夹持与实物未夹实已区分，具体几何/尺寸/参考点原因仍未知。下一只离线核对，不盲重跑/加力矩/放宽门/改TF或套旧15mm；新修改/实测须先有依据与范围。当前无需用户重复重连或复制宿主日志。
+- [39原件摘要/选择性原图/分析源码/清单](evidence/piper_calibration_resume_20261017/checkpoint39_original_early_capture_empty/README.md)，全原件私有`/home/johnwick/brain_robot_logs/original_association_verify_20261017.rhs6a6to/`。基线d0ae00a；仅本轮证据/4文档本地提交，历史待推送全部审查未完成，不push不称GitHub同步；正式标定与完整自动验收未完成。诊断总耗时未知，360秒只属子进程，技能未新增执行门/生产变化。
+
 # 2026-10-17 checkpoint38：用户重连恢复通信，六轴60秒被动反馈通过
 
 - 用户先提重连后明确“我已重连”。沙箱netlink/libusb权限失败不误判设备；实际USB1d50:606f/bus3/dev011、新can0 ifindex17/DOWN/STOPPED无bit timing/qlen10/RX TX0。控制源检查0。按既有新枚举恢复规则且已向用户说明，只配置原1Mbps/.75/sjw2/qlen1000/up一次，各rc0；未USB reset/重绑/重复停启/发CAN帧。

@@ -1,4 +1,10 @@
-# checkpoint38最新：用户USB重连后反馈已恢复，60秒被动检查通过
+# checkpoint39最新：原入口61/65提前捕获生效，原缓闭EMPTY，现场未夹实
+
+用户确认原三步路线后，一次实际AUTO1运动通过新关联/原同帧覆盖和三维两指检查，在61/65路点立即闭爪；99.6→25.3mm、15.281秒后原`P4_GRIPPER_EMPTY_NO_LIFT`→`FAULT_GENTLE_CLOSE_NO_CONFIRMED_CONTACT`，无接触候选/抬升/释放。用户确认“仍在桌上，看起来没有夹实”。不是抓取成功，不再把旧锁点关联拒绝或本轮CAN停流当停止原因。约360秒负载内RX+874097/TX+38172、原CAN守护0触发；USB文本丢482，不能精确全量USB计数或声称根治。实际运动前另有一次代理PYTHONNOUSERSITE隐藏can的环境失败，无运动/TX0、自然rc1/67.110秒；只修本次PYTHONPATH后才实际试验，生产0改，八SHA不变/65回归复用。
+
+全部源退/自有usbmon已卸；原主发现故障后代理TERM rc143/360.029904秒（非CAN守护/超时），保使能不回位。末SDK59fresh/60、全窗静态false/rc2保留、六true/速度0/25.3mm，q=[-.252257684,2.018113804,-1.307724348,.119892612,.480494980,-.115217620]rad，仅18:41:39.528+08末快照。没有新的开爪/挤压/抬升/回位/Disable/Reset/重试许可。与28成功前图比较只支持本次方块更靠上，姿态/时刻不同不能推补偿毫米；模型inside不是实际TCP标定，具体接触几何原因待查。下一只离线核对模型夹持区/尺寸/实际两指接触，不加力矩/取消门/重复底层巡检；修改或新动作先有依据/范围。详[39](docs/evidence/piper_calibration_resume_20261017/checkpoint39_original_early_capture_empty/README.md)。正式总目标待，基线d0ae00a/生产59d1c06，仅本地未推送。下方38原入口未测为历史。
+
+# checkpoint38历史：用户USB重连后反馈已恢复，60秒被动检查通过
 
 用户已确认重连；新USB dev011/can0 ifindex17初为DOWN/无bit timing/qlen10，依据既有重连规则仅恢复原1Mbps/.75/sjw2/qlen1000/up一次，各rc0。初socket在DOWN绑定导致首recv ENETDOWN、观察rc1，实际接口UP且RX增长，未再次配置；换UP后绑定的只接收socket，18:21:06.664953–18:22:06.665179+08正式60.0001755秒rc0，收145241帧、内核RX+145256/TX+0，六高速各5999/99.983Hz、最大用户态间隔55.399ms/末龄<7.6ms、整秒空窗0。末六enabletrue/速度raw0/开99.6mm，q=[.2013935424,2.1991672174,-.9579763198,1.1906636157,-1.0441083184,-.1138652804]rad（异步末快照，不是全窗静止或长期实时保证；与旧姿态不同，不按旧q续跑）。未SDK连接/ROS/相机/运动/Enable/Disable/Reset/新CAN帧，socket全退，无新usbmon。详[38](docs/evidence/piper_calibration_resume_20261017/checkpoint38_user_usb_reconnect/README.md)。承认当前接收恢复，不再要求Windows前置查询/同一ETW才能继续；但未根治、自动负载与实体原入口未复测。下一按用户意图续原批准流程时必须从当时新鲜反馈走原准入，不改限位/TF/门，不因静态一分钟即自动闭爪或回旧位置。正式目标待，仅本地未推送。下方37无反馈/Windows待结果为历史。
 
