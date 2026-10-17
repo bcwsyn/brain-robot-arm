@@ -1,0 +1,100 @@
+{
+  "question": "Did fresh guest receive requests reach Windows USB after one CAN channel down/up?",
+  "host_log_interval_utc": [
+    "2026-10-17T10:04:48.549063+00:00",
+    "2026-10-17T10:07:48.576138+00:00"
+  ],
+  "host_records": 1285,
+  "host_EventLost": 0,
+  "host_BufferLost": 0,
+  "host_files": {
+    "usb.xml": {
+      "bytes": 3339643,
+      "sha256": "c2b346a165a88dd23d78e3feaae939a8d3b0ea8f1d12040b784a6303cdca4923"
+    },
+    "usb_000001.etl": {
+      "bytes": 401408,
+      "sha256": "86b6ea273366ff5b6251fa36281ac91814205d3b91466553d6bf71d11044c14e"
+    },
+    "usb_schema.man": {
+      "bytes": 267610,
+      "sha256": "8e5452cb5a1d83a3f0f1f070497b079cf855946bc31f4f53da4bbe9a3275cc63"
+    },
+    "usb_summary.txt": {
+      "bytes": 7832,
+      "sha256": "ad282037766b53cc4dc253260adc6eb4a14dc5a1cb29ec45d34c3657f2fa9970"
+    }
+  },
+  "guest_cycle_utc": {
+    "down_before_utc": "2026-10-17T10:06:57.355112+00:00",
+    "down_after_utc": "2026-10-17T10:06:57.416908+00:00",
+    "up_before_utc": "2026-10-17T10:06:57.416925+00:00",
+    "up_after_utc": "2026-10-17T10:06:57.430620+00:00"
+  },
+  "guest_observer_seconds": 30.000258546002442,
+  "guest_usb_counts": {
+    "Bi1:C": 30,
+    "Co0:S": 3,
+    "Co0:C": 3,
+    "Ci0:S": 1,
+    "Ci0:C": 1,
+    "Bi1:S": 30
+  },
+  "guest_cancel_status_counts": {
+    "-2": 30
+  },
+  "guest_rx_pending_count_at_end": 30,
+  "guest_rx_CAN_ids": {},
+  "guest_usb_CAN_OUT_ids": {},
+  "guest_usbmon_stats_before": "nreaders 0 events 0 text_lost 0\n",
+  "guest_usbmon_stats_after": "nreaders 0 events 68 text_lost 0\n",
+  "can_identity_before_after": [
+    15,
+    15
+  ],
+  "can_configuration_identical": true,
+  "CAN_RX_before_after": [
+    0,
+    0
+  ],
+  "CAN_TX_before_after": [
+    0,
+    0
+  ],
+  "CAN_TX_dropped_before_after": [
+    0,
+    2
+  ],
+  "host_target_bulk_counts": {
+    "0x81:complete": 30,
+    "0x81:submit": 30
+  },
+  "host_old_read_cancel_status_counts": {
+    "0xc0010000/0xC0000120": 30
+  },
+  "host_new_read_request_lengths": {
+    "32": 30
+  },
+  "host_unique_new_read_identities": 30,
+  "host_new_read_identities_with_completion": 0,
+  "host_new_read_submit_range_wall": [
+    "2026-10-17T18:06:57.287975800+07:59",
+    "2026-10-17T18:06:57.289199700+07:59"
+  ],
+  "host_new_read_submit_range_utc_anchored": [
+    "2026-10-17T10:06:57.287977+00:00",
+    "2026-10-17T10:06:57.289201+00:00"
+  ],
+  "host_no_new_read_completion_remaining_window_s": 51.286937,
+  "host_control_submit_complete_counts": {
+    "23": 4,
+    "24": 4
+  },
+  "observer_rc": 0,
+  "usbmon_unload_rc": 0,
+  "CAN_control_frames_sent_this_experiment": 0,
+  "robot_motion_commands_sent": 0,
+  "root_cause_resolved": false,
+  "physical_grasp_test_run": false,
+  "limitation": "Windows UCX submission is proved, not on-wire bus transactions or physical CAN/controller health. Cross-machine clock offset is uncalibrated. TX dropped increased by 2 on channel close; no new CAN OUT observed."
+}

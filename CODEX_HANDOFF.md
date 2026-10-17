@@ -1,4 +1,8 @@
-# checkpoint36最新接力：宿主OUT完成已证，下一捕获接收池建立而非盲恢复
+# checkpoint37最新接力：新30读请求已到Windows，原生Linux对照待现场条件
+
+用户“已开始”后已完成唯一原配置can0 down/up（18:06:57，均rc0），零CAN帧/零机械臂控制。30.000259秒来宾观察：旧IN取消30(-2/0字节)、新IN提交30/末挂起30/成功接收0/CAN OUT0/text_lost0；ifindex15原配置不变/RX TX0，tx_dropped0→2如实保留。Windows自动转换已实际完成，18:04:48.549063–18:07:48.576138+08、1285记录/丢失0，唯一目标EP81旧取消30、新32字节读提交30/唯一身份30/新请求完成0，至窗末约51.287秒；4组EP0控制完成status0/NT0。不能再说新读未交Windows，也不能宣称适配器坏或完整排除宿主USB路径；无根治/原入口实测。观察器全退、自有usbmon已卸rc0，不再采集/重连/发查询。完整限制/去身份摘要见[37](docs/evidence/piper_calibration_resume_20261017/checkpoint37_receive_queue_host_trace/README.md)。下一建议原生Linux非VM/WSL只接收或独立已知正常CAN设备对照，先问用户是否有原生Linux电脑/Ubuntu启动盘；涉及主机/现场变化未授权，不自行断电/拔线/重启。当前机械姿态/使能仍未知，完整目标待，历史推送审查未完成仅本地未推送；下方36待执行已是历史。
+
+# checkpoint36历史接力：宿主OUT完成已证，下一捕获接收池建立而非盲恢复
 
 原生转换已收到/全量分析：24,053记录，与35一致/丢失0；唯一1d50:606f描述符映射目标UCX EP02/81，同IRP/URB的20字节OUT S/C各1、status0/NT0、同宿主约.2ms；IN新S/C0。HeadersBusTrace无CAN负载，仅按唯一目标/长度/时段关联35查询，不冒称宿主直接解码0x4AF或CAN ACK。采集晚于17:28接收池，不能从IN新S0断定宿主没有既有挂起请求，VM与设备/CAN上游尚未分清。XML+07:59异常后缀用同ETL Header显式锚定，跨时钟差不当时延。5诊断单元测试通过/实际重跑一致；原ROS/SDK/生产/65回归未改未重跑，无设备动作。原ETL/XML/schema私有Git忽略，去身份assessment/源码/限制见[36](docs/evidence/piper_calibration_resume_20261017/checkpoint36_native_host_usb_analysis/README.md)。
 

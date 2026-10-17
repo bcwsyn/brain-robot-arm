@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint37最新**：唯一原配置can0 down/up已在宿主采集窗口内完成，零CAN/机械臂控制。来宾旧30取消/新30读提交但30秒无接收，Windows同目标旧30取消/新30读提交且剩余约51.287秒无新完成，1285记录/丢失0；4组EP0控制成功。已证明新读转交Windows，不能继续沿“未交付”分支，也不能断言设备坏/根治。自有观察/模块全退，无原入口实测。下一先询问是否具备原生Linux电脑/Ubuntu启动盘，安排非VM只接收或独立CAN设备对照须另定现场切换条件，不自动重启/拔线/断电。详[37](docs/evidence/piper_calibration_resume_20261017/checkpoint37_receive_queue_host_trace/README.md)，正式目标待；历史推送审查未完成，仅本地未同步GitHub。下方36尚未执行为历史。
+
 **checkpoint36最新**：用户转换完成，原生XML全量24053/头部丢失0；唯一VID/PID1d50:606f→UCX pipe映射EP02/81后，目标OUT20字节相同IRP/URB提交/完成各1、完成status0/NT0/约0.2ms，IN新增提交/完成0。宿主出站已证，但采集晚于既有接收池，不能凭0新增IN断定VM漏投递；仍未根治/无新鲜机械状态。XML偏移后缀异常按同ETL首Header显式锚定，跨机约104ms差不当时延。详[36](docs/evidence/piper_calibration_resume_20261017/checkpoint36_native_host_usb_analysis/README.md)。已备自动限时/自动转换的Windows CMD（静态检查，未Windows实跑），下一需用户先开采集并回复READY，再仅一次原配置can0 down/up记录新队列建立，零CAN/机械臂控制帧、不重连/ResetPiper；尚未执行。原65关联测试复用，正式目标待，仅本地未推送。
 
 **35宿主文件更新优先**：用户已复制，实际ETL7,004,160字节已取得；头部解析17:44:27.480158–17:47:27.508329+08覆盖17:46:35查询，24,053记录/头部丢失0。目标USB请求payload未可靠解码，不能判VM/设备根因；仅隔离私有解析库，未改ROS/SDK。已请用户用Windows tracerpt离线把同一ETL导出usb.xml、usb_schema.man、usb_summary.txt到原Git忽略log目录；下一读这些新文件，不再索要ETL/重采/查询或恢复。完整限制与命令见[35](docs/evidence/piper_calibration_resume_20261017/checkpoint35_host_etw_sync/README.md)，下方等待复制为历史。

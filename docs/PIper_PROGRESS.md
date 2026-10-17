@@ -1,3 +1,10 @@
+# 2026-10-17 checkpoint37：同步接收池重建已执行，Windows新请求到达但无数据
+
+- 用户“已开始”后宿主18:04:48.549063–18:07:48.576138+08采集实际成功/自动转换完成，ETL401408字节/XML3339643字节，全量1285记录/丢失0。按唯一1d50:606f描述符映射EP81：旧读取消30、新读提交30(32字节/唯一请求身份30)、新身份匹配完成0；最后提交至窗末51.286937秒无新完成。4组EP0控制成功，非CAN ACK。旧取消NT0xC0000120与本轮停启相符，不当新故障；跨机时差/异常XML偏移沿36显式Header锚定，不当延迟。
+- 来宾18:06:57.355112–.430620仅一次原配置can0 down/up、各rc0；30.000259秒自然观察rc0，旧读取消30(-2/0字节)、新读30/末挂起30、成功IN0/CAN OUT0/text_lost0。ifindex15/1Mbps/.75/qlen1000/模式不变、RX0 TX0，tx_dropped0→2保留不当新发送。所有bus读者0后卸自有usbmon rc0。无SDK/ROS/相机/机械臂控制或USB复位；root目录临时普通读取permission denied未影响观察，结束已移交所有权。
+- 已补36的新队列宿主缺口，不能再以“新读未交Windows”解释当前结果；适配器/CAN上游与宿主实际USB传输仍未完全分清，无根治/实体原入口复测。下一需新的独立条件：先问是否有原生Linux电脑/Ubuntu启动盘，再另定非VM只接收或独立CAN观察设备对照，未授权现场切换/断电/拔插/重启。不重复同一停启/查询，不改ROS反馈门/刷写。按PiPER与summary-first技能保存有限观测、复用65测试及生产部署，不拿离线替实体。
+- [37去身份摘要与命令返回码](evidence/piper_calibration_resume_20261017/checkpoint37_receive_queue_host_trace/README.md)；来宾私有receive_queue_etw_20261017.vlv28zs4，宿主log/PiperUSB_Queue_14231_16374原件Git忽略。基线a4451c8，main/origin目标核实；历史全部待推送审查仍未完成，复用既有同步阻断，未push/未改历史，仅本地未同步GitHub。诊断总耗时未知，完整标定/自动目标未完成。
+
 # 2026-10-17 checkpoint36：原生宿主USB请求已解码，未根治
 
 - 用户转换完成；读取61,708,508字节XML及schema/summary，全量24053记录与35头部一致/EventsLost0 BufferLost0。VID/PID唯一target→UCX管道→EP02/81，目标20字节OUT同IRP/URB S/C各1、status0/NT0/约.2ms；IN新S/C0。他设备有流量但不替代目标验收，3rundown不当3重连；采集开始前已有接收池，所以不能从0新S断定VM漏转，root仍未知。
