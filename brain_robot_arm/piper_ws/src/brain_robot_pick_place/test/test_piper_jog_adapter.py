@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 from sensor_msgs.msg import JointState
+from control_msgs.msg import JointJog
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 
@@ -353,6 +354,62 @@ def test_final_bounded_step_is_not_overwritten_by_idle_hold(monkeypatch, side, s
     adapter._tick()
     assert emitted[-1].position[2] == bound
     assert adapter.trajectory is None
+
+
+def hold_for_jog(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    goal = [.00165718, 0., 0., -.00052332, .00043610, -.000034888]
+    adapter._trajectory(make_trajectory([(0., goal), (.1, goal)]))
+    monkeypatch.setattr(MODULE.time, 'monotonic', lambda: 100.2)
+    adapter.last_state_time = 100.2
+    jog = JointJog(); jog.joint_names = ['joint1', 'joint5']
+    jog.velocities = [-.134, -.135]
+    return adapter, emitted, jog
+
+
+def test_expired_hold_with_recorded_small_residual_hands_over_to_nonzero_jog(monkeypatch):
+    adapter, emitted, jog = hold_for_jog(monkeypatch)
+    adapter._joint_jog(jog)
+    assert adapter.trajectory is None
+    assert adapter.targets == adapter.positions
+    adapter._tick()
+    assert emitted[-1].position[0] < 0 and emitted[-1].position[4] < 0
+    assert max(abs(p) for p in emitted[-1].position) <= adapter.max_velocity*.1+1e-12
+
+
+@pytest.mark.parametrize('condition', [
+    'before_end', 'zero_jog', 'old_jog', 'future_jog', 'old_feedback',
+    'outside_arrival', 'moving_path', 'different_duration', 'partial_hold', 'single_point'])
+def test_hold_handoff_cannot_change_other_trajectory_or_feedback_rules(monkeypatch, condition):
+    adapter, _, jog = hold_for_jog(monkeypatch)
+    if condition == 'before_end':
+        monkeypatch.setattr(MODULE.time, 'monotonic', lambda: 100.05)
+        adapter.last_state_time = 100.05
+    elif condition == 'zero_jog':
+        jog.velocities = [0., 0.]
+    elif condition == 'old_jog':
+        adapter.get_clock = lambda: SimpleNamespace(now=lambda: SimpleNamespace(
+            to_msg=lambda: SimpleNamespace(sec=1, nanosec=0)))
+    elif condition == 'future_jog':
+        jog.header.stamp.sec = 1
+    elif condition == 'old_feedback':
+        adapter.last_state_time = 99.9
+    elif condition == 'outside_arrival':
+        adapter.positions['joint1'] = .02
+    elif condition == 'moving_path':
+        adapter.trajectory.points[0].positions[0] = -.01
+    elif condition == 'different_duration':
+        adapter.trajectory.points[-1].time_from_start.nanosec = 200000000
+    elif condition == 'partial_hold':
+        adapter.trajectory.joint_names.pop()
+        for p in adapter.trajectory.points:
+            p.positions.pop()
+    elif condition == 'single_point':
+        adapter.trajectory.points.pop()
+    original = adapter.trajectory
+    adapter._joint_jog(jog)
+    assert adapter.trajectory is original
 
 
 def test_rearming_discards_old_trajectory_without_running_it(monkeypatch):

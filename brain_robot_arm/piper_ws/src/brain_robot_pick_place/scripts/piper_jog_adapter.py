@@ -170,6 +170,41 @@ class PiperJogAdapter(Node):
                 values[name] = max(-self.max_velocity, min(self.max_velocity, value))
         self.velocities = values
         self.last_command_time = time.monotonic()
+        if any(value != 0.0 for value in values.values()):
+            self._release_completed_hold_for_jog(message)
+
+    def _release_completed_hold_for_jog(self, message):
+        trajectory = self.trajectory
+        if trajectory is None or len(trajectory.points) != 2:
+            return
+        first, final = trajectory.points
+        # Match the controller's SEARCH_HOLD, not an ordinary moving path.
+        if (set(trajectory.joint_names) != set(self.joint_names)
+                or list(first.positions) != list(final.positions)
+                or first.time_from_start.sec != 0 or first.time_from_start.nanosec != 0
+                or final.time_from_start.sec != 0 or final.time_from_start.nanosec != 100000000):
+            return
+        now = time.monotonic()
+        horizon = min(self.command_timeout_s, self.joint_state_timeout_s)
+        if now - self.trajectory_start < .1 or not 0.0 <= now - self.last_state_time <= horizon:
+            return
+        ros_now = self.get_clock().now().to_msg()
+        command_age = ((ros_now.sec - message.header.stamp.sec)
+                       + (ros_now.nanosec - message.header.stamp.nanosec) * 1e-9)
+        if not 0.0 <= command_age <= self.command_timeout_s:
+            return
+        # Existing controller arrival tolerance, only for handing an expired
+        # stationary hold back to visual Jog. Moving trajectories keep 1e-4.
+        errors = [abs(self.positions[name] - position)
+                  for name, position in zip(trajectory.joint_names, final.positions)]
+        if len(errors) != len(self.joint_names) or any(not math.isfinite(e) or e > .01 for e in errors):
+            return
+        self.trajectory = None
+        self._integrating_trajectory = None
+        self.targets.update(self.positions)
+        self.get_logger().info(
+            f'COMPLETED_HOLD_RELEASED_TO_FRESH_JOG tolerance_rad=0.010 '
+            f'max_feedback_error_rad={max(errors):.9f}')
 
     def _trajectory(self, message):
         if not self.armed or not self._state_fresh():

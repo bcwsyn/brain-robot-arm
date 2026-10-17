@@ -1,4 +1,14 @@
-# 当前断点：checkpoint20获批RGB候选已部署，本次原入口卡在更早ALIGN保持轨迹交接
+# 最新：checkpoint21停车交接已实测恢复靠近；预抓取候选刚获新批准，待22实施
+
+[checkpoint21](docs/evidence/piper_calibration_resume_20261017/checkpoint21_hold_jog_handoff/README.md)：99适配器测试通过，aa5ccbcf…已部署，原_tick/_apply_trajectory等17方法未改，CPP仍f287e312…。原一键实际hold交还→观测/SEARCH/ALIGN/GRASP_READY→13粗段.490850→.401014m，预抓取68点末点失败67/68=.985294，未进入下降/细RGB/闭爪。连续数值最后J3=-1.4087325<原-1.4，域78执行关闭/模型原12界实读相同，原碰撞开关均.985294；同指尖渐变Y-2/-5°预/降均1.0且原界内，不是实际桌面或抓取成功。PlanStart FK重建姿态非逐bit请求；不能扩J3或执行半段。
+
+用户刚明确“同意局部修复并实测”仅原预抓取失败候选，下一先提交本轮为回退，再实施22；几何/plan整组同步原RGB，不动TF/落点/限位/闭爪条件，不重复问同一授权。本轮全部自有源已退，原主TERM rc143/169.505秒、记录器主动INT rc0/147.977秒493RGB，原cleanup保持使能、未Reset/Disable；隔离launch124/RSP-2/MoveGroup-11清理完整保留。私有hold_jog_handoff_20261017.9OqCSd；训练2/5+独立07 1/1、自主0。下方“进行中/待批准”均历史。
+
+# 前一进行中：checkpoint21按用户“没必要那么高的精度”仅修停车保持交还Jog
+
+仅原适配器100ms/两点同位hold在.01rad真实到位、接到新鲜非零Jog后从反馈重锚定交还；普通运动轨迹仍1e-4、TF/限位/抓取门不改。对应上一轮明确方案，不再当新项待批准；代码/测试已补，验证部署/实测待记录。回退92c3376，私有hold_jog_handoff_20261017.9OqCSd。固定数据对照已排除“上次本来居中”：确有J1/J5运动并1.05秒GRASP_READY；旧CAN已轮转，不能逐bit复核当时hold释放。
+
+# 前一断点：checkpoint20获批RGB候选已部署，本次原入口卡在更早ALIGN保持轨迹交接
 
 用户“同意”所批RGB候选已完成：54+22测试/14源码对照、构建rc0/205.752秒；源0a42e182…/活动ELFf287e312…，原脚本/launch/YAML/TF/TCP/限位/门保持。原入口[7/7]→OBSERVE_POSE_REACHED→SEARCH→ALIGN，未GRASP_READY/靠近/闭爪，候选触发0，不能称验证完成。4秒80条非零Jog但199条固定绝对命令、776条新鲜反馈；原适配器保持轨迹1e-4rad到位条件与最大.001657rad残差导致不交还Jog的链有源码/原callback离线支持，非直接读取内部变量或原轨迹逐bit回放。
 

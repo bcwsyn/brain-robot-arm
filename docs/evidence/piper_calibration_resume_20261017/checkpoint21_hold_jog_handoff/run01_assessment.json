@@ -1,0 +1,244 @@
+{
+  "production_fix_scope": "only completed stationary hold to fresh nonzero Jog",
+  "adapter_tests": {
+    "count": 99,
+    "failures": 0,
+    "pytest_s": 0.72,
+    "wrapper_s": 1.931144
+  },
+  "hold_release_lines": [
+    "[piper_jog_adapter.py-6] [INFO] [1792214484.584273301] [piper_jog_adapter]: COMPLETED_HOLD_RELEASED_TO_FRESH_JOG tolerance_rad=0.010 max_feedback_error_rad=0.000000000"
+  ],
+  "state_transitions": [
+    "[visual_search_controller-7] [INFO] [1792214475.298866399] [visual_search_controller]: STATE -> STOPPED (USER_STOP)",
+    "[visual_search_controller-7] [INFO] [1792214484.234086753] [visual_search_controller]: STATE -> PREPARE (START_AUTHORIZED)",
+    "[visual_search_controller-7] [INFO] [1792214484.235895539] [visual_search_controller]: STATE -> SEARCH (OBSERVE_POSE_REACHED)",
+    "[visual_search_controller-7] [INFO] [1792214484.474454734] [visual_search_controller]: STATE -> ALIGN (TARGET_ACQUIRED)",
+    "[visual_search_controller-7] [INFO] [1792214485.473775430] [visual_search_controller]: STATE -> GRASP_READY (DIRECT_VISUAL_ALIGN_ACQUIRED)",
+    "[visual_search_controller-7] [INFO] [1792214540.358585784] [visual_search_controller]: STATE -> STOPPED (USER_STOP)"
+  ],
+  "coarse_steps": [
+    {
+      "step": 0,
+      "measured_color_range_m": 0.49085
+    },
+    {
+      "step": 1,
+      "measured_color_range_m": 0.48286
+    },
+    {
+      "step": 2,
+      "measured_color_range_m": 0.474871
+    },
+    {
+      "step": 3,
+      "measured_color_range_m": 0.467886
+    },
+    {
+      "step": 4,
+      "measured_color_range_m": 0.460894
+    },
+    {
+      "step": 5,
+      "measured_color_range_m": 0.453912
+    },
+    {
+      "step": 6,
+      "measured_color_range_m": 0.445917
+    },
+    {
+      "step": 7,
+      "measured_color_range_m": 0.437927
+    },
+    {
+      "step": 8,
+      "measured_color_range_m": 0.430944
+    },
+    {
+      "step": 9,
+      "measured_color_range_m": 0.423967
+    },
+    {
+      "step": 10,
+      "measured_color_range_m": 0.415983
+    },
+    {
+      "step": 11,
+      "measured_color_range_m": 0.409001
+    },
+    {
+      "step": 12,
+      "measured_color_range_m": 0.401014
+    }
+  ],
+  "fine_RGB_local_candidates_triggered": 0,
+  "recorded_states": [
+    {
+      "kind": "state",
+      "epoch": 1792214453.4647563,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792214485.47904,
+      "state": "WAITING_FOR_FRESH_TARGET_TF"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792214487.489518,
+      "state": "DEPTH_GUIDED_COARSE_APPROACH"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792214499.3129091,
+      "state": "TARGET_DIRECTED_PREGRASP_PLANNING"
+    },
+    {
+      "kind": "state",
+      "epoch": 1792214499.3435392,
+      "state": "FAULT_TARGET_DIRECTED_PREGRASP_PLAN_FAILED"
+    }
+  ],
+  "capture_counts": {
+    "rgb": 493,
+    "qualified_box": 462,
+    "raw_point": 473,
+    "rgbd_observation": 325,
+    "debug": 187,
+    "state": 5
+  },
+  "image_bytes": 110229556,
+  "raw_witnesses": {
+    "before_observe": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792214445582948759,
+        "path": "/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd/run01_capture/1792214445582948759_rgb.png",
+        "epoch": 1792214445.6007369,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792214445580807554,
+          "positions": {
+            "joint1": -0.140912632,
+            "joint2": 0.9471219800000001,
+            "joint3": -1.265248208,
+            "joint4": -0.081009936,
+            "joint5": 1.2112764720000002,
+            "joint6": 0.09719796800000001,
+            "gripper": 0.0996
+          }
+        },
+        "state": null,
+        "depth_path": "/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd/run01_capture/1792214445571520110_depth_raw.png",
+        "depth_stamp_ns": 1792214445571520110
+      },
+      "public_files": {
+        "path": "before_observe_rgb.png",
+        "depth_path": "before_observe_depth.png"
+      }
+    },
+    "aligned": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792214485385419260,
+        "path": "/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd/run01_capture/1792214485385419260_rgb.png",
+        "epoch": 1792214485.3938463,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792214485384667489,
+          "positions": {
+            "joint1": -0.208490688,
+            "joint2": 0.9471219800000001,
+            "joint3": -1.265248208,
+            "joint4": -0.081009936,
+            "joint5": 1.1072579,
+            "joint6": 0.09719796800000001,
+            "gripper": 0.0996
+          }
+        },
+        "state": "WAITING_FOR_LEVEL_ALIGN"
+      },
+      "public_files": {
+        "path": "aligned_rgb.png"
+      }
+    },
+    "coarse_last": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792214499386121422,
+        "path": "/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd/run01_capture/1792214499386121422_rgb.png",
+        "epoch": 1792214499.3939924,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792214499384688683,
+          "positions": {
+            "joint1": -0.312701144,
+            "joint2": 1.02771326,
+            "joint3": -0.9452554720000002,
+            "joint4": 0.028154616000000004,
+            "joint5": 0.67342562,
+            "joint6": -0.036492848,
+            "gripper": 0.0996
+          }
+        },
+        "state": "FAULT_TARGET_DIRECTED_PREGRASP_PLAN_FAILED",
+        "depth_path": "/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd/run01_capture/1792214499377838312_depth_raw.png",
+        "depth_stamp_ns": 1792214499377838312
+      },
+      "public_files": {
+        "path": "coarse_last_rgb.png",
+        "depth_path": "coarse_last_depth.png"
+      }
+    },
+    "after_pregrasp_failure": {
+      "record": {
+        "kind": "rgb",
+        "stamp_ns": 1792214544988884400,
+        "path": "/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd/run01_capture/1792214544988884400_rgb.png",
+        "epoch": 1792214544.997109,
+        "latest_feedback_not_image_time": {
+          "stamp_ns": 1792214544984911502,
+          "positions": {
+            "joint1": -0.312701144,
+            "joint2": 1.02771326,
+            "joint3": -0.9452554720000002,
+            "joint4": 0.028154616000000004,
+            "joint5": 0.67342562,
+            "joint6": -0.036492848,
+            "gripper": 0.0996
+          }
+        },
+        "state": "FAULT_TARGET_DIRECTED_PREGRASP_PLAN_FAILED"
+      },
+      "public_files": {
+        "path": "after_pregrasp_failure_rgb.png"
+      }
+    }
+  },
+  "actual_fault": "FAULT_TARGET_DIRECTED_PREGRASP_PLAN_FAILED",
+  "actual_pregrasp_fraction": 0.9852941176470589,
+  "pregrasp_executed": false,
+  "descent_executed": false,
+  "closing_executed": false,
+  "autonomous_grasp_success": false,
+  "main_rc": 143,
+  "main_elapsed_s": 169.504872,
+  "main_stopped_by_verified_owner_TERM": true,
+  "capture_rc": 0,
+  "capture_elapsed_s": 147.976881,
+  "capture_stopped_by_verified_owner_SIGINT": true,
+  "capture_complete_row_present": false,
+  "no_Reset_Disable_sent": true,
+  "can_health_bytes": 0,
+  "isolated_client_rc": 0,
+  "isolated_client_wrapper_s": 2.276949,
+  "isolated_launch_rc": 124,
+  "isolated_launch_wrapper_s": 41.385214,
+  "isolated_RSP_cleanup_rc": -2,
+  "isolated_MoveGroup_cleanup_rc": -11,
+  "isolated_model_not_live_table": true,
+  "new_pregrasp_candidates_not_deployed": true,
+  "calibration_training_qualified": 2,
+  "calibration_heldout_groups": 1,
+  "calibration_accepted": false,
+  "total_diagnostic_time_s": "unknown",
+  "no_speedup_claim": true,
+  "hold_tolerance_not_uniquely_causal_in_this_run_actual_release_error_zero": true
+}

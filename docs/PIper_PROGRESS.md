@@ -1,4 +1,18 @@
-# 本轮最终（2026-10-17 checkpoint20）：RGB局部轴候选部署通过，原入口ALIGN被旧保持轨迹压住
+# checkpoint21最终：已实际恢复对齐靠近，下一原预抓取失败候选已新获批
+
+- 仅原适配器100ms两点同位hold→新鲜非零Jog交接，按原.01rad到位，从真实反馈重锚定；99测试全部通过（pytest.72s/包装1.931144秒），17既有方法AST未改、仅_joint_jog加局部调用。规范/home/安装symlink SHA aa5ccbcf…一致，Python无需CPP重建，执行器仍f287e312…。原脚本/launch/任务/TF/TCP、普通1e-4移动轨迹/限位/碰撞/闭爪门不改。
+- 原入口AUTO1/GENTLE1实际：[7/7]→OBSERVE_POSE_REACHED→ALIGN→GRASP_READY；hold释放日志真实触发，但当时残差为0，不能称.01是恢复唯一原因或严格A/B。13段实际粗靠近，测距.490850→.401014m；质量下降qualified1/samples112/coverage.109170时复用原可靠世界模型冻结，不重新锁近距空洞。随后原预抓取68点仅67点98.529412%，FAULT_TARGET_DIRECTED_PREGRASP_PLAN_FAILED，未执行预抓取/下降/细RGB/闭爪/抬升，当前RGB小角度候选0次，不冒称该候选失败。
+- 保存起点/冻结点以原helper重建68+8。数值前67点界内，第68点J3=-1.408732506<原-1.4；单支路非所有IK证明，CurPose未录以PlanStart FK重建非逐bit。域78原隔离launch仅RSP/MoveGroup、allow_execution=false/模型0b41516e…/12边界实际核验；原预碰撞开关均.985294，同指尖渐变Y-2/-5°候选预/下降皆1.0、原界内。world0/Octomap0，非真实桌面/反馈/视觉或抓取成功。helper编译rc0/2.599972秒、数值rc0/3.742905秒、隔离客户端rc0/2.276949秒；内40秒隔离launch124/41.385214秒、RSP-2/MoveGroup-11清理保留，子进程core0，无系统设置改变。
+- 已核实主82104/父82103，仅TERM原cleanup保持使能、未Reset Disable，rc143/169.504872秒非CAN守护/1800超时。can_health空仅无触发、不保证全流零间隙；记录器主动SIGINT PID82208，rc0/147.976881秒、493RGB/187debug/325RGB-D/110229556B，无capture_complete，不冒称300秒或容量结束。控制/采集/隔离句柄均退。36原件tar/16公开产物、原图/既有深度/完整索引/历史对照逐SHA，[checkpoint21](evidence/piper_calibration_resume_20261017/checkpoint21_hold_jog_handoff/README.md)，私有hold_jog_handoff_20261017.9OqCSd；总诊断时长未知，不宣称提速。
+- 新用户明确答复“同意局部修复并实测”仅原预抓取失败整组同指尖朝向候选，从2°开始、完整预/降/原界/碰撞后同步原RGB；21先提交为回退，再22实施，不再重复询问。不执行98.5%半段/扩J3、TF、落点或闭爪门；当前仅隔离原型、尚未部署。训练2/5+独立07 1/1/自主0保持，Git仅本轮，不推送。
+
+# 前一进行中（2026-10-17 checkpoint21）：降低停车交接精度而非放宽普通轨迹
+
+- 续作先只读对照既有两轮固定数据：适配器/控制器/检测器源均与2cc3f21相同，输入帧索引/日志与两公开tar逐SHA一致。上次ALIGN→GRASP_READY1.050614秒，含前后.25秒图像窗口J1变化-.06055、J5-.09420rad；目标框中心代理误差约.127→.0375，本次仍.129，排除上次仅本已居中。未录原pixel_error/内部trajectory，BBox代理不是轮廓质心；两CAN日志轮转尾部都不含ALIGN窗口，不能确定精确释放时刻。首分析器错用旧archive的capture索引路径、rc1，按实际成员名修正后rc0/.713591秒，补系列最终rc0/.820814秒；不冒充无补查或总诊断提速。
+- 用户针对停车精度回复“没必要那么高的精度”，按刚才限定方案执行：只识别两点同位0/100ms的全六轴SEARCH_HOLD，时间结束后、真实反馈在原控制器.01rad容差内且新鲜非零Jog时交还，从真实反馈重锚定；普通运动轨迹1e-4/反馈超时/限位/TF/最终抓取门保持。原适配器与测试clean后已备份，私有/home/johnwick/brain_robot_logs/hold_jog_handoff_20261017.9OqCSd，回退92c3376。
+- 已补保持接管和10类不应接管的定向用例；测试/部署/原入口复测待记录。当前没有新实机动作，不重连USB或重复底层巡检。
+
+# 前轮最终（2026-10-17 checkpoint20）：RGB局部轴候选部署通过，原入口ALIGN被旧保持轨迹压住
 
 - 用户对checkpoint19提出的局部修复明确“同意”。已核对原入口/当前owner及部署源6a268580…相同，当前ELF133a12cc…备份至/home/johnwick/brain_robot_logs/rgb_axis_candidates_20261017.JdMXG6。工作树其他既有改动保留；磁盘home可用33GB/57%，无需清理原始资料。
 - 最小动作已完成：仅原ExecuteVisualPose，在原同轴比例失败后，冻结细RGB阶段尝试同模型指尖的局部X/Y -2/+2/-5/+5°完整候选，复用原RealTrajectoryWithinLimits、1°/8mm/.08rad前缀及真实反馈/选中姿态推进；复用原冻结阶段谓词，不改变粗阶段/预览/P4。原TF/TCP、负界-.8、碰撞、相机预算与最终闭爪保持。
