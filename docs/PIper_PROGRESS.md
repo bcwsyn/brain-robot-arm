@@ -1,3 +1,9 @@
+# 2026-10-17：用户要求断流根因暂缓，恢复中心抓取主线优先
+
+- 用户“断流问题先搁置，优先完成主线”，不再展开CAN/USB/宿主根因、重复标定或参考点调整。中心→指尖中点→缓闭→抬升路线保持50部署；89离线及51同帧恢复54次结果复用，不编译/重跑旧试验。
+- 仅一次继续主线所必需的当前就绪检查：PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 python3 center_pair_real_once_20261017.5VLSbf/passive_sdk.py --output mainline_resume_feedback.json；6秒60样本/0fresh/span0/errornull，rc2，双发送方法禁止、piper_init=false，接收端已退出，无相机/ROS/运动或接口恢复。
+- 不能用历史q继续运动；下一请用户只重连USB-CAN适配器连接电脑的USB端一次，保持机械臂电源/CAN线及现场不动，作临时通信恢复而非根因研究。收到已重连后核新鲜反馈/原安全门，再推进原入口；不据本条优先级擅自复位/失能、扩大保护阈值或盲重试。未修改生产，实体目标未完成。按调试/摘要技能限定为一次有限就绪检查，不延伸诊断。仅本地提交，不push。
+
 # 2026-10-17 checkpoint51：用户批准的一次实机通过同帧等待，后续TF/CAN停流保护停止
 
 - 用户“现在实机测试”，基线7d396bd，仅原入口AUTO_START=0先观察、最终一次有效键1，不P4、不加新控制器，不改生产代码/参数；ELF6dd5afc4…/入口30e24f40…/用户脏测试cf1b8767…保持。预检无其他控制源，can0 if17/1Mbps/.75/ERROR-ACTIVE，历史echo19/最新行仍95003.956768有效marker，未CAN重建。被动SDK6秒59fresh、q范围0/末六true/速度0/99.6mm，原全窗静止false保留，不冒标定通过；双发送方法禁止。
