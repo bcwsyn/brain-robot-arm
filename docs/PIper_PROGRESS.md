@@ -1,3 +1,12 @@
+# 2026-10-17 checkpoint40：离线追到中心语义未进普通AUTO1，撤回表面门修正提案
+
+- 上轮39实机/判空/现场确认及9385533、6fd1041提交是progress。本轮无设备/SDK/ROS/相机/运动，仅固定数据和源码追踪；两调试技能用于实际owner/同帧/有效参数，不重复CAN/相机基础巡检。
+- 初发现原FaceInsideJawCapture depth_slack8mm允许39face139.6/tip135.8mm即+3.8mm通过；规范/home头003ac71f…一致，直接C++包含原头9断言编译运行rc0，零slack反事实false/横向仍过，边界/越界/内插/NaN等通过。未改生产/原测试，未重建或重跑65方法；这只说明旧表面门的软件准入，非物理唯一根因或补固定15.8mm许可。
+- 代理提出仅给提前闭爪加既有入爪深度条件，用户纠正“不是说了目标不是表面而是经过计算后的几何中心吗”。立即撤回原提案，未获批准/未实施，不将该反问当同意。继续追明：普通cup_detector_node输出轮廓中心测深点→目标回调仅TF→冻结锁点→TargetDirectedPointGraspAndLift(surface+SurfaceInsertion)。39日志明确surface(.4596,-.1109,.0243)/insertion12mm/57预+8下降/61退出。中心导出prepare_p4_center_target→显式p4_cube_center_v1→CenterDirectedApproach仅P4，普通AUTO1未消费。已有中心代码不等于普通自动语义已统一，这是实际接线缺口。
+- 正确目标为重建几何中心C，和工具内实际夹持参考c_G分离，t=C−R*c_G；不再加旧surface插入/半边长。已完整审阅原中心导出：静态报告/当帧q、旧手摆工具参考为NOT_CALIBRATED_TCP候选、heldout07禁拟合，不能直接切P4或过期目标复用。下一只围绕复用现有中心计算/数据契约/普通AUTO1规划及最终判定提出最小范围，修改前获明确同意，当前未生产改动/部署/实机。
+- 同决策原戳1792233612877172207与日志double秒<1µs唯一匹配，非伪造纳秒相等；原qualifiedtrue/capture_covered1/center0。经批准固定G←depth的新点(.045117,.012131,.165244)m与锁点(.0057,-.0053,.1396)差50.151mm，但仅40样本/coverage.0057867/span.0186567/MAD0，不能当独立中心真值/重锁/改TF。当前Astra源e916a451…/库7dfeab6f…和39八部署SHA均未变。安装9+1批准部署保持；实际夹持2/5+独立07未验收，不用39失败凑训练/不调留出。
+- [40报告/实际回放/路由证据/再现](evidence/piper_calibration_resume_20261017/checkpoint40_center_route_audit/README.md)，私有/home/johnwick/brain_robot_logs/capture_depth_review_20261017.HhhdDA；39原件未改/未删，编译二进制私有不Git。39末使能/25.3mm/未安全回位仅历史，无新运动/开闭/失能/Reset许可，正式全部目标待。基线6fd1041，仅本轮证据/四文档本地提交，历史全部待推送审查未完成不push；总诊断耗时未知、无技能节时声称。下一代理先读40/用户中心要求，禁止沿撤回8mm提案实施。
+
 # 2026-10-17 checkpoint39：新关联及提前捕获已实机生效，原缓闭判空不抬升
 
 - 用户确认继续原三步路线；原生产59d1c06/入口八SHA未变，65实际方法测试/构建部署复用，生产0改。先6秒被动SDK59fresh/60、末六true/速度0/99.6mm，原质量false/rc2保留；有效配置J4上界1.2（不是adapter未覆盖默认.8），起点在原界内。旧echo18→19新增发生于用户USB枚举之前，保存时序理由后标已处理，不重连/重绑/停启CAN。

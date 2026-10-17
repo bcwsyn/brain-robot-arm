@@ -1,4 +1,10 @@
-# checkpoint39最新：原入口61/65提前捕获生效，原缓闭EMPTY，现场未夹实
+# checkpoint40最新：用户重申几何中心，实际AUTO1仍走表面路径；旧深度门提案撤回
+
+用户反问“不是说了目标不是表面而是经过计算后的几何中心吗”，不是同意新门或实机。已核实际链：普通detector轮廓中心测深点→回调仅精确TF→冻结→TargetDirectedPointGraspAndLift(surface+insertion)→FaceInsideJawCapture；39实测日志明确surface=(.4596,-.1109,.0243)/insertion12mm/57+8路点。几何中心实现仅显式P4的prepare_p4_center_target→p4_cube_center_v1→CenterDirectedApproach，普通AUTO1未接入，不能把“已有中心代码”说成当前实际消费中心。正确契约是中心C与工具内夹持参考c_G、t=C−R*c_G，不是表面/轮廓中心或再次加半边长。下一应优先核对并提出中心接入同一原AUTO1的最小范围，旧手摆c_G仅候选/中心文件静态，不直接切P4或沿用过期位置；尚未改生产/部署或新实机批准。
+
+此前原头9断言离线证实8mm前向容差使39+3.8mm仍可inside=true，记录保留，但“加原入爪深度充分条件”的提案已撤回，不能照它改门。同帧新深度与锁点差50.151mm但仅40样本/coverage.0057867、原qualifiedtrue，非独立中心真值、不重锁或改TF。Astra源/库及39八部署SHA均未变，生产0改/无设备。本轮[40](docs/evidence/piper_calibration_resume_20261017/checkpoint40_center_route_audit/README.md)含完整实际路由、回放/同帧/限制。相机9+1部署保持，实际夹持2/5+独立07未验收；正式完整目标待，39末25.3mm/六true未回位仅历史，不能失能/据旧状态动臂。基线6fd1041，仅本地未推送。下一先读40及用户中心要求，不自动重跑原入口。
+
+# checkpoint39历史：原入口61/65提前捕获生效，原缓闭EMPTY，现场未夹实
 
 用户确认原三步路线后，一次实际AUTO1运动通过新关联/原同帧覆盖和三维两指检查，在61/65路点立即闭爪；99.6→25.3mm、15.281秒后原`P4_GRIPPER_EMPTY_NO_LIFT`→`FAULT_GENTLE_CLOSE_NO_CONFIRMED_CONTACT`，无接触候选/抬升/释放。用户确认“仍在桌上，看起来没有夹实”。不是抓取成功，不再把旧锁点关联拒绝或本轮CAN停流当停止原因。约360秒负载内RX+874097/TX+38172、原CAN守护0触发；USB文本丢482，不能精确全量USB计数或声称根治。实际运动前另有一次代理PYTHONNOUSERSITE隐藏can的环境失败，无运动/TX0、自然rc1/67.110秒；只修本次PYTHONPATH后才实际试验，生产0改，八SHA不变/65回归复用。
 

@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint40最新优先**：用户重申计算后的几何中心，不是表面。实际普通AUTO1仍走轮廓测深点→精确TF→冻结surface+insertion；中心C/c_G及CenterDirectedApproach只接显式P4，尚未进普通自动链。此前根据8mm前向容差提出的“加既有入爪深度门”已撤回/未获批准/未实施，不能沿此继续。下一核对中心计算到原AUTO1同一目标/实际夹持参考的最小接线范围，先说明获批，不盲切P4/旧中心/未标定TCP，不改TF/限位/力矩、不新实机。详[40](docs/evidence/piper_calibration_resume_20261017/checkpoint40_center_route_audit/README.md)。安装9+1部署保持、实际夹持2/5+独立07/完整自动验收仍待；生产0改/无设备，39末状态仅历史。仅本地未推送。
+
 **checkpoint39最新优先**：用户确认继续三步路线，唯一实际原AUTO1试验已在61/65路点通过新关联/原覆盖和三维两指检查并立即原0.5N·m缓闭；99.6→25.3mm/15.281秒后原EMPTY_NO_LIFT→FAULT，用户确认仍在桌上/未夹实，无抬升/释放。CAN本轮约360秒无原守护触发但未证明根治，USB文本丢482不能全量精确计数。实际运动前另有一次代理环境缺can启动失败，生产0改，原件保留。全源退/自有usbmon卸，末六true/速度0/25.3mm、未回安全位；没有新张爪/挤压/抬升/回位/Disable/Reset/重试许可。下一只离线核对模型夹持区与实际两指接触，不能靠放宽门/增力矩/旧15mm重跑；详[39](docs/evidence/piper_calibration_resume_20261017/checkpoint39_original_early_capture_empty/README.md)。正式总目标待，仅本地未推送，下面37无反馈/宿主待条件为历史。
 
 **checkpoint37最新**：唯一原配置can0 down/up已在宿主采集窗口内完成，零CAN/机械臂控制。来宾旧30取消/新30读提交但30秒无接收，Windows同目标旧30取消/新30读提交且剩余约51.287秒无新完成，1285记录/丢失0；4组EP0控制成功。已证明新读转交Windows，不能继续沿“未交付”分支，也不能断言设备坏/根治。自有观察/模块全退，无原入口实测。下一先询问是否具备原生Linux电脑/Ubuntu启动盘，安排非VM只接收或独立CAN设备对照须另定现场切换条件，不自动重启/拔线/断电。详[37](docs/evidence/piper_calibration_resume_20261017/checkpoint37_receive_queue_host_trace/README.md)，正式目标待；历史推送审查未完成，仅本地未同步GitHub。下方36尚未执行为历史。
