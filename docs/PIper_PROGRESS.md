@@ -1,4 +1,14 @@
-# checkpoint22完成：原一键实际走完76路点，末段最终关联失败尚未闭爪
+# checkpoint23完成：按用户授权保持高度、实际水平前微调约10mm，未闭爪
+
+- **前轮分类/本轮授权**：197e064为真实进展（76路点实测、新局部候选实施及新阻断证据），非无进展重述。本轮先离线核对最终参考，随后用户明确当前高度完美、看图自主向前微调；只解除当前姿态相对小步，不扩大成修改生产门/TF/限位或闭爪。三个项目技能均完整读并使用：追真实调用/范围不变/复用原件，不做基础CAN重载/普通巡检。
+- **离线结论**：既有24帧、原安装URDF0b41516e…/已批准彩色手眼X与工厂CD；编译运行原near_depth::RgbResidual/Project和FaceInsideJawCapture。最后近邻q重建残差42.05mm，与日志相邻41.957mm同量级；冻结点tool(-24.67,-9.36,133.40)mm模型inside=true，完整RGB射线点(-5.10,27.67,129.66)mm为false，30mm限幅点又true。ObserveLockedTarget返回reference仍冻结点，仅view.target_reference是加纠偏的点，最终FreshFaceInsideJaws取前者；不能只放开4cm门让旧点决定闭爪。射线保留模型距离、非新深度/真值/已标定夹持点，旧size44.394mm也不等同操作者约29mm。固定数据/TF重建非精确图戳，拒绝精确帧未知。
+- **当前只读采集**：被动SDK4秒rc2（40样本/39fresh、q spread0，但整体静止质量未通过，不抹失败），六轴末速度0/六true/99.6mm。首次RGB采集因用户级NumPy2与系统cv2冲突rc1，复用既有PYTHONNOUSERSITE=1后10秒正常、36RGB，原图与上一末段一致；未改依赖或相机配置。两次实际调用另过原settled_feedback三秒。无USB/CAN恢复/Reset/Disable。
+- **最小动作及自己的错误**：复用原executed_sampler的10个helper及原executed_launch选取MoveIt/RSP/adapter、当前driver；每次仅原完整Cartesian/avoid_collisions/checked_trajectory/真实反馈，关节轨迹走/brain_robot_grasp/arm_trajectory→原adapter。初次水平5mm请求完整/已接受，但实际位移0，原宽关节到位容差仍使调用rc0；不能当移动成功。代码定位是本次漏原/enable_srv，driver auto_enable=false使内部__enable_flag=false，与电机六轴true不同；不是CAN或用户导致。补原服务启用CAN关节控制后重试，生产源未改。原失败/误导性flag原样存档，另assessment明确纠正。
+- **有效动作/实际值**：两次各5mm水平向机械臂当前XY径向前方，base Z和工具四元数请求完全不变，99.6mm开口不改、不闭爪/抬升/返回。累计wrist水平9.968191mm，模型指尖FK变化(10.015836,-1.857756,-.031927)mm，朝向误差.002146rad；原图最大紫色轮廓质心(157.64,125.01)→(158.94,136.17)→(160.35,147.26)px，向画面下方两指区域移动，中心像素仍在简化HSV掩膜内。此离线颜色统计非原完整检测/最终夹持认证，不能称已实际包围/只差闭爪。
+- **终态/命令记录**：有效两次调用rc0/包装34.943776、36.726893秒，初次零位移rc0/32.083604秒保留。两段完整原计划、服务事件、q/pose和原RGB已保存；全部自有控制/相机源退，原驱动SIGINT宽限2秒后-9，MoveGroup每次SIGINT析构-11，launch父0，不冒称所有子0。未触发硬件失能。最后q[-.184923844,2.019579100,-1.299909436,-.136760960,.596392916,.174509776]为历史，下一新鲜读取，不自动回观测。磁盘/home58%/32GB、共享74%/134GB，无需删证据。
+- **记录/下一/回退**：[checkpoint23](evidence/piper_calibration_resume_20261017/checkpoint23_forward_microadjust/README.md)含原图3张、全部32个小原件57993B/完整索引、24帧参考检查及SHA。无生产改动，五关键运行路径before/after SHA一致、回退197e064。继续依据新鲜图/反馈从当前末段核对实际夹持参考；若需修改最终参考/关联调用，先说明获批，不单纯扩大阈值/改TF或把目测补偿当标定。训练2/5+独立07 1/1未验收、自主抓起0保持。诊断总时长未知不宣称提速，仅本轮文档/证据Git、不push、不纳入其他dirty。
+
+## 前轮checkpoint22
 
 - **授权/修改**：用户明确同意仅原预抓取规划失败成组同指尖小角度候选并实测。原成功pre优先，仅失败时局部Y-2/+2/-5/+5°渐变预抓取/下降配对；原每个指尖点不变，两段完整规划/原限位碰撞检查均通过才同步两组geometry与plan交原RGB，不执行部分路径。旧下降失败候选、RGB执行、夹爪策略、TF/TCP/落点/关节边界全部保持。新增纯几何helper/3测试，源码仅原owner及header新增helper。
 - **验证/部署**：20几何gtest、22接线pytest通过；6源码范围检查通过；实际新helper编译输出与已验证原模型Y-2/-5°隔离几何逐点一致（位置≤1.12e-16m/四元数≤2.30e-16），不重复模型启动也不冒充实体精度。原URDF0b41516e…不变。定向构建grasp_geometry_test/grasp_lift_executor -j1 rc0/120.591288秒；canonical/home源一致，CPP7a7d87a0…/header8bf8ac8f…，安装ELF3b69c975…。旧99适配器/54执行器测试未重跑、不冒称覆盖新分支；22接线pytest本体.51秒。

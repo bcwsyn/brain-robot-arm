@@ -1,4 +1,10 @@
-# 当前checkpoint22已完成：全部76路点实测通过，最终旧冻结点关联拒绝，未闭爪
+# 当前checkpoint23：保留合适高度，已原工具水平前移约10mm，尚未闭爪
+
+- 用户最新明确高度已完美、允许自主向前微调。已先只读取得当前原RGB与39fresh SDK样本，再从每段新鲜反馈用原MoveIt/原adapter两段5mm，保持原请求Z/工具四元数/开口；非新一键或自主抓取替代。实际累计wrist XY9.968mm，模型指尖(10.016,-1.858,-.032)mm，朝向差.002146rad，99.6mm全开；原图质心y125→136→147像素，中心仍紫色，非最终夹持门全通过证明。[checkpoint23原图/命令/回退](docs/evidence/piper_calibration_resume_20261017/checkpoint23_forward_microadjust/README.md)。
+- 首次请求实际上没动，旧helpers宽关节容差却返回0；已不算成功。原因是本次调用遗漏原/enable_srv，新driver内部__enable_flag=false（电机本身true）；补回原接管调用后原同5mm有效，不改生产。不是CAN或用户操作造成。最后q[-.184923844,2.019579100,-1.299909436,-.136760960,.596392916,.174509776]历史快照已保存，下一不得无故重新进观测。
+- 本轮固定24帧原helper核对：冻结点inside=true、完整RGB射线点inside=false、限幅点inside=true；最终抓取用回冻结点有参考不一致风险，不能仅删4cm关联门。模型范围/近邻q重建而非新深度、物理接触或精确图戳TF。无生产改动，原源码/ELF/TF/门/限位保持197e064；全源退、无Reset/Disable/闭爪，driver清理-9、MoveGroup SIGINT析构-11未隐瞒。训练2/5+独立07 1/1、自主0不变，未push。
+
+## 前轮checkpoint22
 
 - [checkpoint22完整交接](docs/evidence/piper_calibration_resume_20261017/checkpoint22_pregrasp_candidates/README.md)：原预抓取失败整组同指尖朝向候选已按新授权部署，20+22测试、6范围检查通过，CPP7a7d87a0…/header8bf8ac8f…/ELF3b69c975…。源码回退1fc9317，私有pregrasp_attitude_candidates_20261017.4JUvU6含旧源/ELF。原脚本/launch/task/适配器/TF/TCP/限位/碰撞/最终闭爪条件未改。
 - 实测原pre本次通过，新pre候选0；旧descent Y-2°选中，13粗段.488821→.401014m，原RGB84运动请求、76路点全部到达并进入下降。最终NEAR_RGB_REJECTED:LOCKED_TARGET_RGB_MISMATCH后FAULT，不是CAN或IK/路点精度。原靠近使用bounded补偿，最终ObserveLockedTarget默认不允许，原.04m关联门先拒绝；紧邻前帧残差.041957m。拒绝精确帧未打印，两指模型尚未核验，不能声称只差闭爪或已成功。

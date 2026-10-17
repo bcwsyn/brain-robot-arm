@@ -1,0 +1,2844 @@
+{
+  "offline_only": true,
+  "ROS_initialized": false,
+  "device_opened": false,
+  "production_modified": false,
+  "evidence_commit": "197e064",
+  "model_sha256": "0b41516e87e9bafd2a1e9b2821666ac1f24e5641131b8062134520aae0326d82",
+  "frozen_surface_base_m": [
+    0.447594886,
+    -0.112421887,
+    0.028681783
+  ],
+  "frozen_object_size_m": 0.044394,
+  "operator_cube_edge_approx_m": 0.029,
+  "original_association_m": 0.04,
+  "original_compensation_m": 0.03,
+  "reference_semantics": "ObserveLockedTarget returns immutable reference; observed_view.target_reference=reference+correction. Final capture consumes returned reference, not view.target_reference.",
+  "limitations": [
+    "FK uses nearest saved latest feedback, not exact-image-time interpolated TF",
+    "factory/mount reconstruction verified from unchanged approved mount; no new live TF",
+    "RGB ray point preserves model color depth, not a new depth/physical cube center",
+    "jaw membership is model-only; does not validate real TCP or physical contact",
+    "frozen size44mm differs from operator approximate29mm; neither proves new actual edge",
+    "exact final rejected image and residual were not logged"
+  ],
+  "original_CPP_helpers_executed": true,
+  "records": [
+    {
+      "label": "pregrasp",
+      "image_stamp_ns": 1792215420219540682,
+      "image_epoch": 1792215420.234111,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215420219540682_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215420218956039,
+        "positions": {
+          "joint1": -0.31939964,
+          "joint2": 1.022532392,
+          "joint3": -0.946232336,
+          "joint4": 0.035201992,
+          "joint5": 0.6906602920000001,
+          "joint6": -0.04413332,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.000584643,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215420219540682,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.4281249940395355,
+            0.44583332538604736
+          ],
+          [
+            0.503125011920929,
+            0.44583332538604736
+          ],
+          [
+            0.503125011920929,
+            0.5583333373069763
+          ],
+          [
+            0.4281249940395355,
+            0.5583333373069763
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215420219540682,
+        "frame": "camera_depth_optical_frame",
+        "qualified": true,
+        "values": {
+          "qualified": "1",
+          "x": "0.0084269010335951411",
+          "y": "0.023071483374216734",
+          "z": "0.41400000000000003",
+          "color_center_covered": "0",
+          "size_x": "0.04072215859853854",
+          "size_y": "0.045836426395303852",
+          "size_z": "0.41400000000000003",
+          "samples": "151",
+          "coverage": "0.13704496788008566",
+          "span": "1",
+          "mad_m": "0.0040000000000000036"
+        }
+      },
+      "immutable_face_gripper_m": [
+        0.09166588493186412,
+        0.024355575345850936,
+        0.4005636999300402
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        0.0926281517407183,
+        0.02476229431996485,
+        0.4002945488258482
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        0.0926281517407183,
+        0.02476229431996485,
+        0.4002945488258482
+      ],
+      "correction_gripper_m": [
+        0.0009622668088541814,
+        0.0004067189741139149,
+        -0.0002691511041920114
+      ],
+      "correction_base_m": [
+        -0.000662682427321938,
+        0.0006238097856466066,
+        -0.0005792524527912703
+      ],
+      "correction_norm_m": 0.0010788049185160697,
+      "original_association_pass_estimate": true,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.39326683770238086,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.46645552929433265,
+        0.4995247623158642,
+        0.39326683770238086
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": false,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": false
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": -0.061468884931864115,
+          "y_margin_m": 0.00124742465414906,
+          "z_lower_margin_m": 0.31715769993004017,
+          "z_upper_margin_m": -0.2567636999300402
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": -0.062431151740718296,
+          "y_margin_m": 0.0008407056800351451,
+          "z_lower_margin_m": 0.31688854882584816,
+          "z_upper_margin_m": -0.2564945488258482
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": -0.062431151740718296,
+          "y_margin_m": 0.0008407056800351451,
+          "z_lower_margin_m": 0.31688854882584816,
+          "z_upper_margin_m": -0.2564945488258482
+        }
+      }
+    },
+    {
+      "label": "last_command",
+      "image_stamp_ns": 1792215498822067627,
+      "image_epoch": 1792215498.8273718,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215498822067627_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215498822454294,
+        "positions": {
+          "joint1": -0.175521528,
+          "joint2": 1.983243248,
+          "joint3": -1.271109392,
+          "joint4": -0.16810782800000001,
+          "joint5": 0.616575624,
+          "joint6": 0.20271672400000001,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": 0.00038666700000000004,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215498822067627,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.37187498807907104,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.6833333373069763
+          ],
+          [
+            0.37187498807907104,
+            0.6833333373069763
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215498822067627,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.022114011978583425,
+        -0.008835860104625965,
+        0.13959837781678686
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.003184415918298898,
+        0.026355622948421708,
+        0.1359415226865857
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.007961601354061853,
+        0.01747449100199647,
+        0.13686438839449924
+      ],
+      "correction_gripper_m": [
+        0.018929596060284527,
+        0.03519148305304767,
+        -0.00365685513020117
+      ],
+      "correction_base_m": [
+        -0.009090466749002329,
+        0.038714494580699116,
+        -0.0053566780347581115
+      ],
+      "correction_norm_m": 0.040126583157823935,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.11283258884598697,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.7409053658709122,
+        0.34862057610777963,
+        0.11283258884598697
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.008082988021416576,
+          "y_margin_m": 0.016767139895374032,
+          "z_lower_margin_m": 0.05619237781678685,
+          "z_upper_margin_m": 0.004201622183213155
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.027012584081701103,
+          "y_margin_m": -0.0007526229484217124,
+          "z_lower_margin_m": 0.05253552268658568,
+          "z_upper_margin_m": 0.007858477313414325
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.022235398645938147,
+          "y_margin_m": 0.008128508998003528,
+          "z_lower_margin_m": 0.053458388394499234,
+          "z_upper_margin_m": 0.006935611605500769
+        }
+      }
+    },
+    {
+      "label": "fault_nearest",
+      "image_stamp_ns": 1792215499822096303,
+      "image_epoch": 1792215499.8283648,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215499822096303_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215499817209734,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.14269192,
+          "joint5": 0.577780168,
+          "joint6": 0.17866144800000003,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.004886569,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215499822096303,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.359375,
+            0.34166666865348816
+          ],
+          [
+            0.628125011920929,
+            0.34166666865348816
+          ],
+          [
+            0.628125011920929,
+            0.6958333253860474
+          ],
+          [
+            0.359375,
+            0.6958333253860474
+          ]
+        ]
+      },
+      "quality_same_image": null,
+      "immutable_face_gripper_m": [
+        -0.02467160999999385,
+        -0.009358225232591494,
+        0.13340204403578332
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.005095798002858171,
+        0.02767379813100681,
+        0.12965885329187363
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010707061872454373,
+        0.017058838468102085,
+        0.13073181164381226
+      ],
+      "correction_gripper_m": [
+        0.019575811997135678,
+        0.0370320233635983,
+        -0.003743190743909691
+      ],
+      "correction_base_m": [
+        -0.009276757211385347,
+        0.040695228752045426,
+        -0.005141476359401991
+      ],
+      "correction_norm_m": 0.042054662603504295,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.10620065765169619,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.7630312741268607,
+        0.3366402835568134,
+        0.10620065765169619
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005525390000006153,
+          "y_margin_m": 0.0162447747674085,
+          "z_lower_margin_m": 0.04999604403578331,
+          "z_upper_margin_m": 0.010397955964216693
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.02510120199714183,
+          "y_margin_m": -0.0020707981310068135,
+          "z_lower_margin_m": 0.04625285329187362,
+          "z_upper_margin_m": 0.014141146708126384
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.01948993812754563,
+          "y_margin_m": 0.008544161531897911,
+          "z_lower_margin_m": 0.04732581164381225,
+          "z_upper_margin_m": 0.013068188356187754
+        }
+      }
+    },
+    {
+      "label": "after_fault_stable",
+      "image_stamp_ns": 1792215573424430384,
+      "image_epoch": 1792215573.4304764,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215573424430384_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215573422149487,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.002280897,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215573424430384,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215573424430384,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_0",
+      "image_stamp_ns": 1792215569624325011,
+      "image_epoch": 1792215569.6304343,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215569624325011_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215569621972893,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0023521180000000003,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215569624325011,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215569624325011,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_1",
+      "image_stamp_ns": 1792215569824367735,
+      "image_epoch": 1792215569.8331385,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215569824367735_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215569822389978,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.001977757,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215569824367735,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215569824367735,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_2",
+      "image_stamp_ns": 1792215570024340869,
+      "image_epoch": 1792215570.030427,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215570024340869_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215570022111589,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.00222928,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215570024340869,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": null,
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_3",
+      "image_stamp_ns": 1792215570224324878,
+      "image_epoch": 1792215570.2302337,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215570224324878_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215570222487554,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0018373240000000002,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215570224324878,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": null,
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_4",
+      "image_stamp_ns": 1792215570424346438,
+      "image_epoch": 1792215570.4329054,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215570424346438_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215570422197702,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.002148736,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215570424346438,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": null,
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_5",
+      "image_stamp_ns": 1792215570624345200,
+      "image_epoch": 1792215570.6335871,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215570624345200_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215570622516806,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0018283940000000001,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215570624345200,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215570624345200,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_6",
+      "image_stamp_ns": 1792215570824373389,
+      "image_epoch": 1792215570.8319855,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215570824373389_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215570822537347,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0018360420000000002,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215570824373389,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215570824373389,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_7",
+      "image_stamp_ns": 1792215571024289888,
+      "image_epoch": 1792215571.0302804,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215571024289888_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215571022050572,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0022393160000000003,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215571024289888,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": null,
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_8",
+      "image_stamp_ns": 1792215571224378486,
+      "image_epoch": 1792215571.2323494,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215571224378486_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215571222488180,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.001890306,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215571224378486,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.359375,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.359375,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215571224378486,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.0046857191592003175,
+        0.027665688002367808,
+        0.12951552175350806
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010563728844858606,
+        0.01674507613957109,
+        0.1306514703309409
+      ],
+      "correction_gripper_m": [
+        0.020037383791488873,
+        0.0372269701539694,
+        -0.0038723035229004665
+      ],
+      "correction_base_m": [
+        -0.00965864953144597,
+        0.04102033656574731,
+        -0.005136269841716938
+      ],
+      "correction_norm_m": 0.04245396083553826,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025511280840799684,
+          "y_margin_m": -0.0020626880023678126,
+          "z_lower_margin_m": 0.04610952175350805,
+          "z_upper_margin_m": 0.014284478246491955
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019633271155141394,
+          "y_margin_m": 0.008857923860428907,
+          "z_lower_margin_m": 0.0472454703309409,
+          "z_upper_margin_m": 0.013148529669059106
+        }
+      }
+    },
+    {
+      "label": "stable_9",
+      "image_stamp_ns": 1792215571424372599,
+      "image_epoch": 1792215571.4300861,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215571424372599_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215571422437783,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0019348160000000002,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215571424372599,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215571424372599,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_10",
+      "image_stamp_ns": 1792215571624376099,
+      "image_epoch": 1792215571.6307483,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215571624376099_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215571622607094,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0017690050000000001,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215571624376099,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": null,
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_11",
+      "image_stamp_ns": 1792215571825026374,
+      "image_epoch": 1792215571.8407009,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215571825026374_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215571823355300,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.001671074,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215571825026374,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.359375,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.359375,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215571825026374,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.0046857191592003175,
+        0.027665688002367808,
+        0.12951552175350806
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010563728844858606,
+        0.01674507613957109,
+        0.1306514703309409
+      ],
+      "correction_gripper_m": [
+        0.020037383791488873,
+        0.0372269701539694,
+        -0.0038723035229004665
+      ],
+      "correction_base_m": [
+        -0.00965864953144597,
+        0.04102033656574731,
+        -0.005136269841716938
+      ],
+      "correction_norm_m": 0.04245396083553826,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025511280840799684,
+          "y_margin_m": -0.0020626880023678126,
+          "z_lower_margin_m": 0.04610952175350805,
+          "z_upper_margin_m": 0.014284478246491955
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019633271155141394,
+          "y_margin_m": 0.008857923860428907,
+          "z_lower_margin_m": 0.0472454703309409,
+          "z_upper_margin_m": 0.013148529669059106
+        }
+      }
+    },
+    {
+      "label": "stable_12",
+      "image_stamp_ns": 1792215572024331806,
+      "image_epoch": 1792215572.0344005,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215572024331806_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215572023553360,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.000778446,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215572024331806,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215572024331806,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_13",
+      "image_stamp_ns": 1792215572224399463,
+      "image_epoch": 1792215572.2286963,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215572224399463_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215572222230435,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.002169028,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215572224399463,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215572224399463,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_14",
+      "image_stamp_ns": 1792215572424389438,
+      "image_epoch": 1792215572.4306717,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215572424389438_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215572422925382,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.001464056,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215572424389438,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215572424389438,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_15",
+      "image_stamp_ns": 1792215572624428662,
+      "image_epoch": 1792215572.62942,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215572624428662_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215572622309593,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0021190690000000003,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215572624428662,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215572624428662,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_16",
+      "image_stamp_ns": 1792215572824402766,
+      "image_epoch": 1792215572.8291886,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215572824402766_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215572822830791,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.0015719750000000002,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215572824402766,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215572824402766,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_17",
+      "image_stamp_ns": 1792215573024415797,
+      "image_epoch": 1792215573.0304065,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215573024415797_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215573022540688,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.001875109,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215573024415797,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215573024415797,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_18",
+      "image_stamp_ns": 1792215573224447564,
+      "image_epoch": 1792215573.2328548,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215573224447564_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215573222217301,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.002230263,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215573224447564,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215573224447564,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    },
+    {
+      "label": "stable_19",
+      "image_stamp_ns": 1792215573424430384,
+      "image_epoch": 1792215573.4304764,
+      "raw_rgb_path": "/home/johnwick/brain_robot_logs/pregrasp_attitude_candidates_20261017.4JUvU6/run01_capture/1792215573424430384_rgb.png",
+      "feedback": {
+        "stamp_ns": 1792215573422149487,
+        "positions": {
+          "joint1": -0.18492384400000003,
+          "joint2": 1.9899940760000001,
+          "joint3": -1.2498102680000003,
+          "joint4": -0.140790524,
+          "joint5": 0.577780168,
+          "joint6": 0.178138128,
+          "gripper": 0.0996
+        }
+      },
+      "feedback_minus_image_s": -0.002280897,
+      "qualified_box": {
+        "kind": "qualified_box",
+        "stamp_ns": 1792215573424430384,
+        "frame": "camera_color_optical_frame",
+        "corners": [
+          [
+            0.36250001192092896,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.34583333134651184
+          ],
+          [
+            0.628125011920929,
+            0.699999988079071
+          ],
+          [
+            0.36250001192092896,
+            0.699999988079071
+          ]
+        ]
+      },
+      "quality_same_image": {
+        "kind": "rgbd_observation",
+        "stamp_ns": 1792215573424430384,
+        "frame": "camera_depth_optical_frame",
+        "qualified": false,
+        "values": {
+          "qualified": "0",
+          "x": "0",
+          "y": "0",
+          "z": "0",
+          "color_center_covered": "1",
+          "size_x": "0",
+          "size_y": "0",
+          "size_z": "0",
+          "samples": "0",
+          "coverage": "0",
+          "span": "0",
+          "mad_m": "0"
+        }
+      },
+      "immutable_face_gripper_m": [
+        -0.02472310295068919,
+        -0.009561282151601588,
+        0.13338782527640852
+      ],
+      "full_RGB_ray_face_gripper_m": [
+        -0.004693747872676235,
+        0.02744852523538637,
+        0.12950489080116556
+      ],
+      "clamped_RGB_ray_face_gripper_m": [
+        -0.010504721629267575,
+        0.016711134109979098,
+        0.13063141885193488
+      ],
+      "correction_gripper_m": [
+        0.020029355078012956,
+        0.03700980738698796,
+        -0.0038829344752429606
+      ],
+      "correction_base_m": [
+        -0.009712005488672487,
+        0.04081077470871605,
+        -0.005112309151892198
+      ],
+      "correction_norm_m": 0.042260833969552734,
+      "original_association_pass_estimate": false,
+      "RGB_center_in_bbox": true,
+      "model_color_z_m": 0.1061837552089877,
+      "physical_point_not_measured": true,
+      "original_compiled_Project_normalized_and_color_z": [
+        0.764548555224428,
+        0.3362325249232728,
+        0.1061837552089877
+      ],
+      "original_compiled_FaceInsideJawCapture": {
+        "immutable": true,
+        "full_RGB_ray_estimate": false,
+        "clamped_RGB_ray_estimate": true
+      },
+      "jaw_signed_margins": {
+        "immutable_face_gripper_m": {
+          "x_margin_m": 0.005473897049310811,
+          "y_margin_m": 0.016041717848398404,
+          "z_lower_margin_m": 0.049981825276408515,
+          "z_upper_margin_m": 0.010412174723591489
+        },
+        "full_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.025503252127323767,
+          "y_margin_m": -0.001845525235386376,
+          "z_lower_margin_m": 0.046098890801165554,
+          "z_upper_margin_m": 0.01429510919883445
+        },
+        "clamped_RGB_ray_face_gripper_m": {
+          "x_margin_m": 0.019692278370732424,
+          "y_margin_m": 0.008891865890020898,
+          "z_lower_margin_m": 0.047225418851934875,
+          "z_upper_margin_m": 0.013168581148065128
+        }
+      }
+    }
+  ],
+  "elapsed_s": 1.1529882610047935
+}

@@ -1,5 +1,11 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**2026-10-17最新checkpoint23：用户确认当前高度完美并授权自主前微调，已实际累计水平约10mm，未闭爪**：[当前记录](docs/evidence/piper_calibration_resume_20261017/checkpoint23_forward_microadjust/README.md)。本轮不是重跑一键：保持当前姿态，经原MoveIt/原适配器连续两段5mm，目标base Z/工具朝向/全开开口不变；实际wrist水平9.968mm，模型指尖位移(10.016,-1.858,-.032)mm、反馈朝向差.002146rad，开口99.6mm。原RGB方块质心y125.01→136.17→147.26px，向两指画面区域靠近，中心像素仍紫色；这是离线简化HSV复核，不冒充最终夹持确认。最后q[-.184923844,2.019579100,-1.299909436,-.136760960,.596392916,.174509776]为历史快照，不是当前实时。
+
+首次5mm调用遗漏原/enable_srv，仅硬件使能而新driver内部flag=false，实际0位移；旧宽关节到位容差仍返回成功，已明确更正而非CAN/硬件问题。补回原使能/控制模式接管后两段均真实移动；不改生产驱动/适配器/执行器/门/TF/限位。所有源已退出、无Reset/Disable/闭爪。不要自动回观测抹掉当前末段位置，也不把两段相对微调当自主抓取成功。
+
+本轮24个固定帧原C++helper离线核对还表明：原冻结点模型inside=true、完整RGB射线修正点inside=false、限幅30mm点又inside=true；因此不能仅取消4cm关联门让旧点授权闭爪。RGB射线点仍沿用模型深度，非新深度或实物真值。下一从新鲜反馈/原图续核对实际夹持参考与最后横向残差；修改最终参考/闭爪流程须另说明获批，现门/TF等继续冻结。训练2/5+独立07 1/1未验收、自主0。当前生产回退197e064，未push。下面22为前轮。
+
 **2026-10-17 checkpoint22已完成，以本段为最新状态**：[实测/回退/原件](docs/evidence/piper_calibration_resume_20261017/checkpoint22_pregrasp_candidates/README.md)。用户已批原预抓取失败分支成组同指尖Y±2/±5°候选；代码、20几何+22接线测试、6源码范围检查/定向构建/部署完成，活动ELF3b69c975…。原一键实测观测→SEARCH→ALIGN→GRASP_READY→13粗段→全部76预抓取/下降路点，未闭爪/抬升。新预抓取候选本次触发0（原pre通过），既有下降Y-2°完整候选被选中，不能把进度归因于本次新分支。
 
 **当前准确阻断**：最后路点之后立即 `NEAR_RGB_REJECTED:LOCKED_TARGET_RGB_MISMATCH`→`FAULT_AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE`。源码证实靠近允许bounded RGB补偿，最终FreshFaceInsideJaws却以默认false调用ObserveLockedTarget，残差>原.04m即拒绝；紧邻前帧估计.041957m（实际拒绝帧/残差未打印，不冒充精确同帧）。尚未运行到两指模型夹持区检查，不称inside=false或目标已能夹住。最终原RGB仍完整见方块；不把旧15mm目测补偿套用新姿态，不删中心/两指门或擅改TF/落点。下一仅先用已有数据离线核对末段RGB与最终夹持参考，生产修复另说明获批，不重复已通过规划/CAN巡检。
