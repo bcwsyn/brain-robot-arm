@@ -1,0 +1,163 @@
+{
+  "scope": "authorized current-pose one-off grasp/lift, not autonomous full one-key run",
+  "operator_confirmation_exact": "已离开桌面，并稳定夹在两指之间 ，但是你为什么不再前进一点再去夹，现在只夹住了方块的很小一部分",
+  "real_lift_confirmed_by_operator": true,
+  "stable_between_fingers_confirmed": true,
+  "shallow_grip_confirmed": true,
+  "actual_grip_depth_mm": null,
+  "why_closed_too_early": "visual tip-vicinity was used for this one-off trial, without established deeper engagement; exact extra depth remains unmeasured",
+  "full_original_onekey_cycle_success": false,
+  "three_trial_acceptance_completed": false,
+  "trial_outcomes": {
+    "forward15": {
+      "terminal_rc": 0,
+      "wrapper_s": 36.526535,
+      "actual_delta_m": [
+        0.004865293974797236,
+        -0.0009131558761455161,
+        -3.110653017976417e-05
+      ]
+    },
+    "forward20": {
+      "terminal_rc": 2,
+      "wrapper_s": 45.906959,
+      "error": "TimeoutError('original settled arrival')",
+      "endpoint_q_confirmed_after_recovery": true,
+      "settled_before_recovery_verified": false
+    },
+    "exact_gs_usb_interface_rebind": {
+      "terminal_rc": 0,
+      "before_2s_rx_delta": 0,
+      "after_4s_rx_delta": 9700,
+      "no_robot_command": true
+    },
+    "original_entry_gripper_only": {
+      "terminal_rc": 1,
+      "wrapper_s": 113.112418,
+      "terminal_state": "P4_GRIPPER_TEST_CONTACT_CANDIDATE_NO_LIFT",
+      "rc1_is_original_contact_candidate_contract": true,
+      "torque_command_Nm": 0.5,
+      "opening_before_m": 0.0996,
+      "opening_after_m": 0.0368
+    },
+    "lift30": {
+      "terminal_rc": 2,
+      "wrapper_s": 18.924789,
+      "fraction": 0.8571428571428571,
+      "executed": false,
+      "error": "AssertionError('Original complete Cartesian plan failed')"
+    },
+    "lift20": {
+      "terminal_rc": 0,
+      "wrapper_s": 51.108728,
+      "actual_delta_base_m": [
+        -0.00020543804747147343,
+        4.466759926358144e-05,
+        0.018997185953211038
+      ],
+      "arrival": {
+        "epoch": 1792217862.8317196,
+        "stamp_ns": 1792217862831190102,
+        "q": [
+          -0.18492384400000003,
+          2.0173986000000004,
+          -1.381948568,
+          -0.12203822400000001,
+          0.684624668,
+          0.158025196
+        ],
+        "gap_m": 0.0368
+      }
+    }
+  },
+  "last_passive_snapshot": "post_lift_sdk.json; rc2 retained, q stable and last speeds zero does not imply whole-window quality passed",
+  "no_release_or_return_or_hardware_disable_or_reset_after_lift": true,
+  "owned_sources_exited": true,
+  "cleanup_caveat": "color exited 0; original-node parent/driver forced exit -9 in some runs; MoveGroup teardown SIGSEGV -11 in child log; not all children exited cleanly",
+  "production_SHA_verified_unchanged": {
+    "/mnt/hgfs/ub/brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "b0f50cfb97a40363e598bd29bc458823ccf2fba580f710e7fb4e1c50131b5558",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "aa5ccbcf6fbf9511d27e0274621f55fa44df86df6ad5807de5edf0938fdecd62",
+    "/home/johnwick/piper_ws/build/brain_robot_pick_place/grasp_lift_executor": "3b69c9755a0db791d913856a90e70b6fefff9b9bfce0908e2aae136d709808a6"
+  },
+  "normal_final_grasp_gate_fixed_or_passed": false,
+  "calibration": "2/5 qualified train plus independent07 1/1, not accepted; this post-close moved cube is not an old A/B pair",
+  "next_proposal_not_executed": "lower to support along checked inverse lift, open 100mm, at same height advance 5–10mm in checked steps, gentle close and lift; requires next scope approval, do not advance while gripping",
+  "capture_index_rows": 832,
+  "captured_state_transitions": [
+    {
+      "stamp_ns": null,
+      "epoch": 1792217596.4835107,
+      "state": "P4_WAITING_FOR_EXPLICIT_EXECUTE"
+    },
+    {
+      "stamp_ns": null,
+      "epoch": 1792217602.8324053,
+      "state": "P4_READY_FOR_EXPLICIT_EXECUTE"
+    },
+    {
+      "stamp_ns": null,
+      "epoch": 1792217622.0764456,
+      "state": "P4_GRIPPER_TEST_OPENING"
+    },
+    {
+      "stamp_ns": null,
+      "epoch": 1792217624.0784092,
+      "state": "P4_GRIPPER_TEST_CLOSING"
+    },
+    {
+      "stamp_ns": null,
+      "epoch": 1792217636.1616657,
+      "state": "P4_GRIPPER_TEST_CONTACT_CANDIDATE_NO_LIFT"
+    }
+  ],
+  "all_archive_members_SHA_verified": true,
+  "archive_member_count": 110,
+  "private_large_logs_not_published": [
+    {
+      "path": "original_close/gripper_can.log",
+      "bytes": 7831600,
+      "sha256": "5da8a4a40dad1961da97d0235ec134c014f8d5695b7b8ee6778e5d75d1eb2379"
+    }
+  ],
+  "selected_original_images": [
+    {
+      "name": "before_this_trial.png",
+      "source": "/home/johnwick/brain_robot_logs/current_grasp_attempt_20261017.CMLFnB/current_before/rgb_capture/1792217273311713736_rgb.png",
+      "sha256": "bd5d933ddfc40bb448296469367cea0be563f6fc041b7f30fd549a4f5e296bf5",
+      "bytes": 87302
+    },
+    {
+      "name": "after_additional5mm.png",
+      "source": "/home/johnwick/brain_robot_logs/current_grasp_attempt_20261017.CMLFnB/forward15/after_02.png",
+      "sha256": "3ad65b631458ff6bc18e74a461c7bc0677f588b87127d9c519df9fa9ec04a953",
+      "bytes": 87292
+    },
+    {
+      "name": "before_close.png",
+      "source": "/home/johnwick/brain_robot_logs/current_grasp_attempt_20261017.CMLFnB/close_capture/1792217602091029961_rgb.png",
+      "sha256": "a9e7a92536f99557e75fbd4a363ffb718b2af3a00944a58c1c86e3781484bc0d",
+      "bytes": 84312
+    },
+    {
+      "name": "after_close.png",
+      "source": "/home/johnwick/brain_robot_logs/current_grasp_attempt_20261017.CMLFnB/close_capture/1792217644288975074_rgb.png",
+      "sha256": "c75c99ab9a7e12394c513309dc664cfbeea3adeb9a35977574234da1506b3b26",
+      "bytes": 85742
+    },
+    {
+      "name": "before_lift.png",
+      "source": "/home/johnwick/brain_robot_logs/current_grasp_attempt_20261017.CMLFnB/lift20/before_02.png",
+      "sha256": "b60c8eaa5554b07803014e95ac46b8437ef8e21d520f9e99b4529ff34436a519",
+      "bytes": 85090
+    },
+    {
+      "name": "after_lift.png",
+      "source": "/home/johnwick/brain_robot_logs/current_grasp_attempt_20261017.CMLFnB/lift20/after_02.png",
+      "sha256": "40e24018faaef426a01e9735acbc3d3572239f59d2aa53c21672e533ad7096be",
+      "bytes": 84016
+    }
+  ],
+  "diagnostic_total_elapsed_s": null
+}

@@ -1,4 +1,10 @@
-# 当前checkpoint23：保留合适高度，已原工具水平前移约10mm，尚未闭爪
+# 当前checkpoint25：真实夹起但偏浅，保持夹住；未自动释放或续跑
+
+- 用户明确方块已离桌稳定夹住，同时只夹住很小部分。本轮先额外两段5mm、复用成功的精确gs_usb接口恢复一次、原一键P4夹爪-only缓闭0.5N·m，20mm完整路径实抬18.997mm。30mm不完整路径未执行；第二段前移断流超时和SDK全窗rc2均保留。[checkpoint25原图/数据/最后状态](docs/evidence/piper_calibration_resume_20261017/checkpoint25_confirmed_shallow_grasp/README.md)。
+- 未改生产/TF/TCP/门/限位；正常自动最终门未修、原一键全周期0、三次验收未完成。标定2/5+独立07 1/1未验收。[checkpoint24](docs/evidence/piper_calibration_resume_20261017/checkpoint24_jaw_reference_review/README.md)仅固定数据核对，两个训练隐含TCP差26.19mm、rank6/9，未采用新TCP。
+- 最后快照使能/夹爪36.8mm/抬起保持，所有源退，无释放/返回/Disable。下一建议下放支撑→张爪→同高度再前5–10mm→缓闭验证，未获下一范围批准、不自动执行。闭爪前进会带物体移动，不能加深。原回退197e064，未push；以下23记录为前轮。
+
+# 前轮checkpoint23：保留合适高度，已原工具水平前移约10mm，尚未闭爪
 
 - 用户最新明确高度已完美、允许自主向前微调。已先只读取得当前原RGB与39fresh SDK样本，再从每段新鲜反馈用原MoveIt/原adapter两段5mm，保持原请求Z/工具四元数/开口；非新一键或自主抓取替代。实际累计wrist XY9.968mm，模型指尖(10.016,-1.858,-.032)mm，朝向差.002146rad，99.6mm全开；原图质心y125→136→147像素，中心仍紫色，非最终夹持门全通过证明。[checkpoint23原图/命令/回退](docs/evidence/piper_calibration_resume_20261017/checkpoint23_forward_microadjust/README.md)。
 - 首次请求实际上没动，旧helpers宽关节容差却返回0；已不算成功。原因是本次调用遗漏原/enable_srv，新driver内部__enable_flag=false（电机本身true）；补回原接管调用后原同5mm有效，不改生产。不是CAN或用户操作造成。最后q[-.184923844,2.019579100,-1.299909436,-.136760960,.596392916,.174509776]历史快照已保存，下一不得无故重新进观测。
