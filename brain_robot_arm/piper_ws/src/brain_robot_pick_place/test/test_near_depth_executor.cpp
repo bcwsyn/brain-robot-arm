@@ -195,6 +195,12 @@ struct NearDepthReplayAccess
     t.header.stamp = n.now(); t.transform.rotation.w = 1; t.transform.translation.y = value;
     n.tf_buffer_->setTransform(t, "synthetic_offline_fixture", true);
   }
+  static void ShiftJawX(GraspLiftExecutor & n, double value) {
+    geometry_msgs::msg::TransformStamped t;
+    t.header.frame_id = "base_link"; t.child_frame_id = "gripper_base";
+    t.header.stamp = n.now(); t.transform.rotation.w = 1; t.transform.translation.x = value;
+    n.tf_buffer_->setTransform(t, "synthetic_offline_fixture", true);
+  }
   static void ColourBoxY(GraspLiftExecutor & n, float top, float bottom) {
     auto & p = n.qualified_box_message_.polygon.points;
     p[0].y = p[1].y = top; p[2].y = p[3].y = bottom;
@@ -1150,6 +1156,51 @@ TEST_F(NearDepthExecutor, RecoveredDepthOutlierDoesNotAbortRgbApproachOrAuthoriz
   EXPECT_TRUE(NearDepthReplayAccess::Correction(*node, correction));
   EXPECT_EQ(NearDepthReplayAccess::Lock(*node).header.stamp, locked.header.stamp);
   EXPECT_TRUE(NearDepthReplayAccess::DepthFlag(*node));  // Do not falsify detector flags.
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+}
+
+TEST_F(NearDepthExecutor, FrozenAutomaticCaptureReusesApproachAssociationButKeepsOriginalWorldPoint)
+{
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  const auto locked = NearDepthReplayAccess::Lock(*node);
+  const auto seed_stamp = NearDepthReplayAccess::SeedStamp(*node);
+  NearDepthReplayAccess::FrozenApproach(*node);
+  Eigen::Vector3d correction;
+  for (float shift : {.10f, .20f}) {
+    NearDepthReplayAccess::Inputs(*node, false);
+    NearDepthReplayAccess::ShiftColourBox(*node, shift);
+    ASSERT_TRUE(NearDepthReplayAccess::Correction(*node, correction));
+  }
+  ASSERT_GT(correction.norm(), .04);
+  NearDepthReplayAccess::SetCaptureReference(*node, .7, .5);
+  NearDepthReplayAccess::AtomicObservation(*node, false, .1238, .5, .9, false);
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .7, .5, true);
+  EXPECT_TRUE(NearDepthReplayAccess::Capture(*node));
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node).header.stamp, locked.header.stamp);
+  EXPECT_DOUBLE_EQ(NearDepthReplayAccess::Lock(*node).point.x, locked.point.x);
+  EXPECT_DOUBLE_EQ(NearDepthReplayAccess::Lock(*node).point.z, locked.point.z);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed_stamp);
+  // The compensated ray must NOT be substituted for the immutable capture
+  // point. A genuine point outside the jaw midplane still fails geometry.
+  NearDepthReplayAccess::ShiftJawX(*node, .04);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::ShiftJawX(*node, 0);
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .7, .5, false);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+  NearDepthReplayAccess::CaptureReferenceEvidence(*node, .7, .5, true);
+  NearDepthReplayAccess::Travel(*node, 1.0);
+  EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
+}
+
+TEST_F(NearDepthExecutor, FrozenAutomaticCaptureStillRejectsLiveIdentityJump)
+{
+  geometry_msgs::msg::PointStamped p; bool predicted = false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  NearDepthReplayAccess::FrozenApproach(*node);
+  NearDepthReplayAccess::Inputs(*node, false);
+  NearDepthReplayAccess::ShiftColourBox(*node, .30f);
+  NearDepthReplayAccess::AtomicObservation(*node, false);
   EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
 }
 

@@ -1,5 +1,7 @@
 # checkpoint32最新接力：同一方块部分出画继续靠近，原夹持通过即提前结束
 
+**33新批准覆盖本轮范围**：仅自动冻结末段最终关联复用原靠近bounded模式，锁定3D点/两指几何/真实反馈/TF/界/力矩不变，CPP与实际方法测试已改构建中。用户特别要求CAN根因而非临时重绑：已搜索官方/内核/适配器上游，旧candump因SDK关闭本机回环未包含真实TX，不能凭空排除命令；USB休眠已关/磁盘59%/bus-off0且kernelRX停，不套SDK线程退出案例。新只读精确USB观测记录OUT CAN ID和URB提交/完成，下一构建完180秒无控制/无相机基线，之后按新证据推进，不无条件原入口重跑。私有association_can_rootcause_20261017.QicLU9，回退70d6d12，[33证据](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)。下方32为历史。
+
 最终：1708e7f后原AUTO1两次均CAN守护停流。首次观测途中；一次精确gs_usb3-2:1.0重绑恢复RX+9690/60fresh后第二次观测→SEARCH→ALIGN→GRASP_READY→67/74细路点，cursor67/cycle158原25%候选完整通过但发布前精确图像TF停止更新，原守护随后停流。未闭爪抬升，提前夹持检查通过0；原40mm关联拒绝仍在，邻近修正约56–57mm，精确拒绝帧残差未知，三维夹持尚未计算。92细RGB框全非partial，实体未触发部分出画分支，不宣称已实机验证该分支。两主rc143/140.581952及297.895888秒为原守护，不是代理TERM；全源退、末SDK0fresh，当前姿态/使能未知，不再第三次盲重跑。没有Reset/Disable或新增生产范围；[32完整证据](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)。下一先只读确认恢复条件，新的关联逻辑变化须另说明批准；不重新板标定/放宽三维夹持/TF/界。下面准备实测为历史。
 
 离线/部署已过：63实际方法测试0失败、两target构建rc0/336.867505秒；源/home一致，原entry/launch/YAML/adapter未改，ELF74f1e59f…。只读SDK59fresh/末六true速度0/99.6mm、全窗rc2保留；echo18已处理/当前18。下一提交后原AUTO1实测，不把下方构建中当最新，也不把离线通过称抓起。

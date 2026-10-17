@@ -1,0 +1,330 @@
+{
+  "phase": "offline_and_passive_in_progress",
+  "rollback": "70d6d12",
+  "private_root": "/home/johnwick/brain_robot_logs/association_can_rootcause_20261017.QicLU9",
+  "full_automatic_goal_achieved": false,
+  "diagnostic_total_elapsed_s": null,
+  "speedup_claim": false,
+  "offline_results.json": {
+    "build": {
+      "returncode": 0,
+      "elapsed_s": 256.72144,
+      "targets": 2
+    },
+    "executor_tests": {
+      "returncode": 0,
+      "elapsed_s": 5.701249,
+      "tests": 65,
+      "failures": 0
+    },
+    "rollback": "70d6d12",
+    "diagnostic_total_elapsed_s": null,
+    "speedup_claim": false,
+    "src/grasp_lift_executor.cpp": "c009c80e26085a45e2b388e792377fe85bd0a0293d03456532016b67aa560399",
+    "test/test_near_depth_executor.cpp": "5ddf2886457c077c8a14f568ae8bbcb664f92023190d15b33139897caee5feba",
+    "ELF_SHA256": "5b435ecb37664baef50ee0a3e1cf425bf30edeefc652f346ab8d317cee71ef43"
+  },
+  "check_scope.json": {
+    "rollback": "70d6d12",
+    "unchanged_methods": {
+      "ObserveLockedTarget": true,
+      "LockedRgbCorrection": true,
+      "FreshColorCaptureReferenceCovered": true,
+      "AutomaticRgbApproach": true,
+      "GuardApproachView": true,
+      "GentleCloseGripper": true,
+      "EnsureRealTopDownLanding": true,
+      "FinishGraspAndLift": true,
+      "ExecuteVisualPose": true,
+      "RealTrajectoryWithinLimits": true
+    },
+    "unchanged_paths_sha256": {
+      "brain_robot_arm/scripts/start_brain_robot_cube_real.sh": "30e24f40a5e558db28865cf6ebc46ce316d08f8a019e40330491aedc02d14d54",
+      "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "f49a71f8eb94ef003db7e7cd0f1ef8fbb54dfd63c37c673ff74665d9482b1e8e",
+      "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/config/cube_detector.yaml": "947a28564618b58f58b60de86beace27fd4b56832a6acaec23f3aaba97878cdc",
+      "brain_robot_arm/piper_ws/src/brain_robot_ball_pick/launch/cube_visual_search.launch.py": "9bd35a810632262eb135a5a8dd4024d980e18a6c8773963a42dacee8fbe611a9",
+      "brain_robot_arm/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "7c25ddcc4df8baa227953e39e4b7765e5bc377e56ab852c9f0148e8ff8298bec"
+    },
+    "changed_behavior": "Only FreshFaceInsideJaws automatic frozen association reuses approach mode; world lock, capture geometry and all bounds unchanged"
+  },
+  "old_stall_analysis.json": {
+    "scope": "old retained candump windows, not complete TX evidence",
+    "sdk_local_loopback": false,
+    "missing_TX_does_not_prove_no_command": true,
+    "runs": [
+      {
+        "run": "original_run01",
+        "retained_first_epoch": 1792227332.911948,
+        "retained_last_epoch": 1792227410.158856,
+        "IDs": {
+          "0x2a1": 15339,
+          "0x2a2": 15339,
+          "0x2a3": 15339,
+          "0x2a4": 15339,
+          "0x2a5": 15339,
+          "0x2a6": 15339,
+          "0x2a7": 15339,
+          "0x2a8": 15338,
+          "0x251": 7670,
+          "0x261": 1534,
+          "0x252": 7670,
+          "0x253": 7670,
+          "0x254": 7670,
+          "0x255": 7670,
+          "0x256": 7669,
+          "0x266": 1534,
+          "0x1c0": 1534,
+          "0x265": 1534,
+          "0x1c1": 3067,
+          "0x1c2": 1535,
+          "0x264": 1535,
+          "0x1c3": 1534,
+          "0x263": 1534,
+          "0x262": 1533,
+          "0x212": 77,
+          "0x476": 1
+        },
+        "last_recorded_RX_ID_epoch": {
+          "0x2a1": 1792227410.1584,
+          "0x2a2": 1792227410.15885,
+          "0x2a3": 1792227410.158852,
+          "0x2a4": 1792227410.158854,
+          "0x2a5": 1792227410.158855,
+          "0x2a6": 1792227410.158855,
+          "0x2a7": 1792227410.158856,
+          "0x2a8": 1792227410.158396,
+          "0x251": 1792227410.158397,
+          "0x261": 1792227410.100116,
+          "0x252": 1792227410.158397,
+          "0x253": 1792227410.158398,
+          "0x254": 1792227410.158399,
+          "0x255": 1792227410.158399,
+          "0x256": 1792227410.1584,
+          "0x266": 1792227410.100737,
+          "0x1c0": 1792227410.156242,
+          "0x265": 1792227410.15625,
+          "0x1c1": 1792227410.157328,
+          "0x1c2": 1792227410.157329,
+          "0x264": 1792227410.157335,
+          "0x1c3": 1792227410.15734,
+          "0x263": 1792227410.158398,
+          "0x262": 1792227410.090206,
+          "0x212": 1792227409.560687,
+          "0x476": 1792227368.824287
+        },
+        "recorded_control_frames": [],
+        "zero_filled_0x1C_frames_are_feedback_not_TX": true,
+        "note": "Window/flush completeness is not assumed; last candump timestamp is not exact physical stop."
+      },
+      {
+        "run": "original_run02",
+        "retained_first_epoch": 1792227781.066135,
+        "retained_last_epoch": 1792227800.431341,
+        "IDs": {
+          "0x2a1": 3676,
+          "0x2a2": 3676,
+          "0x2a3": 3676,
+          "0x2a4": 3676,
+          "0x2a5": 3676,
+          "0x2a6": 3677,
+          "0x2a7": 3676,
+          "0x2a8": 3676,
+          "0x1c3": 368,
+          "0x251": 1837,
+          "0x252": 1837,
+          "0x253": 1837,
+          "0x263": 368,
+          "0x254": 1837,
+          "0x255": 1837,
+          "0x256": 1837,
+          "0x262": 368,
+          "0x1c1": 734,
+          "0x261": 368,
+          "0x266": 368,
+          "0x1c0": 368,
+          "0x265": 367,
+          "0x1c2": 366,
+          "0x264": 366,
+          "0x212": 19
+        },
+        "last_recorded_RX_ID_epoch": {
+          "0x2a1": 1792227800.431337,
+          "0x2a2": 1792227800.431337,
+          "0x2a3": 1792227800.431338,
+          "0x2a4": 1792227800.431339,
+          "0x2a5": 1792227800.431339,
+          "0x2a6": 1792227800.43134,
+          "0x2a7": 1792227800.431341,
+          "0x2a8": 1792227800.431341,
+          "0x1c3": 1792227800.182504,
+          "0x251": 1792227800.429382,
+          "0x252": 1792227800.429384,
+          "0x253": 1792227800.429385,
+          "0x263": 1792227800.182514,
+          "0x254": 1792227800.429386,
+          "0x255": 1792227800.429386,
+          "0x256": 1792227800.429387,
+          "0x262": 1792227800.425731,
+          "0x1c1": 1792227800.429375,
+          "0x261": 1792227800.429383,
+          "0x266": 1792227800.429388,
+          "0x1c0": 1792227800.431336,
+          "0x265": 1792227800.181174,
+          "0x1c2": 1792227800.181183,
+          "0x264": 1792227800.182495,
+          "0x212": 1792227799.952661
+        },
+        "recorded_control_frames": [],
+        "zero_filled_0x1C_frames_are_feedback_not_TX": true,
+        "note": "Window/flush completeness is not assumed; last candump timestamp is not exact physical stop."
+      }
+    ],
+    "recent_kernel_events": [
+      {
+        "estimated_epoch": 1792225999.882422,
+        "line": "[91918.865508] gs_usb 3-2:1.0 can0: short read (actual_length=24, minimum_length=80)"
+      },
+      {
+        "estimated_epoch": 1792227488.2671478,
+        "line": "[93407.250234] gs_usb 3-2:1.0: Configuring for 1 interfaces"
+      }
+    ]
+  },
+  "passive_baseline_start.json": {
+    "epoch": 1792229085.9819763,
+    "kind": "passive_baseline_start",
+    "duration_s": 180,
+    "no_CAN_transmitter_or_ROS_or_camera_started": true,
+    "ifindex": 14,
+    "rx": 21,
+    "tx": 0
+  },
+  "passive_baseline_result.json": {
+    "requested_s": 180,
+    "observed_tick_span_s": 179.99956607818604,
+    "elapsed_since_start_s": 203.45622777938843,
+    "ifindex": 14,
+    "initial_rx": 21,
+    "final_rx": 21,
+    "initial_tx": 0,
+    "final_tx": 0,
+    "USB_OUT_CAN_ids": {},
+    "last_rx_completion_age_s": 180.75763538999308,
+    "observer_text_lost_after_bind": 13,
+    "conclusion": "No NEW arm command is necessary for the current stuck state; retained preexisting packets do not exclude earlier trigger.",
+    "precise_pending_URB_count_unknown_due_to_lost_initial_events": true
+  },
+  "usb_device_reset_result.json": {
+    "epoch": 1792229289.5110748,
+    "elapsed_s": 0.721879243850708,
+    "target": "/dev/bus/usb/003/009",
+    "usb_device_path": "/sys/bus/usb/devices/3-2",
+    "USBDEVFS_RESET_return": 0,
+    "error": null,
+    "no_CAN_frames_sent": true,
+    "can_left_down": true,
+    "full_controller_reset": false,
+    "arm_Reset_or_Disable": false
+  },
+  "after_reset_baseline_start.json": {
+    "epoch": 1792229321.5317278,
+    "duration_s": 180,
+    "ifindex": 15,
+    "rx": 0,
+    "tx": 0,
+    "kind": "after_device_reset_passive_start"
+  },
+  "archive_members": [
+    {
+      "path": "after_reset_baseline_start.json",
+      "bytes": 140,
+      "sha256": "f4e2f3f243e5ff97503d08720bebbee5f89ba5c816ec62d8ded01a1c371af9d9"
+    },
+    {
+      "path": "analyze_old_stalls.py",
+      "bytes": 2101,
+      "sha256": "913f239efc65ae36c3468cda410bedd95d0fc4f414584440f5a45f825907b326"
+    },
+    {
+      "path": "build.log",
+      "bytes": 1519,
+      "sha256": "10cc8f247ef5d211f622dd2f3f3781a19187abde7de6cb0eb962a949e5f41dd7"
+    },
+    {
+      "path": "check_scope.json",
+      "bytes": 1350,
+      "sha256": "45dd40fbed2fb6898e13e1f1cf8b78e4663bac86753e3381f773a193410f035e"
+    },
+    {
+      "path": "check_scope.py",
+      "bytes": 1812,
+      "sha256": "db18d6bf86ac507513efaece7e25d9b3680f633235ec2fa8b7ba25eeeed77ef7"
+    },
+    {
+      "path": "executor_tests.log",
+      "bytes": 404,
+      "sha256": "829f51d1887c4a55c8e0b24a8d85fa961415b3a9c0e5d32f1ef206a94b72ae1f"
+    },
+    {
+      "path": "near_depth_executor_test.gtest.xml",
+      "bytes": 14003,
+      "sha256": "4d07f77342dd80e152ae828fd6539929f3d37797db83ef124ab21d2ea91778c4"
+    },
+    {
+      "path": "observe_usb_can.py",
+      "bytes": 5580,
+      "sha256": "d7da4ca47e670a79a6a2ed4a343c310f51d4d7a825287fac55ecd2ddcb67097d"
+    },
+    {
+      "path": "observe_usb_can_v1.py",
+      "bytes": 5108,
+      "sha256": "b39a81a98e66d579a1a35dd645ba5a189f71a7b01e90c429096730fe17db3526"
+    },
+    {
+      "path": "offline_results.json",
+      "bytes": 578,
+      "sha256": "79e94947ef878f5c960630a9e44f7f174a280de57898047667a2746b2277a5e1"
+    },
+    {
+      "path": "old_stall_analysis.json",
+      "bytes": 4311,
+      "sha256": "e79db8e5a7bfa283060e85ed503c4e6d920f50664ab7270e1c13e5e1a8d0b7cf"
+    },
+    {
+      "path": "package_checkpoint33.py",
+      "bytes": 2415,
+      "sha256": "253d0c353c3cacff6df4dd266b41dc25abe64649c7a629b9e484e4c3e47e1aee"
+    },
+    {
+      "path": "passive_baseline_result.json",
+      "bytes": 536,
+      "sha256": "aea4df24793cd685c38ce5808e01a4f74c1da3d4a9cbc092098cf66e53d9f089"
+    },
+    {
+      "path": "passive_baseline_start.json",
+      "bytes": 186,
+      "sha256": "8ffdddfc58efc68ef4aa5ae77a083db7e1474583f888f098b316cf050072a87b"
+    },
+    {
+      "path": "reset_only_usb_can.py",
+      "bytes": 1292,
+      "sha256": "096c9ab9dacb7245e036413c814bf70b1d75e7facf40869156656754b67553b2"
+    },
+    {
+      "path": "usb_after_reset.jsonl",
+      "bytes": 47614,
+      "sha256": "1e294440625e84e7dc7c29bd3301cf7023b3626678ac816472ecdcd8f8ce3b18"
+    },
+    {
+      "path": "usb_can_observation.jsonl",
+      "bytes": 206234,
+      "sha256": "74c36d0b4edf3d084205528881dfdcb60e65853fc61d0d0214baddc4e01e1386"
+    },
+    {
+      "path": "usb_device_reset_result.json",
+      "bytes": 322,
+      "sha256": "5ca7f4d9c73a160d85a938284cd08436a60ab75c8e9a8b6e38cd5d3745676c1d"
+    }
+  ],
+  "large_private_files": []
+}

@@ -4688,7 +4688,13 @@ private:
       // at the final closure decision.
       const bool partial_approach_capture = automatic_rgb_approach_enabled_ &&
         terminal_target_frozen_ && !coarse_depth_tracking_;
-      if (!ObserveLockedTarget(face, capture_stamp, predicted) ||
+      // The frozen automatic approach has already admitted bounded RGB
+      // compensation of this continuous identity. Use that SAME association
+      // policy here, not the preview's strict metric-residual threshold.
+      // ObserveLockedTarget still returns the immutable world lock; neither
+      // the RGB residual nor an outlier depth replaces the 3-D capture point.
+      if (!ObserveLockedTarget(face, capture_stamp, predicted, nullptr, nullptr, nullptr,
+          nullptr, partial_approach_capture) ||
         (near_view_recovery_ && !partial_approach_capture) ||
         near_rgb_association_bad_frames_seen_ != 0)
       {
@@ -4696,6 +4702,9 @@ private:
         return false;
       }
       if (!FreshColorCaptureReferenceCovered(capture_stamp)) {return false;}
+      if (partial_approach_capture) {
+        PublishDiagnostic("JAW_CAPTURE_AUTOMATIC_ASSOCIATION_CONFIRMED_LOCK_UNCHANGED");
+      }
       std::lock_guard<std::mutex> lock(target_mutex_);
       size = locked_object_size_m_;
     } else if (!fresh_rgbd) {

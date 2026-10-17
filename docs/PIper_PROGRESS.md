@@ -1,5 +1,15 @@
 # 2026-10-17 checkpoint32：已批准部分视野继续靠近与原夹持提前终止
 
+## 2026-10-17 checkpoint33新授权：关联统一、CAN因果调查、通过后原入口
+
+- 离线终态：65实际方法0失败，ctest rc0/5.701249秒；两target构建rc0/256.72144秒，原Eigen循环复制警告保留；home/canonical两源一致，ELF5b435ecb…。原10方法/5路径不变。新增用例证明大RGB残差可通过同目标判断，但三维不在两指、覆盖/身份/预算仍拒绝。
+- CAN反事实第一段已完成：精确接口恢复后观察180秒，ifindex14/RX21固定/TX0、USB OUT CAN ID空，最后USB接收完成已超过180秒未更新；曾返回旧0x156/echo4，不是本轮新TX。初期usbmon text_lost13，故不能精算pending11或把错误flags唯一归因；只证明当前坏状态无需新运动命令维持，不能排除历史诱因。上游已记录重绑保留队列，不能冒充本机CVE漏洞。
+- 一次仅USB-CAN设备级USBDEVFS_RESET已执行，目标/dev/bus/usb/003/009/1d50:606f，rc0/0.721879秒；不是整USB控制器/机械臂复位、未刷写/失能/发CAN帧。can0曾保持DOWN，确认观察器新段后按原固定配置UP，ifindex15；第二180秒零TX观察中，已见30个接收请求提交却尚无完成，RX0。后续不据USB复位返回0声称反馈已恢复或启动动作。0x1C接收流具体语义尚未核实，前段笼统称反馈已收窄，不能当本机发送。
+
+- 用户确认三步并特别要求CAN根治/反查命令/搜资料。仅FreshFaceInsideJaws在自动冻结细靠近调用已有bounded关联，原锁点/种子/尺寸不改，原同帧覆盖/三维夹持/TF/反馈/界碰撞/预算/.5N·m保留；CPP+真实方法测试两个路径修改，回退70d6d12，10方法/5生产路径对照不变，定向构建/65项回归中。未运动，不把旧关联待批准作为本轮阻断。
+- 实际只读uname6.8.0-138、gs_usb8816C9DF…；can0 ifindex13 ERROR-ACTIVE/RX751352固定、bus-off0，USB3-2 control=on/autosuspend=-1000/active，磁盘59%/31GB。两次32接收先停、原停止在后；旧CAN日志因SDK v0_4_0 local_loopback=false无本机TX，0x1C反馈不当控制命令，旧日志不足以排除某个命令。dmesg短帧16:33及旧xHCI非32两次同刻事件。首次查到旧SDK封装/备用driver文件后已沿原entry/setup入口修正为真实部署路径，未修改SDK/驱动。
+- 搜索SDK issue109、Linux v6.8 gs_usb、candleLight207与BroadcomxHCI原文，适用限制/URL记33；不把bus-off案例直接套在ERROR-ACTIVE，未刷写/切主从/Reset/全USB控制器重建。只加载usbmon观测，有限脚本精确bus3/device009并不发送CAN/USB，记录OUT和URB状态；初始0USB事件不能证明既有URB为0。构建完做180秒零CAN控制/无相机基线，依据新证据再推进，不把重绑恢复称根治。私有QicLU9，当前连续性/实体结果待，完整总目标未完成。
+
 - 收尾Git操作记录：`git diff --check`曾由本轮PID132876持有index.lock（fuser证实），并发暂存/提交失败，不能把末条show的rc0冒充提交成功。等待该检查自然结束rc0，尝试定向终止时PID已消失、未发送信号；锁自行消失，未删除/移动活动锁。下一串行限定暂存→cached检查→提交，保留全部他人改动。
 
 - **实测最终**：先提交1708e7f后同一原AUTO1两次，第一次观测轨迹中CAN_RX_STALLED_3S/rc143/140.581952秒；全部源退出，仅按已验证精确gs_usb3-2:1.0 unbind/bind与can0原固定1Mbps/.75/qlen1000/UP恢复一次，新ifindex13的4.001334秒RX+9690/TX0、SDK60fresh/末六true速度0/99.6mm，整窗质量rc2保留。未模块/控制器重置/机械臂Reset Disable。第二次实测观测到位→SEARCH→ALIGN→GRASP_READY→67/74细路点，cursor67/cycle158既有25%同指尖朝向候选100%通过后，发布前图像1792227800.939888对TF末1792227800.901117三次等待失败；随后原守护CAN停流并rc143/297.895888秒退出。未发布该步、未闭爪/抬升，非外层超时/代理TERM。

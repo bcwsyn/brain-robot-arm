@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint33新批准优先**：用户确认按统一关联→根治/验证CAN连续性→原入口实测推进，允许反查命令与搜索资料。仅FreshFaceInsideJaws自动冻结细靠近关联复用原bounded模式，原锁点/尺寸/种子、同帧覆盖、三维两指/反馈/TF/界碰撞/预算/0.5N·m不改；CPP/实际方法测试构建回归中，回退70d6d12。实际SDK本机回环关闭，旧candump缺TX不能证明未发；新只读USB观测补OUT/URB因果证据。先180秒零CAN控制/零相机连续性试验，未新鲜反馈不运动、不盲第三次原入口。详[33](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)，32旧关联待批准对此范围已解除，不扩为刷写/Reset/主从/全控制器重建。
+
 **checkpoint32实测最终优先**：1708e7f/63测试后原AUTO1两次，首次观测途中CAN停流；一次精确3-2:1.0重绑/原can0固定配置恢复RX+9690、SDK60fresh后，第二次真实观测→SEARCH→ALIGN→GRASP_READY→67/74细路点，发布前同帧TF停更、原CAN守护再次停流。两次自然原守护清理rc143，未闭爪抬升；不是代理TERM/预算耗尽。提前检查已运行未过，原40mm RGB关联拒绝仍在、三维夹持未计算；本次全92框非partial，部分裁切分支仅离线63回归覆盖，不称实体已验证。源全退，末SDK0fresh，当前姿态/使能未知，不据旧q运动；不第三次盲重跑。下一恢复验证接收连续性及获批后统一关联标准，不改TF/三维门/界/预算。完整[32](docs/evidence/piper_calibration_resume_20261017/checkpoint32_partial_view_early_capture/README.md)，下方待实测为历史；正式目标仍未完成。
 
 **32离线与部署通过**：63实际方法测试0失败/6.484096秒，两target构建rc0/336.867505秒；10方法/原entry等5路径不变，ELF74f1e59f…。新鲜SDK59/60、q波动0、末六true/速度0/99.6mm，全窗rc2保留。echo18已处理/当前18，复用链路，先提交后原AUTO1实测，尚无本轮实体抓取结果。
