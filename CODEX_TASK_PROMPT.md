@@ -1,5 +1,7 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+**checkpoint34最新优先：宿主日志已收到，不再重复索取**。用户提供内容尾至今天17:35，按Z+8对齐：16:57:00.439与17:03:31.445的NOT_BOUND均为相机2bc5:0557，分别晚于原CAN守护约7/8秒，不是USB-CAN1d50:606f的同刻根因证据。Workstation17.6.4/Windows11 build26200、Hyper-V/ULM已证，但官方性能文章不证明CAN停流由它造成，不擅自关闭安全功能/升级/切USB模式。本轮没有设备动作；59d1c06/65测试有效，CAN根治及第三步仍未过。下一真正需要用户Windows管理员侧限时USB ETW跟踪，再同步唯一非运动查询；这是新请求级证据，不是同一vmware.log或重复复位。会话中间截断及隐私/适用限制见[34](docs/evidence/piper_calibration_resume_20261017/checkpoint34_host_log_review/README.md)。下方33“等待宿主日志”为历史，仅本地记录未推送。
+
 **checkpoint33最终优先**：59d1c06仅自动冻结末段关联复用靠近bounded模式，65实际方法测试通过/两target构建rc0，原三维锁点/夹持/覆盖/TF/界/力矩不变。CAN两段约180秒零运动发送试验均未恢复：接口重绑后RX21固定（初始USB观测丢13，不精算URB），设备级USB复位后RX0、30个USB读请求提交0完成且无新增丢观测。唯一0x4AF读取的USB出站确实完成但无任何入站/echo/版本；GET_STATUS端点EBUSY，未清端点/重置全控制器/动机械臂。当前坏状态无需新运动指令，但历史触发命令/真实设备与VM转发根因仍未定，不宣称根治/硬件坏。第三步原入口未运行，当前无新鲜姿态/使能/开口。所有源退，已卸本轮usbmon；下一需宿主当前vmware.log约17:24–17:33 UTC+08，与[33证据](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)反查，不重复相同恢复/零发送试验、不无反馈运动。下方调查计划为历史，正式总目标未完成。
 
 **checkpoint33新批准优先**：用户确认按统一关联→根治/验证CAN连续性→原入口实测推进，允许反查命令与搜索资料。仅FreshFaceInsideJaws自动冻结细靠近关联复用原bounded模式，原锁点/尺寸/种子、同帧覆盖、三维两指/反馈/TF/界碰撞/预算/0.5N·m不改；CPP/实际方法测试构建回归中，回退70d6d12。实际SDK本机回环关闭，旧candump缺TX不能证明未发；新只读USB观测补OUT/URB因果证据。先180秒零CAN控制/零相机连续性试验，未新鲜反馈不运动、不盲第三次原入口。详[33](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)，32旧关联待批准对此范围已解除，不扩为刷写/Reset/主从/全控制器重建。

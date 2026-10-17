@@ -1,3 +1,7 @@
+# checkpoint34最新接力：宿主日志已收到，下一需Windows请求级USB证据
+
+已核实33收尾4458bea/源码59d1c06；65实际方法测试保持通过，实体未验。本轮无设备/运动/USB动作。用户新vmware.log尾至17:35已覆盖时窗，不再索要同一份。Z+8对照16:57:00.439与17:03:31.445告警设备为相机2bc5:0557，晚于两次CAN守护约7/8秒，不能误认1d50:606f或倒因为果。宿主17.6.4/Win11 build26200及Hyper-V/ULM是配置事实，不是CAN根因；官方性能说明不支持擅自关VBS/Hyper-V/升级/切USB。可见文本中间有截断，不称完整无错。当前无新鲜机械状态，不原入口/闭爪/Reset/Disable，不重复180秒/重绑/设备复位。下一需用户在Windows管理员终端配合限时/限大小USB ETW，确认开始后才同步来宾精确观察+至多一次官方非运动版本查询，未取得前停止设备试验；不能保证ETW充分区分设备与CAN上游。去身份时间线/来源/限制见[34](docs/evidence/piper_calibration_resume_20261017/checkpoint34_host_log_review/README.md)。历史推送审查未过，仅本地提交。下方33等待宿主日志已被本段替代。
+
 # checkpoint33最新接力：关联离线已统一，CAN无新控制仍静默需宿主同刻证据
 
 最终：代码59d1c06、65实际方法0失败、两target构建rc0/256.72144秒、活动ELF5b435ecb…；仅FreshFaceInsideJaws自动冻结关联口径同靠近，原锁点/三维夹持/覆盖/反馈/TF/界碰撞/预算/.5N·m不变，实体未验。CAN接口重绑后的180秒RX21/TX0固定，USB观测初始丢13，旧echo非新发送；仅USB-CAN设备级复位rc0后另一180秒RX0/TX0，30个bulk IN请求提交0完成，第二段无新增观测丢失。之后仅一个官方0x4AF读取，USB OUT提交/完成status0/20字节却无echo/版本/RX，发送成功不当CAN ACK；GET_STATUS两端点EBUSY、未CLEAR_HALT。SDK/ROS没解析或当前缺接收请求不足解释，初始触发/USB设备与VM/机械臂上游仍未分清，不能称已根治。第三步原入口因无新鲜反馈未运行，无使能/运动/闭爪/Reset/Disable。源全部退出，本轮usbmon已卸，机械姿态/使能未知。下一需要宿主新vmware.log同刻17:24–17:33 UTC+08，已提问；不重复零发送/重绑/设备复位，不全控制器重置或刷写。完整[33](docs/evidence/piper_calibration_resume_20261017/checkpoint33_association_can_rootcause/README.md)，回退70d6d12，历史推送审查未过仅本地记录。下方32/33早期计划已是历史。
