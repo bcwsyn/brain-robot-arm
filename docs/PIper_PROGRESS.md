@@ -1,3 +1,11 @@
+# 2026-10-17 checkpoint51：用户批准的一次实机通过同帧等待，后续TF/CAN停流保护停止
+
+- 用户“现在实机测试”，基线7d396bd，仅原入口AUTO_START=0先观察、最终一次有效键1，不P4、不加新控制器，不改生产代码/参数；ELF6dd5afc4…/入口30e24f40…/用户脏测试cf1b8767…保持。预检无其他控制源，can0 if17/1Mbps/.75/ERROR-ACTIVE，历史echo19/最新行仍95003.956768有效marker，未CAN重建。被动SDK6秒59fresh、q范围0/末六true/速度0/99.6mm，原全窗静止false保留，不冒标定通过；双发送方法禁止。
+- 第一旁路因PYTHONPATH覆盖ROS路径导入rclpy失败，修正保留ROS路径后唯一只读记录器运行；第一入口的外层timeout缺--foreground导致读键SIGTTIN，未进入PREPARE/未位移。原stop/stop_servo/disarm均success true，精确ROS_LOG_DIR组TERM/必要KILL＋核实timeout组KILL，旧主rc137；该启动仅清理产生同位置hold。再用同一入口timeout --foreground/600秒，实际键1进入PREPARE，真实原观测/对齐/GRASP_READY后开始自动靠近。此为一次物理动作试验，不把启动重启隐去或假称两次抓取。
+- 新配对实际READY54次，.010937–.233723s，无PAIR_REJECT/CENTER_CHECK_REJECT；粗靠近21小步0–20、量测范围.500769→.355089m。之后原质量下降/可靠模型冻结，后续iteration38、waypoint20/67。22:20:03.166精确TF所需image1792246802733544630，最新TF1792246802.698880，三次有限重试后EXACT_IMAGE_TF_UNAVAILABLE→FAULT_AUTOMATIC_RGB_LOCKED_OBSERVATION_UNAVAILABLE。22:20:05原CAN守护CAN_RX_STALLED_3S触发、入口自然rc143/原清理完成；不是外层600秒超时或代理中断。未闭爪/抬升/释放，未原样重试；同帧等待本轮有效不等于CAN根治或抓取成功，49内部原因仍未被倒推证明。
+- 末旁路历史反馈戳1792246802733960258，q[-.301065996,1.336594168,-.682967488,.979480600,.066147648,-.949633916]rad、开99.6mm；末原RGB仍桌面紫块/张爪。随后6秒只读SDK60/0fresh/rc2/errornull，不能把默认零值当当前位置或声称当前六true；无新鲜反馈不再运动。原入口未发Disable/Reset，未USB重连/CAN重建；记录器SIGINT正常0，原控制栈退出，只读任务CLI daemon TERM未退后精确KILL清理。
+- 本轮图片容量临时16384MiB以保存旧证据，两个入口维护均删除0PNG、journal0B、根60%；不是生产保留策略修改，未清盘支线。248RGB/190debug/241rawdebug/1300center是流统计，不冒逐图看完。旁路只给中心/RGB-D/框/点加接收epoch，不将其等同执行器缓存回调；私有capture/frames.jsonl4,081,863B、CAN12,965,820B及原日志/SDK/原图留存。[51证据](evidence/piper_calibration_resume_20261017/checkpoint51_pair_wait_real_once/README.md)含精简时间线、末原图、原件SHA及失败启动/清理说明；本轮未代码修复或编译，复用50的89离线通过。下一向用户报告“配对本轮通过，实体未成功，反馈已断不能继续”，不自动诊断扩展/复测。仅本地提交，历史待推送全量审查未完成，不push。
+
 # 2026-10-17 22:08+08 checkpoint50：同帧中心配对修复完成并部署，未再次实机
 
 - 用户“确认实施”批准上一条最小方案；基线549f864。只改grasp_lift_executor.cpp及test_near_depth_executor.cpp，不启动实机、不碰CAN/相机/标定支线。49内部失败戳/分支仍不可从旁路记录确证；故保留不确定性，不把中心晚到假说写成已证明的实体根因。
