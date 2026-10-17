@@ -1,3 +1,14 @@
+# 2026-10-18 checkpoint56：获准唯一实机，同帧中心单帧缺失触发原软件停止，未闭爪
+
+- 用户“同意，仅实机一次”，后只观察确认静止无抖动/异响。基线fc031ec不改生产/配置/TF/参考/门/力矩，不重新构建或部署，不P4。初始继续目标核旧报告后复用48已明确先中心模型试验顺序，不将旧六组重新做前置，不接旧06/量尺支线。
+- 初次两6秒SDK全窗staticfalse/rc2，60/58和60/59fresh、q范围0、瞬时速度脉冲；代理误加整窗门已纠正：按既有原连续3秒/30样本调用原summarize，首份[19,60)41fresh/4.013954s合格，第二无子窗和原全窗失败保留；不降阈值或用末样本0放行。原入口待机后2秒快照只核最新戳100Hz/关节200Hz/六true/q和99.6mm，不作静止试验。
+- 首次入口受代理PYTHONNOUSERSITE调用环境影响，driver导入can失败、未打开SDK/未按键/未运动，归档startup_env_failure；一个离线set-u source ROS失败亦如实保留，修命令PYTHONPATH后导入通过，无源改/依赖安装。首次正常入口处理19历史echo，原can0 down/up/1Mbps/.75，修环境时继承本轮handled计数，第二次未重复恢复；不能写“无接口恢复”。两启动0PNG删除/journal0B，根60%。
+- 原入口AUTO_START=0先看原图/q，只键1一次。23:58:20.243 PREPARE15点计划52.5s实际执行，23:59:12.336 OBSERVE_POSE_REACHED→SEARCH/ALIGN，23:59:13.264 GRASP_READY；原全开100mm。粗靠近COARSE0–20发布21段，PAIR_READY53次。
+- 23:59:35.419固定image1792252774818140264原PAIR_FRESHNESS_EXPIRED/pendingCENTER_CACHE_MISSING，image_age.601042/receipt_age.556702/waited.540592s。原ExecuteArmTrajectory observation_ok失败发软件stop并disarm，主控EOG_OR_EXTERNAL_EMERGENCY_STOP，执行器FAULT_TERMINAL_DEPTH_STAGE_FAILED；不当人为急停/CAN停流证据。独立旁路同戳RGBDqualifiedtrue、中心0条，前后相邻中心都有；原中心拒绝仅DEBUG且本轮未录selected_face_points，来源/配对/传输原因未知，不补邻帧。不曾运行新PROJECTED_CAPTURE门，55实机修复效果未验证，未闭爪/抬升/释放/返回。
+- 原stop/stop_servo/disarm CLI0/success，00:00:06.440 STOPPED，精确自有组TERM/必要KILL；初残PID后已全消失，同ROS_LOG_DIR空，记录器SIGINT0。原入口rc1为故障后清理、不称自身已完整监督末段故障。无Reset/Disable/回位/重试。末6秒SDK60/60fresh/q范围0、六true/末速度0/99.6mm；全窗静止false/rc2及无子窗照存，00:00:58.970末q[-.361509456,1.149489824,-.827386364,.156385460,.439536468,-.175050540]rad仅历史。末图紫块垫上、张爪，非物理成功。
+- [56证据](evidence/piper_calibration_resume_20261017/checkpoint56_projected_capture_real_once/README.md)，私有projected_capture_real_once_20261017.sJlr1B含所有原失败与原图/日志/SDK/CAN；208RGB/185mask/789RGBD/424中心为程序计数，不是逐帧人工审阅。旁路只加同戳mask限频保存、500s/256MiB，未添控制门。技能用于有界观测、精确追溯和安全退出，未改DDS/QoS。源码/ELF及用户cf1b8767…保持，93测试复用55。
+- 下一只离线追该一个戳的RGB-D/选中点云→中心配对/拒绝原因，先提出局部修复，不加预算、不改参考/TF/门、不重开CAN/标定，不再原样实机；本次一次运动许可已用。正式标定/完整抓取目标仍未完成、active。目标origin=https://github.com/bcwsyn/brain-robot-arm.git/main；仅本地提交，历史待推送全部版本审查未完成，未push。
+
 # 2026-10-17 checkpoint55：主线统一指尖中点的末段投影与同戳轮廓门
 
 - 用户“不大幅度偏离主线，继续修复继续推进”；基线78a1348。本轮仅修改普通中心AUTO1末段RGB期望与最终覆盖参考，未新实机/使能失能/夹爪/恢复，CAN及标定支线保持搁置。

@@ -1,4 +1,16 @@
-# checkpoint55当前：主线局部修正末段彩色参考，离线验证/部署结果见55
+# checkpoint56当前：唯一实机粗靠近21段后同帧中心缺失保护停止，未到55新彩色门
+
+用户明确“同意，仅实机一次”，并现场确认静止无抖动/异响。基线fc031ec、新ELF e0901c3c…/87ddb3d7…、原入口9f56f39a…/controller320985da…保持；无生产改动/编译/部署，不P4。原入口仅键1一次，23:58:20.243 PREPARE15点52.5秒、23:59:12.336真实观测到位→SEARCH/ALIGN→GRASP_READY，发布原粗靠近0–20，PAIR_READY53次。
+
+23:59:35.419固定RGB戳1792252774818140264在原.6s界PAIR_FRESHNESS_EXPIRED/CENTER_CACHE_MISSING；执行器原轨迹输出/到位等待的observation_ok失败发布软件急停并disarm，主控通用EOG_OR_EXTERNAL_EMERGENCY_STOP，执行器FAULT_TERMINAL_DEPTH_STAGE_FAILED。独立旁路有同戳qualified RGBD、无同戳中心，前后帧中心均存在；未采selected_face_points，中心节点拒绝仅DEBUG，所以生成/配对/传输原因未定，不说“executor只是晚到”或人为急停。新PROJECTED_CAPTURE门未执行，55修复实机未验证；未闭爪/抬升/释放/返回，无实际成功。
+
+原三个stop服务均success，精确本轮组清理，全源和记录器已退；post_cleanup确认原残PID/同ROS_LOG_DIR空。末SDK60fresh、q范围0、六true/末速度0/99.6mm，但全窗staticfalse/rc2及无连续窗照存。00:00:58.970末q[-.361509456,1.149489824,-.827386364,.156385460,.439536468,-.175050540]rad，仅历史不据此新动作，未安全返回、保持硬件使能。
+
+**勿重加临时门**：代理本轮一度把SDK整6秒static当启动条件；核2026-10-15原决策后纠正为原连续≥3秒/≥30样本，首份原数据[19,60)41fresh/4.013954秒合格。两整窗rc2/脉冲及第二份无子窗照存，不改summarize/速度阈值或加结尾条件。首次入口因调用环境PYTHONNOUSERSITE隐藏python-can，导入失败未运动/未按键，归档后仅修PYTHONPATH。该初次原入口处理19历史echo做过正常can0 down/up，修环境后继承本轮handled计数避免重复恢复；不宣称完全无接口恢复、不重开根因。两启动删0PNG/journal0B。
+
+详[56](docs/evidence/piper_calibration_resume_20261017/checkpoint56_projected_capture_real_once/README.md)，私有projected_capture_real_once_20261017.sJlr1B含所有原失败/图像/SDK/日志/summary/post_cleanup。下一只离线核该图戳RGBD/选中点云→中心来源/配对/拒绝原因，具体修复先说明获批；不重复原样实机、加.6预算/邻帧替代、回参考点/量尺/CAN支线。本次一次运动许可已用。正式标定/完整目标未完成，active；仅本地不push（历史待推送全量审查未完成），用户脏测试和其他变化保留。
+
+# checkpoint55历史：主线局部修正末段彩色参考，离线验证/部署结果见55
 
 用户要求不要偏离主线、继续修复推进。仅普通几何中心AUTO1把靠近末段与闭爪彩色覆盖统一到原ApproachAnchor指尖连线中点c_G=[0,0,.1358]m的同图精确TF/原厂D→C投影；冻结末段看同一冻结中心C，不拿可见表面点当中心。检测器复用原生产选中轮廓发布同戳原RGB mono8，执行器核同戳/frame/尺寸/同框身份与实际轮廓覆盖，原预算内有限等待，不用矩形覆盖、邻帧、latestTF或旧固定像素回退。legacy/P4原彩色门保持；模型仍明确未标定，非物理标定验收。
 
