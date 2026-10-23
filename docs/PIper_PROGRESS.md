@@ -1,5 +1,7 @@
 # 2026-10-18 02:04 checkpoint64：已获准部署两个组件，不启动设备或运动
 
+> 2026-10-23杯子本地适配：用户批准解除等待；只读bag导出16原图并审阅，选三正一负训练、不同姿态单正val/test，工具11测试过；首训练因其他原控制活动而自有TERM143保留，无活动执行器后40轮19.681秒重试0。固定阈值评测train3TP/9FP、val1TP/3FP、test1TP/2FP，开始框到真杯但仍误检，未上线/运动。旧空索引锁已改名备份、不删除/重建。详`evidence/cup_local_adaptation_20261023.md`；完整目标active未成。
+
 - 上轮955e6aa为实际进展：三源码局部修复、114方法回归/3检测器回放通过。本轮准备正式构建，用户随后明确“同意，仅部署”；无新生产算法/参数更改或新实机/J5恢复许可。
 - 原四层setup；私有known_cube_release_20261018.JlJ4Fa/build的Release -O3 -DNDEBUG/BUILD_TESTING=OFF configure rc0/9.962352秒，cmake --build仅grasp_lift_executor cup_detector_node --parallel1，rc0/262.960646秒/2Built/无编译错误警告。15源输入与规范一致，复用63的114/0及三回放，不称本轮O3套件实跑。原入口launch属ball_pick、两组件属pick_place，原安装链接即runtime build，不需新入口。
 - 首部署预检rc1/0运行写入，因运行CMake少规范BUILD_TESTING两行start_acknowledgement_test注册；完整diff证实正式target定义相同。未改/同步运行CMake，精确两行差/SHA03e44cd5…及全部运行编译头文件核对后第二轮通过，首失败日志/报告留存。

@@ -1,5 +1,7 @@
 # checkpoint64当前：已知方块连续跟踪修复已获准部署；未实机
 
+> 2026-10-23杯子续作优先：当前目标为原链路杯子抓取，用户已批准目标内所需修改、不再重复询问。新离线标注/评测工具11测试过；40轮CPU微调完成，但固定阈值val1TP/3FP、test1TP/2FP，候选未部署、不合格。原运行版已另存杯子基线，旧104不当实时断点。下一复用原bag更多视角/难负样本及冻结验证，不重复相同失败测试或回到许可等待。旧空Git锁已核验后改名保存，见`docs/evidence/cup_local_adaptation_20261023.md`，无本轮机械臂动作。
+
 用户明确“同意，仅部署”两个组件，不启动设备、不运动/操作夹爪。规范955e6aa代码无新改；Release -O3 -DNDEBUG两target构建rc0/262.960646秒，15输入匹配规范，复用63的114/0及3回放。02:04:35.796607–36.978514+08仅替换runtime两CPP/两ELF，三次相关进程0、旧四文件before_runtime备份。新执行器2b3d5c6a…/检测器284ef601…，installed原链接/部署后ldd通过。首轮0运行写入因CMake差异停止；完整diff仅两行测试注册，保持运行CMake不动，精确核正式target相同后第二轮success=true/verified，原失败留存。
 
 详[64](docs/evidence/piper_calibration_resume_20261017/checkpoint64_known_cube_deployed/README.md)，私有known_cube_release_20261018.JlJ4Fa。verification.json是部署前候选，deployment_attempt2.json为最新结果，勿据63未部署/旧SHA重复发布。入口9f56f39a…/controller320985da…/launch/YAML/运行CMake/用户脏测试cf1b8767…保持，无ROS/SDK/CAN/相机/设备/运动/使能失能/Reset/夹爪。62末J5=false/−1.319219944与用户静止见证未证恢复/支撑；仅部署许可不扩为恢复/试抓。下一先核installed执行器2b3d5c6a…，再获针对新状态的实体处理/试验范围。完整目标未验收、不complete，仅本地未push（积压历史隐私/大文件全版本审查未完）。
