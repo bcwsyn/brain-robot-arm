@@ -1,0 +1,55 @@
+{
+  "name": "20261027_cube_auto1_return_recovery_reset5x",
+  "command": "BRAIN_ROBOT_AUTO_START=1 BRAIN_ROBOT_P4_OPEN_LOOP=0 /home/johnwick/start_brain_robot_cube_real.sh",
+  "sha256": {
+    "/home/johnwick/piper_runtime_can_resume.py": "f21a873086acfc43e97fae767b259cce030ac8344ed6f778743a6ae99f3125f3",
+    "/home/johnwick/start_brain_robot_cube_real.sh": "b9a823dcbbe4dcfc6fc79ac5dfcc25a10a4fc72c95c3947933e85bed1b2d9ad7",
+    "/home/johnwick/piper_return_zero_resume.py": "b1fbf9551365f873f5bb2b5cb858e550c440f8623b255cd7f38e22c5e25e0da0",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/src/grasp_lift_executor.cpp": "1a3697a21b20d7193162eb36bd7367ab85eb0f36f89a15713fe1f4592a6b07b8",
+    "/home/johnwick/piper_ws/install/brain_robot_pick_place/lib/brain_robot_pick_place/grasp_lift_executor": "5d6c538965ea7c5e110daa06663906fb54c2f0408cbaf287134047c266334a1c",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/scripts/piper_jog_adapter.py": "d492b2d0cc88f1eb243ce09ccce24963bc62b40dfc54c0a674d73d6c02b23044",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/cube_task_real.yaml": "afce4f6cf94482276fdb68f19b721ea1679d5aa8dde28facf80df7dcf06b40bd",
+    "/home/johnwick/piper_ws/src/brain_robot_ball_pick/config/support_scene_real.json": "76375763cd58bc54af307afa71b7c87d4c9f546b53d6ba406e10d8e12b3d0015",
+    "/home/johnwick/piper_ws/src/brain_robot_pick_place/src/visual_search_controller.cpp": "93b7575f471efb1083bc88a70952dbd7b53d47cb724607f30671074e90ada62a",
+    "/home/johnwick/piper_ws/install/brain_robot_pick_place/lib/brain_robot_pick_place/visual_search_controller": "2397e6877f9987d8b5e6fee097515a656b705d36d6142bb8ba951371fb6f5700"
+  },
+  "acceptance": {
+    "full_original_entry_success": true,
+    "entry_exit": 0,
+    "elapsed_s": 339.35260033607483,
+    "real_grasp_lift_place_images_reviewed": true,
+    "preclose_CAN_recoveries": 2,
+    "recovery_kinds": [
+      "fresh_reacquire",
+      "frozen_model"
+    ],
+    "original_same_start_reset_duration_s": 112.82866419999999,
+    "reset_planned_duration_s": 22.56573284,
+    "reset_actual_start_to_complete_s": 24.38110852241516,
+    "reset_time_multiplier": 5.0,
+    "original_geometric_points_and_rate_guards_unchanged": true,
+    "joints_near_zero_completion_rad": [
+      0.0,
+      0.008722,
+      -0.007256704,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "zero_feedback_pair_delta_s": -0.010983058,
+    "final_six_axes_disabled": true,
+    "final_settled_after_disable_rad": [
+      0.0,
+      -0.002023504,
+      -0.006890380000000001,
+      0.0,
+      0.367213644,
+      0.0
+    ],
+    "post_disable_pose_is_not_claimed_to_remain_zero": true,
+    "long_term_reliability_proven": false,
+    "entire_project_goal_complete": false
+  },
+  "prior_natural_return_recovery_evidence": "/home/johnwick/brain_robot_logs/return_zero_fix_20261027.BvP2k5/final_review.json",
+  "next_stage": "Empty cup perception and grasp adaptation; no cup-flow patch deployed yet."
+}

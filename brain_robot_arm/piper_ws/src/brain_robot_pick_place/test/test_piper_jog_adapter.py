@@ -4,6 +4,7 @@
 import importlib.util
 import json
 import math
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -15,6 +16,7 @@ from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 
 SCRIPT = Path(__file__).parents[1] / 'scripts' / 'piper_jog_adapter.py'
+sys.path.insert(0, str(SCRIPT.parent))
 SPEC = importlib.util.spec_from_file_location('piper_jog_adapter', SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -46,6 +48,173 @@ def make_trajectory(samples):
         point.time_from_start.nanosec = int(round((seconds - whole_seconds) * 1e9))
         trajectory.points.append(point)
     return trajectory
+
+
+def cancel_hold(stamp=100):
+    message = make_trajectory([])
+    message.header.frame_id = 'piper_cancel_and_hold'
+    message.header.stamp.sec = stamp
+    return message
+
+
+@pytest.mark.parametrize('armed,fresh', [(True, True), (False, True), (True, False)])
+def test_observation_pause_ack_cancels_without_motion_or_rearming(monkeypatch, armed, fresh):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter.armed = armed
+    adapter._state_fresh = lambda: fresh
+    adapter.get_clock = lambda: SimpleNamespace(
+        now=lambda: SimpleNamespace(to_msg=lambda: cancel_hold(200).header.stamp))
+    adapter.trajectory = make_trajectory([(0., [0.]*6), (1., [.1]*6)])
+    before = dict(adapter.positions)
+    response = adapter._pause_for_observation(None, SimpleNamespace())
+    assert response.success is (armed and fresh)
+    assert adapter.armed is armed
+    assert adapter.command_hold_paused and adapter.trajectory is None
+    assert adapter.positions == before and not emitted
+
+
+def test_explicit_cancel_of_recorded_outside_feedback_has_no_position_or_disable(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter.joint_max[4] = 1.22108
+    adapter.positions['joint5'] = 1.222266192
+    actual = dict(adapter.positions)
+    adapter.trajectory = make_trajectory([(0., [0.]*6), (1., [.1]*6)])
+    adapter.pending_gripper_target, adapter.pending_gripper_frames = .05, 3
+    adapter._trajectory(cancel_hold())
+    assert adapter.armed and adapter.command_hold_paused
+    assert adapter.trajectory is None and adapter._integrating_trajectory is None
+    assert adapter.pending_gripper_target is None and adapter.pending_gripper_frames == 0
+    assert adapter.positions == actual and adapter.targets == actual
+    for _ in range(3):
+        adapter._tick()
+    assert not emitted
+
+
+@pytest.mark.parametrize('stamp,velocity,name', [(99, .1, 'joint1'), (101, 0., 'joint1'),
+                                              (101, .1, 'not_a_joint'), (101, math.nan, 'joint1')])
+def test_cancel_cannot_restart_from_old_zero_unsupported_or_nan_jog(monkeypatch, stamp, velocity, name):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter._trajectory(cancel_hold())
+    message = JointJog()
+    message.header.stamp.sec = stamp
+    message.joint_names, message.velocities = [name], [velocity]
+    adapter._joint_jog(message)
+    adapter._tick()
+    assert adapter.command_hold_paused and not emitted
+
+
+def test_new_nonzero_jog_after_cancel_rebases_measured_pose_without_old_path(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter._trajectory(cancel_hold())
+    adapter.positions['joint1'] = .04
+    message = JointJog()
+    message.header.stamp.sec = 101
+    message.joint_names, message.velocities = ['joint1'], [.1]
+    adapter._joint_jog(message)
+    adapter._tick()
+    assert not adapter.command_hold_paused and adapter.trajectory is None
+    assert emitted[-1].position[0] == pytest.approx(.042)
+
+
+def test_new_trajectory_after_cancel_keeps_original_inward_prefix_rules(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter.joint_max[4] = 1.22108
+    adapter.positions['joint5'] = 1.222266192
+    adapter._trajectory(cancel_hold())
+    points = []
+    for t, v in [(0., 1.222266192), (.1, 1.22108), (.2, 1.20)]:
+        p = [0.]*6
+        p[4] = v
+        points.append((t, p))
+    message = make_trajectory(points)
+    message.header.stamp.sec = 101
+    assert adapter._trajectory_rejection_reason(message) is None
+    adapter._trajectory(message)
+    assert adapter.armed and not adapter.command_hold_paused
+    assert adapter.trajectory is message and not emitted
+
+
+def test_cancel_rejects_cached_trajectory_and_does_not_relax_new_endpoint(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter._trajectory(cancel_hold())
+    old = make_trajectory([(0., [0.]*6), (.5, [.01]*6)])
+    old.header.stamp.sec = 99
+    adapter._trajectory(old)
+    assert adapter.command_hold_paused and adapter.trajectory is None
+    bad = make_trajectory([(0., [0.]*6), (.5, [2.]*6)])
+    bad.header.stamp.sec = 101
+    adapter._trajectory(bad)
+    assert not adapter.armed and not emitted
+
+
+def test_delayed_cancel_cannot_override_newer_stamped_motion(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    message = make_trajectory([(0., [0.]*6), (.5, [.01]*6)])
+    message.header.stamp.sec = 101
+    adapter._trajectory(message)
+    adapter._trajectory(cancel_hold(100))
+    assert not adapter.command_hold_paused and adapter.trajectory is message
+    assert not emitted
+
+
+def test_cancel_pause_still_disarms_on_stale_feedback(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter._trajectory(cancel_hold())
+    adapter._state_fresh = lambda: False
+    adapter._tick()
+    assert not adapter.armed and not emitted
+
+
+def test_only_new_gripper_command_after_cancel_can_resume_measured_hold(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter.gripper_effort_nm, adapter.gripper_command_repeats = 1., 3
+    adapter.positions['joint5'] = 1.2002
+    adapter._trajectory(cancel_hold())
+    command = JointState()
+    command.position = [.05]
+    command.header.stamp.sec = 99
+    adapter._gripper_command(command)
+    assert adapter.command_hold_paused and adapter.pending_gripper_target is None
+    command.header.stamp.sec = 101
+    adapter._gripper_command(command)
+    adapter._tick()
+    assert not adapter.command_hold_paused
+    assert emitted[-1].position[4] == adapter.positions['joint5']
+    assert emitted[-1].position[-1] == .05
+
+
+def test_cancel_barrier_still_rejects_old_commands_after_new_motion_started(monkeypatch):
+    adapter, emitted = takeover_adapter(monkeypatch)
+    adapter._arm(None, SimpleNamespace())
+    adapter._trajectory(cancel_hold(100))
+    new = make_trajectory([(0., [0.]*6), (.5, [.01]*6)])
+    new.header.stamp.sec = 102
+    adapter._trajectory(new)
+    assert not adapter.command_hold_paused
+    old = JointJog()
+    old.header.stamp.sec = 99
+    old.joint_names, old.velocities = ['joint1'], [.1]
+    adapter._joint_jog(old)
+    assert all(v == 0. for v in adapter.velocities.values())
+    assert adapter.last_motion_stamp_ns == 102000000000
+    gripper = JointState()
+    gripper.header.stamp.sec = 99
+    gripper.position = [.02]
+    adapter._gripper_command(gripper)
+    assert adapter.pending_gripper_target is None
+    new.header.stamp.sec = 99
+    adapter._trajectory(new)
+    assert adapter.last_motion_stamp_ns == 102000000000
+    adapter._trajectory(cancel_hold(101))
+    assert not adapter.command_hold_paused and not emitted
 
 
 def test_accepts_continuous_bounded_trajectory():
@@ -266,10 +435,12 @@ def takeover_adapter(monkeypatch, positions=None):
     return adapter, emitted
 
 
-def test_recorded_fifth_grip_arm_and_idle_ticks_do_not_clip(monkeypatch):
-    audit_path = (Path(__file__).resolve().parents[5] / 'docs/evidence/'
-                  'piper_calibration_p1_20261015/new_pair06/attempt01/'
-                  'grip_capture/takeover_audit.json')
+def test_recorded_fifth_grip_arm_and_fresh_idle_ticks_do_not_clip(monkeypatch):
+    relative = Path('docs/evidence/piper_calibration_p1_20261015/new_pair06/'
+                    'attempt01/grip_capture/takeover_audit.json')
+    roots = [Path('/mnt/hgfs/ub')]
+    audit_path = next((root/relative for root in roots if (root/relative).is_file()),
+                      roots[0]/relative)
     audit = json.loads(audit_path.read_text())
     q = dict(zip([f'joint{i}' for i in range(1, 7)], audit['actual_q']))
     adapter, emitted = takeover_adapter(monkeypatch, q)
@@ -280,6 +451,7 @@ def test_recorded_fifth_grip_arm_and_idle_ticks_do_not_clip(monkeypatch):
     assert response.success
     for tick in range(100):
         monkeypatch.setattr(MODULE.time, 'monotonic', lambda: 100.0 + tick * .02)
+        adapter.last_state_time = 100.0 + tick*.02
         adapter._tick()
     assert len(emitted) == 100
     for message in emitted:
@@ -321,13 +493,13 @@ def test_idle_hold_is_not_a_move_to_visual_envelope(monkeypatch):
     assert emitted[-1].position[0] == .5
 
 
-def test_old_outside_target_is_not_replayed_after_feedback_reenters(monkeypatch):
+def test_large_feedback_reentry_does_not_replay_outside_target_or_implicitly_reanchor(monkeypatch):
     adapter, emitted = takeover_adapter(monkeypatch, {'joint3': -1.551364696})
     adapter._arm(None, SimpleNamespace())
     adapter.last_command_time = 100.0
     adapter.positions['joint3'] = -1.399
     adapter._tick()
-    assert emitted[-1].position[2] == -1.399
+    assert not emitted and not adapter.armed
 
 
 def test_in_bounds_jog_still_uses_original_visual_envelope(monkeypatch):
@@ -416,7 +588,10 @@ def test_final_bounded_step_is_not_overwritten_by_idle_hold(monkeypatch, side, s
     assert adapter.trajectory is not None
     # Model a delivered final command and feedback, without simulating CAN.
     adapter.positions['joint3'] = bound
-    adapter._tick()
+    for step in range(1, 30):
+        progress_tick(adapter, monkeypatch, 101.+step*.02)
+        if adapter.trajectory is None:
+            break
     assert emitted[-1].position[2] == bound
     assert adapter.trajectory is None
 
@@ -527,50 +702,61 @@ def test_fresh_but_nonmoving_feedback_has_bounded_command_lead(monkeypatch, goal
     assert adapter.trajectory is not None
 
 
-def test_feedback_pause_resets_accumulation_without_shortening_original_watchdog(monkeypatch):
+def test_feedback_pause_emits_no_cached_position_and_recovery_is_continuous(monkeypatch):
     adapter, emitted = progress_adapter(monkeypatch, -.3)
     for step in range(1, 6):
         progress_tick(adapter, monkeypatch, 100. + step * .02)
     assert emitted[-1].position[3] < -.01
+    before = len(emitted)
+    previous = emitted[-1].position[3]
     progress_tick(adapter, monkeypatch, 100.32, fresh=False)
-    assert emitted[-1].position[3] == 0.
+    assert len(emitted) == before
     assert adapter.armed and adapter.trajectory is not None
     for now in [101., 110., 118.]:
         progress_tick(adapter, monkeypatch, now, fresh=False)
-        assert emitted[-1].position[3] == 0.
+        assert len(emitted) == before
     # Recover in the original 25s grace, one normal tick from actual feedback.
     adapter.last_tick = 118.
     progress_tick(adapter, monkeypatch, 118.02)
-    assert emitted[-1].position[3] == pytest.approx(-.189*.02)
+    assert abs(emitted[-1].position[3] - previous) <= .189*.02+1e-12
 
 
-def test_event_loop_gap_resets_old_lead_even_when_feedback_arrives_first(monkeypatch):
+def test_event_loop_gap_reanchor_cannot_jump_last_wire_target(monkeypatch):
     adapter, emitted = progress_adapter(monkeypatch, -.3)
     for step in range(1, 6):
         progress_tick(adapter, monkeypatch, 100. + step * .02)
+    previous = emitted[-1].position[3]
     adapter.last_state_time = 118.
     adapter.last_tick = 117.98
     progress_tick(adapter, monkeypatch, 118.)
-    assert emitted[-1].position[3] == pytest.approx(-.189*.02)
+    assert emitted[-1].position[3] == pytest.approx(previous-.189*.02)
 
 
-def test_actual_feedback_jump_reanchors_instead_of_replaying_old_lead(monkeypatch):
+def test_incompatible_actual_jump_stops_without_absolute_target_jump(monkeypatch):
     adapter, emitted = progress_adapter(monkeypatch, -.3)
     for step in range(1, 6):
         progress_tick(adapter, monkeypatch, 100. + step * .02)
+    before = len(emitted)
     adapter.positions['joint4'] = .25
     progress_tick(adapter, monkeypatch, 100.12)
-    assert emitted[-1].position[3] == pytest.approx(.25-.189*.02)
+    assert len(emitted) == before
+    assert not adapter.armed
 
 
-def test_new_trajectory_does_not_reuse_previous_command_accumulation(monkeypatch):
+def test_new_opposite_trajectory_does_not_jump_across_actual_anchor(monkeypatch):
     adapter, emitted = progress_adapter(monkeypatch, -.3)
     for step in range(1, 6):
         progress_tick(adapter, monkeypatch, 100. + step * .02)
+    previous = emitted[-1].position[3]
     goal=[0.]*6;goal[3]=.05
     adapter._trajectory(make_trajectory([(0., [0.]*6), (.1, goal)]))
+    before = len(emitted)
     progress_tick(adapter, monkeypatch, 100.12)
-    assert 0. < emitted[-1].position[3] <= .189*.02+1e-12
+    assert len(emitted) == before  # No off-path intermediate just to limit speed.
+    for step in range(2, 30):
+        progress_tick(adapter, monkeypatch, 100.1+step*.02)
+    assert len(emitted) > before
+    assert all(0. <= m.position[3] <= .05 for m in emitted[before:])
 
 
 def test_lagging_simulated_feedback_eventually_completes(monkeypatch):
@@ -587,11 +773,11 @@ def test_lagging_simulated_feedback_eventually_completes(monkeypatch):
 
 
 @pytest.mark.parametrize('state_age', [-.01, .201])
-def test_invalid_integration_age_holds_actual_without_consuming_trajectory(monkeypatch, state_age):
+def test_invalid_integration_age_emits_no_cached_actual(monkeypatch, state_age):
     adapter, emitted = progress_adapter(monkeypatch)
     adapter.last_state_time = 100.02 - state_age
     progress_tick(adapter, monkeypatch, 100.02, fresh=False)
-    assert list(emitted[-1].position) == [0.] * 6
+    assert not emitted
     assert adapter.trajectory is not None
 
 
@@ -601,3 +787,48 @@ def test_joint_state_timeout_remains_the_original_disarm_boundary(monkeypatch):
     progress_tick(adapter, monkeypatch, 126., fresh=False)
     assert not adapter.armed
     assert not emitted
+
+
+def test_twenty_step_recorded_failure_shape_never_publishes_cached_actual(monkeypatch):
+    adapter, emitted = progress_adapter(monkeypatch, -.3)
+    for step in range(1, 21):
+        progress_tick(adapter, monkeypatch, 100.+step*.02)
+    previous = emitted[-1].position[3]
+    assert previous == pytest.approx(-.0756)
+    before = len(emitted)
+    progress_tick(adapter, monkeypatch, 100.62, fresh=False)
+    assert len(emitted) == before and adapter.armed
+    progress_tick(adapter, monkeypatch, 100.64)
+    assert abs(emitted[-1].position[3]-previous) <= .189*.02+1e-12
+    assert abs(emitted[-1].position[3]) <= .1
+
+
+def test_all_axes_output_bounds_survive_repeated_gaps_and_opposite_new_plans(monkeypatch):
+    adapter, emitted = progress_adapter(monkeypatch, -.3)
+    goals = [[-.1, .15, -.2, -.3, .1, -.2], [.1, -.1, .15, .2, -.1, .2]]
+    for step in range(1, 1001):
+        now = 100.+step*.02
+        if emitted:
+            for index, name in enumerate(adapter.joint_names):
+                adapter.positions[name] += .15*(emitted[-1].position[index]-adapter.positions[name])
+        if step in (1, 251, 501, 751):
+            monkeypatch.setattr(MODULE.time, 'monotonic', lambda: now-.02)
+            start = [adapter.positions[n] for n in adapter.joint_names]
+            goal = goals[(step//250) % 2]
+            points = [(i*.1, [u+(v-u)*i/10 for u, v in zip(start, goal)]) for i in range(11)]
+            adapter._trajectory(make_trajectory(points))
+        before = len(emitted)
+        stale = step % 29 in (0, 1, 2, 3)
+        if stale:
+            adapter.last_state_time = now-.21
+        progress_tick(adapter, monkeypatch, now, fresh=not stale)
+        if stale:
+            assert len(emitted) == before
+        if len(emitted) > before:
+            m = emitted[-1]
+            for index, name in enumerate(adapter.joint_names):
+                assert adapter.joint_min[index] <= m.position[index] <= adapter.joint_max[index]
+                assert abs(m.position[index]-adapter.positions[name]) <= .1+1e-12
+                if before:
+                    assert abs(m.position[index]-emitted[-2].position[index]) <= .189*.02+1e-10
+        assert adapter.armed

@@ -34,6 +34,109 @@ inline double BoundedStep(double current, double target, double maximum_step)
   return current + std::clamp(target - current, -maximum_step, maximum_step);
 }
 
+// Coordinated near-look segment: one common ratio keeps J2/J3 on the
+// reviewed joint-space line instead of finishing the smaller delta first.
+inline Point PairedStep(Point current, Point target, double maximum_step)
+{
+  for (double value : {current.horizontal, current.vertical, target.horizontal,
+      target.vertical, maximum_step}) {
+    if (!std::isfinite(value)) {
+      throw std::invalid_argument("Non-finite paired search step");
+    }
+  }
+  if (maximum_step <= 0.0) {
+    throw std::invalid_argument("Non-positive paired search step");
+  }
+  const double dh = target.horizontal - current.horizontal;
+  const double dv = target.vertical - current.vertical;
+  const double distance = std::max(std::abs(dh), std::abs(dv));
+  if (distance <= maximum_step) {return target;}
+  const double ratio = maximum_step / distance;
+  return {current.horizontal + dh * ratio, current.vertical + dv * ratio};
+}
+
+enum class NearPhase {INACTIVE, HOLD, MOVE, SETTLE, COMPLETE};
+
+inline bool UpperLimitBlocksAlignment(double measured, double upper,
+  double requested_velocity, double tolerance)
+{
+  return std::isfinite(measured) && std::isfinite(upper) &&
+    std::isfinite(requested_velocity) && std::isfinite(tolerance) &&
+    tolerance > 0.0 && requested_velocity > 0.0 && measured >= upper-tolerance;
+}
+
+// Publication preflight, not a new execution allowance. A plan computed from
+// an older snapshot must not command its outside-bound prefix after feedback
+// has already moved farther inward. Replan from feedback instead of altering
+// a collision-checked waypoint or relaxing the physical adapter's validator.
+inline bool StartStillMatchesFeedback(
+  double planned, double measured, double lower, double upper, double tolerance)
+{
+  for (double value : {planned, measured, lower, upper, tolerance}) {
+    if (!std::isfinite(value)) {return false;}
+  }
+  if (lower >= upper || tolerance <= 0.0 || std::abs(planned-measured) > tolerance) {
+    return false;
+  }
+  if (planned >= lower && planned <= upper) {return true;}
+  const auto violation = [lower, upper](double value) {
+      return std::max({lower-value, value-upper, 0.0});
+    };
+  return violation(measured) > 0.0 && violation(measured) <= tolerance &&
+    (planned < lower) == (measured < lower) &&
+    violation(planned) <= violation(measured) + 1e-9;
+}
+
+// A one-shot prefix, never used by current-pose resume or target-loss scans.
+// Arrival/settling are measured; elapsed travel time never counts as arrival.
+class NearLook
+{
+public:
+  void Reset(Point target, double hold_seconds, double now)
+  {
+    (void)PairedStep(target, target, 1.0);
+    if (!std::isfinite(hold_seconds) || hold_seconds < 0.0 || !std::isfinite(now)) {
+      throw std::invalid_argument("Invalid near-look timing");
+    }
+    target_ = target;
+    hold_ = hold_seconds;
+    ready_ = now + hold_;
+    phase_ = NearPhase::HOLD;
+  }
+
+  NearPhase Tick(double now, Point measured, double tolerance)
+  {
+    if (!std::isfinite(now) || !std::isfinite(measured.horizontal) ||
+      !std::isfinite(measured.vertical) || !std::isfinite(tolerance) || tolerance <= 0.0)
+    {
+      throw std::invalid_argument("Invalid near-look feedback");
+    }
+    if (!Active()) {return phase_;}
+    if (phase_ == NearPhase::HOLD && now < ready_) {return phase_;}
+    const bool arrived = std::abs(measured.horizontal-target_.horizontal) <= tolerance &&
+      std::abs(measured.vertical-target_.vertical) <= tolerance;
+    if (!arrived) {phase_ = NearPhase::MOVE; return phase_;}
+    if (phase_ != NearPhase::SETTLE) {
+      phase_ = NearPhase::SETTLE;
+      ready_ = now + hold_;
+    }
+    if (now >= ready_) {phase_ = NearPhase::COMPLETE;}
+    return phase_;
+  }
+
+  bool Active() const
+  {
+    return phase_ != NearPhase::INACTIVE && phase_ != NearPhase::COMPLETE;
+  }
+  void Cancel() {phase_ = NearPhase::INACTIVE;}
+
+private:
+  Point target_{0.0, 0.0};
+  double hold_{0.0};
+  double ready_{0.0};
+  NearPhase phase_{NearPhase::INACTIVE};
+};
+
 inline bool BoundaryReached(double current, double boundary, int direction, double tolerance)
 {
   return direction > 0 ? current >= boundary - tolerance : current <= boundary + tolerance;

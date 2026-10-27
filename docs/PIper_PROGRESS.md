@@ -1,6 +1,376 @@
-# 2026-10-18 02:04 checkpoint64：已获准部署两个组件，不启动设备或运动
+# 当前进度：2026-10-27 已验收运行版回规范仓库
+
+本轮按用户“完整同步”执行，440项来源文件清单、72项差异复制，保留所有规范独有文件及覆盖前备份。源/入口/旁置恢复依赖/驱动与相机、架构v0.65和两轮原始验收已归档；最新10项基线指纹匹配。新鲜实测为历史已有339.353秒/exit0完整抓放回零失能，非本轮试机，杯子实体仍未完成。CMake只保留规范独有杯子只读入口的两行接线，不改运行算法。命令/离线结果见 `evidence/runtime_sync_20261027/verification.json`，完整范围/制品/回退见同目录README。同步不删除、不反向部署、不新增CAN/设备/运动，也不推送GitHub；下一按已成功基线最小适配空杯，停止标定和稳定性无尽支线。
+
+# checkpoint104历史：当时局部RGB补丁已部署，隔离加载/禁止执行检查通过，实物验收与试抓尚未执行
+
+> 2026-10-23杯体轮廓进展：深度上端圆截面仍拒绝，保留失败；MobileSAM用YOLO杯框分出杯体，首帧3.12秒，无额外训练/上传。上端深度+桌面+RGB构造有尺度圆台，H约210mm/名义夹持径约59mm；单视角跨视角失败促成共享模型，另两未参与优化图IoU约.85/.81，仍仅粗定位候选，不直接闭爪。8几何测试过，原戳TF缺失样本明确跳过。详`evidence/cup_rgb_silhouette_geometry_20261023.md`；下一只读感知与原链路规划适配，生产/运动未改，独立分支保存。
+
+> 2026-10-23杯子三维核验：原5组RGB-D经原D→C正确投影，4项新离线测试通过；5组各自原戳TF成功，记录K/D/镜头变换与当前模型一致但不代表独立实物精度。深度集中上端，杯身下部仅0–11个独立RGB支持；原圆截面方法5组均拒绝，实际夹持中心保持null。下一结合上端几何、RGB轮廓和桌面补杯体，不直接按表面点闭爪、不重开底层巡检。详`evidence/cup_rgbd_geometry_review_20261023.md`；生产/运动未改，新Git锁保留，拟同仓库独立分支定向保存。
+
+> 2026-10-23杯子难负例对照：沿用已提交9d867007工具，补5训练背景裁剪（非独立场景），100轮CPU续微调93.2791秒rc0；固定conf.25/IoU.5下开发集误检清零，未训练的第三轮同场景6帧6TP/0FP/0FN，非泛化或抓取验收。候选未部署，下一进入只读RGB-D杯体几何核对。15文件首次提交已成功/检查过，不再以旧Git锁当当前提交阻断；详`evidence/cup_hard_negative_validation_20261023.md`。
 
 > 2026-10-23杯子本地适配：用户批准解除等待；只读bag导出16原图并审阅，选三正一负训练、不同姿态单正val/test，工具11测试过；首训练因其他原控制活动而自有TERM143保留，无活动执行器后40轮19.681秒重试0。固定阈值评测train3TP/9FP、val1TP/3FP、test1TP/2FP，开始框到真杯但仍误检，未上线/运动。旧空索引锁已改名备份、不删除/重建。详`evidence/cup_local_adaptation_20261023.md`；完整目标active未成。
+
+> 2026-10-23已有成果复用：找到simulation_cup的官方/项目单类别分割权重、掩膜RGB-D杯径与开口策略；核SHA后只对保存图离线回放。项目模型虽6/6图有框，叠图实际框棋盘/夹指且无杯图误检，不能采用；官方分割0/6。几何/策略已有20纯离线测试通过，不当实体成绩，不移植仿真N力控到Nm反馈。详`evidence/cup_existing_assets_review_20261023.md`。未收到新标注/训练工具修改批准，未修改生产/连接设备或运动。
+
+> 2026-10-23杯子只读续作：复用活动ROS源，5.023秒采齐5组原RGB-D/同帧Info/静止真实q。人工逐图确认有黑杯，YOLOv8n及官方s在conf.25均0/5，旋转对照亦无改善；降低诊断阈值所得cup框在错误背景，不能放宽阈值上线。原件/模型对照与下一数据审阅路线见`evidence/cup_ros_rgbd_and_model_comparison_20261023.md`。无生产改动/本轮运动，杯子目标active未成。
+
+> 2026-10-23独立杯子目标进展：用户报告方块基本抓取成功，当前转杯子感知；已备份实际运行版本（与旧104不同），首张有杯原图YOLOv8n/classes41/conf.25漏检。60帧采集超时及EBUSY因另一原一键新启动相机源，未抢占/结束其任务；下一复用原ROS源，不重开相机。详见`evidence/cup_baseline_and_positive_probe_20261023.md`。无本轮生产修改/运动，完整杯子目标未完成；旧104不当当前实时状态。
+
+用户批准先验收局部修复及实际对准点，再尽快实机，不自动重标定。已异步询问现仍支撑隔离或现场已按规程恢复，未收到回答，不自行解除隔离/使能。复用103实测153回归的v2Release，无重编译；部署前核五源/XML/ELF SHA与宿主无活动控制器。仅CPP ba83cea3、新helper a87892f2、ELF a634d520三件逐件备份部署，安装symlink保持、运行CMake及测试/TF/TCP/桌面/限位/力矩/入口不变。deploy_local_rgb.py rc0，私有rgb_local_acceptance_20261018.E3aIEg/deployment.json为当前新保护基线，旧39f8/ae0b与57全匹配说法不再现行。
+
+verify_disabled_executor.py rc0/3.172秒：域199、原UDP-only，仅启动安装ELF，回读simulation_only/real_grasp_enabled/auto_execute/prepare_on_grasp_ready/p4_open_loop_enabled均false，execute明确拒绝。无CAN/相机/驱动或真实运动；主线程等MoveIt初始化，清理SIGINT/TERM仍等待后对身份PID301051 SIGKILL，child=-9/自有进程全退，保留原件不称正常初始化。保护SHA不变。实物投影差未解决、physical_tip_reference_accepted=false，试验次数0；下一现场恢复回执后只读核当前新鲜反馈/画面与参考，门不通过不做全自动试抓。详[evidence104](evidence/piper_calibration_resume_20261017/checkpoint104_local_rgb_deploy_pending_readonly/README.md)。手术式/PiPER流程分级验证，完整目标未成；旧index.lock/脏树保留未提交推送。
+
+# checkpoint103历史：此前源码/几何调查，“未部署”状态已由104替代
+
+实物/CAD可辨识性核验：feature_observability_audit.py实际rc0，无设备；两STL自由端面约20×7mm。即使两红点精确3D已知，关于相机6DOF的投影Jacobian仅rank4（4×6），仍缺2自由度，约140不能补足；不得用两点合成外参部署。原16日10组99.6mm恒定开口图（J4/J5/J6姿态变化）至当前图的两点LK，没有一组两点都通过FB<1px，不据此认定支架动了/parent错。旧zero-D X亦不吻合，不能直接回退旧标定。原始失败候选和输入哈希见evidence103/feature_observability_audit.py/json。
+
+阻断审计：用户恢复后的连续轮中，长度、变换链与现图/CAD/旧图安全检查完成，独立物理相机/工具参考缺口仍未解；现无在跑试验或额外运动许可，用户已支撑隔离，不能当成旧“未安排隔离”阻断。现需用户决定是否复用既有棋盘与原工具转入受控手眼重标定准备（先离线路线、实机另确认），这是下一所需范围/授权。标blocked而非complete/pause，不继续盲拟合或同配置试抓，运行版仍未部署，原153测试不代表标定/抓起。旧index.lock/用户脏树保留，未提交推送。
+
+坐标链局部核验进展：使用手术式/PiPER流程只查实际launch、相机TF和运行投影头文件。runtime_coordinate_chain_audit.py rc0/7.325s，g++探针编译/运行均0；mount重建91配对X误差2.90e−8，实际CPP对直接color投影最大1.71e−13px，283历史精确base/tool姿态自投影抵消1.80e−16m。无重复光学轴/外参或CLI YPR接反证据；这不证明物理标定正确。自投影偏差不由世界桌高/冻结C/base姿态解释，约140模型端点仍错77.76/63.92px。
+
+单帧当前RGB：初沙箱查视频不可见rc1/2，宿主只读复核serial CC1365304DG/320×240 YUYV可见，相关cam2image进程无。capture_rgb_only.py在宿主0，保持原格式/相机控制，stream-count1实际.591s，raw153600B、PNG SHA a8e7fdc5…；无ROS/CAN/臂进程或使能运动。current_tip_patch_check.py0，原红点邻域位移.915/1.190px、FB .022/.112px，只纹理对应，不能当独立TCP/真实开口/当前高度验收。读取子进程均终态，运行保护路径SHA核对不变；源153回归未重新运行，不误报新实机成功。脚本/JSON/PNG在evidence103，下一只核足够明确实物/CAD对应，不继续盲改桌高/C/长度或仅两点拟合6DOF。缺失的物理参考仍未解决、主线active未成，无新试抓许可。
+
+尺寸更正：用户补尺照、表示可能量错后，现明确轴向约140mm、误差可接受，替代先前150mm；按实物名义近似值记录，与手册一致，不继续要求反复直尺测量。尺照量的是板上高度且存在视差/姿态对应未核，不能由照片粗读50–60mm修订旧42.4历史读数；旧42.4未获明确撤回，不当精确标定真值。140与135.8差4.2mm，但已有同戳敏感性不能解释约62px纵向错位；本次只更正文档，不部署TCP/TF、不把“误差可接受”扩展成放宽碰撞/中心门。旧150脚本与结果保留为被更正输入的历史，不作为当前尺寸。支撑隔离已确认，完整目标未成，下一聚焦相机/工具参考对应而非重测长度。
+
+用户新实测轴向150mm：接收为现场数据，已支撑隔离，不重复确认；尚无尺照，精度未声明。离线命令PYTHONNOUSERSITE=1 /usr/bin/python3 .../measured_150mm_audit.py rc0，基线135.8复算一致。假设150直接等于link6局部z时，历史同图预测板上19.249mm（旧33.394），与独立尺量42.4相差−23.151mm；模型左右原点投影至标点误差84.02/69.58px，未修复约62px纵差。该计算检验的是坐标基准假设，不判用户测量错误；不直接改TCP/TF或放宽门。下一只补同次量尺侧面照片核物理接合面/URDF原点关系，无需重测/拆卸/运动。运行保护路径SHA不变、153代码测试结论不变。脚本/JSON归档checkpoint103，旧index.lock及用户脏树保留，未提交推送。
+
+现场状态更新：用户明确“已支撑并隔离”，此前安全安排缺口解除（操作者回执，非代理独立验证），不得再次当成未确认。已给现场人员轴向量取基准：夹爪—手腕安装接合平面至两自由指尖所在平面，非相机外壳/指根/斜边；请回毫米读数和侧面尺照，起点遮挡先拍照不猜，无需拆卸。当前尺寸/照片仍未收到，仅等待该外部数据；未重新使能/启动控制栈/部署或试抓。源修复153项回归结论不变，保留旧JSON现场false快照，不改写历史；用户恢复后blocked重新审计，不立即再标blocked。
+
+阻断复核：连续三轮均缺现场可靠支撑/危险能源隔离完成确认及轴向实物尺寸。前两轮已完成源码153项回归、手册140/模型135.8离线敏感性核对；本轮只复核归档，无新增现场回执、尺寸、实机许可或活动测试句柄，不能冒称等待活进程。独立实物参考仍未解，继续筛参数或同配置试抓不能构成有依据的修复。现需用户/现场外部状态改变，符合blocked阈值；目标未完成，不标complete/用户暂停，不改运行参数或发设备命令。下一收到支撑/隔离确认后说明并取得安装接合面至自由指尖连线轴向尺寸，再恢复对应链核对。旧index.lock保留，未提交推送。
+
+后续仅离线阅读已有手册第54–56页，找到9.7总长140mm（48+19+73），模型135.8mm，基准/实物版本未证同。历史精确RGB戳下仅改长度140的敏感性反而板高33.394→29.210mm，虚拟像素纵128.04→125.36，不解释独立尺量42.4或约62px错位；因此不改TCP/相机。manual_datum_audit.py首次Python用户NumPy2 ABI导入失败rc1，仅本次离线PYTHONNOUSERSITE=1复跑rc0；运行路径SHA未变、无设备。原PDF SHA及数字存[evidence103/manual_datum_audit.json](evidence/piper_calibration_resume_20261017/checkpoint103_frozen_rgb_source_repair/manual_datum_audit.json)。用户可安排人员，但支撑/隔离尚未确认，不提供带电伸手测量或运动命令。旧index.lock0B/02:08:43仍在，未删除或强行提交。
+
+最终验证：两个私有目标均构建rc0/合计374.797秒；域199、真实运动权限false的CTest rc0/13.993秒。XML实际129+19+5=153项，失败/错误均0，保留所有旧125项执行器方法。finalize_source_review.py rc0，source_review.json核五文件SHA、改动范围/空白与运行保护路径不变，自有构建/测试后代全部结束。原v1失败留档；规范CPP ba83，运行39f8/ae0b未部署，无设备操作。手术式/PiPER流程保留原门和实物/模型证据分级，测试通过不当成标定通过。
+
+用户可安排现场人员核轴向尺寸，但安全支撑及能源隔离尚未确认、尺寸未回。已说明先可靠支撑再依规隔离，不直接断电悬空设备/不先伸手量。下一只待现场安全安排后核夹爪—手腕安装接合平面至两自由末端连线轴向距离；不追加运动试验或自动失能。独立直尺42.4mm距板来源已确定。主线目标active未成，详[evidence103](evidence/piper_calibration_resume_20261017/checkpoint103_frozen_rgb_source_repair/README.md)。
+
+## 以下为构建过程历史，旧“正在构建”已结束
+
+v1构建721.271秒0，但DDS沙箱60秒8、同二进制允许本机UDP11.638秒仍8并KnownCube夹具崩溃。已证新分支误入FreezeReliableDepthModel临时frozen的提交前身份核验；125旧回归有效抓出问题，不删测试/不归咎环境。v2仅原锁内快照locked_center_valid_，提交后才新RGB；规范CPP ba83cea3，运行39f8/ae0b不改。现session20442并行重建两目标，verification_v2及最终source_review判结果，未全过/未硬件；旧失败两套完整保留。
+
+普通AUTO1冻结完整RGB分支改为同C/八顶点预测当前轮廓与实际框同类比较；规范CPP59156af5，运行仍39f8cc76/ELFae0be041。新增helper/5纯测试/4实际方法测试，旧125项均保留（之前运行源93项私有测试不可覆盖规范源）；PairMode仅停稳夹具修正。原TF/TCP/板面/界/最终门/力矩及部分裁切分支不改，无部署设备。私有构建CTxQl0/verify_source_repair.py，O3执行器已构建，129项O0实际方法仍编译，session89008/cc1plus295409持续CPU，尚无全过结论；以verification/source_review JSON为准，不重启任务。
+
+用户已明确42.4mm独立直尺测得距板。25组归档控制器末端/同图TF相差max.3378mm/.04642°，不能解释9mm指尖高差；只失败后窗口。九组重算、当前平面锚定、305图固定ID跟踪、联合红点/高度对称TCP假设皆未同时满足实物依据，均拒绝、不采用折中参数。首次重跑校验仍假定57全未变而失败已局部修为运行路径不变+规范差异显式记录，不掩盖源码修改。完整目标active未成，旧锁/脏树保留未提交推送。详[evidence103](evidence/piper_calibration_resume_20261017/checkpoint103_frozen_rgb_source_repair/README.md)；下一先完成当前回归和实际参考链可核验步骤，不直接试抓。
+
+# checkpoint102历史：真实指尖标注证明模型投影错位，修复未完成
+
+用户“确认修复”并标出101末图两根自由指尖。离线v2及幂等复跑rc0：原图人工约(66.7,186.7)/(270.7,194.0)，±3px；旧c_G投影(194.48,128.04)、紫块框中心(190.5,139.5)，不能再用虚拟点入轮廓表示实体已对齐。关节原点及原STL自由端2mm带均与标记明显错位；已排除只是关节原点/可见边缘小差异。用户实测42.4mm距板与模型33.394mm距板有别，且二者均高于29mm块；冻结C板上28.385mm与正立方块应有14.5mm中心仍矛盾，不硬移目标/直接下降。
+
+没有修改生产，57SHA同98；私有RGB候选未部署，121测试不代表实物坐标正确。平面条件数416/平移769mm候选、两标点低像素误差却预测高度65.7mm候选均拒绝，不用低重投影误差掩盖几何冲突。下一仅修真实指尖/安装光学/板面对应，再统一RGB模型纠偏；未新设备或实机，完整目标active。详[evidence102](evidence/piper_calibration_resume_20261017/checkpoint102_fingertip_projection_mismatch/README.md)。使用手术式/PiPER流程保留失败与模型/实体区分，旧锁保留未提交推送。
+
+# checkpoint101历史：现有版本单次试抓已执行，冻结中心16.51mm拒绝闭爪；只诊断未修改
+
+用户新批准一次已用；175107_90SLGT真实完成观测/粗0..13/中心冻结/原5°水平近下方路径。末到78/79后捕获等待，RGB覆盖与表面两指门均过、开口100.2mm通过；C到模型c_G仍16.511576mm>原10mm，AUTO1_CENTER_CAPTURE inside=0，最终AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE，未缓闭/抬升。末实际请求距反馈模型指尖仅.893053mm，且六CAN反馈在失败后仍接收：不是本次断流/指令未走完。原运动预算52/168未耗尽，有限cycle等待结束；执行器终态后TERM原入口，143/242.649s、自有后代全退，无Disable/回零。首入口代理错误继承Python隔离导致缺can、TX0/无动作/自行退出，完整保留，修正外层环境后才实际一次；运行代码/依赖未改。
+
+用户停后确认静止，明确要求先排查。已追原S投影→当前框残差→C路径叠加→修正位置到位→原C最终门拒绝的调用链；不扩大阈值、不部署私有RGB候选、不追加实机。离线diagnose_no_close.py rc0及输入SHA、46058原始帧/0未解析/最大高ID接收间隔约.200秒、生产57SHA全同98，见[evidence101](evidence/piper_calibration_resume_20261017/checkpoint101_original_retry_capture_diagnosis/README.md)。使用手术式/PiPER流程区分模型/实际反馈与外部标定；完整目标未成、active，旧Git锁保留未提交推送。
+
+# checkpoint100历史：用户电脑侧物理USB拔插，30秒纯接收恢复，未新试抓
+
+用户明确物理拔插而非VM菜单。新if27初DOWN/STOPPED无时序，仅原1Mbps/.75/queue1000配置/up一次成功，无down循环/重绑/控制器命令；该配置有USB控制不称全轮0设备改变。实际30.002654秒CAN socket纯接收72617帧、六高ID各3000/约99.991Hz、最大接收间隔52.762ms；30个1秒桶均非零。sysfs稍宽窗口RX+72834/TX0/errors/drop0，不同窗口不硬凑相等。SDK末10秒99/100fresh、q全窗波动0，3速度尖峰J6−32/J2−21/J2−15mrad/s使原全窗静止rc2保留；最长连续原速度合格41点/4.018秒仅历史子段，不自动当运动许可。
+
+末qSDK度[-14.097,55.437,−65.125,−1.664,53.201,2.437]、原driver rad[-.245908068,.967043028,−1.1360405,−.029026816,.928038244,.042511028]，末六true/speed0/开口100.2mm，聚合receipt约1792315442.22，过期后不当当前反馈。被动SDK/python-can发送硬拒绝，采集正常退/宿主源0，实际无使能/失能/开闭爪/运动/回零。30秒不证明长期断流根治或负载下稳定/完整抓取。
+
+生产57SHA同98，反馈上限100.3/命令100/原.5Nm/TF桌面限位门不变。下一继续离线核97末RGB平移与冻结C/10mm最终门一致性，未新定因/未改生产；不直接下前/不追加试抓，98一次许可已用。完整目标active未成；证据[100](docs/evidence/piper_calibration_resume_20261017/checkpoint100_physical_usb_reconnect_receive/README.md)，私有reconnect_receive_20261018.tE2Gu2；旧Git锁未动/未提交推送/历史审查未完。
+
+# checkpoint99最新：断流已到原始CAN接收层，未追加实机/恢复
+
+用户确认98停后静止无下沉碰桌异常。仅离线378060原始CAN帧/0未解析、缓存sysfs/模块/内核窗口核验：98高ID与2A组末同批停止，最后套接字戳1792314733.870825；97gripper_can.log实际0字节，不能比较或称无CAN。分析器首空记录assert/ResourceWarning修正后4回归过。当前同if26/dev20三秒RX/TX/errors增量0；guest power on/active/负autosuspend且累计suspended0，不盲改来宾休眠。实际gs_usb模块/loaded srcversion8816C9同，反汇编已有失败TX释放/唤醒修复，不按裸v6.8声称缺修复。stall无同刻kernel USB/CAN记录不证明底层健康；仍不能唯一定位固件/宿主/物理CAN。
+
+生产57SHA全同98，0源码/配置/设备改变，无新socket发送/USB控制请求/相机/驱动/一键/运动。100.3反馈/100命令/原力矩、TF桌面限位和门不变。单次许可已用，不追加试抓/直接下前/自动重连。下一拟现场获批后仅电脑侧USB-CAN物理拔插一次，再先纯接收连续性，不等同此前VMware菜单重连或已根治；不动机械臂电源/CAN线，不自动使能。用户无原生Linux条件仍有效，不重复索取旧宿主日志/ETW。97末16.6mm残差/10mm最终门及完整抓取仍待，不承诺CAN恢复即成功。详[99](docs/evidence/piper_calibration_resume_20261017/checkpoint99_can_stall_layer_audit/README.md)，私有can_stall_layers_20261018.WTZOqh。本轮新增证据进展，目标active未成；旧index.lock保留未提交推送/历史审查未完。
+
+# checkpoint98：反馈上限100.3mm局部发布；新一次原入口粗靠近第5步再次断流
+
+用户明确100.3mm仅反馈容差，张爪目标仍100mm/.5Nm，关节界/TF/桌面ACM/中心与最终门不变。原O3正式完整私有build302.304567s0/ctest0/19near-depth回归，5路径备份部署/57新基线，头6420bb34/测试8459fb30/抓取ELFae0be041；原CPP/入口/启动控制器保持。if26原配置唯一UP、六高ID约100Hz/发送0；4秒及10秒全窗速度尖峰rc2不掩盖，真实连续31点/3秒原判据静止窗口有效，起点q全原界内。原当前→观测插值在禁止执行独立域198原桌面126/126状态有效、后代全退，实际起点一致才运行。
+
+实际命令原AUTO_START=1/P4=0入口，新日志170918_xZwBC2/196.686475s/rc143/非截止；相机自动恢复后同一次start6次reader未配，第7次.304321s应答成功（非重发start）才准备62.3秒17点→ALIGN_COMPLETE→粗0–5 .491841→.454826m，随新鲜反馈停、精确TF失败→软件保护→CAN_RX_STALLED_3S，未到中心冻结/新精细段/闭爪/抬升。实际专用22156夹爪读数全100.2mm，证明真实帧但不当最终夹持门实测。213RGB/116debug/92D对/181精确TF、32TF不可用保留、11完整组选10，35诊断/12请求记录补齐。活JSONL末行解析一次工具错误与纠正保留，不当相机故障。现场已确认静止无下沉碰桌异常，原全源收尾/宿主0，保持使能、无Reset/Disable/回零。
+
+重连仍临时而非根治，本次新一次许可已用，不自动第三次或直接补下前。下一沿本次/97实际反馈与USB/CAN日志缩小复发，不改抓取路线、限位/TF/门或加力矩。详[98](evidence/piper_calibration_resume_20261017/checkpoint98_opening_feedback_ceiling_retry/README.md)及verification/deployment，完整目标active未成，本轮有局部构建发布和实机进展，不complete/blocked。旧index.lock0B/02:08:43保留、HEAD5a2ef4eb/main/项目origin未变，未提交推送/历史审查未完。
+
+# checkpoint97：应答局部补丁已部署，一次原入口到最后下降，断流停止未闭爪
+
+停后新增离线opening_gate_audit：原头SHA50b61fed保持、g++/运行均0，100mm通过100.2mm拒绝，最后等待12聚合反馈均100.2mm。未录专用反馈/诊断，不唯一归现场返回分支。随后用户要求新一次并VMware重连，已新if26原配置唯一UP，证据新根terminal_retry_20261018.gt2mua；新许可未用，待新鲜反馈/近桌起点准备路径核验，且已问仅张爪目标100→99mm、不放宽有效性上限，待回复。不覆盖97旧实测，未追加97尝试。
+
+实际命令仍BRAIN_ROBOT_AUTO_START=1 BRAIN_ROBOT_P4_OPEN_LOOP=0 /home/johnwick/start_brain_robot_cube_real.sh。230.046711秒/rc143/55保护SHA不变/原入口收尾后全部自有后代退出/宿主相关源0；用户停后确认静止无下沉碰桌异常。没有再试、重连、Reset、Disable或回零；初始开爪/使能接管和真实六轴动作存在，未闭爪/抬升/完整周期。应答seq1/attempt1成功，观测63.6秒17点→粗0–17(.492→.368m)→质量下降冻结原可靠中心→5°近下方/水平两指候选完整预24点/下降7点通过。实际72/73到位，最终夹持尚未确认，约7秒等帧后16:54:28精确图TF失败，16:54:31CAN_RX_STALLED_3S停输出。不能说只差CAN即可保证抓住，也不拿近距离深度无效当停止原因。
+
+最后精确TF1792313667792100002模型两指水平误差.277753°/朝下倾角5.151263°，c_G对冻结C仍[15.7421,4.4782,2.7780]mm，仅模型非独立标定。实际326RGB/205debug/155原生D对/289精确TF，35完整组中选10便携；37精确TF失败不填造。已看初始、粗、准备、末段、停后原RGB/D/debug，紫块可见/夹指两侧下方；停后D无效而RGB仍见紫块。路径/图戳/数量/角度原件见[97](evidence/piper_calibration_resume_20261017/checkpoint97_deferred_start_reply_real_terminal_stop/README.md)及verification.json。
+
+启动补丁仅同请求50ms轮询/2s总限、FastDDS同reader发送前后核查、原fresh/PREPARE许可ACK后启一次worker，stop不被2s阻塞/第二start或reset不能替换。原六动作方法/stop逐字一致；旧500ms受控原生RMW三次失败，新5边界案例按预期，stop约.8ms。15gtest/4接线过，正式CMake Release120.731秒0/ctest0；正式ELF域199无硬件拒绝2/仿真接受2+stop2过，仿真后续Servo5硬停不作整体通过。v1编译期间输入变化废弃，不部署。13路径精确备份部署/55SHA新基线、源1fc2c36b/ELFb08ec7a1，原脚本/抓取ELF/TF/桌面/ACM/限位/力矩保持。实际试验前被动40/40fresh/3.913秒静止/六true速度0，没有CAN发送。
+
+本轮有实现、构建、部署和实体路线推进，完整目标仍active未完成；一次许可已用，不自动重跑。下一仅原归档离线核末段夹持确认/等帧，不宽门、不追加CAN根因支线；新实机需新许可及当前新鲜反馈。技能将修改限制启动应答所有者并分开验证层级。Git HEAD5a2ef4eb/main/项目origin未变，旧index.lock0B/02:08:43未动，未提交推送/历史推送审查未完成。
+
+# checkpoint96：启动应答隔离对照，无实机/无生产更改
+
+四类有效对照共26start/6stop均正常返回：原ACK最小8成功，实际ELF关闭权限6拒绝，原软件图+归档像素/合成q负载6拒绝，实际ELF仿真跳准备6接受/6stop。负载RGB73/D402/q2192与90/491/2846；仅域199/原UDP-only，无真实相机/CAN/驱动/适配器，禁止MoveIt执行、抓取/auto关闭，参数RPC验false。仿真后续Servo5停仅保留，不作整体行为/抓取通过。所有自有进程退出，47生产SHA同95。
+
+官方RMW源码确认错误对应服务端reader未匹配分支，上游842与704支持竞态调查而非本机根治。95MGI早于失败start约30秒已ready，非构造堵塞证明。未复现现场故障，未改全局超时/RMW/保护，不自动试抓。夹具编译/早查图/参数优先级/数组/xb错误及更正全保留，未误记为实机或负载成功。下一只做可控应答延迟/失败注入，不重复已正常负载、不无ACK运动。证据[96](evidence/piper_calibration_resume_20261017/checkpoint96_start_ack_isolated_comparison/README.md)。本轮进展，完整目标未完成；旧锁保留，无提交/推送。
+
+# checkpoint95：获批近竖直水平两指路线已部署，实机入口在启动确认处停止
+
+26几何/接线与23gtest过；历史原场景回放12例，0°不完整、5/10/15°九例完整且原限位内。O3首360秒超时124，精确编译器清理；第二原O3编译351.104秒/链接3.315秒均0，七路径备份部署、新47保护SHA。原末段先高位姿态建立、同C上24mm固定朝向垂直下降，禁RGB追相机转腕/姿态替代，保留粗中心冻结、原RGB平移与最终门/TF/桌面/限位/力矩。仅离线可达，不冒充实机通过。
+
+用户重连后新if25原配置up一次/5秒RX+11647/TX0，被动最新39/40fresh；原入口唯一实际161857_cLtro4全栈就绪后START_REPLY_FAILED三次→START_ACK_FAILED，149.333秒自行1，未搜索/靠近/新路线/闭爪抬升；初始开爪和使能接管存在。后J2界外错误支持停止hold继发，非原起因，底层ACK原因尚未定，不扩界。94RGB/37D配对/10精确图戳TF+debug组原件存档；自有源全退，47SHA未改，未Disable/回零。用户仅确认复位位置，不自动追加实机。下一只查原入口应答，完整自主任务仍未成。详细命令/失败/图像/备份见[95](evidence/piper_calibration_resume_20261017/checkpoint95_level_neardown_deploy_start_ack_failure/README.md)。旧index.lock保留，无提交/推送。
+
+# checkpoint94：水平两指/高位姿态/上方下降候选，原限位可达性未通过
+
+用户本轮批准修改并最后实机，确认93实际接触软层，后已现场按规程退离复位。私有候选和逐路点几何/原执行器接线13测过，原O3编译164.892秒/链接1.503秒均0，未部署。两条顺序不同的高位路径在原两层桌面/原限位、禁止执行独立模型各六yaw全失败，第一fraction .354–.434、第二 .514–.667；不能执行部分路径。24端点IK仅最终C五yaw成功，J5约69.33°，上方点未求出解；同解分支上方24mm数值FK约73.87°，越原70°，仅诊断不改界/不发命令。历史91输入来源及非全局不可能性限制详[94](evidence/piper_calibration_resume_20261017/checkpoint94_level_topdown_candidate/README.md)。所有模型会话自有后代全退。
+
+当前仅一次4秒硬禁CAN发送的被动SDK，40采样/0fresh/rc2/latest=null，不能基于用户复位描述或累计RX运动。不追CAN根因、不重连/失能/Reset。新实机许可未使用；生产43SHA同93完全保持，原TF/c_G/场景/ACM/界/力矩/原入口不变。下一需用户明确严格竖直布局或允许水平两指+近竖直小俯仰的上方下降范围，不暗退旧斜抓。构建通过不当整段或实机通过，本轮为进展、总目标未成。旧index.lock未动，无提交/推送。
+
+# checkpoint93：局部部署/一次原入口实测/末段倾斜及桌面包络因果诊断
+
+当前事实和后续边界以[93证据](evidence/piper_calibration_resume_20261017/checkpoint93_guard_deploy_trial_halt_diagnosis/README.md)为准：44原方法对照及原O3构建通过后已获批部署GuardApproachView畸变补丁；原AUTO1唯一试抓已使用，实到60/65，61/65碰撞规划fraction0停止，无闭爪/抬升，非预算耗尽。用户确认静止无下沉碰撞异常。相机只读图及真实失败q模型FK支持末段仍主动旋转：首末实际总旋转48.052°，下一指令49.037°；并非已证明驱动突然失控。原场景link8进入含5mm裕量的棋盘/白桌包络约.683/3.107mm；同目标离线碰撞开0、仅隔离反事实关1，生产从未关碰撞。服务启动超时/-21诊断失败及修正、初夹具/编译/数值oracle失败均原样保留。生产其余43SHA不变，自有后代全退；原入口143来源未定，不当CAN根因。
+
+本轮是部署、真实主线尝试和判因的实质进展，不是完整抓取完成。下一仅离线处理末段朝向与RGB修正耦合，65.655mm修正累积尚未完全定因，不借此改TF或放宽原门。无第二次实机许可，旧锁未动/未提交推送。详细命令、退出码、原件SHA和失败见93便携包。
+
+# checkpoint92：采集器修复及实时只读通过；试抓前CAN无新RX，未运动
+
+仅私有采集工具绝对deadline/报告保存修复，8离线测试过；唯一新只读会话20.983s/全自有进程退出/capture0+metadata0，RGB60/nativeD204/观察57/cloud57/rawInfo58/debug45/中心输出3、臂/夹爪/关节命令0。5同帧原件及图戳TF/D/K配对核验通过，4证据测试过；原中心节点收尾重复shutdown1保留，不能称全子0。生产43SHA不变，无机器人控制/使能/失能/运动；91配对部署不动。5存档帧是370–373mm粗数据，未配存较早3中心数值，不能宣称中心冻结/正式标定/实际抓取通过。
+
+净只读can0计数2.006s，同ifindex23，RX/TX/errors均0，无新鲜反馈；不做断流根因/重建恢复。已询问新原入口一次模型参考试抓与现场确认、披露9.5–9.9mm残差；随后告知还需恢复反馈。生成记录时待回复，不按旧许可自动动。下一仅待新许可/现场及当前真实反馈；主线不改不放门。[92证据](docs/evidence/piper_calibration_resume_20261017/checkpoint92_readonly_deadline_and_live_acceptance/README.md)，旧index.lock未动，无提交/推送，总目标未完。
+
+# checkpoint91：批准配对部署完成；只读参数/静态TF通过，实时图像报告缺失
+
+用户批准仅部署/只读，不运动。规范及运行的D+对应9+1安装估计和90两ELF成套发布，14项备份/逐SHA；安装链接、桌面/ACM、限位、c_G/正式approved=false、原动作/力矩/入口不变。实际安装检测器参数D/K/R/t全值一致，实际静态mount及新serial/内部TF配对误差<1e−6；无设备复核子[0,0]/清理true，5部署离线检查通过。相机只读26.5694s/全后代清退/metadata0；采集器总截止编排错误加失效上下文查询使其保存前退出，**无acceptance.json**，不能称实时同帧/中心/当前baseTF或反馈通过，亦不能认定某传感器流0。未再开相机，无机械臂控制/CAN/使能失能/运动。
+
+部署前原两层场景完整预+下降规划：旧1/.4，新1/1（58/20预、5/7下降），历史邻近帧而非原冻结D/当前状态。固定K+D的原9+1 max3.2047mm≤10mm；9.540–9.943mm独立RGB/nativeD残差仍在。内参自由拟合导致独立残差与留出严重恶化，全拒绝；工厂K不变。实际executor窄RPC行为D5通过/D4拒绝/命令0，但无模型/MoveIt收尾两-9，不能称完整集成通过；6数学、2清理测试已过。部署前IR诊断五路回调0且容器遗留，实际设备到最终清理185.221s超过30秒，原始失败保存；之后部署只读确实26.569s全退。详[91证据](docs/evidence/piper_calibration_resume_20261017/checkpoint91_matched_model_deploy_readonly/README.md)，私有intrinsic_metric_check_20261018.OV5uHI。下一仅离线修采集器后有限只读验收，正式抓取待新许可/新鲜状态；旧index.lock未动、未提交/推送，总目标未完成。
+
+# checkpoint90：一致畸变链局部源码已落地，运行部署/实机仍待几何验收
+
+规范8文件新增共享前逆畸变、检测选点/射线/投影/尺寸/rawInfo与nearRGB同D，原executor参数读取第11项；原4执行区段逐字不改，C/c_G、限位/TF/桌面/力矩/入口/状态机保持，运行版未部署。32 C++回归过、两真实候选Release编译链接0（181.88s）；不是全工作区构建。
+
+源接线pytest9过1旧字符串失败（baseline同失败、未改断言）；实际RPC完整fixture编译160s超时124，未运行。V6域198文件回放121×2：零D98完整/23缺、driver90完整/31缺，完整帧样本/云条件全匹配、射线max1.474e−8m，实云116/115；D服务读回正确，两个detector0退出，全量rc2，不称全绿。V1..V6全保留，夹具错误/缺失不改生产门、DDS/CAN。首“Info戳覆盖”解释已撤回，owner无戳比较。已看对应原RGB/nativeD/新debug，紫块完整可见、前景双指未遮挡；仅历史回放，不当当前视野/反馈。
+
+下一沿实物32mm既有网格/旧9+1处理剩余约9mm相机内度量差、配套K/D/X与轻量RPC，不混启D和旧手眼，不降桌面或直接实机。新保护基线在90 verification的protected_sha256_after；旧证据文件不回写。无物理设备/运动/使能失能，源8文件可由baseline恢复，旧锁/未commit/push。详[90](evidence/piper_calibration_resume_20261017/checkpoint90_consistent_lens_source_fix/README.md)。完整目标未成。
+
+# checkpoint89：121帧完整一致畸变回放及原桌面条件下降对照
+
+用户32mm已确认实物直尺测量。原零D121/121复现；原27通过94拒绝，两畸变顺序各28/93，原阈值不变。固定附近8帧C z原5～10mm→26～32mm，板候选也抬升、局部中心高于板14mm关系保持。不是仅固定旧native中心换手眼。9测试通过，原50标定图/121原配对逐SHA；同旧邻反馈FK非精确TF，原冻结D仍缺失。
+
+不改两层桌面/5mm裕量/限位/c_G的隔离禁止执行规划：原24mm下降fraction .4；同一近邻帧模型全XYZ变化导出的两候选各1.0。仅预姿态IK+下降对照，不是当前姿态到新预姿态转移/执行验收，raw J2预q差−.0814rad尤其不能直接执行。子进程全0/对象清理/ACM保持。
+
+官方Orbbec当前源同driver r_k重排[0,1,3,4,2]，不要凭l_k注释认定raw顺序正确；getter漏D和旧零D链是局部修复方向。仍有约9mm跨传感器残差、全局C约20mm跨度及板高未完全一致，未标定验收/部署/实机。29保护SHA不变，无设备/CAN/运动。证据[89](evidence/piper_calibration_resume_20261017/checkpoint89_consistent_distortion_replay/README.md)，完整目标未完成。
+
+# 2026-10-18 checkpoint88：实物32mm依据确认，相机-only定位TF之前的度量差和漏D源
+
+复用原9+1原件/逐图SHA，不改生产；LOO旧留出小但新姿态高度敏感。用户明确32mm用直尺在此实物量过，非仅打印标称，不再重复索问。当前2秒RX/TX0，仅读计数不恢复。相机-only17.126秒rc0，12组RGB/nativeD/同深度戳Info、同序列/参数逐值相同，无机械臂/MoveIt/执行器/当前baseTF。精确自有进程清理均0、后宿主无源。另纯RGB320→640→320约15秒rc0，9图/139跨模式H内点/.179px、半尺度，前后320265内点/.073px，最后原模式释放；无隐藏几个百分点裁切证据。
+
+12帧局部4×4稳健格（全部拒绝点保留）+原生面约.68mm RMS，在不经手眼/基座下RGB32mm模型/nativeD面中位差12.507–13.020mm/法向3.35–3.63°，rawD仍9.421–9.823mm，不能只改公共TF/降低场景门或称单一畸变已解决。实际astra getColorCameraInfo漏复制D返回零；OpenNI头仅l_k注释顺序，r_k未单注，driver重排与邻近注释不同但不能断言必错。原detector和9+1均零D，cam2image原始读取无去畸变。原50图一致像素重拟合rawD使X变化约26–28mm/2.65–2.68°，新固定原生样本高度25.5–32.1mm；仍未全链选点回放/未验收，不部署。初scope过强的r_k顺序说法保留并明确更正，不重选候选结果。
+
+9回归最终通过，初6过3失败仅新fixture近单位法向未归一化、原失败保留；ROI检出失败/87robust低覆盖失败均不冒称通过。29生产保护SHA保持，未构建部署/实机/使能失能/回零。下一仅完整离线贯通非零畸变、原生选点/中心及一致9+1，重放121旧配对数据并核残留约9mm差，不挑高结果硬过门。详[88](evidence/piper_calibration_resume_20261017/checkpoint88_camera_metric_chain/README.md)。完整目标未完成，此轮实质判别进展，旧锁不动/未提交未推送。
+
+# 2026-10-18 checkpoint87：冻结中心相对板面关系复现，公共绝对高度链离线缩小范围
+
+用户确认停后完全静止无下沉异常。本轮只用86保留数据，不开CAN/ROS/设备，不部署/运动。121严格图戳RGB/nativeD复用原生产算法，样本数与原观测全匹配；27原中心通过，94原拒绝保留。冻结邻域8组C到板区候选13.966–14.427mm，符合29mm半边，而两者base高度共同偏低；不能归为中心误用表面/减半边错误。精确冻结nativeD未保存、79K复用/非同期Info、邻反馈非精确TF均明确限制。
+
+准确运行URDF链一致；13实际TARGET_TF回放差最大0.935mm，冻结附近0.095/0.052mm。历史CAN882同周期/488近静止组，SDK纯解码交叉测试，当前模型XYZ残差中位0.058mm/最大0.183mm，旧URDF约10mm，排除当前新旧DH混用厘米误差；回读不是物理真值。RGB邻图PnP12px不采信，25ID固定LK第152帧超过原6px停止未到冻结；不放宽、不据此改标定。原报告/失败均保存。
+
+10测试最终通过；初新fixture少timestamp字段9过1失败保留；用户NumPy2/OpenCV冲突后用原系统环境分析成功，未安装依赖。初新诊断符号标签改正并测试，生产没改。29保护SHA保持；无生产构建/部署/新实机。下一复用原9+1像素/帧定义/残差查公共高度链，不硬抬目标/改TF/降障碍求过；需要新精确TF/Info只能新鲜反馈后只读，不回到断流根因。详[87](evidence/piper_calibration_resume_20261017/checkpoint87_frozen_center_height/README.md)。完整任务未完成，本轮为实质判别进展，旧锁未动/未提交未推送。
+
+# 2026-10-18 checkpoint86：两层场景部署与一次实机粗靠近，下降碰撞原因隔离复现
+
+按用户约9mm板高/直接固定白桌事实部署两层实心禁入BOX、各5mm裕量及原入口加载/组合几何回读。原54函数/控制源码/保护ELF/TF/限位/力矩保持，运行CMake旧差异保留。77候选测试、部署73通过；缺源码夹具首失败保留后补原样通过。整包编译240s rc124，如实保留；只安装Python脚本install/fast rc0、ball包配置构建rc0，不称完整C++构建通过。实际安装和真机场景回读均SHA f222dab1ffba3066dfbdafdbd5bef4c8340f2ae523fed907be1678318e8dbc83。
+
+现场新确认安全条件，四秒被动SDK硬禁发：39新鲜/静止/六轴disabled，q_mdeg[0,-144,-154,-4270,17195,6412]。原AUTO1一次到观测/19步粗靠近（编号0至18，约.496→.364m）/可靠目标冻结；预靠近完整计划，下降.4、原Y±2/±5候选.5，未执行细RGB/闭爪/抬升。40.7s后CAN停滞守护才停止并退出143，未失能/回零，用户已确认静止。冻结图戳/图像与日志全保存，不反复真实试验/不重启USB。
+
+隔离同原24mm/5点下降空世界1.0、两层.4，实际接触link7/link8板、link7白桌，ACM保持/对象移除。冻结日志base z18.09mm是可见点不是C；从原预测pre末端FK反算C z7.362mm（不是直接中心量测），与名义板面9mm不一致。下一复用capture/原中心算法查该数据链，不硬抬C或改TF/放宽障碍求过。详[86](evidence/piper_calibration_resume_20261017/checkpoint86_two_level_support_real/README.md)。部署/真实进展/因果证据为本轮实质进展，完整目标仍未完成，旧index.lock保留，未提交未push。
+
+# 2026-10-18 checkpoint85：基座参考包络历史碰撞与原规划候选，现场板高约9mm已确认
+
+用户新答明确棋盘板比白桌面高约9mm，基座直接固定白桌面。接受该近似现场几何，不再重复索问或以测量波动否认。下一场景分白桌面/板面两个高度，保留测量裕量但不改目标中心/TF/限位。
+
+本轮开始准备的0/14/20mm是全工作域实心禁入包络敏感性假设，不当实际板高部署。复用115历史指令/1567独立状态，三组分别120/179/197状态、14/22/24指令碰撞，首次零基101/93/91，观测姿态均有效。全54原规划候选首轮−21因隔离缺外部TF，原结果保留不计几何无解；沙箱NumPy/UDP权限失败也保存。最终诊断模型FK坐标转换、无TF修改，系统环境有权限域197服务rc0/4.499秒，0mm无完整候选，14/20各translation_0.25完整4点/数值子集通过；局部旋转最大fraction0.8不执行。
+
+4单测通过，实际环境对象全移除/ACM不变，无驱动/相机/运动；生产保护SHA保持，83未部署。仅历史几何与数值子集，不冒充当前反馈、完整执行门或实机成功。下一依现场确认的两层高度和既有板区覆盖做场景接入验证，非重标手眼/重复问高度。详[85](evidence/piper_calibration_resume_20261017/checkpoint85_anchored_support_path/README.md)，原件anchored_support_path_20261018.JoTT85。旧index.lock保留，未提交未push，主线目标未完成。
+
+# 2026-10-18 checkpoint84：同帧原生D支撑面分区，排除直接采用统一9mm/相机外推桌面的依据
+
+上一轮实际接线/服务为进展，本轮沿几何数据推进，无新设备采集/ROS/运动。79五帧/10原图SHA复核，同帧K、原D→C仅选ROI、三维全原生D，fit_plane原2mm阈值。先固定板全/白/黑与远桌全/左右，后追加固定近桌左右；V1源/结果不覆盖。远桌五帧高差9.342..9.575mm/法向0.210..0.250°，板RMS.710...727mm/内点97%+；近左11.906..12.406mm、近右5.872..6.786mm且法向差最大3.04°。全部白黑/区域对照保留，低RMS不代替物理准确，不能用易通过的9.4mm正式厚度。
+
+6项几何测试通过/2.09秒，两有限拟合rc0。当前相机frame链与已采用手眼X一致（7.53e−10m/1.37e−7°），未发现拼接错，不改TF。模型底面z≈0/223共面三角形/面积.007016m²；远桌D外推基座−25.55mm/4.27°且基座不在远ROI观察范围，仅基准疑点，不判TF坏/不擅补偿25mm，最低网格面也不单独当实物安装验收。官方手眼坐标接口仅支持约定，不证明实物桌面。
+
+83私有加载器/false占位保持，生产80/78保护哈希不变。下一对基座安装参考候选保留明确假设与相对高度上包络作路径检查，不盲采用远平面、不硬抬目标C/改TF或重标整套9+1。用户已答基座直接固定白桌面且安装未动；板高低既有问题不重复索问。详[84](evidence/piper_calibration_resume_20261017/checkpoint84_support_surface_split/README.md)，原件support_surface_split_20261018.20C9kl。完整目标未完成，本轮新证据改变下一动作非blocked；旧index.lock保留/未提交未push。
+
+# 2026-10-18 checkpoint83：环境加载器与原启动链接线候选完成，未部署
+
+沿82实际路径证据落实代码，不扩CAN/标定：既有两scene_manager都是Gazebo专用且裁桌面基座区，保留原限制；私有新增仅环境Apply/Get/模型FK加载器，不伪造仿真物体/改ACM/删除对象。原入口新增设备前配置+SHA核验、运动前几何回读，原54函数逐字保留/逆消一致，原仅夹爪无臂诊断保持。CMake仅安装/注册两行。配置明确false/空objects，不填猜测物理尺寸；规范/运行/安装未部署，82保护资产保持。
+
+首实际集成rc2因工具错误假设object.pose恒identity、回读恒base_link而拒绝；V1加载器/失败JSON/log完整留存。隔离盒体探针实证回读world+object_pose而非输入base_link+shape_pose；对照MoveIt Humble源修为组合SE3及实际GetPositionFK读frame变换，不弱化几何比较、不假定frame别名/改TF。最终3组集成rc0/12.299765168s，验证读回/重复不替换/冲突拒绝/无关障碍与ACM保持/低姿态link8碰撞，测试对象全移除。几何fixturefalse，不制造正式批准文件。
+
+最终73项（41新增/32原启动）全通过、bash语法/scope通过；Python实际服务集成不冒称colcon发布/实机。域197三个有限纯move_group、禁止执行，父0/子析构−11及退出PID保留，无驱动/CAN/相机/使能/运动。详[83](evidence/piper_calibration_resume_20261017/checkpoint83_support_scene_wiring/README.md)，原件support_scene_wiring_20261018.rKInbg。
+
+下一落实实际支撑面数值/覆盖/当前原路径，非重复写加载器或重标定。已知基座直接固定白桌面且安装未动；板面高低既有问题待答，或继续用已有nativeD分区证据量化相对几何，不擅猜/择容易通过裕量。主线六阶段保持、目标未完成，本轮实际代码与集成是进展非连续等待。旧index.lock保留，未提交未push。
+
+# 2026-10-18 checkpoint82：115条历史真实指令的支撑面碰撞复核完成
+
+按手术式/ROS调试技能继续79/81环境缺口，不改抓取主线/生产资产、不实机。62真实指令源SHA与原manifest匹配，115轨迹/551原点、同指令≤.25°加密1572样本/1567精确独立状态，无有损去重/不连接独立命令；全部当前批准限位内。3覆盖测试0.29秒全过。模型开口100mm显式假设，不把指令插值当实际机械扫掠，旧路径不是80新计划。
+
+隔离域197生产工厂唯一move_group/禁止执行，实际1567×4状态响应最终2.786174608秒全完rc0。空世界放行全部；81三个候选3/6/10mm分别拒绝27/28/29条历史指令（220/226/239独立状态），首拒绝零基88/87/86、均link8，对应原冻结模型RGB段前一进度50/49/49之64。候选仍未验收/不代表实际触桌时间或根因唯一，正式场景不变，ACM不动、对象全部移除。
+
+首两次16并发在22/32秒均1561/1567超时rc2，未计通过，日志/源版本保留；核实本机Humble默认服务depth10后仅工具并发降8，默认QoS/生产DDS/CAN/真实预算全不动，同一存活隔离实例全量补查成功。父launch/子析构实际终态见[82](evidence/piper_calibration_resume_20261017/checkpoint82_historical_path_collision/README.md)，不启动重叠规划器，不据观察超时误重启。
+
+用户新答基座直接固定白桌面，原未挪动事实保持，板是否高于白桌面仍待只观察回答。下一落实真实支撑面覆盖/当前原路径，而非盲实测或改RGB中心规避问题。原件table_path_replay_20261018.N7vtVD；80/78部署保护哈希保持，旧index.lock保留/未提交未push。目标未完成，本轮实际路径证据为进展。
+
+# 2026-10-18 checkpoint81：局部支撑板候选碰撞验证完成，未部署/未运动
+
+按手术式/ROS调试/摘要优先技能，只推进79实际空世界缺口，复用原5帧与板规格，不重开设备。局部6×7无编码原点，涵盖全7×11两方向和所有偏移。首轮12/13发现欠覆盖公式错误，修正后13/13、最终实体BOX15/15；失败XML及旧实现/旧JSON保留，错误候选未被应用。全部5RGB+5局部D平面包络，3/6/10mm裕量、32mm边框、150mm厚度皆显式假设而非实物认证。
+
+实际生产工厂仅move_group、域197/禁止执行，两客户端rc0：空世界接受的限位内合成低姿态在三候选均报碰撞，原观测姿态无碰撞。真实link7末端小障碍及整指包含BOX均检出，测试世界对象全移除/ACM保持。12:35快照碰撞通过不代表J2限位通过/当前反馈有效。两个40秒launch父rc0、子析构−11堆栈保留，已知子PID退出，不称正常退出也不另修析构。没有生产或设备控制修改，80已部署源/ELF和保护资产SHA保持。
+
+用户最新只确认基座/相机支架/桌面未移动重装；板与白桌高低/基座安装关系尚待只观察回答，未据缺答推断。候选deployment_permitted=false/not_a_complete_desk_model=true；正式桌面/完整路径仍未验收，不直接自动试抓。接下来落实真实表面覆盖与原路径碰撞，主线不改、不重查CAN根因。详[81](evidence/piper_calibration_resume_20261017/checkpoint81_support_scene_candidate/README.md)，原件table_scene_candidate_20261018.hNjNXb。Git旧0B index.lock保留、未提交/未push；本轮是具体几何/碰撞验证进展，完整目标未完成。
+
+# 2026-10-18 checkpoint80：粗靠近局部角候选接线；125C++回归通过，原4项Python失败复现
+
+上一轮79得到实际空环境与粗分支缺口证据，属于进展。按用户最新六阶段路线自主局部修复，不另改TF/限位/力矩/碰撞策略或重新采设备。surgical-change约束行为归属/最小补丁，ROS调试核实际源和安装ELF，当前规范/运行旧源SHAcf1294e…一致才拷私有package。新增CanRetryVisualLocalOrientation保留原细分支，另只准automatic+明确COARSE前缀+coarse tracking/motion active+非terminal frozen；唯一局部X/Y±2/±5°候选调用改新函数，原缩短平移/行程准入CanRetryVisualTranslation不变。SameTip候选保持请求c_G、补偿腕位，原计划重新求多关节分担；候选不保证可达，原1°执行角界和所有路径/限位/反馈检查不变。
+
+新增5例C++覆盖粗活动准入、非粗/preview/descent拒绝、不能扩细平移/行程权限、原冻结细段不变、纯直线fraction退化时独立轴确实有不同姿态且同tip。scope逆消去新增函数/唯一分支后旧源逐字节相同，原120测试体逐字保留，candidateSHA b5ce1090765672d457237fc2b8bb252afe53dc7edde5f5a6e208332a890948ce。第一次私有审查器换行slice误报，只修审查索引后通过，生产候选没因此变更。
+
+私有CMake Release/O3/DNDEBUG/j1只near_depth_executor_test+grasp_lift_executor，无全栈重编；原域78测试auto_execute=false/real_grasp_enabled=false、无driver/CAN接口，125/125/12.378秒/rc0。Python候选原粗stage+历史回放25项21过/4fail，同4在未改规范源4/4失败复现/0.61秒；XML/log/配对JSON保留，不删断言、不筛掉后称全绿。编译range-loop-copy warning保留。构建命令、正式Release是否成功、实际部署文件/ELF/安装symlink/备份与保护资产核验见[80 verification](evidence/piper_calibration_resume_20261017/checkpoint80_coarse_local_attitude/verification.json)，不得候选源码代替部署。既有源码测试/配置用户改动保留。
+
+本轮无原入口/实机/驱动/相机/CAN恢复或探测/使能失能/夹爪/Reset；原程序中的局部候选角与实际1°执行角步分开。79实测场景empty仍未补桌面，现有RGB/深度板面候选未接受，不据测试通过直接抓取。现场新问题仅问板面是否高于白桌、不测量/触碰，答复尚待时不能当事实；后续应落实原场景支撑面/路径，再按新鲜反馈和现场安全条件实机。完整六阶段目标仍未验收，不complete/不blocked；本轮为局部代码回归进展。私有coarse_local_attitude_20261018.TkOsva，HEAD5a2ef4e/旧index.lock02:08:43/0B不动，未提交未push。
+
+# 2026-10-18 checkpoint79：真实隔离场景无环境；当前5帧只读与粗段候选接线缺口
+
+上一轮78部署/验证为进展。本轮按用户持续主线及新增“直线不可达复用小角姿态、多关节分担”，surgical-change/ROS调试核当前实际文件/原碰撞调用，不动生产与CAN恢复。官方MoveIt Humble PlanningScene说明碰撞环境需在场景内；原computeCartesianPath(...true...)碰撞开启，但实际launch无table manager且sensors_3d_real腕云断开。独立域197实际当前launch工厂仅move_group/allow_trajectory_execution=false，真实GetPlanningScene world_objects0/Octomap0，robot ACM10links；无驱动/Servo/适配器/执行器/伪造关节。25秒Shutdown父rc0、子MoveIt析构−11均保留，PID243456/243457确认终止。不能以空场景计划当避桌验收，不把析构另开主线。
+
+现场人在静止方块桌面且基座/支架/桌面未动重装。独立域198复用原只读preview/collect_static_rgbd，持双入口锁、原质量谓词/无重开，唯一5组RGB原D/同depthInfo/真实q，camera17.030193s含退出/rc0/所有自有源退出。TX计数6→6新增0，RX2410638→2451143；旧helper缺连接身份，不声称排除全部重新枚举。首RGB/depth/q戳1792298156243266546/1792298156222413451/1792298156214850304、配对span28.416ms，静止质量前14与非同Info2真实拒绝保留。原图已目视有紫块/两指/棋盘支撑板，不能当夹实/绝对毫米真值。
+
+离线原D全视场平面五候选倾角3.49..3.71°/外推base原点z−11.21..−11.67mm；仅候选，不假设为物体承托面。复用原32mm部分格/K零D/endpoint算法均找到6×7格，保留PnP两支，RGB格面相对全D面差2.79..2.95°/角点法距最大11.61..12.39mm；固定格凸包局部Dfit RMS=0.708..0.722mm、p95<1.464mm，仍与RGB法向3.72..3.79°，不因局部原点2.5mm就采用或重标TF。compare_local_support_v1背景字段恒0为自面误用，无效并保留；v2用真实原全D面纠正，其余结果不动。所有候选未应用，生产配置/TF/内参/速度/力矩/批准限位/场景不改。
+
+实际粗DepthApproachAndFreezeTerminal nominal沿测量ray平移、常保持current姿态，因此原fraction缩放/反向候选可全部重复；真正独立X/Y±2/±5°的局部姿态分支目前调用CanRetryVisualTranslation，只允许terminal frozen且!coarse，粗段无法用。78一般“粗已有重试”不代表完整新要求已实现。下一局部修复仅拆开局部姿态与缩短平移准入，粗段复用原同指尖候选；不扩大细阶段平移/累计行程门、不改原完整碰撞计划/限位/1°执行步/.08关节界/反馈，先离线测试与构建再议部署。不能因目标催促/人负责而空场景直接试抓。
+
+全证据[79](evidence/piper_calibration_resume_20261017/checkpoint79_table_scene_audit/README.md)/私有table_scene_audit_20261018.w8nkf6。本轮无运动/使能失能/夹爪/Reset/固件，78部署SHA/ELF/入口保持；HEAD5a2ef4e/index.lock0B仍02:08:43保留，未提交未push。当前是新证据改变下一可做代码动作的进展，不是无进展或活进程等待，不达blocked阈值；目标完整六阶段未完成/不complete。
+
+# 2026-10-18 checkpoint78：用户批准的六轴位置限位已同步，152发布后回归；只读当前姿态不同
+
+用户确认77提案，以六条有效控制器存储参数为依据而非当前pose极值或73私有−π。surgical-change限制两位置数组/launch接线；ros2-piper-debug核实际driver/import/build源与install解析；summary-first只一组4秒接收和本地字段摘要。保留degree*.017444原坐标及round(ROS*57324.840764)命令，不改driver；六范围J1±150/J2[0,180]/J3[−170,0]/J4±100/J5±70/J6±180度，12端点命令复算不越读回边界。控制器参数不是物理硬止点，不否定此前失能超范围角度。
+
+唯一两YAML位置数组更改；原launch六轴有效URDF lower/upper跟同profile，MoveIt位置/执行器/适配器同源。其他YAML逐字段相同；原URDF几何惯量/TF/观测/速度加速度/力矩/主线代码及优化ELF/入口/适配器不变。新增30例接线测试及一规范CMake注册；运行CMake不覆盖、无C++构建。候选35/35，扩展候选原适配器152/152，发布后规范实际路径152/152(1.75s/rc0)。首次私有适配器151/152唯一相对证据路径错，改用原规范测试路径无断言删除，失败XML保留。发布持双入口锁、控制进程0、旧SHA断言及精确备份，6代码目标与install symlink验证通过；不是仅私有候选。
+
+现场答复人在/静止/方块桌面。唯一4秒被动SDK，12:31:12.115690+08末q=[0,−.144,−.154,−4.156,15.929,7.404]°，39/40fresh/跨度3.81380248s、六spread0、末速度0、enable六false/夹爪101.5mm。聚合receipt年龄joint3.010ms/high2.020ms/low2.184ms/gripper2.779ms，非逐电机硬件时戳。can0同ifindex/RX+11520/TX0，无控制查询/配置/使能失能/运动。首次读锁沙箱/run只读退出在开设备前，受控权限后唯一有效采样；不反复重试通信。J2−.144原样保存；原有限单调入界前缀仍在，不能声称该小偏差一定阻断，也不钳位/自动发回界目标。76大越界旧pose不再当当前状态。
+
+用户目标新增粗无解可小角度误差；只读核原CanRetryVisualOrientation适用AUTOMATIC_RGB_STEP_COARSE_*，现有同指尖缩小/反向姿态完整规划重试已涵盖，不额外改状态机。粗RGB-D→可靠C/指尖c_G→世界冻结→真实反馈/精确TF+RGB→原三维可夹即闭→夹实抬升→释放返回主线不变。本轮无实机控制，不据152回归或现场静止声称桌面避碰/抓取完成。下一原主线当前路径实际桌面间隙仍须验收，通信根因不另开支线。完整[78证据](evidence/piper_calibration_resume_20261017/checkpoint78_controller_limits_sync/README.md)/私有controller_limits_sync_20261018.ZgIR8I；HEAD5a2ef4e、旧index.lock不动/未提交未push。诊断总延迟/token未实测。
+
+# 2026-10-18 checkpoint77：当前六轴控制器限位查询完成，等待明确同步依据，未改配置
+
+用户要求根据实际改限位。surgical-change限定配置范围、ros2-piper-debug核原SDK编码/参数含义、summary-first仅有界请求/字段摘要。已明确不拿当前姿态当限位：两组新角度超默认范围是真数据，但非机械端点测量。实际控制进程匹配0、can0 ifindex23/UP/既有时序，未重配/重连。新私有read_limits.py只允许每轴一次0x472/content1查询，等待匹配motor_num的0x473；没有导入SDK控制接口/ConnectPort、没有设置限位/使能/运动。原SDK Encode与独立字节构造核一致，--self-test六请求编码/有符号.1°/.001rad/s单位/哨兵拒绝全过。
+
+12:23:15.634475+08持双入口锁，timeout15秒单次实际命令rc0，六个回复均有效、TX+6、同ifindex、无重复查询/error=null。返回J1[-150,150]、J2[0,180]、J3[-170,0]、J4[-100,100]、J5[-70,70]、J6[-180,180]deg，速度全.3rad/s；每条原始8字节raw_hex、SDK及独立解码一致、本地提交/接收时间在controller_limits.json。仅存储参数读回，不称物理硬止点或固件实际执行范围已验收。76的J2+196.300/J1−156.128/J5−77.232原始角度仍保留，其与参数范围/坐标关系未解释。
+
+实际规范/运行cube_task_real.yaml SHA均004899ae5e94f67db7083181894d03fe8419a114d63c626b0fb9be68e82bb811不改，URDF/SDK/固件/TF/控制代码不改，73−pi候选仍私有。按本次回读同步意味着J2下限0°，与此前用户期望−180°不同，因此暂停数值修改、明确询问是否以本次控制器参数为软件同步依据，不擅选“实际”含义或放宽全部任务范围。没有ROS/驱动/相机/使能/运动、没有额外状态查询/控制器写入。原件current_limit_readback_20261018.ehAFmX，本轮六TX为查询不是运动；旧index.lock保留未提交未push，真实桌面风险仍未修复。
+
+# 2026-10-18 checkpoint76：再次只读当前角度，40/40新鲜，J4窗内变化0.586°
+
+用户再次要求当前关节角度，不复用75旧pose。ROS调试/summary-first技能用于当前接口/源选择与时间戳判定；前检控制进程匹配0、can0同ifindex23/UP，未配置或重连。复用原collect_calibration_sdk.py duration4秒，40/40 fresh、SDK聚合有效跨度3.913010836s/error=null；collector rc2仅因原标定静止摘要未过，绝不能误报无新鲜数据或为读角度强加静止门。J4窗口spread586mdeg=0.586°，其他轴spread0；末速度六0不证明整窗完全静止。
+
+末有效2026-10-18 12:21:03.614262+08，J1..J6=[−156.128,196.300,−165.268,98.814,−77.232,126.026]°，聚合q_mdeg/1000、不wrap/改符号/零点。SDK receipt年龄joint1.429ms/high5.410ms/low5.668ms/gripper1.405ms，同次六enable=false、末速度六0、夹爪101.5mm。同ifindex窗口RX+10487/TX+0。角度与75不同，不能用旧范围/旧静止定论替换；实际物理位移来源未调查、不推断自发运动，报告窗内变化。
+
+本轮无运动/使能失能/夹爪/ROS驱动/相机/查询/Reset/接口配置/恢复或限位修改。完整sdk_angles.json、before/final.json、summarize.py/summary.json在/home/johnwick/brain_robot_logs/joint_angles_readonly_20261018.hl3XVu。当前角度请求已完成，不借此部署73−pi候选/自动试抓。旧index.lock未动、未提交未push。
+
+# 2026-10-18 checkpoint75：用户重连后仅恢复接口/被动读取当前六轴成功
+
+用户“我已经重连了，剩下你自行解决”承接当前角度读取，不扩大到改限位或实机抓取。ROS调试/summary-first技能核新接口ifindex23、DOWN/无位时序/queue10及控制进程匹配0，告知原配置单次up再被动接收。复用71 attempt.sh仅改私有路径/预期ifindex，替换5秒计数为已审collect_calibration_sdk.py duration4；原1Mbps/.75/queue1000、唯一up rc0；SDK piper_init=False/can_auto_init=False，collector与脚本rc0，无控制查询或发送。40样本/39fresh/有效跨度3.81423068s，六轴角度spread0，四类SDK聚合receipt非逐电机硬件时戳。CAN同ifindex窗口RX+11684/TX+0。
+
+末有效样本2026-10-18 12:18:26.827741+08，J1..J6=[1.907,190.139,-174.261,.838,-10.995,-5.673]°，直接聚合q_mdeg/1000，无wrap/零点/方向变换。receipt年龄joint1.207ms/high.203ms/low.546ms/gripper1.072ms；六enable=false、速度六0、夹爪99.2mm，为该时刻快照不是持续状态保证。新J2+190.139°纠正此前“历史/默认0..180就是当前物理范围”的过度结论；不把它wrap成负角、不据此宣称−180能力或写固件限位。没有使能、机械运动、夹爪、ROS/相机/驱动、Reset或改限位，也无额外重连/根因支线。
+
+完整原件/home/johnwick/brain_robot_logs/joint_reconnect_read_20261018.aTDP5E，summarize.py纯离线复算为summary.json。当前角度读取已完成，不用74缓存零值或更早q。运行配置与72自动入口保持，73−pi候选仍未部署；真实桌面问题未修复，不据本次只读恢复直接自动运动。旧index.lock未动/未提交未push，诊断总延迟/token未实测。
+
+# 2026-10-18 checkpoint74：用户请求当前角度，4秒被动接收无数据；不报假零位
+
+用户改为“检查一下现在的关节角度”，仅此只读范围，不继续改运行限位/运动。ROS调试/summary-first技能用于选择现有反馈源、检查时间戳，不追查或恢复断流。当前控制进程匹配0、can0 ifindex22/UP/ERROR-ACTIVE，前检RX1160149/TX36688。复用已审阅collect_calibration_sdk.py（can_auto_init=False、ConnectPort(piper_init=False)、只接收0x3A0..0x3A7翻译），timeout12秒内单次duration4秒采样40次，collector rc2/error=null/fresh0；末样本2026-10-18 12:15:49.423140+08。joint/high/low/gripper接收戳均0、joint_hz0，q六零为SDK初始值，绝不可当真实角度或已回零/已失能。
+
+同ifindex前后RX增量0/TX增量0，没有SDK控制查询、ROS/驱动/相机、CAN配置/重连、使能失能/运动/夹爪。当前六轴角度和使能未知，不能用历史q替代，也不能据UP判仍接收。未启动新的重复探测/恢复；只说明待接收恢复后才能取得当前读数。原始sdk_angles.json、can_before/after.json在/home/johnwick/brain_robot_logs/joint_angles_readonly_20261018.eItAfH。运行配置及72自动入口保持，73−180候选仍私有未部署；旧index.lock未动、未提交未push。
+
+# 2026-10-18 checkpoint73：J2−180°仅离线候选，未部署实机
+
+用户表示亲自用过−180°并反复要求修改；不否定其经验，仍缺与当前ROS joint2同零位/方向的对应证据。已明确本轮只做离线候选，不部署自动抓取入口、不动机械臂。使用surgical-change/ros2-piper-debug限定原YAML拥有者；私有cube_task_real.offline.yaml仅real_trajectory_joint_min[1]由−.30改−pi（−180°），增加OFFLINE/未验证硬件范围警告。verify.py用原字段深拷贝比较其他YAML值、六维上下界有限/有序、角度转换和规范/运行/安装配置SHA不变，并核72自动入口未变；返回码与结果见私有verification.json。
+
+原件/home/johnwick/brain_robot_logs/j2_lower_offline_20261018.beGzhK，不在任何实际launch读取路径；没有改规范生产YAML、运行限位、URDF/SDK/控制器/TF或CPP/ELF，也无ROS/相机/CAN写入/使能/运动。运行仍J2[-.30,pi]，不称用户要求已全完成。坐标/物理范围冲突及真实桌面风险保持，不能据离线解析/用户催促自动部署或越界试探。旧index.lock保留，未提交未push。
+
+# 2026-10-18 checkpoint72：移除按键待机仅自动入口；J2−180°未实施，不实机
+
+用户明确两项代码请求；按surgical-change/ros2-piper-debug/summary-first-diagnostics定位原入口与真实限位来源，仅自动入口可实施。当前J2任务[-.30,pi]与模型[0,3.14]不一致，历史控制器回读0..1800、SDK原限位反馈源码单位.1°（非聚合位置.001°），官方SDK https://github.com/agilexrobotics/piper_sdk/blob/master/asserts/V2/INTERFACE_V2.MD 列J2[0,3.14]/[0,180]；故不放宽至−pi，不改任何YAML/URDF/SDK/固件或重采设备。已向用户明确软件范围不是机械硬限位。
+
+入口：新增validate_auto_start_mode，默认1/true/yes接受，旧0/false/no及无效值在锁/ROS/trap/设备前明确拒绝；原完整自动体逐字抽run_automatic_sequence，删除末尾手动菜单/键盘循环。全部原函数不改，保留新鲜反馈/精确TF/限位/碰撞/CAN守护/0.5Nm与原成功回位失能、故障保持使能，不加入新运动命令。保留历史备份、不误删文件。仅规范/运行脚本与规范启动测试；无需重编译。
+
+离线命令：BRAIN_ROBOT_TEST_STARTUP_SCRIPT=候选 PYTHONNOUSERSITE=1 /usr/bin/python3 -m pytest -q -p no:cacheprovider 私有test/test_startup_script.py+原test_startup_logging.py+test_can_startup_epoch.py --junitxml=startup_tests_final.xml；rc0，80/0失败/8.48秒，bash -n rc0。首次78/79过，唯一私有相对controller源路径FileNotFound，修私有目录/链接原未改controller后回归，XML原件保留。原按1失败测试换为真实自动体原cleanup验证，新增模式/早期拒绝/一次启动收尾测试，不减保护断言。
+
+部署备份/SHA/范围见[72 verification.json](evidence/piper_calibration_resume_20261017/checkpoint72_auto_only_entry/verification.json)，私有auto_only_entry_20261018.BE573F。本轮没有原入口正向运行、ROS/SDK/CAN写入/相机/使能/夹爪/运动；完整脚本测试只AUTO_START=0且不存在的工作区防回归意外启动。J2−180°请求未完成；实际桌面避碰风险仍在，不自动实机或据80离线测试称抓取成功。旧index.lock保留/未提交未push。
+
+# 2026-10-18 checkpoint71：用户重连后仅恢复CAN接口与5秒接收验证
+
+用户要求断流根因搁置/重开一键，11:51待机入口RX537652固定而拒绝；用户按提议回复已重连。只读ip确认新can0 ifindex22/DOWN、无位时序、queue10/RX与TX0，已告知恢复原配置再单次up。复用69 attempt.sh仅改私有路径与预期ifindex22，两入口锁/控制进程检查后原1Mbps/.75/queue1000、唯一up rc0；counter_probe --netdev can0 --duration 5 rc0，5.008749秒/21样本、同boot/ifindex22，RX+12117/TX+0/收发错误+0，总脚本rc0。最终接口保持UP。技能summary-first-diagnostics/ros2-piper-debug用于新连接身份/有限计数核验，不当六轴新鲜或根治验收，不追查宿主根因。
+
+没有启动驱动/ROS/SDK/相机/原一键、没有运动/夹爪/使能失能/Reset或代理USB重绑。没有生产代码修改/新构建，68的入口补丁保持；69旧5秒证据不复用为新连接证明。原件/home/johnwick/brain_robot_logs/can_reconnect_verify_20261018.t6NE6T含attempt.sh/log、before/after/final JSON、up_rc及counter_probe.json。下一可重开原AUTO_START=0待机入口，继续原新鲜反馈门；真实桌面风险未修复，不自动试抓。诊断总延迟/token未实测，旧index.lock保留/未提交未推送。
+
+# 2026-10-18 checkpoint70：只读复核用户11:45原入口退出，确认再次反馈断流
+
+用户会话`/home/johnwick/brain_robot_logs/cube_real_20261018_114546_Co36nx`。仅贴终端时最初推测停在观测；实际visual_stack.log:282已OBSERVE_POSE_REACHED/SEARCH，:291 ALIGN_COMPLETE，:601 QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN（11:47:47.864，旧可靠详细模型冻结），随后RGB原路径到:835 waypoint17/71、:840 commands11/146/cycle28/217，并未耗尽。没有闭爪/抬升完成记录，:297仅张爪0.1m。本轮助手只诊断，不是代理新试抓，但用户这次确有实机运动。
+
+直接故障：piper_driver.log:83于11:47:58.495报告can0 feedback lost并抑制输出；visual_stack.log:851–856精确图TF查不到，停在1792295278.442788，图1792295278.474838；:857于11:47:58.908 FAULT、:862 .931 AUTOMATIC_RGB_STEP_EXECUTION_FAILED。can_health.log:1，11:48:01 CAN_RX_STALLED_3S导致入口TERM/保护清理，故终端没有显示后台完整推进阶段。不是新中心前置等待/原粗→精顺序退步、不是旧19echo误判；也不能以单条TF错误断言USB层根因，反馈丢失底层原因仍未知。相机曾11:46:37恢复、11:46:52成功，未证与最终断流因果。60%规划后有-2度同指尖候选成功，不当最终退出原因。
+
+ROS调试技能用于源/日志调用链，summary-first用于定点首尾/阶段/错误时间，不启动新采集或设备。入口SHA1f814f9fcf9eb110c86bffc92a9d46ffc44f3b90f1abeeea326610753ab71125不改，69离线结果继续有效、不重编译。所有只读命令rc0（rg预览曾输出截断，已缩小到实际故障行重新核对，不把预览当全量审查），本轮无新增控制/恢复/运动。现场当前姿态/使能未读，真实桌面风险仍在，不自动重试/放宽TF/反馈门。证据原日志不移动不删，复核记录私有run_114546_review_20261018.iDfQkI；诊断总耗时/token未实测。仅更新接力/进度，旧index.lock保留未提交未push。
+
+# 2026-10-18 checkpoint69：获批新枚举can0一次up/5秒接收观察成功；未抓取
+
+用户确认只启动一次can0/看计数。前检ifindex21而非68的20、DOWN/无位时序/queue10/RX与TX0，已告知恢复原1Mbps/.75/queue1000再唯一up。11:44:13+08持两入口锁、控制进程匹配0，attempt.sh唯一up rc0/总rc0，无down/重绑/Reset或ROS/SDK/相机/机械控制。只读counter_probe --netdev can0 --duration 5，rc0，5.006459秒/21样本/同boot与ifindex：RX+12105、TX+0、RX与TX错误增量0。最终UP/ERROR-ACTIVE、RX12843/TX0/错误丢弃0，接口保持UP不自动down。
+
+证据[69 verification.json](evidence/piper_calibration_resume_20261017/checkpoint69_can_up_once/verification.json)、原件/home/johnwick/brain_robot_logs/can_up_once_20261018.EMTViS。没有改生产代码/部署或运动，不重跑69项离线测试（68代码SHA保持）。重新枚举具体原因和旧20 ENODEV未知，不称CAN长期根治/六轴新鲜或抓取成功，真实桌面风险仍在，不自动一键。ros2-piper-debug/summary-first-diagnostics限制为一次通信恢复和限时计数，诊断总延迟/token未实测。旧共享index.lock保留未提交未push。
+
+# 2026-10-18 checkpoint68：修复历史echo误触发CAN重建；本轮不实机
+
+用户11:31日志19旧echo导致原重建up ENODEV，“好”批准窄启动修复。surgical-change限定CAN拥有者和守护基线；ros2-piper-debug核规范/部署链；summary-first-diagnostics按旧异常首末时间及失败窗口核证，无全帧采集。19条均10月17日，最新17:24:44.956768；66日志隔离后handled丢会话持久性是已证脚本根因。当前can0仍存在但DOWN、ifindex20/USB枚举14、RX3730830/TX43149。ENODEV底层原因未定，timestamp workqueue警告不作因果结论。
+
+改动：持久boot/接口/USB枚举身份化count+hash基线，历史不触发down/up，仅原RX增长验后提交；异常新增/同数量内容变化/日志覆盖/未知/损坏仍阻止，启动期间变化拒绝提交。原运行守护沿用启动前count，健康UP复用不重建；不健康配置一次原位设置/up、失败保存原始stderr和返回码，不重试/重绑。不改抓取CPP/ELF或TF/限位/碰撞/力矩。
+
+命令：BRAIN_ROBOT_TEST_STARTUP_SCRIPT=私有候选 PYTHONNOUSERSITE=1 /usr/bin/python3 -m pytest -q -p no:cacheprovider 新test_can_startup_epoch.py+原test_startup_script.py+test_startup_logging.py --junitxml=startup_tests_final.xml；rc0，69项/零失败/8.96秒。首轮63项通过/2个pytest缓存警告，保留XML；补实际configure分支mock后69重跑，不碰设备。bash -n及部署/范围核验见[68 verification.json](evidence/piper_calibration_resume_20261017/checkpoint68_can_startup_epoch/verification.json)，私有can_startup_epoch_20261018.rsI9dB。
+
+仅规范/运行脚本及规范新增测试/CMake一行，保存旧件并核SHA；没有运行完整入口或CAN接口写入、ROS/SDK/相机、运动/夹爪/使能失能/Reset。CAN未恢复/主线未实机验收，真实桌面碰撞风险仍在。旧共享index.lock未删，未提交未push。诊断总耗时/模型token未实测，不虚报效率增益。
+
+# 2026-10-18 checkpoint67：先粗靠近再锁中心，修启动Python兼容性；本轮不实机
+
+用户确认三处局部修改及离线通过后部署，实机另行确认。技能顺序：surgical-change、ros2-piper-debug、summary-first-diagnostics，用于原路径追踪/保留原门/定向回归；没有借技能扩展设备权限。规范仓库/mnt/hgfs/ub、main、HEAD5a2ef4e；原共享index.lock及用户脏test_near_depth_wiring.py保留。
+
+诊断证据：本轮用户自动运行cube_real_20261018_110040_g2YgHg，中心Node因NumPy2.2.6与系统OpenCV4.5.4 ABI不兼容exit1；11:02:57图像对齐进入旧GRASP_READY，粗靠近前CaptureTargetModel强制中心且无总等待截止。普通直接对齐不是已靠近/可夹取，不能只修导入而声称符合用户路线。
+
+实现：普通direct-align交接改ALIGN_COMPLETE，兼容其他旧状态，防同周期重复自动启动；粗定位阶段使用原有效粗点/小步射线、同图RGB-D/精确TF/实际反馈，中心缺失不阻止粗阶段、也不伪造中心；最终历史只收真实同源同戳中心。到原预抓取几何边界先停止粗推进，用原2.5秒预算收可靠中心，缺中心不精靠近/闭爪；原质量下降冻结仍保留中心来源，后段固定同C/c_G。最终执行器GRASP_READY只在原两指门通过后发。初始粗锁等待复用grasp_scene_wait_s，超时fault。原12关键方法逐字一致，配置/TF/模型/力矩/限位不改。
+
+兼容性：中心Node独立PYTHONNOUSERSITE=1，不改其他驱动环境；入口在任何设备/旧栈处理前导入预检，启动等中心Node，自动等待检测中心退出并走原清理。没有重新启动CAN/驱动/相机，没有控制实体/运动/夹爪或使能失能。
+
+命令/返回码/所有候选SHA与部署真实状态见[67 verification.json](evidence/piper_calibration_resume_20261017/checkpoint67_coarse_center_stages/verification.json)，私有原件/home/johnwick/brain_robot_logs/coarse_center_stages_20261018.r0aZLE。`bash -n`0；定向pytest首44/0；扩大回归49通过/1原有脏文本断言失败，修改前同断言复现1失败/rc1，原文件不改。C++首119/120失败为新增夹持参考测试输入混用两模式，仅修测试输入后重新构建/重跑；所有原114用例首轮通过。最终回归与Release构建不以中途首轮代替，查verification及原XML。
+
+最终离线回归：executor_tests_final.xml为120/120、rc0，包含原114和新增6项；python_tests_final.xml为49通过/1已证实原有失败的文本检查deselected、rc0；center_pipeline_tests.xml为12/12、rc0且执行Python→原C++中心解码/规划/夹持几何回放，不跳过。首轮失败XML/log及baseline_dirty_test.log均保留，不覆盖失败历史。scope.json确认12原关键方法与原数据/配置未改，用户脏测试SHA保持。
+
+11:29正式Release两目标构建rc0，flags核实-O3/-DNDEBUG，ldd无缺项。publish.py在两个入口锁下确认无活动控制栈，逐路径备份后同步8条规范源/测试及6条运行源/脚本/launch/ELF，共14条替换，rc0/deployed=true；安装两ELF及launch原symlink目标保持，逐项SHA匹配，未启动设备。旧文件位于私有before_publish，运行CMake及原模型/参数不改。
+
+范围之外：实际桌面模型/末段避碰尚未修复，夹持参考仍显式未标定模型试验，完整实体目标未验收。本轮没有新鲜实机状态采集，不用历史静止/使能数据支持运动。Git现有02:08共享index.lock阻挡提交，保留锁、不push；工作树保存不等于Git提交，更不等于远端同步。下一先查看67 verification.json及源/安装SHA；不自动试抓，实机需另行确认并处理当前实际路径和桌面风险。
+
+# 2026-10-18 10:57 checkpoint66：修复一键启动日志死循环，保持原抓取逻辑
+
+- 当前用户要求“完善一键启动脚本然后把命令发给我”。只修启动层，不运行新实机。此前用户已撤回末段失败就停车提案，临时两源均还原、未入规范/运行执行器，两私有构建143终止；不能把旧提案复活。
+- 新现场事实：用户报告已恢复、末段调姿碰桌；此前if20 can0 DOWN按原1Mbps/.75/1000一次启用，6秒60/58fresh、q稳定、六轴全未使能/J5低速状态0。只读采到5组RGB-D/真实反馈，桌面/方块可见，未运动。原ROS路径环境错误、离线NumPy ABI错误均留存，调用侧修正后通过，没有重标/改TF。私有table_scene_recovery_20261018.Ao2zjr。该历史状态不当当前新鲜反馈；无实机夹取结果。
+- 用户要求只启动入口后，助手仅AUTO_START=0待机就绪；用户再要自动命令时省略独立LOG_DIR导致默认全11GB历史目录被100MB文本预算循环清理。只读进程链证实用户AUTO_START=1停在du阶段，而助手手动实例仍存在。用户已停止自动实例；助手正常退出不完整，后仅对独有日志标记组补INT/TERM，最终唯一自有无响应driver KILL；无回零/失能/Reset。未审计全部历史日志是否受用户运行清理影响，不声称历史原件全部完好。
+- 本次规范与运行script旧SHA9f56f39a…相同、无本轮用户编辑后才改。每轮mktemp独立目录、限定MANAGED_LOG_DIR，按文本日志实际字节预算有限一次遍历；不计PNG/bag等、无递归历史删除；取消启动自动全局clean_disk_space及系统维护。flock在ROS/设备前拒绝第二实例，锁随进程释放、不删锁文件。cleanup set+e保证个别清理失败后仍继续其余清理。原41函数逐字不变、自动默认1和完整抓取路径不改。
+- 实际部署：仅/home/johnwick/start_brain_robot_cube_real.sh原子替换，规范同源SHA6bad85262b92e5eb9dd032472b0d35d2d9adea9ad2a0395b130674cfc03cf456；旧script私有before.sh可恢复。规范新增test_startup_logging.py并CMake注册一行，不改运行CMake或抓取组件。原执行器ELF2b3d5c6a…/检测器284ef601…及用户脏test_near_depth_wiring.py cf1b8767…保留。
+- 验证：新16测试0.79秒、旧21测试7.49秒；部署后规范两测试37通过/8.02秒，真实shell helper只在临时文件和mock ROS运行，bash -n及定点git diff --check通过。scope初解析一行fail()误判，修检查器后41原函数不变/范围全部通过；保留初报告，不是生产失败。原始构建/测试命令见startup_log_fix_20261018.thhCBZ及66归档，不把离线测试当实机通过。
+- 本轮没有清理用户历史日志/修改抓取/TF/限位/力矩，无ROS/CAN/机械臂新控制动作；只改启动管理。桌面碰撞场景及末段净空尚未落实，不能因脚本启动层修复就直接宣布可以安全抓取。最终命令显式AUTO_START=1/P4=0会自动运动，应待桌面风险解决再执行。
+- 规范持久记录和验证位于evidence/piper_calibration_resume_20261017/checkpoint66_startup_log_isolation/。HEAD5a2ef4e，既有index.lock阻止暂存/提交，65七记录仍用户/上一轮未提交状态，不删共享锁、不暂存无关文件。未push，积压历史全版本审查未完成；本轮不声称已提交或同步GitHub，完整实体目标未完成。
+
+# 2026-10-18 02:11 checkpoint65：当时J5故障位0x22且无外部支撑；只读结束，不恢复
+
+- 自动续轮阻断审计：上一轮是新状态证据进展，不是已恢复或活作业等待。63修复收束、64仅部署收束、65只读收束均保留同一J5安全恢复/现场支撑与实体许可缺口；本轮仍无解除事实，已超过连续三轮阈值。HEAD仍5a2ef4e、七记录待提交/索引无暂存、锁仍同johnwick/0B/02:08:43；未把锁存在当活进程、未重复git add/删锁。现无需重建/重部署/同窗采样，没有可不依赖外部支撑/新权限而完成的下一实体动作；理论重复回归不替代完整抓取验收。审计通过后调用goal blocked，保留完整目标，不标complete/paused；收到现场可靠支撑与具体恢复范围后再恢复，不继续自动空转。本轮无SDK/ROS/相机/控制动作或生产变化，记录仍受共享索引锁阻断、未commit/未push。
+
+- 上轮5a2ef4e是部署进展；本轮未重建/发布或原入口。先旧62 CAN全133886行解析，六轴低速6636独立字节解析与SDK纯DecodeMessage一致，rc0/1.377996秒。01:30:00–55 J5低速1105全0x40/23V/驱动46–51℃，2A1的11061全ctrl1/arm0/error0。最后J5−68800mdeg；视觉FAULT后约39秒仍使能/无这些故障位，到首旧SDK fresh有50.914353秒空档，不能确定失能原因/归责stop或视觉逻辑。
+- 用户明确“在现场，同意只读核验”，≤10秒、不动/开闭/使能失能。只一次原collect2秒、两发送API强制拒绝，wrapper9秒限时内2.313185秒rc0/20样本19fresh/发送尝试0；原collector rc2和3秒30样本摘要false保留、不当运行门。SDK聚合新鲜非逐轴硬件戳；无二次采样或控制栈/相机启动。普通netlink沙箱EPERM仅权限问题，特权批准读取成功，无CAN配置/恢复。
+- 02:11:39.685355+08末q_driver_rad=[.108554012,2.273354412,−.766541692,.731304812,−1.319219944,−.644363916]，开99.4mm/末速度0/窗内q范围0/六enable=[T,T,T,T,F,T]。19fresh J5均0x22（电机过温位+驱动错误位，未使能），电机35℃/驱动39℃/23V；不能断言当前仍过热、锁存机制或硬件坏，也不能因35℃直接清错/使能。J5低于原任务−1.2界，不放宽。
+- 用户先答“是”仅按仍静止记录，补问后明确“悬空，没有外部支撑”。本轮许可仅只读且已结束，禁止扩为Reset/清错/使能失能/回位/新试抓或让用户徒手托举。官方当前assets/V2接口及本机源码核了JointConfig单关节clear_err与零点/加速度字段分开、Reset掉电下坠风险；旧asserts路径404已纠正，无SDK升级/接口调用。接口存在不是安全恢复验收。需要现场熟悉设备人员依原厂规程解决可靠支撑，再明确故障处理/真实起点恢复范围。
+- [65证据](evidence/piper_calibration_resume_20261017/checkpoint65_j5_fault_readonly/README.md)及私有j5_stop_audit_20261018.Xwf2D6保留审计/当前SDK/操作者确认/脚本与逐SHA归档，旧原帧复用62、不更改。ROS/PiPER、有界诊断技能使核对局限于现有数据和一次新许可，未重开CAN/相机/标定支线。运行两ELF2b3d5c6a…/284ef601…、入口9f56f39a…、用户脏测试cf1b8767…保持；0运动/开闭/使能失能/清错/Reset。
+- 本轮有新的实际故障/支撑状态证据，目标继续未验收，不complete或自作暂停；下一先读65 current_summary.json，不重复同窗SDK/盲试抓，等待真正支撑及恢复范围。仅本地提交、origin/main积压历史全版本敏感/大文件审查未完，未push。
+
+- 提交追加阻断：七记录已同步规范目录，git add rc128/已有index.lock，HEAD仍5a2ef4e、索引无暂存项，尚未本地提交。锁johnwick/0B/02:08:43，两次特权ps无本机git、fuser无打开者；共享宿主持锁未知，未删除/改名锁或当活进程等待。待确认锁处置后仅提交65这七记录，不重部署/重新读设备；上述“仅本地提交”是拟采用的发布范围，不是声称本轮已提交。实体恢复仍需支撑/明确授权，Git问题不当硬件原因。
+
+# 2026-10-18 02:04 checkpoint64：已获准部署两个组件，不启动设备或运动
 
 - 上轮955e6aa为实际进展：三源码局部修复、114方法回归/3检测器回放通过。本轮准备正式构建，用户随后明确“同意，仅部署”；无新生产算法/参数更改或新实机/J5恢复许可。
 - 原四层setup；私有known_cube_release_20261018.JlJ4Fa/build的Release -O3 -DNDEBUG/BUILD_TESTING=OFF configure rc0/9.962352秒，cmake --build仅grasp_lift_executor cup_detector_node --parallel1，rc0/262.960646秒/2Built/无编译错误警告。15源输入与规范一致，复用63的114/0及三回放，不称本轮O3套件实跑。原入口launch属ball_pick、两组件属pick_place，原安装链接即runtime build，不需新入口。

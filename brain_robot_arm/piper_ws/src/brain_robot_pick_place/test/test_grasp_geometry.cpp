@@ -6,6 +6,92 @@
 
 namespace gg = brain_robot_pick_place::grasp_geometry;
 
+TEST(GraspGeometry, LevelRecoveryPreservesActualTipAndHorizontalLine)
+{
+  const gg::Point anchor{0,0,.1358};
+  const auto q=gg::LevelTool({-.135350945921,.989837092902,.005909549922,.043217220802},
+    {.08395,.02339,-.99619});
+  const gg::DirectedPose pose{{.482133247007,-.031133731554,.160818081990},q};
+  const auto tip=gg::ReferencePoint(pose,anchor);
+  for(double degrees:{-1.,1.,-2.,2.,-5.,5.}) {
+    const auto result=gg::LevelPitchAtSameReference(pose,q,anchor,degrees*std::acos(-1.)/180.);
+    const auto actual=gg::ReferencePoint(result,anchor);
+    for(std::size_t i=0;i<3;++i) {EXPECT_NEAR(actual[i],tip[i],1e-12);}
+    EXPECT_NEAR(gg::Rotate(result.orientation,{0,1,0})[2],0.,1e-9);
+    EXPECT_NEAR(gg::QuaternionDistance(result.orientation,q),std::abs(degrees)*std::acos(-1.)/180.,1e-10);
+  }
+}
+
+TEST(GraspGeometry, LevelRecoveryUsesOriginalBaselineWithoutAccumulatingPitch)
+{
+  const gg::Point anchor{.001,-.002,.1358};
+  const auto q=gg::LevelTool({0,1,0,0},{.0871557,0,-.9961947});
+  const gg::DirectedPose pose{{.48,-.03,.16},q};
+  const auto first=gg::LevelPitchAtSameReference(pose,q,anchor,-.03);
+  const auto second=gg::LevelPitchAtSameReference(first,q,anchor,-.03);
+  EXPECT_NEAR(gg::QuaternionDistance(first.orientation,second.orientation),0.,1e-7);
+  for(std::size_t i=0;i<3;++i) {EXPECT_NEAR(first.origin[i],second.origin[i],1e-12);}
+}
+
+TEST(GraspGeometry, LevelRecoveryRejectsUnlevelUnboundedAndNonfiniteCandidates)
+{
+  const gg::Point a{0,0,.1358};const gg::DirectedPose p{{.48,0,.16},{0,1,0,0}};
+  EXPECT_THROW(gg::LevelPitchAtSameReference(p,p.orientation,a,.1),std::invalid_argument);
+  EXPECT_THROW(gg::LevelPitchAtSameReference(p,{0,0,0,0},a,0.),std::invalid_argument);
+  EXPECT_THROW(gg::LevelPitchAtSameReference(p,{.2,.9,.1,.1},a,.01),std::invalid_argument);
+  EXPECT_THROW(gg::LevelPitchAtSameReference(p,p.orientation,{NAN,0,0},0.),std::invalid_argument);
+  EXPECT_THROW(gg::LevelPitchAtSameReference(p,{0,0,0,1},a,0.),std::invalid_argument);
+  const auto q=gg::LevelTool(p.orientation,{.2419219,0,-.9702957});
+  EXPECT_THROW(gg::LevelPitchAtSameReference(p,q,a,-.08),std::invalid_argument);
+}
+
+TEST(GraspGeometry, LevelNearDownKeepsJawLineHorizontalAndFinalDescentVertical)
+{
+  const gg::Point anchor{0,0,.1358}, center{.434105125,-.099276324,.028310182};
+  const gg::Quaternion initial{.1160010666,.8932724803,-.0464351238,.4318006575};
+  for (const double degrees:{0.,5.,10.,15.}) {
+    const double pitch=degrees*std::acos(-1.)/180.;
+    const auto path=gg::LevelNearDownApproach({.217887458,-.070680345,.317418797},
+      initial,center,anchor,.024,.005,pitch);
+    ASSERT_FALSE(path.pregrasp.empty()); ASSERT_FALSE(path.descent.empty());
+    const auto above=gg::ReferencePoint(path.pregrasp.back(),anchor);
+    EXPECT_NEAR(above[2],center[2]+.024,1e-12);
+    for (const auto& p:path.descent) {
+      const auto tip=gg::ReferencePoint(p,anchor);
+      EXPECT_NEAR(tip[0],center[0],1e-12); EXPECT_NEAR(tip[1],center[1],1e-12);
+      EXPECT_NEAR(gg::Rotate(p.orientation,{0,1,0})[2],0.,1e-12);
+      EXPECT_NEAR(gg::Rotate(p.orientation,{0,0,1})[2],-std::cos(pitch),1e-12);
+      EXPECT_NEAR(gg::QuaternionDistance(p.orientation,path.pregrasp.back().orientation),0.,1e-7);
+    }
+    const auto end=gg::ReferencePoint(path.descent.back(),anchor);
+    for (std::size_t k=0;k<3;++k) {EXPECT_NEAR(end[k],center[k],1e-12);}
+  }
+}
+
+TEST(GraspGeometry, LevelNearDownDoesNotRotateUnlevelFingersAtLowHeight)
+{
+  const gg::DirectedPose start{{.22,-.07,.32},{.3,.4,.1,.86}};
+  const gg::Point anchor{0,0,.1358};
+  const auto first=gg::ReferencePoint(start,anchor);
+  const auto path=gg::LevelNearDownApproach(start.origin,start.orientation,
+    {.43,-.10,.03},anchor,.024,.005,10.*std::acos(-1.)/180.);
+  for (const auto& p:path.pregrasp) {
+    if (gg::ReferencePoint(p,anchor)[2]<first[2]-1e-9) {
+      EXPECT_NEAR(gg::Rotate(p.orientation,{0,1,0})[2],0.,1e-12);
+    }
+  }
+}
+
+TEST(GraspGeometry, LevelNearDownRejectsUnboundedPitchAndBadGeometry)
+{
+  const gg::Point o{.22,-.07,.32},c{.43,-.1,.03},a{0,0,.1358};
+  const gg::Quaternion q{0,0,0,1};
+  EXPECT_THROW(gg::LevelNearDownApproach(o,q,c,a,.024,.005,.3),std::invalid_argument);
+  EXPECT_THROW(gg::LevelNearDownApproach(o,q,c,a,.024,.005,-.01),std::invalid_argument);
+  EXPECT_THROW(gg::LevelNearDownApproach(o,q,c,a,0.,.005,.1),std::invalid_argument);
+  EXPECT_THROW(gg::LevelNearDownApproach(o,q,{NAN,0,0},a,.024,.005,.1),std::invalid_argument);
+}
+
 TEST(GraspGeometry, DescentAttitudeCandidatesKeepCaptureTipAndOriginalStepBounds)
 {
   const auto q = gg::AimTool({0, 0, 0, 1}, {.8, -.2, -.7});

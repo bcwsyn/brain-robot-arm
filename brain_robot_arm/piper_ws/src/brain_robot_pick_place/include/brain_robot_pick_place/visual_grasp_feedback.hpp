@@ -52,6 +52,34 @@ inline bool DistanceStepWithin(double distance, double limit, bool automatic)
          distance <= limit + (automatic ? 1e-6 : 1e-9);
 }
 
+// Joint travel alone is not task-space progress (opposite J4/J6 near a wrist
+// singularity can cancel). Only a measurable capture-point displacement or a
+// real, bounded tool turn can justify an automatic coarse prefix.
+inline bool ObservableCoarseStep(const grasp_geometry::Point & start,
+  const grasp_geometry::Point & end, double tool_angle)
+{
+  double distance2 = 0.;
+  for (std::size_t i=0; i<3; ++i) {
+    if (!std::isfinite(start[i]) || !std::isfinite(end[i])) {return false;}
+    distance2 += (end[i]-start[i])*(end[i]-start[i]);
+  }
+  return std::isfinite(tool_angle) && tool_angle >= 0. &&
+    (distance2 >= .00025*.00025 || tool_angle >= .002);
+}
+
+inline bool CoarseForwardProgress(const grasp_geometry::Point & start,
+  const grasp_geometry::Point & end,const grasp_geometry::Point & wanted)
+{
+  double norm2=0.,projection=0.;
+  for (std::size_t i=0;i<3;++i) {
+    if (!std::isfinite(start[i]) || !std::isfinite(end[i]) || !std::isfinite(wanted[i]))
+    {return false;}
+    norm2+=(wanted[i]-start[i])*(wanted[i]-start[i]);
+    projection+=(end[i]-start[i])*(wanted[i]-start[i]);
+  }
+  return norm2>1e-12 && projection/std::sqrt(norm2)>=.00025;
+}
+
 inline bool Valid(const Box & b)
 {
   return std::isfinite(b.left) && std::isfinite(b.top) &&

@@ -1,15 +1,229 @@
 // Controller-free domain-78 tests of the ACTUAL executor methods. Feedback,
-// images and TF are synthetic memory inputs; no trajectory/gripper call runs.
+// images and TF are synthetic inputs. Admission tests may publish trajectories
+// only in isolated domain 78, with no adapter, controller or hardware connected.
 #include <cstdlib>
 #include <gtest/gtest.h>
+#include <urdf_parser/urdf_parser.h>
 #define main unused_grasp_lift_program_main
 #include "../src/grasp_lift_executor.cpp"
 #undef main
+namespace frozen_checkpoint=brain_robot_pick_place::frozen_checkpoint;
 
 namespace brain_robot_pick_place
 {
 struct NearDepthReplayAccess
 {
+  static bool LevelRecoveryGuard(GraspLiftExecutor & n,int mode) {
+    n.terminal_target_frozen_=true;n.coarse_depth_tracking_=false;
+    n.geometric_center_grasp_enabled_=true;n.automatic_rgb_approach_enabled_=true;
+    n.checkpoint_final_center_ready_=true;n.checkpoint_model_committed_=true;
+    n.locked_center_valid_=true;
+    if(mode==0)n.cancel_requested_=true;
+    if(mode==1)n.coarse_depth_tracking_=true;
+    if(mode==2)n.checkpoint_final_center_ready_=false;
+    if(mode==3)n.checkpoint_model_committed_=false;
+    if(mode==4)n.real_trajectory_observation_active_=true;
+    const std::vector<geometry_msgs::msg::Pose> original(1);
+    auto waypoints=original;
+    const auto before=std::make_tuple(n.near_seed_stamp_ns_,n.near_reviewed_camera_travel_m_,
+      n.near_camera_travel_m_,n.near_path_max_travel_m_,n.checkpoint_resume_max_travel_m_);
+    const bool result=n.TryLevelAttitudeReplan(original,waypoints,0,0,{{0,0,0},{0,1,0,0}},
+      Eigen::Vector3d::Zero(),n.now().nanoseconds(),Eigen::Isometry3d::Identity(),nullptr);
+    return !result && waypoints==original && before==std::make_tuple(n.near_seed_stamp_ns_,
+      n.near_reviewed_camera_travel_m_,n.near_camera_travel_m_,n.near_path_max_travel_m_,
+      n.checkpoint_resume_max_travel_m_);
+  }
+  static void RepairFreshInput(GraspLiftExecutor & n, double coverage = .2) {
+    Inputs(n); Reference(n); QualityStage(n);
+    n.target_timeout_s_ = .6; n.grasp_landing_tolerance_m_ = .01;
+    n.coarse_localization_active_ = true;
+    n.target_point_camera_.point.z = .55;
+    AtomicObservation(n, true, .55, coverage, coverage);
+    auto center = CheckpointData(n).cube;
+    center.source = n.rgbd_observations_.rbegin()->second.first;
+    center.center = center.source.point; center.center.z += .0145;
+    for (std::size_t i = 0; i < 8; ++i) {
+      center.corners[i] = center.center;
+      center.corners[i].x += (i&1 ? .0145 : -.0145);
+      center.corners[i].y += (i&2 ? .0145 : -.0145);
+      center.corners[i].z += (i&4 ? .0145 : -.0145);
+    }
+    n.center_observations_[rclcpp::Time(center.source.header.stamp).nanoseconds()] =
+      {center, std::chrono::steady_clock::now()};
+  }
+  static bool RepairBootstrap(GraspLiftExecutor & n) {
+    for (int i = 0; i < 3; ++i) {
+      RepairFreshInput(n, .8); int64_t stamp;
+      if (!ObservePair(n, stamp)) {return false;}
+    }
+    if (!n.ReliableDepthCentersConsistent()) {return false;}
+    for (std::size_t i = 0; i < 3; ++i) {
+      auto & center = n.reliable_depth_models_[i].view.geometric_center;
+      const double offset = .02*(i+1);
+      center.center.z += offset;
+      for (auto & corner : center.corners) {corner.z += offset;}
+    }
+    return !n.ReliableDepthCentersConsistent();
+  }
+  static auto RepairLiveState(GraspLiftExecutor & n) {
+    return std::make_tuple(n.locked_target_reference_, n.near_seed_stamp_ns_,
+      n.near_seed_image_stamp_ns_, n.near_last_image_stamp_ns_, n.near_seed_.valid,
+      n.near_seed_.color_z, n.near_camera_travel_m_, n.near_last_full_rgb_view_.stamp_ns,
+      n.near_last_camera_origin_.x(), n.near_last_camera_origin_.y(), n.near_last_camera_origin_.z(),
+      n.near_rgb_association_bad_frames_seen_, n.near_last_bad_association_stamp_ns_,
+      n.near_view_recovery_, n.near_last_mode_predicted_);
+  }
+  static bool RepairConsistent(GraspLiftExecutor & n) {return n.ReliableDepthCentersConsistent();}
+  static bool RepairWaiting(GraspLiftExecutor & n) {return n.coarse_history_repair_waiting_;}
+  static int64_t RepairHistorySource(GraspLiftExecutor & n) {return n.reliable_depth_models_.back().view.stamp_ns;}
+  static void RepairMissingCenter(GraspLiftExecutor & n) {n.center_observations_.clear();}
+  static auto RepairTakeCurrentCenter(GraspLiftExecutor & n) {
+    const auto found = n.center_observations_.find(
+      rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds());
+    auto entry = *found; n.center_observations_.erase(found); return entry;
+  }
+  static void RepairLateInvalidProjection(GraspLiftExecutor & n) {n.near_calibration_.fx = NAN;}
+  static void RepairMissingShape(GraspLiftExecutor & n) {
+    n.qualified_box_message_.polygon.points.clear(); n.raw_box_valid_ = false;
+  }
+  static bool RepairPauseReady(GraspLiftExecutor & n) {return n.adapter_observation_pause_client_->service_is_ready();}
+  static bool RepairPausedState(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.published_state_mutex_);
+    return n.last_published_state_ == "WAITING_FOR_MATCHED_RGB_TF";
+  }
+  static bool RepairWait(GraspLiftExecutor & n) {
+    n.scene_wait_s_ = .08; n.trajectory_feedback_timeout_s_ = 1.2;
+    n.near_depth_tracking_active_ = true;
+    n.PublishState("DEPTH_GUIDED_COARSE_APPROACH");
+    geometry_msgs::msg::PointStamped p; GraspLiftExecutor::LockedRgbView view;
+    return n.WaitCoarseDepthView(p, view);
+  }
+  static void RepairDeliver(GraspLiftExecutor & n) {
+    std::scoped_lock lock(n.target_mutex_, n.visual_mutex_, n.feedback_mutex_);
+    RepairFreshInput(n);
+  }
+  static sensor_msgs::msg::JointState ReceivedJointSample(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.feedback_mutex_);return n.latest_joint_state_;
+  }
+  static bool ExactFixtureTf(GraspLiftExecutor & n, int64_t stamp) {
+    try {
+      const auto t=n.tf_buffer_->lookupTransform("fixture_root","fixture_tip",
+        tf2::TimePoint(std::chrono::nanoseconds(stamp)));
+      return rclcpp::Time(t.header.stamp).nanoseconds()==stamp &&
+        std::abs(t.transform.translation.x-.025)<1e-9;
+    } catch (const tf2::TransformException &) {return false;}
+  }
+  static bool ExecuteAdmissionFixture(GraspLiftExecutor & n, bool & pre_output) {
+    n.near_depth_tracking_active_=true;
+    trajectory_msgs::msg::JointTrajectory trajectory;
+    trajectory.joint_names={"joint1","joint2","joint3","joint4","joint5","joint6"};
+    trajectory_msgs::msg::JointTrajectoryPoint start,finish;
+    start.positions={0,0,0,0,0,0};
+    // Keep this synthetic endpoint outside the REAL arrival tolerance so
+    // admission cannot finish successfully before the observation expires.
+    finish.positions={n.trajectory_feedback_tolerance_rad_+.1,0,0,0,0,0};
+    finish.time_from_start.nanosec=100000000;
+    trajectory.points={start,finish};
+    return n.ExecuteArmTrajectory(trajectory,&pre_output);
+  }
+  static bool Cancelled(const GraspLiftExecutor & n) {return n.cancel_requested_;}
+  static std::pair<bool,bool> CoarseSearchGuard(GraspLiftExecutor & n,
+    bool coarse,bool frozen,bool already_searching,bool cancelled) {
+    n.coarse_depth_tracking_=coarse;n.coarse_motion_in_progress_=true;
+    n.terminal_target_frozen_=frozen;n.cancel_requested_=cancelled;
+    geometry_msgs::msg::PoseStamped target;target.header.frame_id="base_link";
+    trajectory_msgs::msg::JointTrajectory completed;bool blocked=false;
+    const bool result=n.SearchCoarseLocalAttitude(target,nullptr,
+      "AUTOMATIC_RGB_STEP_COARSE_FIXTURE",.008,.01745329252,&completed,
+      nullptr,nullptr,already_searching,true,&blocked);
+    return {result,blocked};
+  }
+  static bool ReferenceToolPose(GraspLiftExecutor & n,const moveit::core::RobotState & state,
+    const std::string & frame,Eigen::Isometry3d & pose) {
+    n.lift_reference_frame_=frame;n.end_effector_link_="gripper_base";
+    return n.MeasuredToolPoseInReference(state,pose);
+  }
+  static void ResumeBudget(GraspLiftExecutor & n,double reviewed,double cap) {
+    n.checkpoint_resume_active_=true;n.checkpoint_resume_max_travel_m_=cap;
+    n.near_path_allowance_ready_=true;n.near_path_max_age_s_=100;
+    n.near_path_max_travel_m_=cap;n.near_reviewed_camera_travel_m_=reviewed;
+  }
+  static bool ReserveResumeSegment(GraspLiftExecutor & n,double arc) {
+    return n.ReserveReviewedVisualCameraTravel("AUTOMATIC_RGB_STEP_TEST",true,{{0,0,0},{arc,0,0}});
+  }
+  static bool TravelReviewRequested(GraspLiftExecutor & n) {return n.frozen_travel_review_requested_;}
+  static void ClearTravelReview(GraspLiftExecutor & n) {n.frozen_travel_review_requested_=false;}
+  static void EmittedPathActive(GraspLiftExecutor & n,bool value) {n.real_trajectory_observation_active_=value;}
+  static void TravelReviewOnly(GraspLiftExecutor & n,bool value) {n.frozen_travel_review_only_=value;}
+  static bool ReviewOutputGuard(GraspLiftExecutor & n) {
+    geometry_msgs::msg::PoseStamped target;
+    return n.ExecuteVisualPose(target,nullptr,"AUTOMATIC_RGB_STEP_TEST");
+  }
+  static bool InvalidRemainingReview(GraspLiftExecutor & n) {
+    return n.ReviewFrozenRemainingTravel({},0,0,Eigen::Isometry3d::Identity());
+  }
+  static bool ReleaseUnissued(GraspLiftExecutor & n,double reviewed,double cap) {
+    return n.ReleaseUnissuedReviewedVisualCameraTravel("AUTOMATIC_RGB_STEP_TEST",true,reviewed,cap);
+  }
+  static bool ResumeFeedback(GraspLiftExecutor & n) {return n.FreshFrozenResumeFeedback();}
+  static bool ResumeReady(GraspLiftExecutor & n) {return n.FrozenResumeRequestReady();}
+  static bool WorkerActive(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.state_mutex_);return n.worker_active_;
+  }
+  static void OpenForResume(GraspLiftExecutor & n) {
+    n.latest_gripper_feedback_.position[0]=double(n.gripper_open_value_)/1000000.;
+  }
+  static void StaleGripperForResume(GraspLiftExecutor & n) {
+    n.gripper_feedback_received_time_-=std::chrono::seconds(2);
+  }
+  static void AlignWithoutDepth(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.state_mutex_);
+    n.real_grasp_enabled_=true;n.last_visual_state_="ALIGN_COMPLETE";n.depth_valid_=false;
+  }
+  static int64_t RawStamp(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.visual_mutex_);
+    return n.raw_box_stamp_ns_;
+  }
+  static frozen_checkpoint::Model CheckpointData(GraspLiftExecutor & n) {
+    Reference(n);n.automatic_rgb_approach_enabled_=true;
+    frozen_checkpoint::Model m;m.session="same_supervisor";m.geometry_sha256=std::string(64,'a');
+    auto & s=m.cube.source;s.header=n.locked_target_reference_.header;
+    s.header.stamp=n.now()-rclcpp::Duration::from_seconds(2.0);s.depth_stamp=s.header.stamp;
+    s.point=n.locked_target_reference_.point;s.size.x=s.size.y=.033;s.size.z=s.point.z;
+    s.samples=400;s.coverage=.9;s.span=.8;s.qualified=true;s.color_center_covered=true;
+    m.cube.center=s.point;m.cube.center.z+=.0145;m.cube.edge_m=.029;
+    for(std::size_t i=0;i<8;++i) {
+      auto & p=m.cube.corners[i];auto face=i%4;
+      p.x=m.cube.center.x+((face==1 || face==2) ? .0145 : -.0145);
+      p.y=m.cube.center.y+(face>=2 ? .0145 : -.0145);
+      p.z=m.cube.center.z+(i>=4 ? .0145 : -.0145);
+    }
+    m.calibration=n.near_calibration_;m.seed_box=m.last_box={.4,.4,.6,.6};
+    m.width=m.height=200;m.seed_color_z=s.point.z;m.object_size=m.object_min_size=.033;
+    m.last_rgb_stamp_ns=(n.now()-rclcpp::Duration::from_seconds(.1)).nanoseconds();
+    m.camera_travel=.021;m.reviewed_allowance_ready=true;m.reviewed_max_age_s=100;
+    m.reviewed_max_travel_m=.15;m.reviewed_camera_travel_m=.01;return m;
+  }
+  static bool InstallCheckpoint(GraspLiftExecutor & n,const frozen_checkpoint::Model & m) {
+    return n.InstallFrozenModel(m,"same_supervisor",std::string(64,'a'));
+  }
+  static auto ExportCheckpoint(GraspLiftExecutor & n) {
+    return n.ExportFrozenModel("same_supervisor",std::string(64,'a'));
+  }
+  static void CheckpointCancel(GraspLiftExecutor & n) {n.cancel_requested_=true;}
+  static void CheckpointOutput(GraspLiftExecutor & n,const std::string & path) {
+    n.checkpoint_session_="same_supervisor";n.checkpoint_geometry_=std::string(64,'a');
+    n.checkpoint_output_=path;
+  }
+  static bool PersistCheckpoint(GraspLiftExecutor & n) {return n.PersistFrozenModel();}
+  static bool RetainRetreat(GraspLiftExecutor & n,const geometry_msgs::msg::PoseStamped & p) {
+    return n.RetainOriginalRetreat(p);
+  }
+  static bool ResumeRetreat(GraspLiftExecutor & n,geometry_msgs::msg::PoseStamped & p) {
+    return n.FrozenOriginalRetreat(p);
+  }
+  static void ResumeMode(GraspLiftExecutor & n) {n.checkpoint_resume_active_=true;}
+  static void ProvisionalCheckpoint(GraspLiftExecutor & n) {n.checkpoint_model_committed_=false;}
   static void Reference(GraspLiftExecutor & n,
     const std::string & mode = "model_fingertip_midpoint_experiment",
     const std::string & id = "MODEL_FINGERTIP_MIDPOINT_NOT_CALIBRATED",
@@ -59,7 +273,10 @@ struct NearDepthReplayAccess
     n.CenterForSurfaceLocked(n.locked_target_reference_, s, &reason); return reason;
   }
   static void PairMode(GraspLiftExecutor & n, double timeout = .15) {
-    QualityStage(n);  // Pair a NEW measured step, not an already executing step.
+    QualityStage(n);
+    // Exercise settled-frame pair collection, not in-flight coarse-step
+    // monitoring (which deliberately reuses the already accepted model).
+    n.coarse_motion_in_progress_ = false;
     AtomicObservation(n, true, n.target_point_camera_.point.z);
     CenterInput(n); n.target_timeout_s_ = timeout;
   }
@@ -205,6 +422,40 @@ struct NearDepthReplayAccess
     return n.ObserveLockedTarget(p, stamp, predicted);
   }
   static bool Capture(GraspLiftExecutor & n) {return n.FreshFaceInsideJaws();}
+  static bool FrozenCaptureRgb(GraspLiftExecutor & n, const Eigen::Vector3d & delta,
+    int64_t stamp_offset = 0, bool valid = true) {
+    GraspLiftExecutor::LockedRgbView view;
+    const auto stamp = rclcpp::Time(n.qualified_box_message_.header.stamp);
+    view.valid = valid; view.stamp_ns = stamp.nanoseconds()+stamp_offset;
+    view.correction = delta;
+    return n.FrozenCenterInsideJaws(stamp, .0985, &view);
+  }
+  static void CaptureFixtureWithRotatedTool(GraspLiftExecutor & n) {
+    Reference(n); FrozenApproach(n);
+    auto & s = n.locked_center_;
+    s.source.header = n.locked_target_reference_.header;
+    s.source.point = n.locked_target_reference_.point;
+    s.edge_m = .029;
+    // With tool<-world rotation -90deg around Y, world X maps to tool Z.
+    // Nonzero tool translation makes accidental vector-as-point TF fail.
+    const double z = .13769714713430897;
+    s.center.x = .2+z; s.center.y = .0010332855578298085;
+    s.center.z = .3-.006774354203399613;
+    for (int i = 0; i < 8; ++i) {
+      s.corners[i] = s.center;
+      s.corners[i].x += i&1 ? .0145 : -.0145;
+      s.corners[i].y += i&2 ? .0145 : -.0145;
+      s.corners[i].z += i&4 ? .0145 : -.0145;
+    }
+    n.locked_center_valid_ = true;
+    geometry_msgs::msg::TransformStamped t;
+    t.header.frame_id = "base_link"; t.child_frame_id = "gripper_base";
+    t.header.stamp = n.qualified_box_message_.header.stamp;
+    t.transform.translation.x = .2; t.transform.translation.z = .3;
+    tf2::Quaternion q; q.setRPY(0., std::acos(-1.)/2., 0.);
+    t.transform.rotation = tf2::toMsg(q);
+    n.tf_buffer_->setTransform(t, "synthetic_rotated_tool_fixture", true);
+  }
   static bool ProjectedCovered(GraspLiftExecutor & n) {
     GraspLiftExecutor::LockedRgbView v;
     v.valid = true; v.stamp_ns = rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds();
@@ -281,6 +532,20 @@ struct NearDepthReplayAccess
     return std::make_pair(n.near_reviewed_camera_travel_m_, n.near_path_max_travel_m_);
   }
   static void CoarseStage(GraspLiftExecutor & n) {n.coarse_depth_tracking_ = true;}
+  static bool WaitCoarse(GraspLiftExecutor & n, double acquisition, double frame_age) {
+    n.scene_wait_s_=acquisition;n.target_timeout_s_=frame_age;
+    geometry_msgs::msg::PointStamped point;GraspLiftExecutor::LockedRgbView view;
+    return n.WaitCoarseDepthView(point,view);
+  }
+  static void RefreshCoarseFeedback(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.feedback_mutex_);
+    n.latest_joint_state_.header.stamp=n.now();
+    n.joint_state_received_time_=std::chrono::steady_clock::now();
+  }
+  static void NewCoarseSnapshot(GraspLiftExecutor & n) {
+    std::scoped_lock lock(n.visual_mutex_,n.target_mutex_,n.feedback_mutex_);
+    Inputs(n);
+  }
   static bool WaypointReached(const grasp_geometry::DirectedPose & current,
     const grasp_geometry::DirectedPose & nominal,
     const grasp_geometry::DirectedPose * completed = nullptr) {
@@ -289,6 +554,11 @@ struct NearDepthReplayAccess
   static bool FineReached(const grasp_geometry::DirectedPose & current,
     const grasp_geometry::DirectedPose & goal) {
     return GraspLiftExecutor::RgbWaypointReached(current, goal, .1358, 1e-6, 1e-6);
+  }
+  static bool CaptureWaypointReached(const grasp_geometry::DirectedPose & current,
+    const grasp_geometry::DirectedPose & goal) {
+    return GraspLiftExecutor::RgbCaptureWaypointReached(current, goal, {0, 0, .1358},
+      .010, .12, .002);
   }
   static bool ViewGoal(GraspLiftExecutor & n, grasp_geometry::DirectedPose & nominal,
     const Eigen::Isometry3d & camera, visual_grasp::Box box, Eigen::Vector3d target,
@@ -413,49 +683,93 @@ struct NearDepthReplayAccess
     }
   }
   static bool QualityFreeze(GraspLiftExecutor & n) {return n.FreezeReliableDepthModel("TEST_QUALITY_DROP");}
-  static auto QualityHistorySize(GraspLiftExecutor & n) {return n.reliable_depth_models_.size();}
-  static void CoarseMotion(GraspLiftExecutor & n, bool active = true) {
-    n.coarse_motion_in_progress_ = active;
+  static bool FinalCenterReady(const GraspLiftExecutor & n) {return n.checkpoint_final_center_ready_;}
+  static int GuidancePromotion(GraspLiftExecutor & n) {
+    return n.TryFinalizeGuidanceCenter(rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds());
   }
-  static bool ObserveStage(GraspLiftExecutor & n, bool & predicted) {
-    geometry_msgs::msg::PointStamped p;
-    rclcpp::Time stamp(0, 0, n.get_clock()->get_clock_type());
-    return n.ObserveLockedTarget(p, stamp, predicted, nullptr, nullptr, nullptr, nullptr, true);
-  }
-  static void CenterHistory(GraspLiftExecutor & n, int count = 3) {
-    QualityStage(n); n.coarse_motion_in_progress_ = false; n.target_timeout_s_ = .15;
-    for (int i = 0; i < count; ++i) {
-      Inputs(n); AtomicObservation(n, true, n.target_point_camera_.point.z);
-      CenterInput(n, false); Reference(n);
-      bool predicted = false;
-      ASSERT_TRUE(ObserveStage(n, predicted)); ASSERT_FALSE(predicted);
+  static std::size_t GuidanceHistory(const GraspLiftExecutor & n) {return n.guidance_near_models_.size();}
+  static bool GuidanceHold(GraspLiftExecutor & n) {return n.WaitFinalizeGuidanceCenter();}
+  static bool ResumeActive(const GraspLiftExecutor & n) {return n.checkpoint_resume_active_;}
+  static void GuidanceCenterInput(GraspLiftExecutor & n,double range=.18) {
+    Inputs(n,true);AtomicObservation(n,true,range,.9,.9);
+    auto source=n.rgbd_observations_.at(rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds()).first;
+    source.depth_stamp=source.header.stamp;
+    n.rgbd_observations_[rclcpp::Time(source.header.stamp).nanoseconds()].first=source;
+    center_observation::Snapshot center;center.source=source;center.edge_m=.029;
+    center.center=source.point;center.center.z+=.0145;
+    for(std::size_t i=0;i<8;++i) {
+      auto & p=center.corners[i];const auto face=i%4;
+      p=center.center;p.x+=(face==1 || face==2)? .0145:-.0145;
+      p.y+=face>=2? .0145:-.0145;p.z+=i>=4? .0145:-.0145;
     }
+    n.center_observations_[rclcpp::Time(source.header.stamp).nanoseconds()]=
+      {center,std::chrono::steady_clock::now()};
   }
-  static void WeakQualifiedDepth(GraspLiftExecutor & n) {
-    // Retained trial56 packet quality, not a synthetic new centre.
-    AtomicObservation(n, true, .357, .025793650793650792, .081730769230769232);
-    n.rgbd_observations_.at(rclcpp::Time(n.target_point_camera_.header.stamp).nanoseconds()).
-      first.samples = 27;
+  static void PregraspBoundary(GraspLiftExecutor & n) {n.collecting_terminal_center_ = true;}
+  static void DeclineFrame(GraspLiftExecutor & n) {
+    // The original confirmation needs qualified frames with reduced support;
+    // an acquisition failure is not evidence of a genuine quality decline.
+    Inputs(n, false); AtomicObservation(n, true, .17, .02, .03);
   }
-  static void ClearMeasurements(GraspLiftExecutor & n, bool rgbd = false) {
-    n.center_observations_.clear();
-    if (rgbd) {n.rgbd_observations_.clear();}
+  static bool PriorityHandoff(GraspLiftExecutor & n, bool & frozen) {
+    geometry_msgs::msg::PointStamped p; GraspLiftExecutor::LockedRgbView view;
+    return n.WaitCoarseDepthView(p, view, &frozen);
   }
-  static bool HandoffRequested(const GraspLiftExecutor & n) {
-    return n.coarse_depth_quality_declined_;
+  static void GroupAcquisitionWindow(GraspLiftExecutor & n, double seconds) {
+    n.scene_wait_s_ = seconds;
   }
-  static bool Frozen(const GraspLiftExecutor & n) {return n.terminal_target_frozen_;}
-  static auto ReliableCenter(const GraspLiftExecutor & n) {
-    return n.reliable_depth_models_.back().view.geometric_center.center;
+  static bool PriorityDepthStage(GraspLiftExecutor & n) {
+    n.near_depth_tracking_active_ = true;
+    return n.DepthApproachAndFreezeTerminal();
   }
-  static void StaleRgb(GraspLiftExecutor & n) {
-    n.qualified_box_received_ -= std::chrono::seconds(2);
+  static auto FreezeRejection(GraspLiftExecutor & n) {return n.terminal_freeze_rejection_reason_;}
+  static void MissingAllNewDepth(GraspLiftExecutor & n) {
+    n.rgbd_observations_.clear(); n.center_observations_.clear();
+    n.depth_valid_ = false;
   }
-  static void MissingImageTf(GraspLiftExecutor & n) {
-    // The fixtures use STATIC transforms; Buffer::clear() retains them.
-    // Request an actually absent camera frame instead of pretending TF is gone.
-    n.camera_optical_frame_ = "no_fixture_camera_tf";
+  static void InconsistentHandoffAndShortWindow(GraspLiftExecutor & n) {
+    n.reliable_depth_models_.front().view.geometric_center.center.z += .04;
+    n.coarse_history_repair_waiting_ = true; n.scene_wait_s_ = .08;
+    n.near_depth_tracking_active_ = true;
   }
+  static bool Frozen(GraspLiftExecutor & n) {return n.terminal_target_frozen_;}
+  static int64_t CenterHandoffFixture(GraspLiftExecutor & n, double travel = .066867808) {
+    ReliableHistory(n, .3);
+    Reference(n);
+    n.target_directed_grasp_enabled_ = true;
+    // Synthetic OLD qualified center, followed by a newer coarse seed. The
+    // real run had exactly this separation when fit quality later declined.
+    for (auto & model : n.reliable_depth_models_) {
+      model.view.stamp_ns -= 22000000000LL;
+      model.reference.header.stamp = rclcpp::Time(model.view.stamp_ns);
+      auto & center = model.view.geometric_center;
+      center.source = model.quality;
+      center.source.header = model.reference.header;
+      center.source.point = model.reference.point;
+      center.center = model.reference.point;
+      center.center.z += .0145; center.edge_m = .029;
+      for (std::size_t i = 0; i < 8; ++i) {
+        center.corners[i] = center.center;
+        center.corners[i].x += (i&1 ? .0145 : -.0145);
+        center.corners[i].y += (i&2 ? .0145 : -.0145);
+        center.corners[i].z += (i&4 ? .0145 : -.0145);
+      }
+      model.view.geometric_center_valid = true;
+    }
+    n.locked_target_reference_ = n.reliable_depth_models_.back().reference;
+    n.locked_center_ = n.reliable_depth_models_.back().view.geometric_center;
+    n.locked_center_valid_ = true;
+    Inputs(n, false); ShiftCameraZ(n, travel);
+    n.near_last_camera_origin_ = tf2::Vector3(0, 0, travel);
+    n.near_last_image_stamp_ns_ = n.near_seed_stamp_ns_ = n.near_seed_image_stamp_ns_ =
+      rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds();
+    n.near_camera_travel_m_ = 0;
+    return n.reliable_depth_models_.back().view.stamp_ns;
+  }
+  static bool AllowanceReady(const GraspLiftExecutor & n) {return n.near_path_allowance_ready_;}
+  static void MicrostepPreview(GraspLiftExecutor & n) {n.visual_microsteps_enabled_ = true;}
+  static auto QualityHistorySize(GraspLiftExecutor & n) {return n.reliable_depth_models_.size();}
+  static void CoarseMotion(GraspLiftExecutor & n) {n.coarse_motion_in_progress_ = true;}
   static void OldSeed(GraspLiftExecutor & n, double age_s) {
     n.near_seed_stamp_ns_ = (n.now()-rclcpp::Duration::from_seconds(age_s)).nanoseconds();
   }
@@ -502,43 +816,20 @@ struct NearDepthReplayAccess
   }
   static auto Lock(GraspLiftExecutor & n) {return n.locked_target_reference_;}
   static void InvalidateCalibration(GraspLiftExecutor & n) {n.near_calibration_ready_ = false;}
-  static void KnownContour(GraspLiftExecutor & n) {
-    CenterHistory(n); ASSERT_TRUE(QualityFreeze(n)); Inputs(n, false);
-    n.raw_box_ = {.4,.4,.6,.6}; n.raw_box_valid_ = true;
-    n.raw_box_stamp_ns_ = rclcpp::Time(n.qualified_box_message_.header.stamp).nanoseconds();
-    n.raw_box_received_ = n.qualified_box_received_;
-    n.near_last_command_image_stamp_ns_ = n.raw_box_stamp_ns_-1;
-    n.raw_masks_ = n.qualified_masks_; n.qualified_masks_.clear();
-    n.qualified_box_message_.polygon.points.clear();
+  static void StuckCalibrationRequest(GraspLiftExecutor & n, unsigned attempts=1) {
+    n.calibration_request_pending_=true;n.calibration_request_count_=attempts;
+    n.calibration_request_started_=std::chrono::steady_clock::now()-std::chrono::seconds(6);
   }
-  static bool KnownReady(GraspLiftExecutor & n) {return n.LockedRgbContinuationReady();}
-  static bool WaitKnown(GraspLiftExecutor & n) {return n.WaitApproachVisualBox();}
-  static bool ObserveKnown(GraspLiftExecutor & n, bool & predicted, bool & known) {
-    geometry_msgs::msg::PointStamped p; rclcpp::Time t(0,0,n.get_clock()->get_clock_type());
-    GraspLiftExecutor::LockedRgbView view;
-    const bool ok=n.ObserveLockedTarget(p,t,predicted,nullptr,nullptr,nullptr,&view,true);
-    known=view.known_target_contour; return ok;
-  }
-  static bool CoveredKnown(GraspLiftExecutor & n) {
-    GraspLiftExecutor::LockedRgbView v;
-    v.valid=v.known_target_contour=true; v.stamp_ns=n.raw_box_stamp_ns_;
-    v.calibration=n.near_calibration_; v.width=v.height=200; v.box=n.raw_box_;
-    return n.FreshProjectedCaptureReferenceCovered(v,n.raw_image_info_);
-  }
-  static auto & RawMask(GraspLiftExecutor & n) {return n.raw_masks_.begin()->second;}
-  static void MissingRawMask(GraspLiftExecutor & n) {n.raw_masks_.clear();}
-  static void AdjacentRawMask(GraspLiftExecutor & n) {
-    auto entry=n.raw_masks_.extract(n.raw_masks_.begin()); entry.key()+=1;
-    n.raw_masks_.insert(std::move(entry));
-  }
-  static void UnfreezeKnown(GraspLiftExecutor & n) {n.terminal_target_frozen_=false;}
-  static void StaleKnown(GraspLiftExecutor & n) {n.raw_box_received_-=std::chrono::seconds(1);}
-  static void LostKnown(GraspLiftExecutor & n) {n.raw_box_valid_=false;}
-  static void OtherKnown(GraspLiftExecutor & n) {n.raw_box_={.75,.75,.95,.95};}
+  static unsigned CalibrationRequests(GraspLiftExecutor & n) {return n.calibration_request_count_;}
+  static bool CalibrationTimerStopped(GraspLiftExecutor & n) {return n.calibration_timer_->is_canceled();}
   static bool FactoryLoaded(GraspLiftExecutor & n) {
     std::lock_guard<std::mutex> lock(n.visual_mutex_);
     return n.near_calibration_ready_ && n.near_calibration_.width == 640 &&
       n.near_calibration_.fx == 488.86849976;
+  }
+  static std::array<double, 5> FactoryDistortion(GraspLiftExecutor & n) {
+    std::lock_guard<std::mutex> lock(n.visual_mutex_);
+    return n.near_calibration_.distortion;
   }
 };
 }  // namespace brain_robot_pick_place
@@ -570,6 +861,645 @@ protected:
   }
   std::shared_ptr<GraspLiftExecutor> node;
 };
+
+TEST_F(NearDepthExecutor, LevelRecoveryCancelledCannotAdoptOrSpend) {
+  EXPECT_TRUE(NearDepthReplayAccess::LevelRecoveryGuard(*node,0));
+}
+TEST_F(NearDepthExecutor, LevelRecoveryCoarseCannotAdoptOrSpend) {
+  EXPECT_TRUE(NearDepthReplayAccess::LevelRecoveryGuard(*node,1));
+}
+TEST_F(NearDepthExecutor, LevelRecoveryGuidanceCannotAdoptOrSpend) {
+  EXPECT_TRUE(NearDepthReplayAccess::LevelRecoveryGuard(*node,2));
+}
+TEST_F(NearDepthExecutor, LevelRecoveryUncommittedCannotAdoptOrSpend) {
+  EXPECT_TRUE(NearDepthReplayAccess::LevelRecoveryGuard(*node,3));
+}
+TEST_F(NearDepthExecutor, LevelRecoveryEmittedPathCannotAdoptOrSpend) {
+  EXPECT_TRUE(NearDepthReplayAccess::LevelRecoveryGuard(*node,4));
+}
+TEST_F(NearDepthExecutor, LevelRecoveryMissingRobotCannotAdoptOrSpend) {
+  EXPECT_TRUE(NearDepthReplayAccess::LevelRecoveryGuard(*node,5));
+}
+
+TEST_F(NearDepthExecutor, HistoryRepairNewCentersReplaceBadGroupWithoutMovingLiveSeed)
+{
+  ASSERT_TRUE(NearDepthReplayAccess::RepairBootstrap(*node));
+  const auto live = NearDepthReplayAccess::RepairLiveState(*node);
+  for (int i = 0; i < 3; ++i) {
+    const auto old = NearDepthReplayAccess::RepairHistorySource(*node);
+    NearDepthReplayAccess::RepairFreshInput(*node); int64_t stamp;
+    EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+    EXPECT_GT(NearDepthReplayAccess::RepairHistorySource(*node), old);
+    EXPECT_EQ(NearDepthReplayAccess::RepairLiveState(*node), live);
+  }
+  EXPECT_TRUE(NearDepthReplayAccess::RepairConsistent(*node));
+  EXPECT_TRUE(NearDepthReplayAccess::RepairWaiting(*node));
+  NearDepthReplayAccess::RepairFreshInput(*node); int64_t stamp;
+  EXPECT_TRUE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_FALSE(NearDepthReplayAccess::RepairWaiting(*node));
+}
+
+TEST_F(NearDepthExecutor, HistoryRepairRepeatedSourceDoesNotBecomeThreeNewCenters)
+{
+  ASSERT_TRUE(NearDepthReplayAccess::RepairBootstrap(*node));
+  NearDepthReplayAccess::RepairFreshInput(*node); int64_t stamp;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  const auto source = NearDepthReplayAccess::RepairHistorySource(*node);
+  for (int i = 0; i < 4; ++i) {
+    EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+    EXPECT_EQ(NearDepthReplayAccess::RepairHistorySource(*node), source);
+  }
+  EXPECT_FALSE(NearDepthReplayAccess::RepairConsistent(*node));
+}
+
+TEST_F(NearDepthExecutor, HistoryRepairMissingCenterCannotCommitDraftEffects)
+{
+  ASSERT_TRUE(NearDepthReplayAccess::RepairBootstrap(*node));
+  const auto live = NearDepthReplayAccess::RepairLiveState(*node);
+  const auto source = NearDepthReplayAccess::RepairHistorySource(*node);
+  NearDepthReplayAccess::RepairFreshInput(*node);
+  NearDepthReplayAccess::RepairMissingCenter(*node); int64_t stamp;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(NearDepthReplayAccess::RepairHistorySource(*node), source);
+  EXPECT_EQ(NearDepthReplayAccess::RepairLiveState(*node), live);
+}
+
+TEST_F(NearDepthExecutor, HistoryRepairLateRejectionAndCancelKeepLiveModel)
+{
+  ASSERT_TRUE(NearDepthReplayAccess::RepairBootstrap(*node));
+  const auto live = NearDepthReplayAccess::RepairLiveState(*node);
+  const auto source = NearDepthReplayAccess::RepairHistorySource(*node);
+  NearDepthReplayAccess::RepairFreshInput(*node);
+  NearDepthReplayAccess::RepairLateInvalidProjection(*node); int64_t stamp;
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(NearDepthReplayAccess::RepairLiveState(*node), live);
+  EXPECT_EQ(NearDepthReplayAccess::RepairHistorySource(*node), source);
+  NearDepthReplayAccess::RepairFreshInput(*node); NearDepthReplayAccess::CancelPair(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  EXPECT_EQ(NearDepthReplayAccess::RepairLiveState(*node), live);
+  EXPECT_EQ(NearDepthReplayAccess::RepairHistorySource(*node), source);
+}
+
+TEST_F(NearDepthExecutor, HistoryRepairDecliningQualityStillPairsDelayedSameFrameCenter)
+{
+  ASSERT_TRUE(NearDepthReplayAccess::RepairBootstrap(*node));
+  const auto live = NearDepthReplayAccess::RepairLiveState(*node);
+  const auto old = NearDepthReplayAccess::RepairHistorySource(*node);
+  NearDepthReplayAccess::RepairFreshInput(*node);
+  const auto center = NearDepthReplayAccess::RepairTakeCurrentCenter(*node);
+  std::thread delivery([&]() {
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    NearDepthReplayAccess::DeliverPairCenter(*node, center);
+  });
+  const auto started = std::chrono::steady_clock::now(); int64_t stamp;
+  const bool accepted = NearDepthReplayAccess::ObservePair(*node, stamp);
+  delivery.join();
+  EXPECT_FALSE(accepted);
+  EXPECT_GE(std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count(), .08);
+  EXPECT_GT(NearDepthReplayAccess::RepairHistorySource(*node), old);
+  EXPECT_EQ(NearDepthReplayAccess::RepairLiveState(*node), live);
+}
+
+TEST_F(NearDepthExecutor, HistoryRepairOutlastsOneCycleWithOriginalPauseThenNewInput)
+{
+  ASSERT_TRUE(NearDepthReplayAccess::RepairBootstrap(*node));
+  NearDepthReplayAccess::RepairFreshInput(*node); int64_t stamp;
+  ASSERT_FALSE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  NearDepthReplayAccess::RepairMissingShape(*node);
+  auto producer = std::make_shared<rclcpp::Node>("history_repair_mock_pause");
+  std::atomic<unsigned> requests{0};
+  auto service = producer->create_service<std_srvs::srv::Trigger>(
+    "/piper_jog_adapter/pause_for_observation",
+    [&](const std_srvs::srv::Trigger::Request::SharedPtr, std_srvs::srv::Trigger::Response::SharedPtr response) {
+      ++requests; response->success = true; response->message = "CANCELLED_NO_OUTPUT_V1 6 0 0 0 0 0 0";
+    });
+  auto publisher = producer->create_publisher<sensor_msgs::msg::JointState>(
+    "/joint_states", rclcpp::SensorDataQoS().keep_last(1));
+  rclcpp::executors::SingleThreadedExecutor executor; executor.add_node(producer);
+  std::thread spin([&]() {executor.spin();});
+  std::atomic<bool> running{true}, deliver{false};
+  std::thread feedback([&]() {
+    while (running) {
+      sensor_msgs::msg::JointState q; q.header.stamp = producer->now();
+      q.name = {"joint1", "joint2", "joint3", "joint4", "joint5", "joint6"};
+      q.position.assign(6, 0.); publisher->publish(q);
+      if (deliver) {NearDepthReplayAccess::RepairDeliver(*node);}
+      std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    }
+  });
+  const auto ready_by = std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  while (!NearDepthReplayAccess::RepairPauseReady(*node) && std::chrono::steady_clock::now() < ready_by) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  auto waited = std::async(std::launch::async, [&]() {return NearDepthReplayAccess::RepairWait(*node);});
+  const auto paused_by = std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  while (!NearDepthReplayAccess::RepairPausedState(*node) && std::chrono::steady_clock::now() < paused_by) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  EXPECT_TRUE(NearDepthReplayAccess::RepairPausedState(*node));
+  EXPECT_EQ(waited.wait_for(std::chrono::milliseconds(0)), std::future_status::timeout);
+  deliver = true;
+  const auto result = waited.wait_for(std::chrono::seconds(5));
+  if (result != std::future_status::ready) {NearDepthReplayAccess::CancelPair(*node);}
+  const bool accepted = waited.get();
+  running = false; feedback.join(); executor.cancel(); spin.join();
+  EXPECT_TRUE(accepted); EXPECT_EQ(requests.load(), 1u);
+  EXPECT_TRUE(NearDepthReplayAccess::RepairConsistent(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::RepairWaiting(*node));
+}
+
+static moveit::core::RobotModelPtr SyntheticMountedModel(double height,bool rotated=false)
+{
+  const std::string xml="<robot name='mounted_fixture'><link name='world'/><link name='base_link'/>"
+    "<link name='gripper_base'/><joint name='fixed_base_joint' type='fixed'>"
+    "<parent link='world'/><child link='base_link'/><origin xyz='0 0 "+std::to_string(height)+
+    "' rpy='"+(rotated ? std::string(".1 -.2 .3") : std::string("0 0 0"))+"'/></joint>"
+    "<joint name='fixed_tool' type='fixed'><parent link='base_link'/><child link='gripper_base'/>"
+    "<origin xyz='.04 -.02 .30' rpy='0 0 0'/></joint></robot>";
+  const auto urdf=urdf::parseURDF(xml);
+  if(!urdf)throw std::runtime_error("Synthetic URDF rejected");
+  auto srdf=std::make_shared<srdf::Model>();
+  if(!srdf->initString(*urdf,"<robot name='mounted_fixture'/>"))
+    throw std::runtime_error("Synthetic SRDF rejected");
+  return std::make_shared<moveit::core::RobotModel>(urdf,srdf);
+}
+
+TEST_F(NearDepthExecutor, FeedbackArrivesWithoutSpinningSharedExecutorAndPreservesSource)
+{
+  // No executor spins node's default/image/model callback groups in this
+  // test. Only its reserved feedback thread can deliver these real DDS inputs.
+  auto sender=std::make_shared<rclcpp::Node>("isolated_feedback_source");
+  auto publisher=sender->create_publisher<sensor_msgs::msg::JointState>(
+    "/joint_states",rclcpp::SensorDataQoS().keep_last(1));
+  auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+  while(publisher->get_subscription_count()==0 && std::chrono::steady_clock::now()<deadline)
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+  ASSERT_GT(publisher->get_subscription_count(),0u);
+  sensor_msgs::msg::JointState sample;
+  sample.header.stamp.sec=1234567;sample.header.stamp.nanosec=890;
+  sample.name={"joint1","joint2","joint3","joint4","joint5","joint6"};
+  sample.position={.1,.2,-.3,.4,.5,-.6};
+  deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);
+  sensor_msgs::msg::JointState received;
+  do {
+    publisher->publish(sample);
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    received=NearDepthReplayAccess::ReceivedJointSample(*node);
+  } while(received.header.stamp.sec!=sample.header.stamp.sec &&
+    std::chrono::steady_clock::now()<deadline);
+  EXPECT_EQ(received.header,sample.header);
+  EXPECT_EQ(received.name,sample.name);
+  EXPECT_EQ(received.position,sample.position);
+}
+
+TEST_F(NearDepthExecutor, ExternalMountDoesNotShiftCurrentPoseInTargetReference)
+{
+  for(double height:{0.,.010,.123})for(bool rotated:{false,true}) {
+    moveit::core::RobotState state(SyntheticMountedModel(height,rotated));
+    state.setToDefaultValues();state.update();Eigen::Isometry3d pose;
+    ASSERT_TRUE(NearDepthReplayAccess::ReferenceToolPose(*node,state,"base_link",pose));
+    EXPECT_NEAR(pose.translation().x(),.04,1e-12);
+    EXPECT_NEAR(pose.translation().y(),-.02,1e-12);
+    EXPECT_NEAR(pose.translation().z(),.30,1e-12);
+    EXPECT_LT((pose.linear()-Eigen::Matrix3d::Identity()).norm(),1e-12);
+  }
+}
+
+TEST_F(NearDepthExecutor, RgbMicrostepIsInvariantToExternalBaseHeight)
+{
+  grasp_geometry::DirectedPose baseline;
+  for(double height:{0.,.010}) {
+    moveit::core::RobotState state(SyntheticMountedModel(height));
+    state.setToDefaultValues();state.update();Eigen::Isometry3d pose;
+    ASSERT_TRUE(NearDepthReplayAccess::ReferenceToolPose(*node,state,"base_link",pose));
+    const grasp_geometry::DirectedPose current{{pose.translation().x(),pose.translation().y(),pose.translation().z()},
+      {0,0,0,1}};
+    auto goal=current;goal.origin[2]-=.020;
+    const auto step=visual_grasp::CorrectedPoseStep(current,goal,{0,0,0},{0,0,.1358},.008,.01745,.03);
+    EXPECT_NEAR(step.origin[2],.292,1e-12);
+    if(height==0.)baseline=step;
+    else for(std::size_t i=0;i<3;++i)EXPECT_NEAR(step.origin[i],baseline.origin[i],1e-12);
+  }
+}
+
+TEST_F(NearDepthExecutor, CoarseCandidateSearchCannotRecurseOrAffectFrozenFineRoute)
+{
+  EXPECT_EQ(NearDepthReplayAccess::CoarseSearchGuard(*node,true,false,true,false),
+    (std::pair<bool,bool>{false,true}));
+  EXPECT_EQ(NearDepthReplayAccess::CoarseSearchGuard(*node,false,false,false,false),
+    (std::pair<bool,bool>{false,true}));
+  EXPECT_EQ(NearDepthReplayAccess::CoarseSearchGuard(*node,true,true,false,false),
+    (std::pair<bool,bool>{false,true}));
+  EXPECT_EQ(NearDepthReplayAccess::CoarseSearchGuard(*node,true,false,true,true),
+    (std::pair<bool,bool>{false,false}));
+}
+
+TEST_F(NearDepthExecutor, MissingMeasuredReferenceFailsWithoutInventingWorldAlias)
+{
+  moveit::core::RobotState state(SyntheticMountedModel(.010));
+  state.setToDefaultValues();state.update();Eigen::Isometry3d pose=Eigen::Isometry3d::Identity();
+  EXPECT_FALSE(NearDepthReplayAccess::ReferenceToolPose(*node,state,"missing_frame",pose));
+  EXPECT_TRUE(pose.matrix().isIdentity());
+}
+
+TEST_F(NearDepthExecutor, ExplicitWorldPoseStillIncludesExternalMount)
+{
+  moveit::core::RobotState state(SyntheticMountedModel(.010));
+  state.setToDefaultValues();state.update();Eigen::Isometry3d pose;
+  ASSERT_TRUE(NearDepthReplayAccess::ReferenceToolPose(*node,state,"world",pose));
+  EXPECT_NEAR(pose.translation().z(),.310,1e-12);
+}
+
+TEST_F(NearDepthExecutor, RestoredCheckpointPreservesCenterMeasurementAndSpentBudgets)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(frozen_checkpoint::Valid(model));
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  const auto exported=NearDepthReplayAccess::ExportCheckpoint(*node);
+  EXPECT_EQ(frozen_checkpoint::Encode(model),frozen_checkpoint::Encode(exported));
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),frozen_checkpoint::Stamp(model.cube.source.header.stamp));
+  EXPECT_DOUBLE_EQ(NearDepthReplayAccess::Travel(*node),.021);
+}
+
+TEST_F(NearDepthExecutor, CheckpointRestoreRejectsConfigCalibrationOrStopWithoutChangingLock)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  const auto before=NearDepthReplayAccess::Lock(*node);
+  auto wrong=model;wrong.session="other_supervisor";
+  EXPECT_FALSE(NearDepthReplayAccess::InstallCheckpoint(*node,wrong));
+  wrong=model;wrong.geometry_sha256=std::string(64,'b');
+  EXPECT_FALSE(NearDepthReplayAccess::InstallCheckpoint(*node,wrong));
+  wrong=model;wrong.calibration.fx+=1;
+  EXPECT_FALSE(NearDepthReplayAccess::InstallCheckpoint(*node,wrong));
+  NearDepthReplayAccess::CheckpointCancel(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node),before);
+}
+
+TEST_F(NearDepthExecutor, OriginalRetreatIsRetainedAndExportedBeforeResume)
+{
+  auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  geometry_msgs::msg::PoseStamped p;p.header.frame_id="base_link";
+  p.pose.position.x=.2;p.pose.position.y=-.01;p.pose.position.z=.18;p.pose.orientation.w=1.;
+  ASSERT_TRUE(NearDepthReplayAccess::RetainRetreat(*node,p));
+  const auto exported=NearDepthReplayAccess::ExportCheckpoint(*node);
+  ASSERT_TRUE(exported.original_retreat_ready);
+  EXPECT_EQ(exported.original_retreat.origin,(grasp_geometry::Point{.2,-.01,.18}));
+  EXPECT_EQ(exported.cube.center,model.cube.center);
+  EXPECT_EQ(exported.cube.source.header,model.cube.source.header);
+}
+
+TEST_F(NearDepthExecutor, OriginalRetreatSurvivesRepeatedResumeAndIgnoresTailMidpoint)
+{
+  auto model=NearDepthReplayAccess::CheckpointData(*node);model.original_retreat_ready=true;
+  model.original_retreat={{.2,-.01,.18},{0,0,0,1}};
+  for(int i=0;i<5;++i) {
+    ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+    NearDepthReplayAccess::ResumeMode(*node);
+    geometry_msgs::msg::PoseStamped tail;tail.header.frame_id="base_link";
+    tail.pose.position.z=.12;tail.pose.orientation.w=1.;
+    ASSERT_TRUE(NearDepthReplayAccess::RetainRetreat(*node,tail));
+    geometry_msgs::msg::PoseStamped kept;
+    ASSERT_TRUE(NearDepthReplayAccess::ResumeRetreat(*node,kept));
+    EXPECT_EQ(kept.header.frame_id,"base_link");
+    EXPECT_DOUBLE_EQ(kept.pose.position.x,.2);EXPECT_DOUBLE_EQ(kept.pose.position.y,-.01);
+    EXPECT_DOUBLE_EQ(kept.pose.position.z,.18);
+    const auto exported=NearDepthReplayAccess::ExportCheckpoint(*node);
+    EXPECT_EQ(exported.original_retreat.origin,model.original_retreat.origin);
+    EXPECT_EQ(exported.cube.source.header,model.cube.source.header);model=exported;
+  }
+}
+
+TEST_F(NearDepthExecutor, MissingOriginalRetreatDoesNotBecomeResumeMidpointOrVerticalGuess)
+{
+  auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ResumeMode(*node);
+  geometry_msgs::msg::PoseStamped tail;tail.header.frame_id="base_link";
+  tail.pose.position.z=.12;tail.pose.orientation.w=1.;
+  EXPECT_FALSE(NearDepthReplayAccess::RetainRetreat(*node,tail));
+  geometry_msgs::msg::PoseStamped out;out.header.frame_id="sentinel";
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeRetreat(*node,out));
+  EXPECT_EQ(out.header.frame_id,"sentinel");
+  EXPECT_FALSE(NearDepthReplayAccess::ExportCheckpoint(*node).original_retreat_ready);
+}
+
+TEST_F(NearDepthExecutor, OriginalRetreatRejectsWrongFrameInvalidPoseAndCancel)
+{
+  auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  geometry_msgs::msg::PoseStamped p;p.header.frame_id="world";p.pose.orientation.w=1.;
+  EXPECT_FALSE(NearDepthReplayAccess::RetainRetreat(*node,p));
+  p.header.frame_id="base_link";p.pose.orientation.w=0.;
+  EXPECT_FALSE(NearDepthReplayAccess::RetainRetreat(*node,p));
+  p.pose.orientation.w=1.;ASSERT_TRUE(NearDepthReplayAccess::RetainRetreat(*node,p));
+  NearDepthReplayAccess::CheckpointCancel(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeRetreat(*node,p));
+}
+
+TEST_F(NearDepthExecutor, FrozenCheckpointWriterUsesActualExecutorSnapshot)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  char pattern[]="/tmp/piper_executor_checkpoint_XXXXXX";
+  const auto made=::mkdtemp(pattern);ASSERT_NE(made,nullptr);
+  const std::string directory=made,path=directory+"/model";
+  NearDepthReplayAccess::CheckpointOutput(*node,path);
+  ASSERT_TRUE(NearDepthReplayAccess::PersistCheckpoint(*node));
+  frozen_checkpoint::Model restored;
+  ASSERT_TRUE(frozen_checkpoint::Load(path,model.session,model.geometry_sha256,restored));
+  EXPECT_EQ(frozen_checkpoint::Encode(restored),frozen_checkpoint::Encode(model));
+  EXPECT_EQ(::unlink(path.c_str()),0);EXPECT_EQ(::rmdir(directory.c_str()),0);
+}
+
+TEST_F(NearDepthExecutor, ProvisionalFreezeCannotBeExportedAsACommittedCheckpoint)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ProvisionalCheckpoint(*node);
+  EXPECT_THROW(NearDepthReplayAccess::ExportCheckpoint(*node),std::invalid_argument);
+}
+
+TEST_F(NearDepthExecutor, ReviewedSegmentBeforeMotionCanStillPersistAndCannotRaiseResumeCap)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ResumeBudget(*node,.03,.1);
+  ASSERT_TRUE(NearDepthReplayAccess::ReserveResumeSegment(*node,.008));
+  const auto reserved=NearDepthReplayAccess::ExportCheckpoint(*node);
+  EXPECT_DOUBLE_EQ(reserved.camera_travel,model.camera_travel);
+  EXPECT_DOUBLE_EQ(reserved.reviewed_camera_travel_m,.038);
+  EXPECT_DOUBLE_EQ(reserved.reviewed_max_travel_m,.1);
+  EXPECT_TRUE(frozen_checkpoint::Valid(reserved));
+  EXPECT_FALSE(NearDepthReplayAccess::ReserveResumeSegment(*node,.08));
+  EXPECT_TRUE(NearDepthReplayAccess::TravelReviewRequested(*node));
+  EXPECT_EQ(frozen_checkpoint::Encode(NearDepthReplayAccess::ExportCheckpoint(*node)),frozen_checkpoint::Encode(reserved));
+}
+
+TEST_F(NearDepthExecutor, ResumedLedgerCanConsumeOriginalSlackWithoutRaisingAbsoluteCap)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ResumeBudget(*node,.065,.1);
+  ASSERT_TRUE(NearDepthReplayAccess::ReserveResumeSegment(*node,.01));
+  auto reserved=NearDepthReplayAccess::ExportCheckpoint(*node);
+  EXPECT_DOUBLE_EQ(reserved.reviewed_camera_travel_m,.075);
+  EXPECT_DOUBLE_EQ(reserved.reviewed_max_travel_m,.1);
+  ASSERT_TRUE(NearDepthReplayAccess::ReserveResumeSegment(*node,.025));
+  reserved=NearDepthReplayAccess::ExportCheckpoint(*node);
+  EXPECT_NEAR(reserved.reviewed_camera_travel_m,.1,1e-12);
+  EXPECT_DOUBLE_EQ(reserved.reviewed_max_travel_m,.1);
+  EXPECT_FALSE(NearDepthReplayAccess::ReserveResumeSegment(*node,.001));
+  EXPECT_TRUE(NearDepthReplayAccess::TravelReviewRequested(*node));
+  EXPECT_EQ(frozen_checkpoint::Encode(NearDepthReplayAccess::ExportCheckpoint(*node)),
+    frozen_checkpoint::Encode(reserved));
+  EXPECT_EQ(reserved.cube.source.header.stamp,model.cube.source.header.stamp);
+  EXPECT_DOUBLE_EQ(reserved.cube.center.z,model.cube.center.z);
+}
+
+TEST_F(NearDepthExecutor, TravelReviewIsPlanningOnlyAndCannotPublishEvenWithMissingRobot)
+{
+  NearDepthReplayAccess::TravelReviewOnly(*node,true);
+  EXPECT_FALSE(NearDepthReplayAccess::ReviewOutputGuard(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::InvalidRemainingReview(*node));
+  NearDepthReplayAccess::TravelReviewOnly(*node,false);
+}
+
+TEST_F(NearDepthExecutor, TravelReviewAllowsCurrentRgbOnlyWithoutRenewingFrozenSourceOrTravelPermission)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ResumeBudget(*node,.14,.15);
+  NearDepthReplayAccess::Travel(*node,.16);
+  NearDepthReplayAccess::Inputs(*node,false);
+  geometry_msgs::msg::PointStamped p;bool predicted=false;
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,p));
+  EXPECT_TRUE(NearDepthReplayAccess::TravelReviewRequested(*node));
+  NearDepthReplayAccess::TravelReviewOnly(*node,true);
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node,predicted,p));
+  EXPECT_TRUE(predicted);
+  NearDepthReplayAccess::TravelReviewOnly(*node,false);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),frozen_checkpoint::Stamp(model.cube.source.header.stamp));
+  EXPECT_NEAR(NearDepthReplayAccess::Travel(*node),.16,1e-12);
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,p));
+}
+
+TEST_F(NearDepthExecutor, TravelReviewDoesNotWaiveLostRgbOrMissingJoint)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ResumeBudget(*node,.14,.15);
+  NearDepthReplayAccess::Travel(*node,.16);
+  NearDepthReplayAccess::TravelReviewOnly(*node,true);
+  geometry_msgs::msg::PointStamped p;bool predicted=false;
+  NearDepthReplayAccess::Inputs(*node,false);NearDepthReplayAccess::LostRGB(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,p));
+  NearDepthReplayAccess::Inputs(*node,false);NearDepthReplayAccess::MissingAxis(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,p));
+  NearDepthReplayAccess::TravelReviewOnly(*node,false);
+}
+
+TEST_F(NearDepthExecutor, TravelReviewCannotClassifyAnEmittedPathOrExpiredModelAsUnissuedTravel)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ResumeBudget(*node,.14,.15);
+  NearDepthReplayAccess::Travel(*node,.16);
+  NearDepthReplayAccess::Inputs(*node,false);
+  NearDepthReplayAccess::EmittedPathActive(*node,true);
+  geometry_msgs::msg::PointStamped p;bool predicted=false;
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,p));
+  EXPECT_FALSE(NearDepthReplayAccess::TravelReviewRequested(*node));
+  NearDepthReplayAccess::EmittedPathActive(*node,false);
+  NearDepthReplayAccess::OldSeed(*node,101);
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,p));
+  EXPECT_FALSE(NearDepthReplayAccess::TravelReviewRequested(*node));
+}
+
+TEST_F(NearDepthExecutor, ProvenUnissuedLedgerReleasePersistsButRetainsActualAndPriorTravel)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::ResumeBudget(*node,.065,.1);
+  char pattern[]="/tmp/piper_unissued_ledger_XXXXXX";
+  const auto made=::mkdtemp(pattern);ASSERT_NE(made,nullptr);
+  const std::string directory=made,path=directory+"/model";
+  NearDepthReplayAccess::CheckpointOutput(*node,path);
+  for(int i=0;i<10;++i) {
+    ASSERT_TRUE(NearDepthReplayAccess::ReserveResumeSegment(*node,.01));
+    ASSERT_TRUE(NearDepthReplayAccess::ReleaseUnissued(*node,.065,.1));
+  }
+  NearDepthReplayAccess::Travel(*node,.068);
+  ASSERT_TRUE(NearDepthReplayAccess::ReserveResumeSegment(*node,.01));
+  ASSERT_TRUE(NearDepthReplayAccess::ReleaseUnissued(*node,.065,.1));
+  frozen_checkpoint::Model restored;
+  ASSERT_TRUE(frozen_checkpoint::Load(path,model.session,model.geometry_sha256,restored));
+  EXPECT_DOUBLE_EQ(restored.reviewed_camera_travel_m,.068);
+  EXPECT_DOUBLE_EQ(restored.camera_travel,.068);
+  EXPECT_DOUBLE_EQ(restored.reviewed_max_travel_m,.1);
+  EXPECT_EQ(restored.cube.source.header.stamp,model.cube.source.header.stamp);
+  EXPECT_DOUBLE_EQ(restored.cube.center.z,model.cube.center.z);
+  EXPECT_EQ(::unlink(path.c_str()),0);EXPECT_EQ(::rmdir(directory.c_str()),0);
+}
+
+TEST_F(NearDepthExecutor, FrozenResumeRequiresFreshSixAxesAndOpenGripperTogether)
+{
+  NearDepthReplayAccess::OpenForResume(*node);
+  EXPECT_TRUE(NearDepthReplayAccess::ResumeFeedback(*node));
+  NearDepthReplayAccess::BadOpening(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeFeedback(*node));
+  NearDepthReplayAccess::Inputs(*node);NearDepthReplayAccess::OpenForResume(*node);
+  NearDepthReplayAccess::MissingAxis(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeFeedback(*node));
+  NearDepthReplayAccess::Inputs(*node);NearDepthReplayAccess::OpenForResume(*node);
+  NearDepthReplayAccess::StaleGripperForResume(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeFeedback(*node));
+  NearDepthReplayAccess::Inputs(*node);NearDepthReplayAccess::OpenForResume(*node);
+  NearDepthReplayAccess::AgeFeedback(*node,2.);
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeFeedback(*node));
+}
+
+TEST_F(NearDepthExecutor, InstalledModelAndFreshFeedbackDoNotGrantResumeAuthority)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::OpenForResume(*node);
+  EXPECT_TRUE(NearDepthReplayAccess::ResumeFeedback(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeReady(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::WorkerActive(*node));
+}
+
+// Real service request/response in domain 78. This fixture has no MoveGroup,
+// trajectory server or robot receiver. Negative requests must never launch a worker.
+TEST_F(NearDepthExecutor, ActualFrozenServiceRejectsWithoutPermitAndStartsNoWorker)
+{
+  auto client_node=std::make_shared<rclcpp::Node>("offline_frozen_service_client");
+  auto client=client_node->create_client<std_srvs::srv::Trigger>("/grasp_lift_executor/resume_frozen");
+  rclcpp::executors::MultiThreadedExecutor executor(rclcpp::ExecutorOptions(),4);
+  executor.add_node(node);executor.add_node(client_node);
+  std::thread spin([&](){executor.spin();});
+  struct Cleanup {
+    rclcpp::executors::MultiThreadedExecutor & executor;std::thread & spin;
+    ~Cleanup(){executor.cancel();if(spin.joinable()){spin.join();}}
+  } cleanup{executor,spin};
+  ASSERT_TRUE(client->wait_for_service(std::chrono::seconds(3)));
+  auto request=std::make_shared<std_srvs::srv::Trigger::Request>();
+  auto result=client->async_send_request(request);
+  ASSERT_EQ(result.wait_for(std::chrono::seconds(3)),std::future_status::ready);
+  const auto response=result.get();
+  EXPECT_FALSE(response->success);
+  EXPECT_NE(response->message.find("Frozen resume rejected"),std::string::npos);
+  EXPECT_FALSE(NearDepthReplayAccess::WorkerActive(*node));
+}
+
+TEST_F(NearDepthExecutor, OrdinaryExecuteStillRequiresNewDepthEvenWithInstalledModel)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::AlignWithoutDepth(*node);
+  auto client_node=std::make_shared<rclcpp::Node>("offline_normal_execute_client");
+  auto client=client_node->create_client<std_srvs::srv::Trigger>("/grasp_lift_executor/execute");
+  rclcpp::executors::MultiThreadedExecutor executor(rclcpp::ExecutorOptions(),4);
+  executor.add_node(node);executor.add_node(client_node);
+  std::thread spin([&](){executor.spin();});
+  struct Cleanup {
+    rclcpp::executors::MultiThreadedExecutor & executor;std::thread & spin;
+    ~Cleanup(){executor.cancel();if(spin.joinable()){spin.join();}}
+  } cleanup{executor,spin};
+  ASSERT_TRUE(client->wait_for_service(std::chrono::seconds(3)));
+  auto result=client->async_send_request(std::make_shared<std_srvs::srv::Trigger::Request>());
+  ASSERT_EQ(result.wait_for(std::chrono::seconds(3)),std::future_status::ready);
+  const auto response=result.get();
+  EXPECT_FALSE(response->success);
+  EXPECT_NE(response->message.find("fresh, stable, unclipped RGB-D target"),std::string::npos);
+  EXPECT_FALSE(NearDepthReplayAccess::WorkerActive(*node));
+}
+
+TEST_F(NearDepthExecutor, RestoredCheckpointCanObserveFreshRgbWithoutNewDepth)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  NearDepthReplayAccess::Inputs(*node,false);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  bool predicted=false;geometry_msgs::msg::PointStamped point;
+  EXPECT_TRUE(NearDepthReplayAccess::Observe(*node,predicted,point));
+  EXPECT_TRUE(predicted);
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node).header,model.cube.source.header);
+}
+
+TEST_F(NearDepthExecutor, RestoredCheckpointDoesNotOverrideStaleActualFeedback)
+{
+  const auto model=NearDepthReplayAccess::CheckpointData(*node);
+  NearDepthReplayAccess::Inputs(*node,false);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  NearDepthReplayAccess::AgeFeedback(*node,2.0);
+  bool predicted=false;geometry_msgs::msg::PointStamped point;
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,point));
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node).header,model.cube.source.header);
+}
+
+TEST_F(NearDepthExecutor, RestoredCheckpointDoesNotReplenishExpiredReviewedModelAge)
+{
+  auto model=NearDepthReplayAccess::CheckpointData(*node);model.reviewed_max_age_s=.01;
+  NearDepthReplayAccess::Inputs(*node,false);
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,model));
+  bool predicted=false;geometry_msgs::msg::PointStamped point;
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node,predicted,point));
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node).header,model.cube.source.header);
+}
+
+TEST_F(NearDepthExecutor, FreshRgbCallbackContinuesWhileDefaultGroupIsBusy)
+{
+  // Actual DDS callback scheduling, domain 78 only. No MoveGroup, robot SDK,
+  // trajectory, enable or gripper client is constructed or invoked.
+  auto probe = std::make_shared<rclcpp::Node>("offline_rgb_callback_probe");
+  auto publisher = probe->create_publisher<geometry_msgs::msg::PolygonStamped>(
+    "/brain_robot_vision/raw_color_bbox", rclcpp::QoS(1).reliable());
+  std::atomic<bool> entered{false}, release{false}, claimed{false};
+  auto blocker = node->create_wall_timer(std::chrono::milliseconds(10), [&]() {
+      if (claimed.exchange(true)) {return;}
+      entered = true;
+      while (!release.load()) {std::this_thread::sleep_for(std::chrono::milliseconds(1));}
+    });
+  blocker->cancel();
+  rclcpp::executors::MultiThreadedExecutor executor(rclcpp::ExecutorOptions(), 4);
+  executor.add_node(node);
+  std::thread spin([&]() {executor.spin();});
+  struct Cleanup {
+    std::atomic<bool> & release;
+    rclcpp::executors::MultiThreadedExecutor & executor;
+    std::thread & spin;
+    ~Cleanup() {release = true; executor.cancel(); if (spin.joinable()) {spin.join();}}
+  } cleanup{release, executor, spin};
+  const auto until = [](auto predicate, double seconds) {
+      const auto end = std::chrono::steady_clock::now()+std::chrono::duration<double>(seconds);
+      while (!predicate() && std::chrono::steady_clock::now() < end) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
+      }
+      return predicate();
+    };
+  ASSERT_TRUE(until([&]() {return publisher->get_subscription_count() > 0;}, 3.));
+  geometry_msgs::msg::PolygonStamped message;
+  message.header.frame_id = "camera_color_optical_frame";
+  for (const auto & xy : {std::pair<float,float>{.4,.4}, {.6,.4}, {.6,.6}, {.4,.6}}) {
+    geometry_msgs::msg::Point32 point; point.x=xy.first; point.y=xy.second;
+    message.polygon.points.push_back(point);
+  }
+  message.header.stamp = node->now();
+  const auto first = rclcpp::Time(message.header.stamp).nanoseconds();
+  publisher->publish(message);
+  ASSERT_TRUE(until([&]() {return NearDepthReplayAccess::RawStamp(*node) >= first;}, 2.));
+  blocker->reset();
+  ASSERT_TRUE(until([&]() {return entered.load();}, 1.));
+  message.header.stamp = node->now();
+  const auto fresh = rclcpp::Time(message.header.stamp).nanoseconds();
+  ASSERT_GT(fresh, first);
+  publisher->publish(message);
+  // A fresh RGB message must not wait behind a blocked unrelated callback.
+  // Old single-group wiring deterministically exceeds the original 0.6 s
+  // freshness limit here; no timestamp or threshold is changed by this test.
+  EXPECT_TRUE(until([&]() {return NearDepthReplayAccess::RawStamp(*node) >= fresh;}, .65));
+}
 
 TEST_F(NearDepthExecutor, ActualLimitsAllowMeasuredMonotoneInwardStartNotNewBounds)
 {
@@ -817,6 +1747,170 @@ TEST_F(NearDepthExecutor, AutomaticScaleMismatchContinuesVisualCorrectionWithout
   EXPECT_FALSE(NearDepthReplayAccess::Correction(*node, correction));
 }
 
+TEST_F(NearDepthExecutor, CoarseAcquisitionCanOutlastOneFrameWithoutAcceptingStaleFrame)
+{
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::LostRGB(*node);
+  std::atomic<bool> stop{false};
+  std::thread arrival([&]() {
+    const auto start=std::chrono::steady_clock::now();bool delivered=false;
+    while(!stop) {
+      NearDepthReplayAccess::RefreshCoarseFeedback(*node);
+      if(!delivered && std::chrono::steady_clock::now()-start>std::chrono::milliseconds(200)) {
+        NearDepthReplayAccess::NewCoarseSnapshot(*node);delivered=true;
+      }
+      std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+  });
+  const auto start=std::chrono::steady_clock::now();
+  const bool accepted=NearDepthReplayAccess::WaitCoarse(*node,.6,.08);
+  const auto elapsed=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+  stop=true;arrival.join();
+  EXPECT_TRUE(accepted);EXPECT_GT(elapsed,.15);EXPECT_LT(elapsed,.6);
+}
+
+TEST_F(NearDepthExecutor, CoarseAcquisitionNeverRejuvenatesMissingImage)
+{
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::LostRGB(*node);
+  std::atomic<bool> stop{false};
+  std::thread feedback([&]() {
+    while(!stop) {NearDepthReplayAccess::RefreshCoarseFeedback(*node);
+      std::this_thread::sleep_for(std::chrono::milliseconds(10));}
+  });
+  const bool accepted=NearDepthReplayAccess::WaitCoarse(*node,.15,.08);
+  stop=true;feedback.join();EXPECT_FALSE(accepted);
+}
+
+TEST_F(NearDepthExecutor, CoarseAcquisitionStopsForStaleFeedbackAndCancellation)
+{
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::AgeFeedback(*node,2.);
+  EXPECT_FALSE(NearDepthReplayAccess::WaitCoarse(*node,.5,.08));
+  NearDepthReplayAccess::Inputs(*node);NearDepthReplayAccess::CancelPair(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::WaitCoarse(*node,.5,.08));
+}
+
+TEST_F(NearDepthExecutor, PreOutputStaleObservationReportsDiscardWithoutPublishingOrCancelling)
+{
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  geometry_msgs::msg::PointStamped reference;bool predicted=false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node,predicted,reference));
+  NearDepthReplayAccess::CoarseMotion(*node);
+  NearDepthReplayAccess::AgeFeedback(*node,2.);
+  bool pre_output=false;
+  testing::internal::CaptureStderr();
+  EXPECT_FALSE(NearDepthReplayAccess::ExecuteAdmissionFixture(*node,pre_output));
+  const auto log=testing::internal::GetCapturedStderr();
+  EXPECT_TRUE(pre_output);EXPECT_FALSE(NearDepthReplayAccess::Cancelled(*node));
+  EXPECT_EQ(log.find("Real arm trajectory endpoint:"),std::string::npos);
+}
+
+TEST_F(NearDepthExecutor, ObservationLossAfterPublicationCannotAuthorizePreOutputRetry)
+{
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  geometry_msgs::msg::PointStamped reference;bool predicted=false;
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node,predicted,reference));
+  NearDepthReplayAccess::CoarseMotion(*node);
+  bool pre_output=true;
+  testing::internal::CaptureStderr();
+  EXPECT_FALSE(NearDepthReplayAccess::ExecuteAdmissionFixture(*node,pre_output));
+  const auto log=testing::internal::GetCapturedStderr();
+  EXPECT_FALSE(pre_output);EXPECT_TRUE(NearDepthReplayAccess::Cancelled(*node));
+  EXPECT_NE(log.find("Real arm trajectory endpoint:"),std::string::npos);
+}
+
+TEST_F(NearDepthExecutor, CancellationCannotPublishOrAuthorizePreOutputRetry)
+{
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::CancelPair(*node);
+  bool pre_output=true;
+  testing::internal::CaptureStderr();
+  EXPECT_FALSE(NearDepthReplayAccess::ExecuteAdmissionFixture(*node,pre_output));
+  const auto log=testing::internal::GetCapturedStderr();
+  EXPECT_FALSE(pre_output);EXPECT_TRUE(NearDepthReplayAccess::Cancelled(*node));
+  EXPECT_EQ(log.find("Real arm trajectory endpoint:"),std::string::npos);
+}
+
+TEST_F(NearDepthExecutor, CoarseAcquisitionHoldsForNewFeedbackInsteadOfFaultingOnOneOldSample)
+{
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::AgeFeedback(*node,2.);
+  std::thread arrival([&]() {
+    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    NearDepthReplayAccess::NewCoarseSnapshot(*node);
+  });
+  const bool accepted=NearDepthReplayAccess::WaitCoarse(*node,.5,.2);
+  arrival.join();EXPECT_TRUE(accepted);
+}
+
+TEST_F(NearDepthExecutor, ActualTfListenerReceivesBestEffortWhileDefaultGroupIsBlocked)
+{
+  auto pub_node=std::make_shared<rclcpp::Node>("synthetic_tf_only");
+  auto pub=pub_node->create_publisher<tf2_msgs::msg::TFMessage>("/tf",rclcpp::QoS(1).best_effort());
+  std::atomic<bool> entered{false},release{false};
+  auto timer=node->create_wall_timer(std::chrono::milliseconds(1),[&]() {
+    entered=true;
+    const auto end=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+    while(!release && std::chrono::steady_clock::now()<end)
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  });
+  rclcpp::executors::SingleThreadedExecutor executor;executor.add_node(node);
+  std::thread spinning([&]() {executor.spin();});
+  const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);
+  while((!entered || !pub->get_subscription_count()) && std::chrono::steady_clock::now()<deadline)
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  const auto baseline=node->now()-rclcpp::Duration::from_seconds(1.);
+  for(int i=0;i<2;++i) {
+    geometry_msgs::msg::TransformStamped t;t.header.frame_id="fixture_root";
+    t.child_frame_id="fixture_tip";
+    t.header.stamp=baseline+rclcpp::Duration::from_seconds(.1*i);
+    t.transform.rotation.w=1.;t.transform.translation.x=.05*i;
+    tf2_msgs::msg::TFMessage message;message.transforms={t};pub->publish(message);
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+  const auto stamp=(baseline+rclcpp::Duration::from_seconds(.05)).nanoseconds();
+  bool matched=false;
+  while(!matched && std::chrono::steady_clock::now()<deadline) {
+    matched=NearDepthReplayAccess::ExactFixtureTf(*node,stamp);
+    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+  }
+  release=true;timer->cancel();executor.cancel();spinning.join();
+  EXPECT_TRUE(entered);EXPECT_TRUE(matched);
+}
+
+TEST_F(NearDepthExecutor, ActualFeedbackSubscriptionRunsWhileDefaultCallbackIsBlocked)
+{
+  auto publisher_node=std::make_shared<rclcpp::Node>("synthetic_feedback_only");
+  auto publisher=publisher_node->create_publisher<sensor_msgs::msg::JointState>(
+    "/joint_states",rclcpp::SensorDataQoS().keep_last(1));
+  std::atomic<bool> entered{false},release{false};
+  auto blocker=node->create_wall_timer(std::chrono::milliseconds(1),[&]() {
+    entered=true;
+    const auto end=std::chrono::steady_clock::now()+std::chrono::seconds(2);
+    while(!release && std::chrono::steady_clock::now()<end) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+  });
+  rclcpp::executors::MultiThreadedExecutor executor(rclcpp::ExecutorOptions(),4);
+  executor.add_node(node);executor.add_node(publisher_node);
+  std::thread spinning([&]() {executor.spin();});
+  const auto entry_deadline=std::chrono::steady_clock::now()+std::chrono::seconds(1);
+  while(!entered && std::chrono::steady_clock::now()<entry_deadline) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(1));
+  }
+  NearDepthReplayAccess::Automatic(*node);NearDepthReplayAccess::Coarse(*node);
+  NearDepthReplayAccess::NewCoarseSnapshot(*node);
+  NearDepthReplayAccess::AgeFeedback(*node,2.);
+  sensor_msgs::msg::JointState message;message.header.stamp=node->now();
+  message.name={"joint1","joint2","joint3","joint4","joint5","joint6"};
+  message.position={0,0,0,0,0,0};
+  publisher->publish(message);
+  const bool accepted=NearDepthReplayAccess::WaitCoarse(*node,.3,.3);
+  release=true;blocker->cancel();executor.cancel();spinning.join();
+  EXPECT_TRUE(entered);EXPECT_TRUE(accepted);
+}
+
 TEST_F(NearDepthExecutor, DelayedExactTfRecoversSameFrameWithoutRelock)
 {
   geometry_msgs::msg::PointStamped p; bool predicted = false;
@@ -1047,6 +2141,22 @@ TEST_F(NearDepthExecutor, WithoutCompletedCandidateOriginalOrientationRuleRemain
   EXPECT_FALSE(NearDepthReplayAccess::WaypointReached(measured, nominal));
 }
 
+TEST_F(NearDepthExecutor, TerminalRgbDepthCannotBeSkippedButLateralToleranceIsNotTightened)
+{
+  namespace gg = brain_robot_pick_place::grasp_geometry;
+  gg::DirectedPose current{{.3, -.1, .2}, {0, 0, 0, 1}}, nominal = current;
+  nominal.origin[2] += .004229614497;
+  ASSERT_TRUE(NearDepthReplayAccess::WaypointReached(current, nominal));
+  EXPECT_FALSE(NearDepthReplayAccess::CaptureWaypointReached(current, nominal));
+  nominal = current; nominal.origin[0] += .007; nominal.origin[2] += .0019;
+  EXPECT_TRUE(NearDepthReplayAccess::CaptureWaypointReached(current, nominal));
+  // A world-X error is axial when the tool's Z axis points along world X.
+  current.orientation = {0., std::sin(std::acos(-1.)/4.), 0., std::cos(std::acos(-1.)/4.)};
+  nominal = current; nominal.origin[0] += .004229614497;
+  ASSERT_TRUE(NearDepthReplayAccess::WaypointReached(current, nominal));
+  EXPECT_FALSE(NearDepthReplayAccess::CaptureWaypointReached(current, nominal));
+}
+
 TEST_F(NearDepthExecutor, TranslationPrefixesKeepTurnAndReduceTipNotWristTravel)
 {
   Eigen::Isometry3d current = Eigen::Isometry3d::Identity();
@@ -1273,6 +2383,322 @@ TEST_F(NearDepthExecutor, QualityFreezeStillNeedsLiveSameObjectAndActualSixAxisF
   NearDepthReplayAccess::Inputs(*node, false); NearDepthReplayAccess::MissingAxis(*node);
   EXPECT_FALSE(NearDepthReplayAccess::QualityFreeze(*node));
   EXPECT_EQ(NearDepthReplayAccess::Lock(*node), locked);
+}
+
+TEST_F(NearDepthExecutor, CenterHandoffChargesOldTravelButOnlyAuthorizesFullPathPlanning)
+{
+  const auto original_stamp = NearDepthReplayAccess::CenterHandoffFixture(*node);
+  const auto locked = NearDepthReplayAccess::Lock(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), original_stamp);
+  EXPECT_EQ(NearDepthReplayAccess::SeedImageStamp(*node), original_stamp);
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), locked);
+  EXPECT_NEAR(NearDepthReplayAccess::Travel(*node), .066867808, 1e-9);
+  EXPECT_FALSE(NearDepthReplayAccess::AllowanceReady(*node));
+  bool predicted = false; geometry_msgs::msg::PointStamped p;
+  // Planning-only is NOT observation/output admission: the original 30mm
+  // gate still rejects until a complete checked-path allowance exists.
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  // Fixture supplies consumed history + 20mm checked path + original extra.
+  NearDepthReplayAccess::ReviewedAllowance(*node, .066867808 + .020);
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  EXPECT_TRUE(predicted);
+  EXPECT_EQ(p, locked);
+  EXPECT_NEAR(NearDepthReplayAccess::Travel(*node), .066867808, 1e-9); // No double charge.
+  NearDepthReplayAccess::Inputs(*node, false);
+  NearDepthReplayAccess::ShiftCameraZ(*node, .076867808);
+  ASSERT_TRUE(NearDepthReplayAccess::Observe(*node, predicted, p));
+  EXPECT_NEAR(NearDepthReplayAccess::Travel(*node), .076867808, 1e-9);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), original_stamp);
+  NearDepthReplayAccess::AgeFeedback(*node, 1.0);
+  EXPECT_FALSE(NearDepthReplayAccess::Observe(*node, predicted, p));
+}
+
+TEST_F(NearDepthExecutor, CenterHandoffStillRequiresLiveIdentityAndActualFeedback)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node);
+  NearDepthReplayAccess::LostRGB(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::QualityFreeze(*node));
+  NearDepthReplayAccess::Inputs(*node, false);
+  NearDepthReplayAccess::MissingAxis(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::QualityFreeze(*node));
+}
+
+TEST_F(NearDepthExecutor, GuidanceFarQualityHandoffDoesNotAuthorizeFinalCenter)
+{
+  const auto source=NearDepthReplayAccess::CenterHandoffFixture(*node,.005);
+  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
+  EXPECT_TRUE(NearDepthReplayAccess::Frozen(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::FinalCenterReady(*node));
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),source);
+}
+
+TEST_F(NearDepthExecutor, GuidancePurposeIsPreservedByActualExecutorExportInstall)
+{
+  auto m=NearDepthReplayAccess::CheckpointData(*node);m.final_center_ready=false;
+  for(int i=0;i<5;++i) {
+    ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,m));
+    EXPECT_FALSE(NearDepthReplayAccess::FinalCenterReady(*node));
+    m=NearDepthReplayAccess::ExportCheckpoint(*node);EXPECT_FALSE(m.final_center_ready);
+  }
+  m.final_center_ready=true;ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,m));
+  EXPECT_TRUE(NearDepthReplayAccess::FinalCenterReady(*node));
+}
+
+TEST_F(NearDepthExecutor, GuidanceThreeNearCentersCommitNewSourceOnlyOnThird)
+{
+  const auto old=NearDepthReplayAccess::CenterHandoffFixture(*node,.005);
+  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
+  const auto locked=NearDepthReplayAccess::Lock(*node);
+  for(int i=0;i<2;++i) {
+    NearDepthReplayAccess::GuidanceCenterInput(*node);
+    EXPECT_EQ(NearDepthReplayAccess::GuidancePromotion(*node),0);
+    EXPECT_EQ(NearDepthReplayAccess::GuidanceHistory(*node),std::size_t(i+1));
+    EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),old);
+    EXPECT_EQ(NearDepthReplayAccess::Lock(*node),locked);
+    EXPECT_FALSE(NearDepthReplayAccess::FinalCenterReady(*node));
+  }
+  NearDepthReplayAccess::ResumeMode(*node);
+  NearDepthReplayAccess::GuidanceCenterInput(*node);
+  ASSERT_EQ(NearDepthReplayAccess::GuidancePromotion(*node),1);
+  EXPECT_TRUE(NearDepthReplayAccess::FinalCenterReady(*node));
+  EXPECT_GT(NearDepthReplayAccess::SeedStamp(*node),old);
+  EXPECT_FALSE(NearDepthReplayAccess::AllowanceReady(*node)); // New complete plan still required.
+  EXPECT_FALSE(NearDepthReplayAccess::ResumeActive(*node));
+  EXPECT_NEAR(NearDepthReplayAccess::Lock(*node).point.z,.18,1e-9);
+}
+
+TEST_F(NearDepthExecutor, GuidanceRepeatedFrameIsNotThreeNearMeasurements)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node,.005);ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
+  NearDepthReplayAccess::GuidanceCenterInput(*node);
+  for(int i=0;i<5;++i)EXPECT_EQ(NearDepthReplayAccess::GuidancePromotion(*node),0);
+  EXPECT_EQ(NearDepthReplayAccess::GuidanceHistory(*node),1U);
+  EXPECT_FALSE(NearDepthReplayAccess::FinalCenterReady(*node));
+}
+
+TEST_F(NearDepthExecutor, GuidanceFarCentersCannotBecomeFinalEvenWhenConsistent)
+{
+  const auto old=NearDepthReplayAccess::CenterHandoffFixture(*node,.005);
+  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
+  for(int i=0;i<3;++i) {
+    NearDepthReplayAccess::GuidanceCenterInput(*node,.3);
+    EXPECT_EQ(NearDepthReplayAccess::GuidancePromotion(*node),0);
+  }
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),old);
+  EXPECT_EQ(NearDepthReplayAccess::GuidanceHistory(*node),0U);
+}
+
+TEST_F(NearDepthExecutor, GuidanceMissingCenterAndStaleFeedbackCannotMutateModel)
+{
+  const auto old=NearDepthReplayAccess::CenterHandoffFixture(*node,.005);
+  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
+  const auto locked=NearDepthReplayAccess::Lock(*node);
+  NearDepthReplayAccess::GuidanceCenterInput(*node);NearDepthReplayAccess::RepairMissingCenter(*node);
+  EXPECT_EQ(NearDepthReplayAccess::GuidancePromotion(*node),0);
+  NearDepthReplayAccess::GuidanceCenterInput(*node);NearDepthReplayAccess::AgeFeedback(*node,1.0);
+  EXPECT_EQ(NearDepthReplayAccess::GuidancePromotion(*node),0);
+  EXPECT_EQ(NearDepthReplayAccess::GuidanceHistory(*node),0U);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),old);
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node),locked);
+  EXPECT_TRUE(NearDepthReplayAccess::Frozen(*node));
+}
+
+TEST_F(NearDepthExecutor, GuidanceHoldNeverClosesWhenNearCenterCannotBeProduced)
+{
+  const auto old=NearDepthReplayAccess::CenterHandoffFixture(*node,.005);
+  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
+  NearDepthReplayAccess::MissingAllNewDepth(*node);
+  NearDepthReplayAccess::GroupAcquisitionWindow(*node,.06);
+  EXPECT_FALSE(NearDepthReplayAccess::GuidanceHold(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::FinalCenterReady(*node));
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),old);
+}
+
+TEST_F(NearDepthExecutor, GuidanceFinalModelDoesNotRequireAnyNewDepth)
+{
+  auto m=NearDepthReplayAccess::CheckpointData(*node);m.final_center_ready=true;
+  ASSERT_TRUE(NearDepthReplayAccess::InstallCheckpoint(*node,m));
+  NearDepthReplayAccess::MissingAllNewDepth(*node);
+  EXPECT_EQ(NearDepthReplayAccess::GuidancePromotion(*node),1);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),frozen_checkpoint::Stamp(m.cube.source.header.stamp));
+}
+
+TEST_F(NearDepthExecutor, PriorityHandoffFreezesExistingCentersWithoutNewDepthOrCenter)
+{
+  const auto source = NearDepthReplayAccess::CenterHandoffFixture(*node, .005);
+  const auto target = NearDepthReplayAccess::Lock(*node);
+  NearDepthReplayAccess::PregraspBoundary(*node);
+  NearDepthReplayAccess::MissingAllNewDepth(*node);
+  bool frozen = false;
+  EXPECT_FALSE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  ASSERT_TRUE(frozen);
+  EXPECT_TRUE(NearDepthReplayAccess::Frozen(*node));
+  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), target);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), source);
+  EXPECT_FALSE(NearDepthReplayAccess::AllowanceReady(*node));
+}
+
+TEST_F(NearDepthExecutor, ThirdReliableFarFrameContinuesCoarseWithoutPrematureFreeze)
+{
+  for (int i = 0; i < 2; ++i) {
+    NearDepthReplayAccess::RepairFreshInput(*node, .8);
+    int64_t stamp = 0;
+    ASSERT_TRUE(NearDepthReplayAccess::ObservePair(*node, stamp));
+  }
+  ASSERT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 2u);
+  NearDepthReplayAccess::RepairFreshInput(*node, .8);
+  bool frozen = false;
+  EXPECT_TRUE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_FALSE(frozen);
+  EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
+  EXPECT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 3u);
+}
+
+TEST_F(NearDepthExecutor, CenterGroupOpportunityCollectsThreeDistinctFrames)
+{
+  NearDepthReplayAccess::RepairFreshInput(*node, .8);
+  bool frozen = false;
+  auto operation = std::async(std::launch::async, [&]() {
+    return NearDepthReplayAccess::PriorityHandoff(*node, frozen);
+  });
+  std::this_thread::sleep_for(std::chrono::milliseconds(80));
+  EXPECT_EQ(operation.wait_for(std::chrono::milliseconds(0)), std::future_status::timeout);
+  NearDepthReplayAccess::RepairDeliver(*node);
+  std::this_thread::sleep_for(std::chrono::milliseconds(80));
+  EXPECT_EQ(operation.wait_for(std::chrono::milliseconds(0)), std::future_status::timeout);
+  NearDepthReplayAccess::RepairDeliver(*node);
+  ASSERT_EQ(operation.wait_for(std::chrono::seconds(2)), std::future_status::ready);
+  EXPECT_TRUE(operation.get());
+  EXPECT_FALSE(frozen);
+  EXPECT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 3u);
+  EXPECT_TRUE(NearDepthReplayAccess::RepairConsistent(*node));
+}
+
+TEST_F(NearDepthExecutor, CenterGroupOpportunityKeepsZeroCenterRoughLocalization)
+{
+  NearDepthReplayAccess::RepairFreshInput(*node, .8);
+  NearDepthReplayAccess::RepairMissingCenter(*node);
+  bool frozen = false;
+  EXPECT_TRUE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_FALSE(frozen);
+  EXPECT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 0u);
+}
+
+TEST_F(NearDepthExecutor, CenterGroupOpportunityDoesNotAddAcquisitionTimeout)
+{
+  NearDepthReplayAccess::RepairFreshInput(*node, .8);
+  NearDepthReplayAccess::GroupAcquisitionWindow(*node, .08);
+  bool frozen = false;
+  const auto started = std::chrono::steady_clock::now();
+  EXPECT_TRUE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_FALSE(frozen);
+  EXPECT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 1u);
+  EXPECT_LT(std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count(), .6);
+}
+
+TEST_F(NearDepthExecutor, CenterGroupOpportunityUsesOnlyOriginalImagePairMargin)
+{
+  NearDepthReplayAccess::RepairFreshInput(*node, .8);
+  bool frozen = false;
+  const auto started = std::chrono::steady_clock::now();
+  EXPECT_TRUE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_FALSE(frozen);
+  EXPECT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 1u);
+  const double elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();
+  EXPECT_GE(elapsed, .30);
+  EXPECT_LT(elapsed, .60);
+}
+
+TEST_F(NearDepthExecutor, ConfirmedQualityDeclineHandsOffWithoutNewCenterOrDistanceGate)
+{
+  const auto source = NearDepthReplayAccess::CenterHandoffFixture(*node, .005);
+  NearDepthReplayAccess::MissingAllNewDepth(*node);
+  bool predicted = false; geometry_msgs::msg::PointStamped point;
+  for (int i = 0; i < 2; ++i) {
+    NearDepthReplayAccess::DeclineFrame(*node);
+    EXPECT_FALSE(NearDepthReplayAccess::Observe(*node, predicted, point));
+    EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
+  }
+  NearDepthReplayAccess::DeclineFrame(*node);
+  bool frozen = false;
+  EXPECT_FALSE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  ASSERT_TRUE(frozen);
+  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), source);
+  EXPECT_FALSE(NearDepthReplayAccess::AllowanceReady(*node));
+}
+
+TEST_F(NearDepthExecutor, PriorityHandoffReturnsFromDepthStageBeforeAnotherRoughPlan)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node, .005);
+  NearDepthReplayAccess::PregraspBoundary(*node);
+  NearDepthReplayAccess::MissingAllNewDepth(*node);
+  // No MoveGroup/robot model or planning services exist in this fixture.
+  // Returning successfully proves the initial acquisition hands off before FK/planning.
+  EXPECT_TRUE(NearDepthReplayAccess::PriorityDepthStage(*node));
+  EXPECT_TRUE(NearDepthReplayAccess::Frozen(*node));
+}
+
+TEST_F(NearDepthExecutor, PriorityHandoffRejectsLostRgbWithoutRoughFallback)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node, .005);
+  NearDepthReplayAccess::PregraspBoundary(*node);
+  NearDepthReplayAccess::LostRGB(*node);
+  bool frozen = true;
+  EXPECT_FALSE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_FALSE(frozen);
+  EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
+  EXPECT_EQ(NearDepthReplayAccess::FreezeRejection(*node),
+    "LIVE_OBSERVATION:COLOR_SHAPE_UNAVAILABLE");
+}
+
+TEST_F(NearDepthExecutor, PriorityHandoffRejectsMissingAxisWithSpecificReason)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node, .005);
+  NearDepthReplayAccess::PregraspBoundary(*node);
+  NearDepthReplayAccess::MissingAxis(*node);
+  bool frozen = true;
+  EXPECT_FALSE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_FALSE(frozen);
+  EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
+  EXPECT_EQ(NearDepthReplayAccess::FreezeRejection(*node),
+    "LIVE_OBSERVATION:INCOMPLETE_ACTUAL_FEEDBACK");
+}
+
+TEST_F(NearDepthExecutor, PriorityHandoffStaleFeedbackCannotWaitForeverOrAdmitMotion)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node, .005);
+  NearDepthReplayAccess::PregraspBoundary(*node);
+  NearDepthReplayAccess::AgeFeedback(*node, 1.);
+  bool frozen = true;
+  const auto started = std::chrono::steady_clock::now();
+  EXPECT_FALSE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_LT(std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count(), .6);
+  EXPECT_FALSE(frozen);
+  EXPECT_EQ(NearDepthReplayAccess::FreezeRejection(*node),
+    "LIVE_OBSERVATION:STALE_ACTUAL_FEEDBACK");
+}
+
+TEST_F(NearDepthExecutor, PriorityHandoffMissingNearCenterCannotRenewHistoryWait)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node, .005);
+  NearDepthReplayAccess::InconsistentHandoffAndShortWindow(*node);
+  NearDepthReplayAccess::MissingAllNewDepth(*node);
+  NearDepthReplayAccess::LostRGB(*node);
+  bool frozen = true;
+  const auto started = std::chrono::steady_clock::now();
+  EXPECT_FALSE(NearDepthReplayAccess::PriorityHandoff(*node, frozen));
+  EXPECT_LT(std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count(), .6);
+  EXPECT_FALSE(frozen);
+  EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
+}
+
+TEST_F(NearDepthExecutor, PreviewModeDoesNotReceiveThePlanningOnlyHandoff)
+{
+  NearDepthReplayAccess::CenterHandoffFixture(*node);
+  NearDepthReplayAccess::MicrostepPreview(*node);
+  EXPECT_FALSE(NearDepthReplayAccess::QualityFreeze(*node));
+  EXPECT_FALSE(NearDepthReplayAccess::AllowanceReady(*node));
 }
 
 TEST_F(NearDepthExecutor, MissingAtomicObservationCannotUseRawBoolToBuildReliableHistory)
@@ -1973,271 +3399,6 @@ TEST_F(NearDepthExecutor, PairWaitRetainsExistingCaptureReferenceGate)
   EXPECT_EQ(NearDepthReplayAccess::CenterReason(*node), "CAPTURE_REFERENCE_NOT_READY");
 }
 
-TEST_F(NearDepthExecutor, CenterMotionWeakDepthKeepsItsAcceptedStepSnapshot)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  const auto lock = NearDepthReplayAccess::Lock(*node);
-  const auto seed = NearDepthReplayAccess::SeedStamp(*node);
-  NearDepthReplayAccess::CoarseMotion(*node);
-  NearDepthReplayAccess::Inputs(*node);
-  NearDepthReplayAccess::WeakQualifiedDepth(*node);
-  NearDepthReplayAccess::ClearMeasurements(*node);
-  bool predicted = false;
-  ASSERT_TRUE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  EXPECT_TRUE(predicted);
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed);
-  EXPECT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 3u);
-  EXPECT_FALSE(NearDepthReplayAccess::HandoffRequested(*node));
-  EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
-}
-
-TEST_F(NearDepthExecutor, CenterMotionNeedsNeitherNewRgbdNorNewCenterButNextStepDoes)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  const auto lock = NearDepthReplayAccess::Lock(*node);
-  NearDepthReplayAccess::CoarseMotion(*node);
-  NearDepthReplayAccess::Inputs(*node, false);
-  NearDepthReplayAccess::ClearMeasurements(*node, true);
-  bool predicted = false;
-  ASSERT_TRUE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  EXPECT_TRUE(predicted);
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-  NearDepthReplayAccess::CoarseMotion(*node, false);
-  NearDepthReplayAccess::Inputs(*node);
-  NearDepthReplayAccess::AtomicObservation(*node, true, lock.point.z);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  EXPECT_FALSE(NearDepthReplayAccess::HandoffRequested(*node));
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-}
-
-TEST_F(NearDepthExecutor, CenterMotionDoesNotConsumeEvenQualifiedUnpairedNewDepth)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  const auto lock = NearDepthReplayAccess::Lock(*node);
-  const auto seed = NearDepthReplayAccess::SeedStamp(*node);
-  NearDepthReplayAccess::CoarseMotion(*node);
-  NearDepthReplayAccess::Inputs(*node);
-  NearDepthReplayAccess::AtomicObservation(*node, true, .14);
-  NearDepthReplayAccess::ClearMeasurements(*node);
-  bool predicted = false;
-  ASSERT_TRUE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  EXPECT_TRUE(predicted);
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed);
-}
-
-TEST_F(NearDepthExecutor, CenterMotionStillRejectsIdentityLossAndMissingActualFeedback)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  NearDepthReplayAccess::CoarseMotion(*node);
-  NearDepthReplayAccess::Inputs(*node, false);
-  NearDepthReplayAccess::ClearMeasurements(*node, true);
-  bool predicted = false;
-  NearDepthReplayAccess::ShiftColourBox(*node, .3f);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  NearDepthReplayAccess::Inputs(*node, false);
-  NearDepthReplayAccess::MissingAxis(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-}
-
-TEST_F(NearDepthExecutor, CenterMotionStillRejectsStaleRgbAndMissingExactTf)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  NearDepthReplayAccess::CoarseMotion(*node);
-  NearDepthReplayAccess::Inputs(*node, false);
-  NearDepthReplayAccess::ClearMeasurements(*node, true);
-  bool predicted = false;
-  NearDepthReplayAccess::StaleRgb(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  NearDepthReplayAccess::Inputs(*node, false);
-  NearDepthReplayAccess::MissingImageTf(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-}
-
-TEST_F(NearDepthExecutor, CenterMotionCannotBootstrapWithoutReliableSeed)
-{
-  NearDepthReplayAccess::PairMode(*node);
-  NearDepthReplayAccess::CoarseMotion(*node);
-  NearDepthReplayAccess::ClearMeasurements(*node, true);
-  bool predicted = false;
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  EXPECT_FALSE(NearDepthReplayAccess::Seed(*node).valid);
-  EXPECT_EQ(NearDepthReplayAccess::QualityHistorySize(*node), 0u);
-}
-
-TEST_F(NearDepthExecutor, CenterMotionRetainsCancellationAndPredictionAgeTravelBounds)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  NearDepthReplayAccess::CoarseMotion(*node);
-  NearDepthReplayAccess::Inputs(*node, false);
-  NearDepthReplayAccess::ClearMeasurements(*node, true);
-  bool predicted = false;
-  NearDepthReplayAccess::Travel(*node, 10.);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  NearDepthReplayAccess::Travel(*node, 0.);
-  NearDepthReplayAccess::OldSeed(*node, 1000.);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  NearDepthReplayAccess::OldSeed(*node, .001);
-  ASSERT_TRUE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  NearDepthReplayAccess::CancelPair(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-}
-
-TEST_F(NearDepthExecutor, CenterQualityDeclineHandoffsBeforeWaitingForImpossibleNewCenter)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  const auto lock = NearDepthReplayAccess::Lock(*node);
-  const auto seed = NearDepthReplayAccess::SeedStamp(*node);
-  const auto center = NearDepthReplayAccess::ReliableCenter(*node);
-  NearDepthReplayAccess::Inputs(*node);
-  NearDepthReplayAccess::WeakQualifiedDepth(*node);
-  NearDepthReplayAccess::ClearMeasurements(*node);
-  bool predicted = false;
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  ASSERT_TRUE(NearDepthReplayAccess::HandoffRequested(*node));
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed);
-  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
-  EXPECT_TRUE(NearDepthReplayAccess::Frozen(*node));
-  EXPECT_EQ(NearDepthReplayAccess::CenterLock(*node), center);
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed);
-}
-
-TEST_F(NearDepthExecutor, CenterHandoffStillRequiresThreeReliableMeasurements)
-{
-  NearDepthReplayAccess::CenterHistory(*node, 2);
-  const auto lock = NearDepthReplayAccess::Lock(*node);
-  NearDepthReplayAccess::Inputs(*node);
-  NearDepthReplayAccess::WeakQualifiedDepth(*node);
-  NearDepthReplayAccess::ClearMeasurements(*node);
-  bool predicted = false;
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  EXPECT_FALSE(NearDepthReplayAccess::HandoffRequested(*node));
-  EXPECT_FALSE(NearDepthReplayAccess::QualityFreeze(*node));
-  EXPECT_FALSE(NearDepthReplayAccess::Frozen(*node));
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-}
-
-TEST_F(NearDepthExecutor, KnownCubeContinuesWithoutRepeatingInitialShapeQualification)
-{
-  NearDepthReplayAccess::KnownContour(*node);
-  const auto center=NearDepthReplayAccess::CenterLock(*node);
-  const auto lock=NearDepthReplayAccess::Lock(*node);
-  const auto seed=NearDepthReplayAccess::SeedStamp(*node);
-  EXPECT_TRUE(NearDepthReplayAccess::KnownReady(*node));
-  EXPECT_TRUE(NearDepthReplayAccess::WaitKnown(*node));
-  bool predicted=false,known=false;
-  EXPECT_TRUE(NearDepthReplayAccess::ObserveKnown(*node,predicted,known));
-  EXPECT_TRUE(predicted); EXPECT_TRUE(known);
-  EXPECT_FALSE(NearDepthReplayAccess::DepthFlag(*node));
-  EXPECT_EQ(NearDepthReplayAccess::CenterLock(*node),center);
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node),lock);
-  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node),seed);
-}
-
-TEST_F(NearDepthExecutor, KnownCubeCannotBootstrapInitialRecognition)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::UnfreezeKnown(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::KnownReady(*node));
-  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
-  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeCannotBypassMissingReliableSeed)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::NoSeed(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::KnownReady(*node));
-  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeStillNeedsLiveColourRatherThanOldPixels)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::LostKnown(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
-  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeStillRejectsStaleColourReceipt)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::StaleKnown(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::WaitKnown(*node));
-  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeDoesNotRelockOntoAnUnrelatedColourJump)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::OtherKnown(*node);
-  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeRetainsActualFeedbackAndExactTfGates)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::MissingAxis(*node);
-  bool p=false,k=false; EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
-  NearDepthReplayAccess::Inputs(*node,false);
-  NearDepthReplayAccess::LostRGB(*node); NearDepthReplayAccess::MissingImageTf(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveKnown(*node,p,k));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeCaptureUsesExactCurrentRawContourNotBoundingBox)
-{
-  NearDepthReplayAccess::KnownContour(*node);
-  EXPECT_TRUE(NearDepthReplayAccess::CoveredKnown(*node));
-  auto & mask=NearDepthReplayAccess::RawMask(*node).first;
-  // Original 201px calibration projected on 200px image gives uv=.4975,
-  // pixel(99,99), not the rounded image centre (100,100).
-  mask->data[99*200+99]=0;  // Bbox unchanged; actual projected pixel uncovered.
-  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeCaptureRejectsMissingCurrentMask)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::MissingRawMask(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeCaptureCannotBorrowAnAdjacentFrameMask)
-{
-  NearDepthReplayAccess::KnownContour(*node); NearDepthReplayAccess::AdjacentRawMask(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
-}
-
-TEST_F(NearDepthExecutor, KnownCubeCaptureRejectsWrongMaskIdentityAndFrame)
-{
-  NearDepthReplayAccess::KnownContour(*node);
-  auto & mask=NearDepthReplayAccess::RawMask(*node).first;
-  mask->header.frame_id="other_frame";
-  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
-  mask->header.frame_id="camera_depth_optical_frame";
-  mask->data[80*200+80]=0; mask->data[80*200+79]=255; // changes mask bbox
-  EXPECT_FALSE(NearDepthReplayAccess::CoveredKnown(*node));
-}
-
-TEST_F(NearDepthExecutor, CenterFrozenModelIgnoresLaterDepthAndKeepsFeedbackRequired)
-{
-  NearDepthReplayAccess::CenterHistory(*node);
-  ASSERT_TRUE(NearDepthReplayAccess::QualityFreeze(*node));
-  const auto lock = NearDepthReplayAccess::Lock(*node);
-  const auto center = NearDepthReplayAccess::CenterLock(*node);
-  const auto seed = NearDepthReplayAccess::SeedStamp(*node);
-  NearDepthReplayAccess::Inputs(*node);
-  NearDepthReplayAccess::AtomicObservation(*node, true, .357);
-  NearDepthReplayAccess::ClearMeasurements(*node);
-  NearDepthReplayAccess::CenterInput(*node, false);
-  NearDepthReplayAccess::Reference(*node);
-  NearDepthReplayAccess::CenterAtReference(*node);
-  bool predicted = false;
-  ASSERT_TRUE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-  EXPECT_TRUE(predicted);
-  EXPECT_EQ(NearDepthReplayAccess::CenterLock(*node), center);
-  EXPECT_EQ(NearDepthReplayAccess::Lock(*node), lock);
-  EXPECT_EQ(NearDepthReplayAccess::SeedStamp(*node), seed);
-  NearDepthReplayAccess::MissingAxis(*node);
-  EXPECT_FALSE(NearDepthReplayAccess::ObserveStage(*node, predicted));
-}
-
 TEST_F(NearDepthExecutor, CenterTerminalCommitFeedsOriginalFinalCheckAndNeverRelocks)
 {
   NearDepthReplayAccess::Automatic(*node); NearDepthReplayAccess::Coarse(*node);
@@ -2272,9 +3433,25 @@ TEST_F(NearDepthExecutor, PermissiveOldFaceGateCannotCloseBeforeFrozenCenterReac
   EXPECT_FALSE(NearDepthReplayAccess::Capture(*node));
 }
 
+TEST_F(NearDepthExecutor, FrozenCaptureRotatesSameImageRgbVectorWithoutTranslatingOrRelocking)
+{
+  NearDepthReplayAccess::CaptureFixtureWithRotatedTool(*node);
+  const auto before = NearDepthReplayAccess::CenterLock(*node);
+  ASSERT_TRUE(NearDepthReplayAccess::FrozenCaptureRgb(*node, {0., 0., 0.}));
+  // World X correction becomes local Z, reproducing 1.897 -> 4.229mm.
+  EXPECT_FALSE(NearDepthReplayAccess::FrozenCaptureRgb(*node,
+    {.0023324673630687543, .0004949306545342167, .007054660562656687}));
+  EXPECT_EQ(NearDepthReplayAccess::CenterLock(*node), before);
+  EXPECT_FALSE(NearDepthReplayAccess::FrozenCaptureRgb(*node, {0., 0., 0.}, 1));
+  EXPECT_FALSE(NearDepthReplayAccess::FrozenCaptureRgb(*node, {0., 0., 0.}, 0, false));
+  EXPECT_FALSE(NearDepthReplayAccess::FrozenCaptureRgb(*node, {NAN, 0., 0.}));
+  EXPECT_FALSE(NearDepthReplayAccess::FrozenCaptureRgb(*node, {.031, 0., 0.}));
+}
+
 TEST_F(NearDepthExecutor, FactoryCalibrationReadThroughStandardROSParameterService)
 {
   NearDepthReplayAccess::InvalidateCalibration(*node);
+  NearDepthReplayAccess::StuckCalibrationRequest(*node);
   auto detector = std::make_shared<rclcpp::Node>("cube_detector");
   detector->declare_parameter("software_registration_enabled", true);
   detector->declare_parameter("color_calibration_width", 640);
@@ -2287,6 +3464,9 @@ TEST_F(NearDepthExecutor, FactoryCalibrationReadThroughStandardROSParameterServi
   detector->declare_parameter("depth_to_color_rotation",
     std::vector<double>{1, 0, 0, 0, 1, 0, 0, 0, 1});
   detector->declare_parameter("depth_to_color_translation_m", std::vector<double>{0, 0, 0});
+  const std::vector<double> d{.0744049921631813, -.09923768788576126,
+    -.00005459555904963054, 0, .00045431629405356944};
+  detector->declare_parameter("color_distortion", d);
   rclcpp::executors::SingleThreadedExecutor executor;
   executor.add_node(node); executor.add_node(detector);
   const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(3);
@@ -2295,4 +3475,22 @@ TEST_F(NearDepthExecutor, FactoryCalibrationReadThroughStandardROSParameterServi
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
   }
   EXPECT_TRUE(NearDepthReplayAccess::FactoryLoaded(*node));
+  EXPECT_EQ(NearDepthReplayAccess::CalibrationRequests(*node),2u);
+  const auto received = NearDepthReplayAccess::FactoryDistortion(*node);
+  EXPECT_EQ(std::vector<double>(received.begin(), received.end()), d);
+}
+
+TEST_F(NearDepthExecutor, CalibrationMissingRepliesStopAtThreeWithoutFabricatingModel)
+{
+  NearDepthReplayAccess::InvalidateCalibration(*node);
+  NearDepthReplayAccess::StuckCalibrationRequest(*node,3);
+  rclcpp::executors::SingleThreadedExecutor executor;executor.add_node(node);
+  const auto deadline=std::chrono::steady_clock::now()+std::chrono::seconds(2);
+  while(!NearDepthReplayAccess::CalibrationTimerStopped(*node) &&
+    std::chrono::steady_clock::now()<deadline) {
+    executor.spin_some();std::this_thread::sleep_for(std::chrono::milliseconds(10));
+  }
+  EXPECT_TRUE(NearDepthReplayAccess::CalibrationTimerStopped(*node));
+  EXPECT_EQ(NearDepthReplayAccess::CalibrationRequests(*node),3u);
+  EXPECT_FALSE(NearDepthReplayAccess::FactoryLoaded(*node));
 }

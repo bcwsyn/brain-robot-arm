@@ -1,0 +1,304 @@
+{"success": true, "action": "validate", "motion_commands": 0, "scene_sha256": "76375763cd58bc54af307afa71b7c87d4c9f546b53d6ba406e10d8e12b3d0015", "object_ids": ["piper_support_white_table", "piper_support_checkerboard"]}
+[中心环境] NumPy 1.21.5 OpenCV 4.5.4
+[启动计时] phase=preflight segment_s=2 total_s=2
+==================================================
+ PiPER 实体紫色方块 RGB-D 视觉抓取（一键保护模式）
+ 自动启动 CAN、PiPER 驱动、相机、MoveIt、Servo 和检测器
+ DDS 使用 UDPv4（禁用易残留锁的 Fast DDS 共享内存传输）
+==================================================
+[日志] 本次独立目录：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy（不会清理历史目录）
+[磁盘] 根分区可用 14575 MB（使用率 81%）。
+[启动计时] phase=cleanup segment_s=0 total_s=2
+[后台] startup_session 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/startup_session.log
+[1/7] 检查并初始化实体 CAN/机械臂...
+[CAN] 历史 echo 异常 69 条仅作基线；不据历史记录重建接口。
+[CAN] 复用 1 Mbps/0.75 can0，已验证连续 3 秒 RX 增长。
+[启动计时] phase=can segment_s=4 total_s=6
+[后台] piper_driver 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/piper_driver.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 2.8235462729935534, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[后台] driver_ready 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/driver_ready.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.0001273340021725744, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00015679099305998534, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0, "parameter_value": true}
+[夹爪] 复用真实反馈与状态、0.5 N·m温和缓闭；六轴靠近路径不变。
+[启动计时] phase=driver_ready segment_s=3 total_s=9
+[CAN] 已启用运行期守护：3 秒 RX 停滞或新 gs_usb echo 异常将停止输出并保持使能。
+[后台] gripper_can 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/gripper_can.log
+[并行] 提前启动规划与视觉控制栈；适配器保持未放行，仍须通过全部检查才运动。
+[后台] visual_stack 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/visual_stack.log
+[2/7] 检查并启动深度相机...
+[后台] astra_camera 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/astra_camera.log
+[等待] 等待 深度图像 首帧；收到真实图像后才继续启动...
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 2.277938881990849, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 深度图像 首帧。
+[启动计时] phase=depth_frame segment_s=3 total_s=12
+[相机] 启动独立 V4L2 RGB（320x240@5 Hz），Astra UVC 保持关闭。
+[后台] rgb_camera 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/rgb_camera.log
+[等待] 等待 RGB 图像 首帧；收到真实图像后才继续启动...
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/color/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000324077002006, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.0006623119988944381, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 RGB 图像 首帧。
+[3/7] 启动紫色方块 RGB-D 检测...
+[后台] cube_detector 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/cube_detector.log
+[启动计时] phase=rgb_and_detector segment_s=5 total_s=17
+[相机] 已启用无帧自动恢复；仅重启 RGB-D 输入，不影响机械臂控制栈。
+[4/7] 批量核验 MoveIt、Servo 和真机保护适配器...
+[后台] visual_ready 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/visual_ready.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00021507398923859, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[启动计时] phase=graph_ready segment_s=0 total_s=17
+[5/7] 检查完整 MoveIt 反馈和自体过滤 TF...
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.0002481300034560263, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.0010488739935681224, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[地图] 加载实体支撑面并核对 MoveIt 几何回读...
+[后台] support_scene 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/support_scene.log
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/get_planning_scene", "stage": "GET_BEFORE", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.093, "service": "/get_planning_scene", "stage": "GET_BEFORE", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/apply_planning_scene", "stage": "APPLY_ADD_MISSING", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.006, "service": "/apply_planning_scene", "stage": "APPLY_ADD_MISSING", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.001, "service": "/get_planning_scene", "stage": "GET_AFTER", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.004, "service": "/get_planning_scene", "stage": "GET_AFTER", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/compute_fk", "stage": "FK_AFTER", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.002, "service": "/compute_fk", "stage": "FK_AFTER", "status": "RESPONSE"}
+{"success": true, "action": "apply", "motion_commands": 0, "scene_sha256": "76375763cd58bc54af307afa71b7c87d4c9f546b53d6ba406e10d8e12b3d0015", "object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "verified_object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "added_object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "geometry_readback_matches": true, "allowed_collision_matrix_unchanged": true, "planning_frames_verified_by_model_fk": ["world"], "existing_world_objects_unchanged": true, "apply_confirmed_by_readback_without_ack": false, "wait_until_ready": true, "handshake_elapsed_s": 0.10513066299608909}
+[启动计时] phase=feedback_tf_scene segment_s=2 total_s=19
+[地图] 已验证相机到基座 TF；腕部相机的深度点云不写入 Octomap，避免夹爪自体障碍。
+[6/7] 打开识别窗口...
+[后台] debug_image_view 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/debug_image_view.log
+[等待] 等待 识别窗口的真实 RGB 输入 首帧；收到真实图像后才继续启动...
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00018638400069903582, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 识别窗口的真实 RGB 输入 首帧。
+[显示] 调试叠图就绪后自动显示；不以深度注册叠图阻塞前往观测位。
+[启动计时] phase=debug_frame segment_s=0 total_s=19
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.0003195690078428015, "shared_session_pid": 107335, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0, "parameter_value": true}
+[启动计时] phase=startup_final segment_s=1 total_s=20
+[7/7] 全部组件已就绪。
+[耗时] 本轮组件启动及核验 20 秒（不含去观测姿态）。
+
+[自动] 组件就绪，从当前反馈姿态进入观测、搜索和完整抓取流程。
+[重启] 停止当前视觉流程，保持当前姿态并直接移动到观测姿态...
+[放行] 本次运动门和 arm 正式应答均已确认；日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/motion_handshake.edonIl
+[启动] 从当前反馈姿态移动到观测姿态...
+[应答] 已取得本次正式服务成功应答；调用进程退出不代表动作完成。日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy/trigger_reply.1yy7a5
+[启动] 观测流程已完成；当前控制器状态：data: ALIGN_COMPLETE ---
+[自动] 等待粗定位靠近、可靠中心锁定、精细靠近、缓闭、抬升、释放和撤离完成...
+
+[保护] 异常退出或运动已启动；停止控制输出并保持当前位置，不自动发起零点复位。
+[保护] 未发送 DisableArm；PiPER 保持使能，等待操作者确认。
+[关闭] 停止本脚本启动的视觉、相机和驱动进程...
+[完成] 一键流程已停止。
+{"eligible": true, "stage": "FAULT_ESTOP", "old_trajectory_replay": false, "frozen_target_restored": false, "reason": "CAN_INTERRUPTION_BEFORE_CLOSE", "resume_kind": "fresh_reacquire", "checkpoint": "", "model_contents_validated": false}
+[自动恢复 1/unlimited] 旧输出已停止；恢复 CAN 后从当前实测姿态重新识别、规划，不回观测、不重放旧轨迹。
+{"success": true, "action": "validate", "motion_commands": 0, "scene_sha256": "76375763cd58bc54af307afa71b7c87d4c9f546b53d6ba406e10d8e12b3d0015", "object_ids": ["piper_support_white_table", "piper_support_checkerboard"]}
+[中心环境] NumPy 1.21.5 OpenCV 4.5.4
+[启动计时] phase=preflight segment_s=1 total_s=1
+==================================================
+ PiPER 实体紫色方块 RGB-D 视觉抓取（一键保护模式）
+ 自动启动 CAN、PiPER 驱动、相机、MoveIt、Servo 和检测器
+ DDS 使用 UDPv4（禁用易残留锁的 Fast DDS 共享内存传输）
+==================================================
+[日志] 本次独立目录：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz（不会清理历史目录）
+[磁盘] 根分区可用 14249 MB（使用率 82%）。
+[启动计时] phase=cleanup segment_s=0 total_s=1
+[后台] startup_session 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/startup_session.log
+[1/7] 检查并初始化实体 CAN/机械臂...
+[CAN] 历史 echo 异常 69 条仅作基线；不据历史记录重建接口。
+[CAN恢复] 仅恢复原 USB-CAN，不发送使能、模式、关节或夹爪命令。
+[CAN恢复] 1/2：重启 can0 并恢复 1 Mbps/0.75，检查连续接收。
+[CAN恢复] 2/2：仅重绑已核对序列号的 gs_usb 接口，最多一次。
+[CAN] 历史 echo 异常 74 条仅作基线；不据历史记录重建接口。
+[CAN恢复] 驱动重绑后连续接收通过。
+[启动计时] phase=can segment_s=6 total_s=7
+[后台] piper_driver 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/piper_driver.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 2.870722728999681, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[后台] driver_ready 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/driver_ready.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00011638800788205117, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[续跑核验] 只读检查控制器无故障、CAN 模式及当前关节静止；不清错、不回零。
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00014317598834168166, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0, "parameter_value": true}
+[夹爪] 复用真实反馈与状态、0.5 N·m温和缓闭；六轴靠近路径不变。
+[启动计时] phase=driver_ready segment_s=6 total_s=13
+[CAN] 已启用运行期守护：3 秒 RX 停滞或新 gs_usb echo 异常将停止输出并保持使能。
+[后台] gripper_can 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/gripper_can.log
+[并行] 提前启动规划与视觉控制栈；适配器保持未放行，仍须通过全部检查才运动。
+[后台] visual_stack 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/visual_stack.log
+[2/7] 检查并启动深度相机...
+[复用] 已检测到 /camera/camera
+[等待] 等待 深度图像 首帧；收到真实图像后才继续启动...
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/depth/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000334922995535, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/depth/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.00032224500319, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/depth/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000358653007424, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[相机] 深度图像 启动无帧，执行第 1/3 次输入恢复。
+[后台] astra_camera 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/astra_camera.log
+[等待] 深度图像 尚未收到首帧；相机自动恢复仍在运行。
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.8082837380061392, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 深度图像 首帧。
+[启动计时] phase=depth_frame segment_s=19 total_s=32
+[相机] 启动独立 V4L2 RGB（320x240@5 Hz），Astra UVC 保持关闭。
+[后台] rgb_camera 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/rgb_camera.log
+[等待] 等待 RGB 图像 首帧；收到真实图像后才继续启动...
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/color/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000426188998972, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00047081099182832986, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 RGB 图像 首帧。
+[3/7] 启动紫色方块 RGB-D 检测...
+[后台] cube_detector 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/cube_detector.log
+[启动计时] phase=rgb_and_detector segment_s=5 total_s=37
+[相机] 已启用无帧自动恢复；仅重启 RGB-D 输入，不影响机械臂控制栈。
+[4/7] 批量核验 MoveIt、Servo 和真机保护适配器...
+[后台] visual_ready 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/visual_ready.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.000731933003407903, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[启动计时] phase=graph_ready segment_s=0 total_s=37
+[5/7] 检查完整 MoveIt 反馈和自体过滤 TF...
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.0011192420060979202, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00024786598805803806, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[地图] 加载实体支撑面并核对 MoveIt 几何回读...
+[后台] support_scene 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/support_scene.log
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.002, "service": "/get_planning_scene", "stage": "GET_BEFORE", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.104, "service": "/get_planning_scene", "stage": "GET_BEFORE", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/apply_planning_scene", "stage": "APPLY_ADD_MISSING", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.002, "service": "/apply_planning_scene", "stage": "APPLY_ADD_MISSING", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/get_planning_scene", "stage": "GET_AFTER", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.002, "service": "/get_planning_scene", "stage": "GET_AFTER", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/compute_fk", "stage": "FK_AFTER", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.001, "service": "/compute_fk", "stage": "FK_AFTER", "status": "RESPONSE"}
+{"success": true, "action": "apply", "motion_commands": 0, "scene_sha256": "76375763cd58bc54af307afa71b7c87d4c9f546b53d6ba406e10d8e12b3d0015", "object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "verified_object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "added_object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "geometry_readback_matches": true, "allowed_collision_matrix_unchanged": true, "planning_frames_verified_by_model_fk": ["world"], "existing_world_objects_unchanged": true, "apply_confirmed_by_readback_without_ack": false, "wait_until_ready": true, "handshake_elapsed_s": 0.10983236000174657}
+[启动计时] phase=feedback_tf_scene segment_s=2 total_s=39
+[地图] 已验证相机到基座 TF；腕部相机的深度点云不写入 Octomap，避免夹爪自体障碍。
+[6/7] 打开识别窗口...
+[后台] debug_image_view 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/debug_image_view.log
+[等待] 等待 识别窗口的真实 RGB 输入 首帧；收到真实图像后才继续启动...
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00020610299543477595, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 识别窗口的真实 RGB 输入 首帧。
+[显示] 调试叠图就绪后自动显示；不以深度注册叠图阻塞前往观测位。
+[启动计时] phase=debug_frame segment_s=0 total_s=39
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00020164099987596273, "shared_session_pid": 109427, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0, "parameter_value": true}
+[启动计时] phase=startup_final segment_s=0 total_s=39
+[7/7] 全部组件已就绪。
+[耗时] 本轮组件启动及核验 39 秒（不含去观测姿态）。
+
+[自动] 组件就绪，从当前反馈姿态重新识别目标并接入原抓取流程；不返回观测。
+[接续] 显式从当前反馈姿态进入原视觉流程；不回观测、不复位，不使用上次会话的缓存目标。
+[放行] 本次运动门和 arm 正式应答均已确认；日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/motion_handshake.5vek0y
+requester: making request: std_srvs.srv.Trigger_Request()
+
+response:
+std_srvs.srv.Trigger_Response(success=True, message='Current pose accepted for existing visual flow; no observation trajectory requested.')
+[接续] 从当前姿态进入原视觉流程；仍需真实目标对齐和抓取门。
+[自动] 等待粗定位靠近、可靠中心锁定、精细靠近、缓闭、抬升、释放和撤离完成...
+
+[保护] 异常退出或运动已启动；停止控制输出并保持当前位置，不自动发起零点复位。
+[保护] 未发送 DisableArm；PiPER 保持使能，等待操作者确认。
+[关闭] 停止本脚本启动的视觉、相机和驱动进程...
+[完成] 一键流程已停止。
+{"eligible": true, "stage": "FAULT_AUTOMATIC_RGB_STEP_EXECUTION_FAILED", "old_trajectory_replay": false, "frozen_target_restored": false, "reason": "CAN_INTERRUPTION_BEFORE_CLOSE", "resume_kind": "frozen_model", "checkpoint": "/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz/frozen_model.checkpoint", "model_contents_validated": false}
+[自动恢复 2/unlimited] 旧输出已停止；恢复 CAN 后从当前实测姿态重新识别、规划，不回观测、不重放旧轨迹。
+{"success": true, "action": "validate", "motion_commands": 0, "scene_sha256": "76375763cd58bc54af307afa71b7c87d4c9f546b53d6ba406e10d8e12b3d0015", "object_ids": ["piper_support_white_table", "piper_support_checkerboard"]}
+[中心环境] NumPy 1.21.5 OpenCV 4.5.4
+[启动计时] phase=preflight segment_s=2 total_s=2
+==================================================
+ PiPER 实体紫色方块 RGB-D 视觉抓取（一键保护模式）
+ 自动启动 CAN、PiPER 驱动、相机、MoveIt、Servo 和检测器
+ DDS 使用 UDPv4（禁用易残留锁的 Fast DDS 共享内存传输）
+==================================================
+[日志] 本次独立目录：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx（不会清理历史目录）
+[磁盘] 根分区可用 14058 MB（使用率 82%）。
+[启动计时] phase=cleanup segment_s=0 total_s=2
+[后台] startup_session 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/startup_session.log
+[1/7] 检查并初始化实体 CAN/机械臂...
+[CAN] 同一连接出现新异常或日志覆盖；启动前执行一次有界恢复，不直接进入运动。
+[CAN] 历史 echo 异常 76 条仅作基线；不据历史记录重建接口。
+[CAN恢复] 仅恢复原 USB-CAN，不发送使能、模式、关节或夹爪命令。
+[CAN恢复] 1/2：重启 can0 并恢复 1 Mbps/0.75，检查连续接收。
+[CAN恢复] 2/2：仅重绑已核对序列号的 gs_usb 接口，最多一次。
+[CAN] 历史 echo 异常 77 条仅作基线；不据历史记录重建接口。
+[CAN恢复] 驱动重绑后连续接收通过。
+[启动计时] phase=can segment_s=4 total_s=6
+[后台] piper_driver 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/piper_driver.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 4.586706411006162, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[后台] driver_ready 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/driver_ready.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00016623600095044822, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00013515399768948555, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0, "parameter_value": true}
+[夹爪] 复用真实反馈与状态、0.5 N·m温和缓闭；六轴靠近路径不变。
+[启动计时] phase=driver_ready segment_s=5 total_s=11
+[CAN] 已启用运行期守护：3 秒 RX 停滞或新 gs_usb echo 异常将停止输出并保持使能。
+[后台] gripper_can 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/gripper_can.log
+[并行] 提前启动规划与视觉控制栈；适配器保持未放行，仍须通过全部检查才运动。
+[后台] visual_stack 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/visual_stack.log
+[2/7] 检查并启动深度相机...
+[复用] 已检测到 /camera/camera
+[等待] 等待 深度图像 首帧；收到真实图像后才继续启动...
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/depth/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000280513006146, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/depth/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000292284996249, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/depth/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000581950007472, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[相机] 深度图像 启动无帧，执行第 1/3 次输入恢复。
+[后台] astra_camera 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/astra_camera.log
+[等待] 深度图像 尚未收到首帧；相机自动恢复仍在运行。
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.8081217100116191, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 深度图像 首帧。
+[启动计时] phase=depth_frame segment_s=19 total_s=30
+[相机] 启动独立 V4L2 RGB（320x240@5 Hz），Astra UVC 保持关闭。
+[后台] rgb_camera 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/rgb_camera.log
+[等待] 等待 RGB 图像 首帧；收到真实图像后才继续启动...
+{"success": false, "missing": {"nodes": [], "services": [], "joints": [], "images": ["/camera/color/image_raw"], "tf": [], "parameter": []}, "elapsed_s": 4.000273551995633, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00018104999617207795, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 RGB 图像 首帧。
+[3/7] 启动紫色方块 RGB-D 检测...
+[后台] cube_detector 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/cube_detector.log
+[启动计时] phase=rgb_and_detector segment_s=5 total_s=35
+[相机] 已启用无帧自动恢复；仅重启 RGB-D 输入，不影响机械臂控制栈。
+[4/7] 批量核验 MoveIt、Servo 和真机保护适配器...
+[后台] visual_ready 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/visual_ready.log
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00019144199904985726, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[启动计时] phase=graph_ready segment_s=0 total_s=35
+[5/7] 检查完整 MoveIt 反馈和自体过滤 TF...
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00018125299538951367, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00018428599287290126, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[地图] 加载实体支撑面并核对 MoveIt 几何回读...
+[后台] support_scene 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/support_scene.log
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.251, "service": "/get_planning_scene", "stage": "GET_BEFORE", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.257, "service": "/get_planning_scene", "stage": "GET_BEFORE", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/apply_planning_scene", "stage": "APPLY_ADD_MISSING", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.01, "service": "/apply_planning_scene", "stage": "APPLY_ADD_MISSING", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/get_planning_scene", "stage": "GET_AFTER", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.004, "service": "/get_planning_scene", "stage": "GET_AFTER", "status": "RESPONSE"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.0, "service": "/compute_fk", "stage": "FK_AFTER", "status": "REQUEST"}
+SUPPORT_SCENE_STEP {"attempt": 1, "elapsed_s": 0.002, "service": "/compute_fk", "stage": "FK_AFTER", "status": "RESPONSE"}
+{"success": true, "action": "apply", "motion_commands": 0, "scene_sha256": "76375763cd58bc54af307afa71b7c87d4c9f546b53d6ba406e10d8e12b3d0015", "object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "verified_object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "added_object_ids": ["piper_support_white_table", "piper_support_checkerboard"], "geometry_readback_matches": true, "allowed_collision_matrix_unchanged": true, "planning_frames_verified_by_model_fk": ["world"], "existing_world_objects_unchanged": true, "apply_confirmed_by_readback_without_ack": false, "wait_until_ready": true, "handshake_elapsed_s": 0.2763514190010028}
+[启动计时] phase=feedback_tf_scene segment_s=1 total_s=36
+[地图] 已验证相机到基座 TF；腕部相机的深度点云不写入 Octomap，避免夹爪自体障碍。
+[6/7] 打开识别窗口...
+[后台] debug_image_view 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/debug_image_view.log
+[等待] 等待 识别窗口的真实 RGB 输入 首帧；收到真实图像后才继续启动...
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.00018997301231138408, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0}
+[就绪] 已收到 识别窗口的真实 RGB 输入 首帧。
+[显示] 调试叠图就绪后自动显示；不以深度注册叠图阻塞前往观测位。
+[启动计时] phase=debug_frame segment_s=0 total_s=36
+{"success": true, "missing": {"nodes": [], "services": [], "joints": [], "images": [], "tf": [], "parameter": []}, "elapsed_s": 0.0003123479982605204, "shared_session_pid": 111198, "motion_commands": 0, "original_joint_continuity_s": 2.0, "max_data_age_s": 1.0, "parameter_value": true}
+[启动计时] phase=startup_final segment_s=1 total_s=37
+[7/7] 全部组件已就绪。
+[耗时] 本轮组件启动及核验 37 秒（不含去观测姿态）。
+
+[自动] 组件就绪，核验原冻结中心后从当前实测姿态接续；不重新测深或回观测。
+[放行] 本次运动门和 arm 正式应答均已确认；日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/motion_handshake.c8k5rK
+waiting for service to become available...
+requester: making request: std_srvs.srv.Trigger_Request()
+
+response:
+std_srvs.srv.Trigger_Response(success=True, message='Frozen resume accepted; current RGB/TF, original planning and jaw checks still required.')
+[接续] 保留原世界中心和原测量时间，从当前实测姿态重新规划；不重放旧轨迹。
+[自动] 等待粗定位靠近、可靠中心锁定、精细靠近、缓闭、抬升、释放和撤离完成...
+[收尾] 释放与撤离已确认；开始成功路径的安全零点回位。
+[后台] return_create 日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/return_create.log
+{"success": true, "action": "create", "joint_or_gripper_commands": 0, "reset_requests": 0}
+[复位] 停止当前视觉运动，立即开始六轴零点复位...
+[放行] 本次运动门和 arm 正式应答均已确认；日志：/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx/motion_handshake.v7R4BD
+waiting for service to become available...
+requester: making request: std_srvs.srv.Trigger_Request()
+
+response:
+std_srvs.srv.Trigger_Response(success=True, message='Zero reset started; the arm will stop at all joint angles 0 rad.')
+[复位] 等待控制器确认实际到零；外层不另设短于执行器的整段期限。
+[复位] 六轴已到达软件零点。
+[收尾] RESET_COMPLETE 后六轴失能已确认。
+[完成] 深度方块抓取、抬升、同位释放、安全回位和失能均已确认。
+
+[完成] 成功路径已安全回位并失能；仅清理本脚本进程。
+[关闭] 停止本脚本启动的视觉、相机和驱动进程...
+[完成] 一键流程已停止。

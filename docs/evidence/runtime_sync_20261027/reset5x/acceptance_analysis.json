@@ -1,0 +1,3480 @@
+{
+  "entry_exit": 0,
+  "elapsed_s": 339.35260033607483,
+  "entry_launches": 1,
+  "internal_recovery_count": 2,
+  "sessions": [
+    {
+      "logdir": "/home/johnwick/brain_robot_logs/cube_real_20261027_152108_6LV1Dy",
+      "purpose_events": [],
+      "final_promotion_events": [],
+      "freeze_events": [],
+      "center_plan_events": [],
+      "close_result": [],
+      "close_feedback_rejections": [],
+      "motion_reply_events": [],
+      "motion_handshakes": [
+        {
+          "schema": "PIPER_MOTION_REPLY_V1",
+          "token": "motion_handshake.edonIl-107301",
+          "success": true,
+          "reason": "TYPED_GATE_AND_ARM_ACKNOWLEDGED",
+          "events": [
+            {
+              "event": "ATTEMPT",
+              "service": "",
+              "elapsed_s": 0.31745454399788287,
+              "attempt": 1
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.3176496340020094
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 2.146465141995577
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 2.151885155995842,
+              "success": true,
+              "message": "Motion gate enabled; call /piper_jog_adapter/arm to start output."
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 2.1520184550026897
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 2.1525193029956426
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 2.164898653005366,
+              "success": true,
+              "message": "Adapter armed; only clamped low-speed JointJog commands are forwarded."
+            }
+          ],
+          "elapsed_s": 2.165110057001584
+        }
+      ],
+      "can_health": "[2026-10-27 15:22:44] CAN_RX_STALLED_3S: stop outputs and preserve enable\nCAN_STOP_ACKNOWLEDGED: executor receipt observed; publisher reaped\n"
+    },
+    {
+      "logdir": "/home/johnwick/brain_robot_logs/cube_real_20261027_152254_9moXKz",
+      "purpose_events": [
+        "[grasp_lift_executor-9] [INFO] [1793085844.191866002] [grasp_lift_executor]: CENTER_MODEL_PURPOSE final_center_ready=1 range=0.172348 existing_near_range=0.210000 TEMPORARY_GUIDANCE_NEVER_AUTHORIZES_CLOSE"
+      ],
+      "final_promotion_events": [],
+      "freeze_events": [
+        "[grasp_lift_executor-9] [INFO] [1793085844.191998669] [grasp_lift_executor]: TERMINAL_RGBD_TARGET_FROZEN image_stamp=1793085837936132194 range=0.172348 base=(0.494567599,-0.026690400,0.025763141) size=0.042098 NO_LATER_DEPTH_RELOCK"
+      ],
+      "center_plan_events": [
+        "[grasp_lift_executor-9] [INFO] [1793085844.585596406] [grasp_lift_executor]: LEVEL_CENTER_SELECTED pitch_deg=10.0 bearing_yaw_deg=0.0 C=(0.489798505,-0.027572776,0.010626895) LEVEL_JAWS_FIXED_ATTITUDE_VERTICAL_DESCENT_BOTH_FULL_PLANS"
+      ],
+      "close_result": [],
+      "close_feedback_rejections": [],
+      "motion_reply_events": [],
+      "motion_handshakes": [
+        {
+          "schema": "PIPER_MOTION_REPLY_V1",
+          "token": "motion_handshake.5vek0y-109393",
+          "success": true,
+          "reason": "TYPED_GATE_AND_ARM_ACKNOWLEDGED",
+          "events": [
+            {
+              "event": "ATTEMPT",
+              "service": "",
+              "elapsed_s": 0.24676932000147644,
+              "attempt": 1
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.24691240800893866
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 1.1591985250124708
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 1.1608483260060893,
+              "success": true,
+              "message": "Motion gate enabled; call /piper_jog_adapter/arm to start output."
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 1.1610170710046077
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 1.1619164160074433
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 1.1646284200105583,
+              "success": true,
+              "message": "Adapter armed; only clamped low-speed JointJog commands are forwarded."
+            }
+          ],
+          "elapsed_s": 1.1646902530046646
+        }
+      ],
+      "can_health": "[2026-10-27 15:24:14] GS_USB_ECHO_ID_ERROR: stop outputs and preserve enable\nCAN_STOP_ACKNOWLEDGED: executor receipt observed; publisher reaped\n"
+    },
+    {
+      "logdir": "/home/johnwick/brain_robot_logs/cube_real_20261027_152424_sIkWwx",
+      "purpose_events": [],
+      "final_promotion_events": [],
+      "freeze_events": [],
+      "center_plan_events": [
+        "[grasp_lift_executor-9] [INFO] [1793085906.736895050] [grasp_lift_executor]: LEVEL_CENTER_SELECTED pitch_deg=10.0 bearing_yaw_deg=0.0 C=(0.489798505,-0.027572776,0.010626895) LEVEL_JAWS_FIXED_ATTITUDE_VERTICAL_DESCENT_BOTH_FULL_PLANS"
+      ],
+      "close_result": [
+        "[grasp_lift_executor-9] [INFO] [1793085954.905114874] [grasp_lift_executor]: GENTLE_CLOSE_EXIT contact=1 cancelled=0 deadline_reached=0 processed_fresh_feedback=1 last_source_stamp_s=1793085954.897786617 last_opening_m=0.036700000 reference_m=0.036500000"
+      ],
+      "close_feedback_rejections": [],
+      "motion_reply_events": [],
+      "motion_handshakes": [
+        {
+          "schema": "PIPER_MOTION_REPLY_V1",
+          "token": "motion_handshake.v7R4BD-111163",
+          "success": true,
+          "reason": "TYPED_GATE_AND_ARM_ACKNOWLEDGED",
+          "events": [
+            {
+              "event": "ATTEMPT",
+              "service": "",
+              "elapsed_s": 0.2960162660019705,
+              "attempt": 1
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.2961403410008643
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.29671982300351374
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.306901805990492,
+              "success": true,
+              "message": "Motion gate enabled; call /piper_jog_adapter/arm to start output."
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 0.3079258409998147
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 0.3106680659984704
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 0.32005537798977457,
+              "success": true,
+              "message": "Adapter armed; only clamped low-speed JointJog commands are forwarded."
+            }
+          ],
+          "elapsed_s": 0.3201323449902702
+        },
+        {
+          "schema": "PIPER_MOTION_REPLY_V1",
+          "token": "motion_handshake.c8k5rK-111163",
+          "success": true,
+          "reason": "TYPED_GATE_AND_ARM_ACKNOWLEDGED",
+          "events": [
+            {
+              "event": "ATTEMPT",
+              "service": "",
+              "elapsed_s": 0.18523298599757254,
+              "attempt": 1
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.18542726499435958
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.18556163199536968
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/enable_motion",
+              "elapsed_s": 0.2785496680007782,
+              "success": true,
+              "message": "Motion gate enabled; call /piper_jog_adapter/arm to start output."
+            },
+            {
+              "event": "DISCOVERY_WAIT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 0.27861263799422886
+            },
+            {
+              "event": "REQUEST_SENT",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 0.27928825200069696
+            },
+            {
+              "event": "RESPONSE_RECEIVED",
+              "service": "/piper_jog_adapter/arm",
+              "elapsed_s": 0.28334574900509324,
+              "success": true,
+              "message": "Adapter armed; only clamped low-speed JointJog commands are forwarded."
+            }
+          ],
+          "elapsed_s": 0.2834130879928125
+        }
+      ],
+      "can_health": ""
+    }
+  ],
+  "state_sequence": [
+    {
+      "receipt_ns": 1793085678068699563,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "receipt_ns": 1793085708977401224,
+      "state": "WAITING_FOR_COARSE_TARGET_TF"
+    },
+    {
+      "receipt_ns": 1793085711007258728,
+      "state": "DEPTH_GUIDED_COARSE_APPROACH"
+    },
+    {
+      "receipt_ns": 1793085765858854090,
+      "state": "FAULT_ESTOP"
+    },
+    {
+      "receipt_ns": 1793085765869256267,
+      "state": "FAULT_TERMINAL_DEPTH_STAGE_FAILED"
+    },
+    {
+      "receipt_ns": 1793085765877030627,
+      "state": "FAULT_ESTOP"
+    },
+    {
+      "receipt_ns": 1793085788344905137,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "receipt_ns": 1793085818432607859,
+      "state": "WAITING_FOR_COARSE_TARGET_TF"
+    },
+    {
+      "receipt_ns": 1793085820561106207,
+      "state": "DEPTH_GUIDED_COARSE_APPROACH"
+    },
+    {
+      "receipt_ns": 1793085844213201983,
+      "state": "TARGET_DIRECTED_PREGRASP_PLANNING"
+    },
+    {
+      "receipt_ns": 1793085844598677479,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "receipt_ns": 1793085855796169558,
+      "state": "FAULT_ESTOP"
+    },
+    {
+      "receipt_ns": 1793085855803701801,
+      "state": "FAULT_AUTOMATIC_RGB_STEP_EXECUTION_FAILED"
+    },
+    {
+      "receipt_ns": 1793085874967087875,
+      "state": "WAITING_FOR_LEVEL_ALIGN"
+    },
+    {
+      "receipt_ns": 1793085906571668425,
+      "state": "FROZEN_MODEL_RESUME_CHECKING"
+    },
+    {
+      "receipt_ns": 1793085906584207275,
+      "state": "TARGET_DIRECTED_PREGRASP_PLANNING"
+    },
+    {
+      "receipt_ns": 1793085906749462271,
+      "state": "AUTOMATIC_RGB_PREGRASP"
+    },
+    {
+      "receipt_ns": 1793085939636165778,
+      "state": "AUTOMATIC_RGB_DESCENT"
+    },
+    {
+      "receipt_ns": 1793085942457170982,
+      "state": "AUTOMATIC_RGB_CAPTURE_CORRECTION"
+    },
+    {
+      "receipt_ns": 1793085943470379474,
+      "state": "GRASP_READY"
+    },
+    {
+      "receipt_ns": 1793085943510944826,
+      "state": "CLOSING_GRIPPER"
+    },
+    {
+      "receipt_ns": 1793085954911824490,
+      "state": "LIFTING"
+    },
+    {
+      "receipt_ns": 1793085955409787543,
+      "state": "HOLDING"
+    },
+    {
+      "receipt_ns": 1793085956411668837,
+      "state": "RELEASE_LOWERING"
+    },
+    {
+      "receipt_ns": 1793085956914629729,
+      "state": "RELEASING"
+    },
+    {
+      "receipt_ns": 1793085958916253703,
+      "state": "RELEASED"
+    },
+    {
+      "receipt_ns": 1793085958938284506,
+      "state": "RELEASE_RETREATING"
+    },
+    {
+      "receipt_ns": 1793085959429260320,
+      "state": "RELEASE_COMPLETE_HOLDING_SAFE_RETREAT"
+    }
+  ],
+  "gripper_commands": [
+    {
+      "receipt_ns": 1793085708997685401,
+      "position": [
+        0.099
+      ]
+    },
+    {
+      "receipt_ns": 1793085818553525162,
+      "position": [
+        0.099
+      ]
+    },
+    {
+      "receipt_ns": 1793085943511300913,
+      "position": [
+        0.0985
+      ]
+    },
+    {
+      "receipt_ns": 1793085943534937296,
+      "position": [
+        0.09835493183135986
+      ]
+    },
+    {
+      "receipt_ns": 1793085943619166667,
+      "position": [
+        0.09745511388778687
+      ]
+    },
+    {
+      "receipt_ns": 1793085943637681433,
+      "position": [
+        0.09730128860473633
+      ]
+    },
+    {
+      "receipt_ns": 1793085943655461453,
+      "position": [
+        0.0971549472808838
+      ]
+    },
+    {
+      "receipt_ns": 1793085943695714805,
+      "position": [
+        0.09665476894378663
+      ]
+    },
+    {
+      "receipt_ns": 1793085943717933340,
+      "position": [
+        0.09640513038635255
+      ]
+    },
+    {
+      "receipt_ns": 1793085943735922037,
+      "position": [
+        0.09625449991226198
+      ]
+    },
+    {
+      "receipt_ns": 1793085943756660944,
+      "position": [
+        0.09605495548248293
+      ]
+    },
+    {
+      "receipt_ns": 1793085943776398037,
+      "position": [
+        0.09585476016998293
+      ]
+    },
+    {
+      "receipt_ns": 1793085943798441686,
+      "position": [
+        0.09560432291030886
+      ]
+    },
+    {
+      "receipt_ns": 1793085943818921879,
+      "position": [
+        0.09540490722656253
+      ]
+    },
+    {
+      "receipt_ns": 1793085943838113930,
+      "position": [
+        0.09525491333007816
+      ]
+    },
+    {
+      "receipt_ns": 1793085943858896331,
+      "position": [
+        0.09500404453277592
+      ]
+    },
+    {
+      "receipt_ns": 1793085943882569822,
+      "position": [
+        0.09480487918853764
+      ]
+    },
+    {
+      "receipt_ns": 1793085943899699898,
+      "position": [
+        0.09460478878021245
+      ]
+    },
+    {
+      "receipt_ns": 1793085943920527151,
+      "position": [
+        0.09440501070022587
+      ]
+    },
+    {
+      "receipt_ns": 1793085943940153610,
+      "position": [
+        0.09420485115051273
+      ]
+    },
+    {
+      "receipt_ns": 1793085943960363135,
+      "position": [
+        0.09400471544265751
+      ]
+    },
+    {
+      "receipt_ns": 1793085943983147800,
+      "position": [
+        0.0938048157691956
+      ]
+    },
+    {
+      "receipt_ns": 1793085944003381906,
+      "position": [
+        0.09360506629943852
+      ]
+    },
+    {
+      "receipt_ns": 1793085944024057280,
+      "position": [
+        0.09339626646041874
+      ]
+    },
+    {
+      "receipt_ns": 1793085944045008870,
+      "position": [
+        0.09320346927642825
+      ]
+    },
+    {
+      "receipt_ns": 1793085944066616916,
+      "position": [
+        0.09295416450500492
+      ]
+    },
+    {
+      "receipt_ns": 1793085944089069283,
+      "position": [
+        0.09270118570327762
+      ]
+    },
+    {
+      "receipt_ns": 1793085944114356142,
+      "position": [
+        0.09255499696731571
+      ]
+    },
+    {
+      "receipt_ns": 1793085944135469469,
+      "position": [
+        0.09230204200744634
+      ]
+    },
+    {
+      "receipt_ns": 1793085944160561713,
+      "position": [
+        0.09215463018417364
+      ]
+    },
+    {
+      "receipt_ns": 1793085944183871774,
+      "position": [
+        0.09180507755279546
+      ]
+    },
+    {
+      "receipt_ns": 1793085944206164449,
+      "position": [
+        0.09155480241775518
+      ]
+    },
+    {
+      "receipt_ns": 1793085944230403786,
+      "position": [
+        0.09135478591918951
+      ]
+    },
+    {
+      "receipt_ns": 1793085944253977363,
+      "position": [
+        0.09110274887084967
+      ]
+    },
+    {
+      "receipt_ns": 1793085944274398360,
+      "position": [
+        0.0908550415039063
+      ]
+    },
+    {
+      "receipt_ns": 1793085944294946658,
+      "position": [
+        0.0906549797058106
+      ]
+    },
+    {
+      "receipt_ns": 1793085944315790279,
+      "position": [
+        0.09045493459701544
+      ]
+    },
+    {
+      "receipt_ns": 1793085944335147386,
+      "position": [
+        0.09025507307052617
+      ]
+    },
+    {
+      "receipt_ns": 1793085944355566519,
+      "position": [
+        0.09005498504638677
+      ]
+    },
+    {
+      "receipt_ns": 1793085944406145373,
+      "position": [
+        0.08955472326278692
+      ]
+    },
+    {
+      "receipt_ns": 1793085944447758084,
+      "position": [
+        0.08935473537445074
+      ]
+    },
+    {
+      "receipt_ns": 1793085944489795845,
+      "position": [
+        0.08875423526763922
+      ]
+    },
+    {
+      "receipt_ns": 1793085944519779230,
+      "position": [
+        0.08870142078399663
+      ]
+    },
+    {
+      "receipt_ns": 1793085944558258304,
+      "position": [
+        0.08845505332946782
+      ]
+    },
+    {
+      "receipt_ns": 1793085944559685530,
+      "position": [
+        0.08835389232635503
+      ]
+    },
+    {
+      "receipt_ns": 1793085944573120423,
+      "position": [
+        0.0881
+      ]
+    },
+    {
+      "receipt_ns": 1793085944593782620,
+      "position": [
+        0.0880509596824646
+      ]
+    },
+    {
+      "receipt_ns": 1793085944616565000,
+      "position": [
+        0.08789999999999999
+      ]
+    },
+    {
+      "receipt_ns": 1793085944636834935,
+      "position": [
+        0.08789999999999999
+      ]
+    },
+    {
+      "receipt_ns": 1793085944700855865,
+      "position": [
+        0.0878
+      ]
+    },
+    {
+      "receipt_ns": 1793085944721965750,
+      "position": [
+        0.08739999999999999
+      ]
+    },
+    {
+      "receipt_ns": 1793085944762631678,
+      "position": [
+        0.08685113420486448
+      ]
+    },
+    {
+      "receipt_ns": 1793085944784910826,
+      "position": [
+        0.0866507743835449
+      ]
+    },
+    {
+      "receipt_ns": 1793085944806332427,
+      "position": [
+        0.08640088548660277
+      ]
+    },
+    {
+      "receipt_ns": 1793085944828838270,
+      "position": [
+        0.08620094051361082
+      ]
+    },
+    {
+      "receipt_ns": 1793085944848517090,
+      "position": [
+        0.08600068798065184
+      ]
+    },
+    {
+      "receipt_ns": 1793085944868682070,
+      "position": [
+        0.08574474802017211
+      ]
+    },
+    {
+      "receipt_ns": 1793085944888655985,
+      "position": [
+        0.08554576864242552
+      ]
+    },
+    {
+      "receipt_ns": 1793085944908823684,
+      "position": [
+        0.08534955253601073
+      ]
+    },
+    {
+      "receipt_ns": 1793085944929020045,
+      "position": [
+        0.08514876832962034
+      ]
+    },
+    {
+      "receipt_ns": 1793085944949219998,
+      "position": [
+        0.0849406765937805
+      ]
+    },
+    {
+      "receipt_ns": 1793085944969561524,
+      "position": [
+        0.08474519243240355
+      ]
+    },
+    {
+      "receipt_ns": 1793085944989706327,
+      "position": [
+        0.08454756965637206
+      ]
+    },
+    {
+      "receipt_ns": 1793085945010374201,
+      "position": [
+        0.08434438457489013
+      ]
+    },
+    {
+      "receipt_ns": 1793085945030048184,
+      "position": [
+        0.0841464804649353
+      ]
+    },
+    {
+      "receipt_ns": 1793085945050313119,
+      "position": [
+        0.08394488563537597
+      ]
+    },
+    {
+      "receipt_ns": 1793085945070708965,
+      "position": [
+        0.08374752035140991
+      ]
+    },
+    {
+      "receipt_ns": 1793085945090897188,
+      "position": [
+        0.08354691972732543
+      ]
+    },
+    {
+      "receipt_ns": 1793085945111993623,
+      "position": [
+        0.08334722509384154
+      ]
+    },
+    {
+      "receipt_ns": 1793085945132059491,
+      "position": [
+        0.08314737787246704
+      ]
+    },
+    {
+      "receipt_ns": 1793085945152537308,
+      "position": [
+        0.08294698467254638
+      ]
+    },
+    {
+      "receipt_ns": 1793085945173316804,
+      "position": [
+        0.08270107021331786
+      ]
+    },
+    {
+      "receipt_ns": 1793085945196657789,
+      "position": [
+        0.08250030269622802
+      ]
+    },
+    {
+      "receipt_ns": 1793085945215450405,
+      "position": [
+        0.08230009546279907
+      ]
+    },
+    {
+      "receipt_ns": 1793085945235663080,
+      "position": [
+        0.0821008466720581
+      ]
+    },
+    {
+      "receipt_ns": 1793085945258123691,
+      "position": [
+        0.08190034856796263
+      ]
+    },
+    {
+      "receipt_ns": 1793085945278014282,
+      "position": [
+        0.08170074214935301
+      ]
+    },
+    {
+      "receipt_ns": 1793085945298074974,
+      "position": [
+        0.0814506052970886
+      ]
+    },
+    {
+      "receipt_ns": 1793085945318523508,
+      "position": [
+        0.08125098695755002
+      ]
+    },
+    {
+      "receipt_ns": 1793085945338653669,
+      "position": [
+        0.081050848865509
+      ]
+    },
+    {
+      "receipt_ns": 1793085945360035452,
+      "position": [
+        0.08085100402832028
+      ]
+    },
+    {
+      "receipt_ns": 1793085945380635792,
+      "position": [
+        0.08065106143951413
+      ]
+    },
+    {
+      "receipt_ns": 1793085945401494910,
+      "position": [
+        0.08045112838745114
+      ]
+    },
+    {
+      "receipt_ns": 1793085945423053840,
+      "position": [
+        0.08020112504959102
+      ]
+    },
+    {
+      "receipt_ns": 1793085945443035771,
+      "position": [
+        0.08000089159011836
+      ]
+    },
+    {
+      "receipt_ns": 1793085945463211037,
+      "position": [
+        0.07980087747573848
+      ]
+    },
+    {
+      "receipt_ns": 1793085945483844033,
+      "position": [
+        0.07960090866088863
+      ]
+    },
+    {
+      "receipt_ns": 1793085945504812084,
+      "position": [
+        0.07940112581253048
+      ]
+    },
+    {
+      "receipt_ns": 1793085945526863723,
+      "position": [
+        0.07919536104202267
+      ]
+    },
+    {
+      "receipt_ns": 1793085945545527282,
+      "position": [
+        0.07900058736801144
+      ]
+    },
+    {
+      "receipt_ns": 1793085945567271284,
+      "position": [
+        0.07880036106109616
+      ]
+    },
+    {
+      "receipt_ns": 1793085945586498318,
+      "position": [
+        0.07859969606399532
+      ]
+    },
+    {
+      "receipt_ns": 1793085945607421896,
+      "position": [
+        0.07840096702575679
+      ]
+    },
+    {
+      "receipt_ns": 1793085945626660013,
+      "position": [
+        0.07820099582672115
+      ]
+    },
+    {
+      "receipt_ns": 1793085945646682341,
+      "position": [
+        0.07800025930404658
+      ]
+    },
+    {
+      "receipt_ns": 1793085945668978978,
+      "position": [
+        0.07774808397293086
+      ]
+    },
+    {
+      "receipt_ns": 1793085945689051591,
+      "position": [
+        0.0775472663879394
+      ]
+    },
+    {
+      "receipt_ns": 1793085945710009872,
+      "position": [
+        0.07734736671447749
+      ]
+    },
+    {
+      "receipt_ns": 1793085945734534779,
+      "position": [
+        0.07714632501602169
+      ]
+    },
+    {
+      "receipt_ns": 1793085945749759862,
+      "position": [
+        0.0769472407341003
+      ]
+    },
+    {
+      "receipt_ns": 1793085945769751134,
+      "position": [
+        0.07674619903564449
+      ]
+    },
+    {
+      "receipt_ns": 1793085945792733249,
+      "position": [
+        0.07654816617965694
+      ]
+    },
+    {
+      "receipt_ns": 1793085945811936149,
+      "position": [
+        0.07634541501998897
+      ]
+    },
+    {
+      "receipt_ns": 1793085945833395239,
+      "position": [
+        0.07609959831237788
+      ]
+    },
+    {
+      "receipt_ns": 1793085945854014766,
+      "position": [
+        0.0759007786750793
+      ]
+    },
+    {
+      "receipt_ns": 1793085945874192131,
+      "position": [
+        0.07570101966857906
+      ]
+    },
+    {
+      "receipt_ns": 1793085945894294340,
+      "position": [
+        0.07550096740722652
+      ]
+    },
+    {
+      "receipt_ns": 1793085945915444879,
+      "position": [
+        0.07530039539337154
+      ]
+    },
+    {
+      "receipt_ns": 1793085945935023816,
+      "position": [
+        0.07510058870315547
+      ]
+    },
+    {
+      "receipt_ns": 1793085945955262811,
+      "position": [
+        0.07490098705291744
+      ]
+    },
+    {
+      "receipt_ns": 1793085945977825757,
+      "position": [
+        0.07470056762695308
+      ]
+    },
+    {
+      "receipt_ns": 1793085945995634224,
+      "position": [
+        0.0745003651618957
+      ]
+    },
+    {
+      "receipt_ns": 1793085946015844713,
+      "position": [
+        0.07430096855163569
+      ]
+    },
+    {
+      "receipt_ns": 1793085946036997595,
+      "position": [
+        0.07410059919357295
+      ]
+    },
+    {
+      "receipt_ns": 1793085946057002120,
+      "position": [
+        0.07390079727172846
+      ]
+    },
+    {
+      "receipt_ns": 1793085946079021963,
+      "position": [
+        0.07370099773406977
+      ]
+    },
+    {
+      "receipt_ns": 1793085946097884864,
+      "position": [
+        0.07345096101760859
+      ]
+    },
+    {
+      "receipt_ns": 1793085946118249364,
+      "position": [
+        0.0732503127098083
+      ]
+    },
+    {
+      "receipt_ns": 1793085946139008915,
+      "position": [
+        0.07305105199813837
+      ]
+    },
+    {
+      "receipt_ns": 1793085946159214192,
+      "position": [
+        0.07285102596282954
+      ]
+    },
+    {
+      "receipt_ns": 1793085946180187859,
+      "position": [
+        0.07265122404098505
+      ]
+    },
+    {
+      "receipt_ns": 1793085946199436701,
+      "position": [
+        0.07245107164382929
+      ]
+    },
+    {
+      "receipt_ns": 1793085946219748969,
+      "position": [
+        0.0722508715629577
+      ]
+    },
+    {
+      "receipt_ns": 1793085946239914833,
+      "position": [
+        0.07205028285980218
+      ]
+    },
+    {
+      "receipt_ns": 1793085946260422731,
+      "position": [
+        0.07184880485534662
+      ]
+    },
+    {
+      "receipt_ns": 1793085946280623001,
+      "position": [
+        0.07165097227096551
+      ]
+    },
+    {
+      "receipt_ns": 1793085946301078468,
+      "position": [
+        0.07145103683471672
+      ]
+    },
+    {
+      "receipt_ns": 1793085946330424463,
+      "position": [
+        0.07124872913360589
+      ]
+    },
+    {
+      "receipt_ns": 1793085946343127741,
+      "position": [
+        0.07105116596221916
+      ]
+    },
+    {
+      "receipt_ns": 1793085946365104760,
+      "position": [
+        0.07085093965530388
+      ]
+    },
+    {
+      "receipt_ns": 1793085946384416079,
+      "position": [
+        0.07060094823837273
+      ]
+    },
+    {
+      "receipt_ns": 1793085946404162558,
+      "position": [
+        0.07040008296966546
+      ]
+    },
+    {
+      "receipt_ns": 1793085946424001408,
+      "position": [
+        0.07020086755752557
+      ]
+    },
+    {
+      "receipt_ns": 1793085946444737896,
+      "position": [
+        0.07000090112686151
+      ]
+    },
+    {
+      "receipt_ns": 1793085946464425247,
+      "position": [
+        0.06980094423294061
+      ]
+    },
+    {
+      "receipt_ns": 1793085946484929031,
+      "position": [
+        0.06960089673995966
+      ]
+    },
+    {
+      "receipt_ns": 1793085946505212037,
+      "position": [
+        0.06940099706649774
+      ]
+    },
+    {
+      "receipt_ns": 1793085946528070307,
+      "position": [
+        0.06920102348327631
+      ]
+    },
+    {
+      "receipt_ns": 1793085946545901173,
+      "position": [
+        0.06900086393356317
+      ]
+    },
+    {
+      "receipt_ns": 1793085946566080932,
+      "position": [
+        0.06880107393264764
+      ]
+    },
+    {
+      "receipt_ns": 1793085946590724449,
+      "position": [
+        0.06860039701461786
+      ]
+    },
+    {
+      "receipt_ns": 1793085946607216120,
+      "position": [
+        0.0683973216056823
+      ]
+    },
+    {
+      "receipt_ns": 1793085946671576214,
+      "position": [
+        0.0679450272560119
+      ]
+    },
+    {
+      "receipt_ns": 1793085946685800560,
+      "position": [
+        0.06773787488937372
+      ]
+    },
+    {
+      "receipt_ns": 1793085946707475092,
+      "position": [
+        0.06760098209381098
+      ]
+    },
+    {
+      "receipt_ns": 1793085946757268343,
+      "position": [
+        0.06697761526107782
+      ]
+    },
+    {
+      "receipt_ns": 1793085946778077787,
+      "position": [
+        0.06670093765258783
+      ]
+    },
+    {
+      "receipt_ns": 1793085946794588109,
+      "position": [
+        0.06650100698471063
+      ]
+    },
+    {
+      "receipt_ns": 1793085946815891027,
+      "position": [
+        0.06629988899230951
+      ]
+    },
+    {
+      "receipt_ns": 1793085946836054410,
+      "position": [
+        0.06610107412338251
+      ]
+    },
+    {
+      "receipt_ns": 1793085946856979243,
+      "position": [
+        0.0659007762908935
+      ]
+    },
+    {
+      "receipt_ns": 1793085946896538349,
+      "position": [
+        0.06549963226318353
+      ]
+    },
+    {
+      "receipt_ns": 1793085946918388724,
+      "position": [
+        0.06530043830871576
+      ]
+    },
+    {
+      "receipt_ns": 1793085946972412616,
+      "position": [
+        0.06510092487335199
+      ]
+    },
+    {
+      "receipt_ns": 1793085946982067024,
+      "position": [
+        0.06474740257263177
+      ]
+    },
+    {
+      "receipt_ns": 1793085947008210854,
+      "position": [
+        0.0645006274223327
+      ]
+    },
+    {
+      "receipt_ns": 1793085947044881933,
+      "position": [
+        0.06410042753219598
+      ]
+    },
+    {
+      "receipt_ns": 1793085947066348382,
+      "position": [
+        0.0638511084556579
+      ]
+    },
+    {
+      "receipt_ns": 1793085947107824525,
+      "position": [
+        0.06364994993209834
+      ]
+    },
+    {
+      "receipt_ns": 1793085947140106067,
+      "position": [
+        0.06330096950531001
+      ]
+    },
+    {
+      "receipt_ns": 1793085947174792302,
+      "position": [
+        0.06269993057250972
+      ]
+    },
+    {
+      "receipt_ns": 1793085947193953978,
+      "position": [
+        0.06250100364685054
+      ]
+    },
+    {
+      "receipt_ns": 1793085947214657114,
+      "position": [
+        0.06230077257156368
+      ]
+    },
+    {
+      "receipt_ns": 1793085947234920008,
+      "position": [
+        0.06210082998275753
+      ]
+    },
+    {
+      "receipt_ns": 1793085947255078018,
+      "position": [
+        0.06190092077255245
+      ]
+    },
+    {
+      "receipt_ns": 1793085947275376646,
+      "position": [
+        0.06170087566375729
+      ]
+    },
+    {
+      "receipt_ns": 1793085947295468179,
+      "position": [
+        0.061500933074951136
+      ]
+    },
+    {
+      "receipt_ns": 1793085947315507669,
+      "position": [
+        0.0613008808135986
+      ]
+    },
+    {
+      "receipt_ns": 1793085947336009057,
+      "position": [
+        0.06110084285736081
+      ]
+    },
+    {
+      "receipt_ns": 1793085947356334557,
+      "position": [
+        0.060900456809997526
+      ]
+    },
+    {
+      "receipt_ns": 1793085947397519877,
+      "position": [
+        0.060499474906921355
+      ]
+    },
+    {
+      "receipt_ns": 1793085947418615924,
+      "position": [
+        0.060249678993225066
+      ]
+    },
+    {
+      "receipt_ns": 1793085947438390698,
+      "position": [
+        0.060050086879730194
+      ]
+    },
+    {
+      "receipt_ns": 1793085947459403695,
+      "position": [
+        0.05985086193084714
+      ]
+    },
+    {
+      "receipt_ns": 1793085947481022689,
+      "position": [
+        0.059650814437866184
+      ]
+    },
+    {
+      "receipt_ns": 1793085947500519866,
+      "position": [
+        0.05945113649368283
+      ]
+    },
+    {
+      "receipt_ns": 1793085947530403505,
+      "position": [
+        0.05925033798217771
+      ]
+    },
+    {
+      "receipt_ns": 1793085947546197149,
+      "position": [
+        0.05905100336074826
+      ]
+    },
+    {
+      "receipt_ns": 1793085947565097322,
+      "position": [
+        0.05880089273452756
+      ]
+    },
+    {
+      "receipt_ns": 1793085947585293167,
+      "position": [
+        0.05860069265365597
+      ]
+    },
+    {
+      "receipt_ns": 1793085947605531339,
+      "position": [
+        0.058400735759735076
+      ]
+    },
+    {
+      "receipt_ns": 1793085947625719395,
+      "position": [
+        0.05820089330673214
+      ]
+    },
+    {
+      "receipt_ns": 1793085947645804850,
+      "position": [
+        0.05800107469558712
+      ]
+    },
+    {
+      "receipt_ns": 1793085947666027479,
+      "position": [
+        0.05780086030960079
+      ]
+    },
+    {
+      "receipt_ns": 1793085947686815278,
+      "position": [
+        0.05754696836471554
+      ]
+    },
+    {
+      "receipt_ns": 1793085947707174082,
+      "position": [
+        0.0574005459785461
+      ]
+    },
+    {
+      "receipt_ns": 1793085947727419282,
+      "position": [
+        0.05720023145675655
+      ]
+    },
+    {
+      "receipt_ns": 1793085947748410989,
+      "position": [
+        0.05700085868835445
+      ]
+    },
+    {
+      "receipt_ns": 1793085947770310628,
+      "position": [
+        0.0567475770950317
+      ]
+    },
+    {
+      "receipt_ns": 1793085947788654838,
+      "position": [
+        0.05654899826049801
+      ]
+    },
+    {
+      "receipt_ns": 1793085947809644901,
+      "position": [
+        0.05634777536392208
+      ]
+    },
+    {
+      "receipt_ns": 1793085947831053311,
+      "position": [
+        0.05614814748764035
+      ]
+    },
+    {
+      "receipt_ns": 1793085947850025119,
+      "position": [
+        0.056088358545303314
+      ]
+    },
+    {
+      "receipt_ns": 1793085947868828377,
+      "position": [
+        0.05602790584564206
+      ]
+    },
+    {
+      "receipt_ns": 1793085947889067619,
+      "position": [
+        0.055967928075790374
+      ]
+    },
+    {
+      "receipt_ns": 1793085947909923166,
+      "position": [
+        0.05590743532180783
+      ]
+    },
+    {
+      "receipt_ns": 1793085947930551411,
+      "position": [
+        0.055864030027389495
+      ]
+    },
+    {
+      "receipt_ns": 1793085947950124861,
+      "position": [
+        0.05580420317649838
+      ]
+    },
+    {
+      "receipt_ns": 1793085947974436111,
+      "position": [
+        0.055744206809997525
+      ]
+    },
+    {
+      "receipt_ns": 1793085947993624185,
+      "position": [
+        0.055653806352615326
+      ]
+    },
+    {
+      "receipt_ns": 1793085948017994706,
+      "position": [
+        0.05562402524948117
+      ]
+    },
+    {
+      "receipt_ns": 1793085948035241926,
+      "position": [
+        0.055544274950027436
+      ]
+    },
+    {
+      "receipt_ns": 1793085948055463280,
+      "position": [
+        0.05547340812683103
+      ]
+    },
+    {
+      "receipt_ns": 1793085948079721997,
+      "position": [
+        0.0554131764411926
+      ]
+    },
+    {
+      "receipt_ns": 1793085948099045129,
+      "position": [
+        0.05533841433525082
+      ]
+    },
+    {
+      "receipt_ns": 1793085948119219773,
+      "position": [
+        0.055278615379333464
+      ]
+    },
+    {
+      "receipt_ns": 1793085948138532715,
+      "position": [
+        0.05521899809837338
+      ]
+    },
+    {
+      "receipt_ns": 1793085948158668832,
+      "position": [
+        0.055159029626846275
+      ]
+    },
+    {
+      "receipt_ns": 1793085948180099442,
+      "position": [
+        0.05509906902313229
+      ]
+    },
+    {
+      "receipt_ns": 1793085948200888617,
+      "position": [
+        0.055039033317565884
+      ]
+    },
+    {
+      "receipt_ns": 1793085948222418717,
+      "position": [
+        0.05497880091667172
+      ]
+    },
+    {
+      "receipt_ns": 1793085948242010870,
+      "position": [
+        0.05491907277107235
+      ]
+    },
+    {
+      "receipt_ns": 1793085948264111006,
+      "position": [
+        0.05484420623779293
+      ]
+    },
+    {
+      "receipt_ns": 1793085948283734519,
+      "position": [
+        0.05479901781082149
+      ]
+    },
+    {
+      "receipt_ns": 1793085948302879891,
+      "position": [
+        0.05472380080223079
+      ]
+    },
+    {
+      "receipt_ns": 1793085948345553521,
+      "position": [
+        0.05460403838157649
+      ]
+    },
+    {
+      "receipt_ns": 1793085948365388902,
+      "position": [
+        0.054544042015075636
+      ]
+    },
+    {
+      "receipt_ns": 1793085948384957076,
+      "position": [
+        0.054484239482879594
+      ]
+    },
+    {
+      "receipt_ns": 1793085948431214915,
+      "position": [
+        0.05436423101425166
+      ]
+    },
+    {
+      "receipt_ns": 1793085948450985188,
+      "position": [
+        0.05428766646385188
+      ]
+    },
+    {
+      "receipt_ns": 1793085948471096809,
+      "position": [
+        0.054227757358550975
+      ]
+    },
+    {
+      "receipt_ns": 1793085948494879291,
+      "position": [
+        0.05415398373603816
+      ]
+    },
+    {
+      "receipt_ns": 1793085948514294724,
+      "position": [
+        0.054093976640701244
+      ]
+    },
+    {
+      "receipt_ns": 1793085948535998176,
+      "position": [
+        0.054033771419525096
+      ]
+    },
+    {
+      "receipt_ns": 1793085948557414848,
+      "position": [
+        0.053972953939437816
+      ]
+    },
+    {
+      "receipt_ns": 1793085948578877440,
+      "position": [
+        0.05391399827003474
+      ]
+    },
+    {
+      "receipt_ns": 1793085948598576509,
+      "position": [
+        0.053853662872314405
+      ]
+    },
+    {
+      "receipt_ns": 1793085948632881463,
+      "position": [
+        0.053808062458038285
+      ]
+    },
+    {
+      "receipt_ns": 1793085948661351392,
+      "position": [
+        0.053688239240646314
+      ]
+    },
+    {
+      "receipt_ns": 1793085948758059057,
+      "position": [
+        0.05361424388885493
+      ]
+    },
+    {
+      "receipt_ns": 1793085948766230832,
+      "position": [
+        0.05349411597251887
+      ]
+    },
+    {
+      "receipt_ns": 1793085948823532584,
+      "position": [
+        0.05337419333457942
+      ]
+    },
+    {
+      "receipt_ns": 1793085948889106053,
+      "position": [
+        0.05313400831222529
+      ]
+    },
+    {
+      "receipt_ns": 1793085948917796847,
+      "position": [
+        0.052923862600326485
+      ]
+    },
+    {
+      "receipt_ns": 1793085948937503367,
+      "position": [
+        0.0528340415000915
+      ]
+    },
+    {
+      "receipt_ns": 1793085948957566411,
+      "position": [
+        0.052774127388000434
+      ]
+    },
+    {
+      "receipt_ns": 1793085948977927844,
+      "position": [
+        0.05269903697967524
+      ]
+    },
+    {
+      "receipt_ns": 1793085948998285180,
+      "position": [
+        0.05263867869377131
+      ]
+    },
+    {
+      "receipt_ns": 1793085949018012141,
+      "position": [
+        0.05257898917198176
+      ]
+    },
+    {
+      "receipt_ns": 1793085949038231024,
+      "position": [
+        0.05251871170997615
+      ]
+    },
+    {
+      "receipt_ns": 1793085949059101554,
+      "position": [
+        0.052458808326721146
+      ]
+    },
+    {
+      "receipt_ns": 1793085949080153048,
+      "position": [
+        0.052398922109603834
+      ]
+    },
+    {
+      "receipt_ns": 1793085949098946597,
+      "position": [
+        0.05233901515007014
+      ]
+    },
+    {
+      "receipt_ns": 1793085949119120219,
+      "position": [
+        0.052278859281539865
+      ]
+    },
+    {
+      "receipt_ns": 1793085949139514622,
+      "position": [
+        0.052218709850311226
+      ]
+    },
+    {
+      "receipt_ns": 1793085949159797195,
+      "position": [
+        0.052157999658584545
+      ]
+    },
+    {
+      "receipt_ns": 1793085949180456165,
+      "position": [
+        0.05209888305664057
+      ]
+    },
+    {
+      "receipt_ns": 1793085949200418526,
+      "position": [
+        0.052037703657150214
+      ]
+    },
+    {
+      "receipt_ns": 1793085949224108540,
+      "position": [
+        0.05197906770706171
+      ]
+    },
+    {
+      "receipt_ns": 1793085949242197984,
+      "position": [
+        0.05191819515228266
+      ]
+    },
+    {
+      "receipt_ns": 1793085949265606991,
+      "position": [
+        0.051843932294845525
+      ]
+    },
+    {
+      "receipt_ns": 1793085949285734871,
+      "position": [
+        0.05178399529457087
+      ]
+    },
+    {
+      "receipt_ns": 1793085949305969693,
+      "position": [
+        0.051723892354965155
+      ]
+    },
+    {
+      "receipt_ns": 1793085949336254667,
+      "position": [
+        0.051664143466949405
+      ]
+    },
+    {
+      "receipt_ns": 1793085949347814617,
+      "position": [
+        0.0516039639949798
+      ]
+    },
+    {
+      "receipt_ns": 1793085949368471738,
+      "position": [
+        0.05152818980216974
+      ]
+    },
+    {
+      "receipt_ns": 1793085949388845651,
+      "position": [
+        0.051468249225616394
+      ]
+    },
+    {
+      "receipt_ns": 1793085949410666072,
+      "position": [
+        0.05140740313529962
+      ]
+    },
+    {
+      "receipt_ns": 1793085949431671710,
+      "position": [
+        0.05134734668731684
+      ]
+    },
+    {
+      "receipt_ns": 1793085949450247612,
+      "position": [
+        0.051288349533081
+      ]
+    },
+    {
+      "receipt_ns": 1793085949477280352,
+      "position": [
+        0.05122830023765559
+      ]
+    },
+    {
+      "receipt_ns": 1793085949490434438,
+      "position": [
+        0.051168526315689036
+      ]
+    },
+    {
+      "receipt_ns": 1793085949512377423,
+      "position": [
+        0.05112405171394343
+      ]
+    },
+    {
+      "receipt_ns": 1793085949532314095,
+      "position": [
+        0.05104873886108393
+      ]
+    },
+    {
+      "receipt_ns": 1793085949553791811,
+      "position": [
+        0.050988611602783146
+      ]
+    },
+    {
+      "receipt_ns": 1793085949573963362,
+      "position": [
+        0.050927844190597475
+      ]
+    },
+    {
+      "receipt_ns": 1793085949593751967,
+      "position": [
+        0.05085414710044855
+      ]
+    },
+    {
+      "receipt_ns": 1793085949614137176,
+      "position": [
+        0.05079412140846246
+      ]
+    },
+    {
+      "receipt_ns": 1793085949634345252,
+      "position": [
+        0.05073412003517145
+      ]
+    },
+    {
+      "receipt_ns": 1793085949654575964,
+      "position": [
+        0.05067419161796564
+      ]
+    },
+    {
+      "receipt_ns": 1793085949679486186,
+      "position": [
+        0.05061423029899591
+      ]
+    },
+    {
+      "receipt_ns": 1793085949695031036,
+      "position": [
+        0.05055399289131158
+      ]
+    },
+    {
+      "receipt_ns": 1793085949715468751,
+      "position": [
+        0.050493658924102715
+      ]
+    },
+    {
+      "receipt_ns": 1793085949735546075,
+      "position": [
+        0.050434139633178644
+      ]
+    },
+    {
+      "receipt_ns": 1793085949758084042,
+      "position": [
+        0.050359029197692806
+      ]
+    },
+    {
+      "receipt_ns": 1793085949780973253,
+      "position": [
+        0.05031423845291131
+      ]
+    },
+    {
+      "receipt_ns": 1793085949798326063,
+      "position": [
+        0.050238971376419
+      ]
+    },
+    {
+      "receipt_ns": 1793085949819340254,
+      "position": [
+        0.05017913880348199
+      ]
+    },
+    {
+      "receipt_ns": 1793085949840852519,
+      "position": [
+        0.05011876049041741
+      ]
+    },
+    {
+      "receipt_ns": 1793085949860767358,
+      "position": [
+        0.05005847587585442
+      ]
+    },
+    {
+      "receipt_ns": 1793085949881771153,
+      "position": [
+        0.04999907889366143
+      ]
+    },
+    {
+      "receipt_ns": 1793085949903495182,
+      "position": [
+        0.04992413368225091
+      ]
+    },
+    {
+      "receipt_ns": 1793085949926884303,
+      "position": [
+        0.04986418738365167
+      ]
+    },
+    {
+      "receipt_ns": 1793085949948020094,
+      "position": [
+        0.04980426397323602
+      ]
+    },
+    {
+      "receipt_ns": 1793085949967984990,
+      "position": [
+        0.04974416818618768
+      ]
+    },
+    {
+      "receipt_ns": 1793085949985074866,
+      "position": [
+        0.04968426265716547
+      ]
+    },
+    {
+      "receipt_ns": 1793085950013216517,
+      "position": [
+        0.04963876094818109
+      ]
+    },
+    {
+      "receipt_ns": 1793085950027803585,
+      "position": [
+        0.049564215564727725
+      ]
+    },
+    {
+      "receipt_ns": 1793085950045946282,
+      "position": [
+        0.04950420918464655
+      ]
+    },
+    {
+      "receipt_ns": 1793085950066508547,
+      "position": [
+        0.04945885696411127
+      ]
+    },
+    {
+      "receipt_ns": 1793085950086796790,
+      "position": [
+        0.04938424148559565
+      ]
+    },
+    {
+      "receipt_ns": 1793085950108626867,
+      "position": [
+        0.04932421150207514
+      ]
+    },
+    {
+      "receipt_ns": 1793085950130374335,
+      "position": [
+        0.049264195108413636
+      ]
+    },
+    {
+      "receipt_ns": 1793085950154329533,
+      "position": [
+        0.04920412936210626
+      ]
+    },
+    {
+      "receipt_ns": 1793085950177148207,
+      "position": [
+        0.049113846921920716
+      ]
+    },
+    {
+      "receipt_ns": 1793085950196969451,
+      "position": [
+        0.049054255390167174
+      ]
+    },
+    {
+      "receipt_ns": 1793085950216771238,
+      "position": [
+        0.04899405088424676
+      ]
+    },
+    {
+      "receipt_ns": 1793085950237898557,
+      "position": [
+        0.048919212961196834
+      ]
+    },
+    {
+      "receipt_ns": 1793085950259169617,
+      "position": [
+        0.048859159374236995
+      ]
+    },
+    {
+      "receipt_ns": 1793085950286112458,
+      "position": [
+        0.048799217367172174
+      ]
+    },
+    {
+      "receipt_ns": 1793085950303053625,
+      "position": [
+        0.04873908009529107
+      ]
+    },
+    {
+      "receipt_ns": 1793085950338952647,
+      "position": [
+        0.04869373073577874
+      ]
+    },
+    {
+      "receipt_ns": 1793085950355046693,
+      "position": [
+        0.04864886059761041
+      ]
+    },
+    {
+      "receipt_ns": 1793085950388292991,
+      "position": [
+        0.04852813043594354
+      ]
+    },
+    {
+      "receipt_ns": 1793085950418351249,
+      "position": [
+        0.048439070367813045
+      ]
+    },
+    {
+      "receipt_ns": 1793085950454787518,
+      "position": [
+        0.04834867348670953
+      ]
+    },
+    {
+      "receipt_ns": 1793085950473413698,
+      "position": [
+        0.04824423398971551
+      ]
+    },
+    {
+      "receipt_ns": 1793085950552358804,
+      "position": [
+        0.04813886179924005
+      ]
+    },
+    {
+      "receipt_ns": 1793085950559164801,
+      "position": [
+        0.04801876034736627
+      ]
+    },
+    {
+      "receipt_ns": 1793085950565815831,
+      "position": [
+        0.047944248580932554
+      ]
+    },
+    {
+      "receipt_ns": 1793085950591225343,
+      "position": [
+        0.04788408985137933
+      ]
+    },
+    {
+      "receipt_ns": 1793085950608904935,
+      "position": [
+        0.0478241993427276
+      ]
+    },
+    {
+      "receipt_ns": 1793085950634220335,
+      "position": [
+        0.04777912750244134
+      ]
+    },
+    {
+      "receipt_ns": 1793085950648744200,
+      "position": [
+        0.04770422306060785
+      ]
+    },
+    {
+      "receipt_ns": 1793085950668622836,
+      "position": [
+        0.047659158372878964
+      ]
+    },
+    {
+      "receipt_ns": 1793085950689005512,
+      "position": [
+        0.04758327760696405
+      ]
+    },
+    {
+      "receipt_ns": 1793085950711579183,
+      "position": [
+        0.04753731098175042
+      ]
+    },
+    {
+      "receipt_ns": 1793085950730959938,
+      "position": [
+        0.04744595422744744
+      ]
+    },
+    {
+      "receipt_ns": 1793085950752928815,
+      "position": [
+        0.04738919296264642
+      ]
+    },
+    {
+      "receipt_ns": 1793085950771496393,
+      "position": [
+        0.04732834973335259
+      ]
+    },
+    {
+      "receipt_ns": 1793085950793295573,
+      "position": [
+        0.04726728906631463
+      ]
+    },
+    {
+      "receipt_ns": 1793085950813194379,
+      "position": [
+        0.04720636858940118
+      ]
+    },
+    {
+      "receipt_ns": 1793085950831862026,
+      "position": [
+        0.047134279394149714
+      ]
+    },
+    {
+      "receipt_ns": 1793085950854988504,
+      "position": [
+        0.0470740326881408
+      ]
+    },
+    {
+      "receipt_ns": 1793085950874806653,
+      "position": [
+        0.04701425161361688
+      ]
+    },
+    {
+      "receipt_ns": 1793085950894940850,
+      "position": [
+        0.04696719422340387
+      ]
+    },
+    {
+      "receipt_ns": 1793085950914748536,
+      "position": [
+        0.04689427318572992
+      ]
+    },
+    {
+      "receipt_ns": 1793085950938414724,
+      "position": [
+        0.0468339592456817
+      ]
+    },
+    {
+      "receipt_ns": 1793085950958572643,
+      "position": [
+        0.046774262571334775
+      ]
+    },
+    {
+      "receipt_ns": 1793085950985177716,
+      "position": [
+        0.04671422543525689
+      ]
+    },
+    {
+      "receipt_ns": 1793085951011693296,
+      "position": [
+        0.04662425699234002
+      ]
+    },
+    {
+      "receipt_ns": 1793085951029514260,
+      "position": [
+        0.04656416835784905
+      ]
+    },
+    {
+      "receipt_ns": 1793085951050384525,
+      "position": [
+        0.04650402035713189
+      ]
+    },
+    {
+      "receipt_ns": 1793085951071968178,
+      "position": [
+        0.04642795219421379
+      ]
+    },
+    {
+      "receipt_ns": 1793085951096503511,
+      "position": [
+        0.04636499037742607
+      ]
+    },
+    {
+      "receipt_ns": 1793085951114987601,
+      "position": [
+        0.046307794952392504
+      ]
+    },
+    {
+      "receipt_ns": 1793085951147894825,
+      "position": [
+        0.04623388257026665
+      ]
+    },
+    {
+      "receipt_ns": 1793085951155690949,
+      "position": [
+        0.04617355933189385
+      ]
+    },
+    {
+      "receipt_ns": 1793085951184376491,
+      "position": [
+        0.04612774863243096
+      ]
+    },
+    {
+      "receipt_ns": 1793085951199509752,
+      "position": [
+        0.046054151678085256
+      ]
+    },
+    {
+      "receipt_ns": 1793085951217795020,
+      "position": [
+        0.045993938589096
+      ]
+    },
+    {
+      "receipt_ns": 1793085951238306221,
+      "position": [
+        0.045933568143844535
+      ]
+    },
+    {
+      "receipt_ns": 1793085951260965915,
+      "position": [
+        0.04585842194557183
+      ]
+    },
+    {
+      "receipt_ns": 1793085951291146207,
+      "position": [
+        0.04581429066658013
+      ]
+    },
+    {
+      "receipt_ns": 1793085951318895443,
+      "position": [
+        0.04575421633720391
+      ]
+    },
+    {
+      "receipt_ns": 1793085951367567690,
+      "position": [
+        0.04566403260231011
+      ]
+    },
+    {
+      "receipt_ns": 1793085951372758241,
+      "position": [
+        0.0455740384101867
+      ]
+    },
+    {
+      "receipt_ns": 1793085951422137233,
+      "position": [
+        0.045483718061447076
+      ]
+    },
+    {
+      "receipt_ns": 1793085951478129055,
+      "position": [
+        0.045438876533508234
+      ]
+    },
+    {
+      "receipt_ns": 1793085951495434468,
+      "position": [
+        0.04519810786247247
+      ]
+    },
+    {
+      "receipt_ns": 1793085951548872920,
+      "position": [
+        0.045124307060241634
+      ]
+    },
+    {
+      "receipt_ns": 1793085951577251060,
+      "position": [
+        0.044943232917785576
+      ]
+    },
+    {
+      "receipt_ns": 1793085951632083165,
+      "position": [
+        0.044866011047363215
+      ]
+    },
+    {
+      "receipt_ns": 1793085951651289911,
+      "position": [
+        0.044734187269210746
+      ]
+    },
+    {
+      "receipt_ns": 1793085951659777197,
+      "position": [
+        0.044674139404296806
+      ]
+    },
+    {
+      "receipt_ns": 1793085951681463117,
+      "position": [
+        0.04459886016845696
+      ]
+    },
+    {
+      "receipt_ns": 1793085951703834735,
+      "position": [
+        0.044539286518096854
+      ]
+    },
+    {
+      "receipt_ns": 1793085951735761044,
+      "position": [
+        0.04447778024673455
+      ]
+    },
+    {
+      "receipt_ns": 1793085951745603968,
+      "position": [
+        0.04441811003684991
+      ]
+    },
+    {
+      "receipt_ns": 1793085951761373423,
+      "position": [
+        0.04435813441276543
+      ]
+    },
+    {
+      "receipt_ns": 1793085951782022762,
+      "position": [
+        0.04429816737174981
+      ]
+    },
+    {
+      "receipt_ns": 1793085951812662924,
+      "position": [
+        0.04423901000022881
+      ]
+    },
+    {
+      "receipt_ns": 1793085951824132961,
+      "position": [
+        0.04416417279243462
+      ]
+    },
+    {
+      "receipt_ns": 1793085951854415642,
+      "position": [
+        0.04411928048133843
+      ]
+    },
+    {
+      "receipt_ns": 1793085951866598488,
+      "position": [
+        0.04404427590370171
+      ]
+    },
+    {
+      "receipt_ns": 1793085951890862856,
+      "position": [
+        0.0439842688083648
+      ]
+    },
+    {
+      "receipt_ns": 1793085951913628797,
+      "position": [
+        0.043924059295654225
+      ]
+    },
+    {
+      "receipt_ns": 1793085951929229203,
+      "position": [
+        0.04386428680419915
+      ]
+    },
+    {
+      "receipt_ns": 1793085951953034982,
+      "position": [
+        0.04378880729675286
+      ]
+    },
+    {
+      "receipt_ns": 1793085951977774038,
+      "position": [
+        0.04371408309936516
+      ]
+    },
+    {
+      "receipt_ns": 1793085951997343922,
+      "position": [
+        0.04365369477272026
+      ]
+    },
+    {
+      "receipt_ns": 1793085952025028216,
+      "position": [
+        0.04357884397506707
+      ]
+    },
+    {
+      "receipt_ns": 1793085952044432725,
+      "position": [
+        0.043519105100631644
+      ]
+    },
+    {
+      "receipt_ns": 1793085952063432891,
+      "position": [
+        0.043444013977050715
+      ]
+    },
+    {
+      "receipt_ns": 1793085952087373956,
+      "position": [
+        0.043398522996902396
+      ]
+    },
+    {
+      "receipt_ns": 1793085952104807579,
+      "position": [
+        0.04332420649528496
+      ]
+    },
+    {
+      "receipt_ns": 1793085952129019921,
+      "position": [
+        0.043278594636917044
+      ]
+    },
+    {
+      "receipt_ns": 1793085952149159051,
+      "position": [
+        0.04320409789085381
+      ]
+    },
+    {
+      "receipt_ns": 1793085952168510180,
+      "position": [
+        0.04315887870788567
+      ]
+    },
+    {
+      "receipt_ns": 1793085952200934997,
+      "position": [
+        0.04303839244842522
+      ]
+    },
+    {
+      "receipt_ns": 1793085952221163977,
+      "position": [
+        0.04297895755767815
+      ]
+    },
+    {
+      "receipt_ns": 1793085952246498857,
+      "position": [
+        0.04291908993721001
+      ]
+    },
+    {
+      "receipt_ns": 1793085952260841674,
+      "position": [
+        0.042858966970443654
+      ]
+    },
+    {
+      "receipt_ns": 1793085952285841161,
+      "position": [
+        0.042784176969528125
+      ]
+    },
+    {
+      "receipt_ns": 1793085952311085180,
+      "position": [
+        0.04275433864593498
+      ]
+    },
+    {
+      "receipt_ns": 1793085952338672314,
+      "position": [
+        0.042663633489608686
+      ]
+    },
+    {
+      "receipt_ns": 1793085952357323734,
+      "position": [
+        0.04258797302246086
+      ]
+    },
+    {
+      "receipt_ns": 1793085952390340853,
+      "position": [
+        0.04248428597450249
+      ]
+    },
+    {
+      "receipt_ns": 1793085952418716772,
+      "position": [
+        0.04245382680892937
+      ]
+    },
+    {
+      "receipt_ns": 1793085952434595655,
+      "position": [
+        0.04234836449623101
+      ]
+    },
+    {
+      "receipt_ns": 1793085952457388150,
+      "position": [
+        0.042288768672943046
+      ]
+    },
+    {
+      "receipt_ns": 1793085952488327101,
+      "position": [
+        0.04222914137840264
+      ]
+    },
+    {
+      "receipt_ns": 1793085952509640093,
+      "position": [
+        0.04213919939994805
+      ]
+    },
+    {
+      "receipt_ns": 1793085952531259244,
+      "position": [
+        0.04207819952964775
+      ]
+    },
+    {
+      "receipt_ns": 1793085952556703539,
+      "position": [
+        0.04200425496101372
+      ]
+    },
+    {
+      "receipt_ns": 1793085952573263157,
+      "position": [
+        0.04194415917396538
+      ]
+    },
+    {
+      "receipt_ns": 1793085952590719735,
+      "position": [
+        0.041884276533126756
+      ]
+    },
+    {
+      "receipt_ns": 1793085952611396416,
+      "position": [
+        0.0418243395328521
+      ]
+    },
+    {
+      "receipt_ns": 1793085952631843561,
+      "position": [
+        0.041764276647567676
+      ]
+    },
+    {
+      "receipt_ns": 1793085952655227970,
+      "position": [
+        0.041686047697067186
+      ]
+    },
+    {
+      "receipt_ns": 1793085952674404821,
+      "position": [
+        0.04162883296012871
+      ]
+    },
+    {
+      "receipt_ns": 1793085952696772888,
+      "position": [
+        0.041554187440872116
+      ]
+    },
+    {
+      "receipt_ns": 1793085952716863400,
+      "position": [
+        0.04150923218727104
+      ]
+    },
+    {
+      "receipt_ns": 1793085952741900113,
+      "position": [
+        0.041464234018325725
+      ]
+    },
+    {
+      "receipt_ns": 1793085952759906665,
+      "position": [
+        0.04135895910263054
+      ]
+    },
+    {
+      "receipt_ns": 1793085952780474847,
+      "position": [
+        0.041299267435073776
+      ]
+    },
+    {
+      "receipt_ns": 1793085952805626142,
+      "position": [
+        0.041224247837066574
+      ]
+    },
+    {
+      "receipt_ns": 1793085952826115068,
+      "position": [
+        0.041164230728149336
+      ]
+    },
+    {
+      "receipt_ns": 1793085952856118168,
+      "position": [
+        0.04110420289039604
+      ]
+    },
+    {
+      "receipt_ns": 1793085952866406098,
+      "position": [
+        0.04104355421066277
+      ]
+    },
+    {
+      "receipt_ns": 1793085952888255887,
+      "position": [
+        0.04096744098663323
+      ]
+    },
+    {
+      "receipt_ns": 1793085952910276389,
+      "position": [
+        0.04090877285003655
+      ]
+    },
+    {
+      "receipt_ns": 1793085952932157584,
+      "position": [
+        0.040848894500732355
+      ]
+    },
+    {
+      "receipt_ns": 1793085952951230537,
+      "position": [
+        0.040788771533966
+      ]
+    },
+    {
+      "receipt_ns": 1793085952974898087,
+      "position": [
+        0.04071385850906365
+      ]
+    },
+    {
+      "receipt_ns": 1793085952994256572,
+      "position": [
+        0.040654276990890435
+      ]
+    },
+    {
+      "receipt_ns": 1793085953014373219,
+      "position": [
+        0.040594319248199395
+      ]
+    },
+    {
+      "receipt_ns": 1793085953034744089,
+      "position": [
+        0.04053417625427239
+      ]
+    },
+    {
+      "receipt_ns": 1793085953055067580,
+      "position": [
+        0.040474252843856744
+      ]
+    },
+    {
+      "receipt_ns": 1793085953077589773,
+      "position": [
+        0.0404143065452575
+      ]
+    },
+    {
+      "receipt_ns": 1793085953102204202,
+      "position": [
+        0.04035429944992059
+      ]
+    },
+    {
+      "receipt_ns": 1793085953117162531,
+      "position": [
+        0.04030929555892938
+      ]
+    },
+    {
+      "receipt_ns": 1793085953141856538,
+      "position": [
+        0.04023429312705987
+      ]
+    },
+    {
+      "receipt_ns": 1793085953162075658,
+      "position": [
+        0.04015887942314141
+      ]
+    },
+    {
+      "receipt_ns": 1793085953185554583,
+      "position": [
+        0.040099241399764944
+      ]
+    },
+    {
+      "receipt_ns": 1793085953205925579,
+      "position": [
+        0.040024261140823296
+      ]
+    },
+    {
+      "receipt_ns": 1793085953231137807,
+      "position": [
+        0.03996435275077813
+      ]
+    },
+    {
+      "receipt_ns": 1793085953256345994,
+      "position": [
+        0.03993437423706048
+      ]
+    },
+    {
+      "receipt_ns": 1793085953271586675,
+      "position": [
+        0.03984393730163567
+      ]
+    },
+    {
+      "receipt_ns": 1793085953290361973,
+      "position": [
+        0.03976928749084466
+      ]
+    },
+    {
+      "receipt_ns": 1793085953316205268,
+      "position": [
+        0.03970868959426873
+      ]
+    },
+    {
+      "receipt_ns": 1793085953333573900,
+      "position": [
+        0.03964886131286614
+      ]
+    },
+    {
+      "receipt_ns": 1793085953352529304,
+      "position": [
+        0.03958803524971002
+      ]
+    },
+    {
+      "receipt_ns": 1793085953374475228,
+      "position": [
+        0.03954383244514459
+      ]
+    },
+    {
+      "receipt_ns": 1793085953391693063,
+      "position": [
+        0.0394685024261474
+      ]
+    },
+    {
+      "receipt_ns": 1793085953414281023,
+      "position": [
+        0.03940878000259393
+      ]
+    },
+    {
+      "receipt_ns": 1793085953434589391,
+      "position": [
+        0.03934789743423456
+      ]
+    },
+    {
+      "receipt_ns": 1793085953454389841,
+      "position": [
+        0.039274111652374204
+      ]
+    },
+    {
+      "receipt_ns": 1793085953474680725,
+      "position": [
+        0.03921432700157159
+      ]
+    },
+    {
+      "receipt_ns": 1793085953493585290,
+      "position": [
+        0.03915414681434625
+      ]
+    },
+    {
+      "receipt_ns": 1793085953513859348,
+      "position": [
+        0.039094106101989684
+      ]
+    },
+    {
+      "receipt_ns": 1793085953535611869,
+      "position": [
+        0.03903434076309198
+      ]
+    },
+    {
+      "receipt_ns": 1793085953555068475,
+      "position": [
+        0.03897426357269281
+      ]
+    },
+    {
+      "receipt_ns": 1793085953575745904,
+      "position": [
+        0.03891439237594599
+      ]
+    },
+    {
+      "receipt_ns": 1793085953595774098,
+      "position": [
+        0.03885425653457636
+      ]
+    },
+    {
+      "receipt_ns": 1793085953615955215,
+      "position": [
+        0.038794291639327946
+      ]
+    },
+    {
+      "receipt_ns": 1793085953636215180,
+      "position": [
+        0.038734273099899234
+      ]
+    },
+    {
+      "receipt_ns": 1793085953657843386,
+      "position": [
+        0.038659199142456
+      ]
+    },
+    {
+      "receipt_ns": 1793085953679208564,
+      "position": [
+        0.03859891953468317
+      ]
+    },
+    {
+      "receipt_ns": 1793085953699797671,
+      "position": [
+        0.03853932228088373
+      ]
+    },
+    {
+      "receipt_ns": 1793085953718176353,
+      "position": [
+        0.038479332351684506
+      ]
+    },
+    {
+      "receipt_ns": 1793085953741237260,
+      "position": [
+        0.03841927590370172
+      ]
+    },
+    {
+      "receipt_ns": 1793085953758683310,
+      "position": [
+        0.03835926022529596
+      ]
+    },
+    {
+      "receipt_ns": 1793085953779824644,
+      "position": [
+        0.038299183034896794
+      ]
+    },
+    {
+      "receipt_ns": 1793085953800056495,
+      "position": [
+        0.03823933186531061
+      ]
+    },
+    {
+      "receipt_ns": 1793085953820222373,
+      "position": [
+        0.03817925753593439
+      ]
+    },
+    {
+      "receipt_ns": 1793085953841730016,
+      "position": [
+        0.03811936488151544
+      ]
+    },
+    {
+      "receipt_ns": 1793085953861639686,
+      "position": [
+        0.0380593170166015
+      ]
+    },
+    {
+      "receipt_ns": 1793085953884028382,
+      "position": [
+        0.03799901523590082
+      ]
+    },
+    {
+      "receipt_ns": 1793085953901612356,
+      "position": [
+        0.03793926563262933
+      ]
+    },
+    {
+      "receipt_ns": 1793085953921949349,
+      "position": [
+        0.03787926282882684
+      ]
+    },
+    {
+      "receipt_ns": 1793085953945322816,
+      "position": [
+        0.037804325485229426
+      ]
+    },
+    {
+      "receipt_ns": 1793085953965084523,
+      "position": [
+        0.037744319820403986
+      ]
+    },
+    {
+      "receipt_ns": 1793085953984674712,
+      "position": [
+        0.037684335613250665
+      ]
+    },
+    {
+      "receipt_ns": 1793085954006800276,
+      "position": [
+        0.03762436356544488
+      ]
+    },
+    {
+      "receipt_ns": 1793085954026035634,
+      "position": [
+        0.037564340019226004
+      ]
+    },
+    {
+      "receipt_ns": 1793085954046986656,
+      "position": [
+        0.037504206323623585
+      ]
+    },
+    {
+      "receipt_ns": 1793085954068202289,
+      "position": [
+        0.03742850365638726
+      ]
+    },
+    {
+      "receipt_ns": 1793085954088878761,
+      "position": [
+        0.03736793079376214
+      ]
+    },
+    {
+      "receipt_ns": 1793085954108713153,
+      "position": [
+        0.03732422080039971
+      ]
+    },
+    {
+      "receipt_ns": 1793085954132673624,
+      "position": [
+        0.03724934997558587
+      ]
+    },
+    {
+      "receipt_ns": 1793085954148481555,
+      "position": [
+        0.03718937935829156
+      ]
+    },
+    {
+      "receipt_ns": 1793085954170010617,
+      "position": [
+        0.03712813057899468
+      ]
+    },
+    {
+      "receipt_ns": 1793085954190772446,
+      "position": [
+        0.03708416380882256
+      ]
+    },
+    {
+      "receipt_ns": 1793085954209690461,
+      "position": [
+        0.03700932445526116
+      ]
+    },
+    {
+      "receipt_ns": 1793085954229592756,
+      "position": [
+        0.03694795980453484
+      ]
+    },
+    {
+      "receipt_ns": 1793085954251007833,
+      "position": [
+        0.03688915791511528
+      ]
+    },
+    {
+      "receipt_ns": 1793085954272786202,
+      "position": [
+        0.036828785324096606
+      ]
+    },
+    {
+      "receipt_ns": 1793085954293921924,
+      "position": [
+        0.0367689184188842
+      ]
+    },
+    {
+      "receipt_ns": 1793085954312362832,
+      "position": [
+        0.036694152736663745
+      ]
+    },
+    {
+      "receipt_ns": 1793085954332304309,
+      "position": [
+        0.036634104871749805
+      ]
+    },
+    {
+      "receipt_ns": 1793085954353175673,
+      "position": [
+        0.03657419433593743
+      ]
+    },
+    {
+      "receipt_ns": 1793085954374022634,
+      "position": [
+        0.03652866616249077
+      ]
+    },
+    {
+      "receipt_ns": 1793085954395722192,
+      "position": [
+        0.03645432677268975
+      ]
+    },
+    {
+      "receipt_ns": 1793085954414780772,
+      "position": [
+        0.03639418878555291
+      ]
+    },
+    {
+      "receipt_ns": 1793085954435149053,
+      "position": [
+        0.03633425536155694
+      ]
+    },
+    {
+      "receipt_ns": 1793085954455557326,
+      "position": [
+        0.036274304056167536
+      ]
+    },
+    {
+      "receipt_ns": 1793085954477403629,
+      "position": [
+        0.036212603950500424
+      ]
+    },
+    {
+      "receipt_ns": 1793085954496931187,
+      "position": [
+        0.036139324569702085
+      ]
+    },
+    {
+      "receipt_ns": 1793085954518245682,
+      "position": [
+        0.036079288148879944
+      ]
+    },
+    {
+      "receipt_ns": 1793085954537680837,
+      "position": [
+        0.03601890625953668
+      ]
+    },
+    {
+      "receipt_ns": 1793085954557849213,
+      "position": [
+        0.03595925822257989
+      ]
+    },
+    {
+      "receipt_ns": 1793085954578401542,
+      "position": [
+        0.035899319076538025
+      ]
+    },
+    {
+      "receipt_ns": 1793085954598327610,
+      "position": [
+        0.03583925547599787
+      ]
+    },
+    {
+      "receipt_ns": 1793085954619699326,
+      "position": [
+        0.0357792147636413
+      ]
+    },
+    {
+      "receipt_ns": 1793085954640747789,
+      "position": [
+        0.03571927847862238
+      ]
+    },
+    {
+      "receipt_ns": 1793085954660154128,
+      "position": [
+        0.03565924563407892
+      ]
+    },
+    {
+      "receipt_ns": 1793085954680358541,
+      "position": [
+        0.035598986768722474
+      ]
+    },
+    {
+      "receipt_ns": 1793085954700562200,
+      "position": [
+        0.03553926863670343
+      ]
+    },
+    {
+      "receipt_ns": 1793085954721515666,
+      "position": [
+        0.03547933950424188
+      ]
+    },
+    {
+      "receipt_ns": 1793085954745907165,
+      "position": [
+        0.03541936388015741
+      ]
+    },
+    {
+      "receipt_ns": 1793085954766007860,
+      "position": [
+        0.035343990230560236
+      ]
+    },
+    {
+      "receipt_ns": 1793085954784886126,
+      "position": [
+        0.03529927744865411
+      ]
+    },
+    {
+      "receipt_ns": 1793085954804705119,
+      "position": [
+        0.03522437944412225
+      ]
+    },
+    {
+      "receipt_ns": 1793085954823970626,
+      "position": [
+        0.03517939844131464
+      ]
+    },
+    {
+      "receipt_ns": 1793085954843914100,
+      "position": [
+        0.035119326972961364
+      ]
+    },
+    {
+      "receipt_ns": 1793085954866408013,
+      "position": [
+        0.035044346714019715
+      ]
+    },
+    {
+      "receipt_ns": 1793085954884793975,
+      "position": [
+        0.03498438253402704
+      ]
+    },
+    {
+      "receipt_ns": 1793085954912668885,
+      "position": [
+        0.036500000000000005
+      ]
+    },
+    {
+      "receipt_ns": 1793085954916319869,
+      "position": [
+        0.036500000000000005
+      ]
+    },
+    {
+      "receipt_ns": 1793085956914977632,
+      "position": [
+        0.099
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "label": "before_close",
+      "event": "CLOSING_GRIPPER",
+      "event_receipt_ns": 1793085943510944826,
+      "image_receipt_ns": 1793085943322810856,
+      "delta_s": 0.011866030000000001,
+      "path": "/home/johnwick/brain_robot_logs/zero_reset_speed_20261027.z8vUHC/before_close.png"
+    },
+    {
+      "label": "lift_start",
+      "event": "LIFTING",
+      "event_receipt_ns": 1793085954911824490,
+      "image_receipt_ns": 1793085954924411825,
+      "delta_s": 0.012587335000000002,
+      "path": "/home/johnwick/brain_robot_logs/zero_reset_speed_20261027.z8vUHC/lift_start.png"
+    },
+    {
+      "label": "lifted",
+      "event": "HOLDING",
+      "event_receipt_ns": 1793085955409787543,
+      "image_receipt_ns": 1793085955321500839,
+      "delta_s": -0.08828670400000001,
+      "path": "/home/johnwick/brain_robot_logs/zero_reset_speed_20261027.z8vUHC/lifted.png"
+    },
+    {
+      "label": "release_start",
+      "event": "RELEASING",
+      "event_receipt_ns": 1793085956914629729,
+      "image_receipt_ns": 1793085956924065030,
+      "delta_s": 0.009435301,
+      "path": "/home/johnwick/brain_robot_logs/zero_reset_speed_20261027.z8vUHC/release_start.png"
+    },
+    {
+      "label": "after_release",
+      "event": "RELEASE_COMPLETE_HOLDING_SAFE_RETREAT",
+      "event_receipt_ns": 1793085959429260320,
+      "image_receipt_ns": 1793085959523619907,
+      "delta_s": 0.09435958700000001,
+      "path": "/home/johnwick/brain_robot_logs/zero_reset_speed_20261027.z8vUHC/after_release.png"
+    }
+  ],
+  "visual_grasp_acceptance_pending": true,
+  "goal_complete": false,
+  "purpose_note": "Real run may exercise direct near final freeze without the far-guidance branch."
+}

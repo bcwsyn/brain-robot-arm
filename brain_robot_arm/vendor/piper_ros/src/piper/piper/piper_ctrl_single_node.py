@@ -9,6 +9,7 @@ import time
 import threading
 import argparse
 import math
+import os
 from can import Message
 from piper_sdk import *
 from piper_sdk import C_PiperInterface_V2
@@ -92,10 +93,9 @@ class PiperRosNode(Node):
         # an external SocketCAN interface, so skip the SDK's built-in CAN
         # hardware check and use the already configured can0 device.
         self.piper = C_PiperInterface_V2(can_name=self.can_port, judge_flag=False)
-        # Use local receive time for the watchdog.  SocketCAN timestamps can
-        # lag while the VM/USB queue is busy even though high-speed frames are
-        # still arriving; the safety grace period below still trips when the
-        # frames actually stop.
+        # Legacy entry modes retain callback receipt time. The explicit one-key
+        # receive-timing path below uses the original kernel receipt age instead;
+        # queued old input must not renew the unchanged freshness threshold.
         self._last_high_speed_feedback_monotonic = None
         # The official SDK documents that an uninitialized joint feedback
         # message reads as all zeroes.  Do not publish a ROS JointState merely
@@ -110,6 +110,13 @@ class PiperRosNode(Node):
         # Installing it after ConnectPort() races the first 0x3A0..0x3A7
         # burst and can leave the ROS node alive without usable joint state.
         self.piper.GetCanBus().callback_function = self._parse_can_feedback
+        self._receive_timing = None
+        self._receive_clock = None
+        self._receive_rejected_frames = 0
+        if os.environ.get('BRAIN_ROBOT_RECEIVE_TIMING') == '1':
+            from piper.receive_timing import configure, kernel_receive_monotonic
+            self._receive_timing = configure(self.piper.GetCanBus())
+            self._receive_clock = kernel_receive_monotonic
         self.piper.ConnectPort()
         # Start subscription thread
         self.create_subscription(PosCmd, 'pos_cmd', self.pos_callback, 1)
@@ -124,11 +131,28 @@ class PiperRosNode(Node):
 
     def _parse_can_feedback(self, message):
         """Decode the controller's shifted V2 feedback IDs without altering CAN."""
+        receive_clock = getattr(self, '_receive_clock', None)
+        relevant_feedback = (0x251 <= message.arbitration_id <= 0x256 or
+                             0x2A1 <= message.arbitration_id <= 0x2A8 or
+                             0x3A0 <= message.arbitration_id <= 0x3A7)
+        feedback_monotonic = None
+        if relevant_feedback:
+            feedback_monotonic = time.monotonic()
+            if receive_clock is not None:
+                feedback_monotonic = receive_clock(
+                    message.timestamp, feedback_monotonic, time.time())
         if 0x251 <= message.arbitration_id <= 0x256:
-            self._last_high_speed_feedback_monotonic = time.monotonic()
+            self._last_high_speed_feedback_monotonic = feedback_monotonic
         if (0x2A1 <= message.arbitration_id <= 0x2A8 or
                 0x3A0 <= message.arbitration_id <= 0x3A7):
-            self._last_joint_feedback_monotonic = time.monotonic()
+            self._last_joint_feedback_monotonic = feedback_monotonic
+        if receive_clock is not None and relevant_feedback:
+            # Use the existing threshold, not a new tolerance. Old or invalid
+            # input must not update cached positions or the gripper sample.
+            if (feedback_monotonic is None or
+                    time.monotonic()-feedback_monotonic > self.CAN_HIGH_SPEED_FEEDBACK_FRESH_S):
+                self._receive_rejected_frames = getattr(self, '_receive_rejected_frames', 0)+1
+                return
         if 0x3A0 <= message.arbitration_id <= 0x3A7:
             message = Message(
                 timestamp=message.timestamp,
@@ -148,7 +172,9 @@ class PiperRosNode(Node):
             # cache at the aggregate JointState publication rate.
             data = bytes(message.data)
             self._p4_gripper_sample = (
-                time.monotonic(), self.get_clock().now().to_msg(),
+                feedback_monotonic,
+                (self.float_to_ros_time(message.timestamp) if receive_clock is not None
+                 else self.get_clock().now().to_msg()),
                 int.from_bytes(data[:4], 'big', signed=True)/1000000.,
                 int.from_bytes(data[4:6], 'big', signed=True)/1000., data[6])
 
@@ -513,16 +539,31 @@ class PiperRosNode(Node):
                         # self.get_logger().warning("Gripper effort is NaN, using default value.")
                         gripper_effort = 1000  # 设置默认值
                     if self._gripper_clear_pending:
-                        handshake_position = (round(self._p4_gripper_sample[2]*1000000)
-                            if getattr(self, 'p4_gentle_gripper', False) else 0)
-                        self.get_logger().warning(
-                            f'Calling GripperCtrl handshake: angle={handshake_position} '
-                            f'effort={gripper_effort} code=0x02 set_zero=0x00')
-                        self.piper.GripperCtrl(handshake_position, gripper_effort, 0x02, 0)
-                        self.get_logger().warning(
-                            f'Calling GripperCtrl handshake: angle={handshake_position} '
-                            f'effort={gripper_effort} code=0x01 set_zero=0x00')
-                        self.piper.GripperCtrl(handshake_position, gripper_effort, 0x01, 0)
+                        sample = getattr(self, '_p4_gripper_sample', None)
+                        reuse_enabled = (getattr(self, 'p4_gentle_gripper', False)
+                            and sample is not None
+                            and 0 <= time.monotonic()-sample[0] <= .5
+                            and 0 <= sample[2] <= .103
+                            and not sample[4] & 0x3F and bool(sample[4] & 0x40))
+                        if reuse_enabled:
+                            # A new driver process is not a disabled jaw. In a
+                            # frozen resume its first target may be gentle close:
+                            # 0x02 would disable/clear the already healthy jaw
+                            # and invalidate the executor's real status gate.
+                            self.get_logger().warning(
+                                'Gripper startup reuse: fresh enabled fault-free '
+                                'actual frame; no disable/clear handshake')
+                        else:
+                            handshake_position = (round(self._p4_gripper_sample[2]*1000000)
+                                if getattr(self, 'p4_gentle_gripper', False) else 0)
+                            self.get_logger().warning(
+                                f'Calling GripperCtrl handshake: angle={handshake_position} '
+                                f'effort={gripper_effort} code=0x02 set_zero=0x00')
+                            self.piper.GripperCtrl(handshake_position, gripper_effort, 0x02, 0)
+                            self.get_logger().warning(
+                                f'Calling GripperCtrl handshake: angle={handshake_position} '
+                                f'effort={gripper_effort} code=0x01 set_zero=0x00')
+                            self.piper.GripperCtrl(handshake_position, gripper_effort, 0x01, 0)
                         self._gripper_clear_pending = False
                     self.get_logger().warning(
                         f'Calling GripperCtrl: angle={abs(joint_6)} '

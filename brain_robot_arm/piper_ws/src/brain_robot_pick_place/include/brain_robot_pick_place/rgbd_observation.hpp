@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
 #include <map>
 #include <sstream>
 #include <iomanip>
@@ -140,5 +141,54 @@ inline bool Declined(const Snapshot & current, const std::vector<Snapshot> & his
   if (!current.qualified) {return true;}
   std::sort(coverage.begin(), coverage.end()); std::sort(span.begin(), span.end());
   return current.coverage < .65*coverage[1] || current.span < .65*span[1];
+}
+
+// Qualification failures are acquisition failures, not proof that the sensor
+// has reached its near-range limit. Confirm actual relative support loss on
+// three distinct, qualified frames before committing an irreversible model.
+class ConfirmedDecline
+{
+public:
+  void Reset() {last_stamp_ns_ = 0; count_ = 0;}
+
+  bool Observe(const Snapshot & current, bool declined, bool model_consistent,
+    double max_frame_gap_s)
+  {
+    const auto stamp = static_cast<std::int64_t>(current.header.stamp.sec)*1000000000LL +
+      current.header.stamp.nanosec;
+    if (stamp <= 0 || !std::isfinite(max_frame_gap_s) || max_frame_gap_s <= 0.) {
+      Reset(); return false;
+    }
+    if (stamp < last_stamp_ns_) {return false;}
+    const bool evidence = current.qualified && declined && model_consistent;
+    if (stamp == last_stamp_ns_) {return evidence && count_ >= 3;}
+    if (!evidence || (last_stamp_ns_ > 0 &&
+      (stamp-last_stamp_ns_)*1e-9 > max_frame_gap_s)) {count_ = 0;}
+    last_stamp_ns_ = stamp;
+    if (evidence && count_ < 3) {++count_;}
+    return count_ >= 3;
+  }
+
+private:
+  std::int64_t last_stamp_ns_{0};
+  unsigned count_{0};
+};
+
+// Reuse the existing landing tolerance for three world-frame estimates;
+// consistency is not a claim of absolute calibration or a table-height snap.
+inline bool ConsistentCenters(const std::array<geometry_msgs::msg::Point, 3> & centers,
+  double tolerance_m)
+{
+  if (!std::isfinite(tolerance_m) || tolerance_m <= 0.) {return false;}
+  for (const auto & p : centers) {
+    if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z)) {return false;}
+  }
+  for (std::size_t i = 0; i < centers.size(); ++i) {
+    for (std::size_t j = i+1; j < centers.size(); ++j) {
+      if (std::hypot(std::hypot(centers[i].x-centers[j].x,
+          centers[i].y-centers[j].y), centers[i].z-centers[j].z) > tolerance_m) {return false;}
+    }
+  }
+  return true;
 }
 }  // namespace brain_robot_pick_place::rgbd_observation

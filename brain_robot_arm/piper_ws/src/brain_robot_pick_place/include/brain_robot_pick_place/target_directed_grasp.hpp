@@ -223,6 +223,157 @@ inline DirectedApproach CenterDirectedApproach(
   return result;
 }
 
+// Establish the full downward attitude before crossing over the object or
+// descending. Both local transverse axes (including the fingertip line) are
+// horizontal once tool +Z is world -Z. Never use a surface insertion offset.
+inline DirectedApproach LevelTopDownApproach(
+  const Point & origin, const Quaternion & orientation, const Point & center,
+  const Point & anchor, double clearance, double step, double yaw = 0.)
+{
+  for (const auto & p : {origin, center, anchor}) {
+    for (double v : p) {
+      if (!std::isfinite(v)) {throw std::invalid_argument("Non-finite level geometry");}
+    }
+  }
+  if (!(std::isfinite(clearance) && clearance > 0 && std::isfinite(step) &&
+    step >= .0001 && std::isfinite(yaw))) {
+    throw std::invalid_argument("Invalid level approach parameters");
+  }
+  const auto initial = UnitQuaternion(orientation);
+  const auto down = AimTool(initial, {0, 0, -1});
+  const auto final = UnitQuaternion(RotateOrientationAboutAxis(down, {0, 0, 1}, yaw));
+  const auto first = ReferencePoint({origin, initial}, anchor);
+  // The rotation is above both the target and the complete nominal tool
+  // lever arm. This is only a geometric candidate: full robot/table collision
+  // planning remains mandatory and may reject it.
+  const double high = std::max(first[2], center[2] + std::sqrt(Dot(anchor, anchor)) + clearance);
+  const Point raised{first[0], first[1], high}, above{center[0], center[1], high};
+  DirectedApproach result;
+  const auto segment = [&](const Point & a, const Point & b,
+      const Quaternion & qa, const Quaternion & qb, std::vector<DirectedPose> & out) {
+      const Point delta{b[0]-a[0], b[1]-a[1], b[2]-a[2]};
+      const double angle = QuaternionDistance(qa, qb);
+      const double bound = std::sqrt(Dot(delta, delta)) + std::sqrt(Dot(anchor, anchor))*angle;
+      const auto count = static_cast<std::size_t>(std::max(1.,
+        std::ceil(std::max(bound/step, angle/.02))));
+      for (std::size_t i=1; i<=count; ++i) {
+        const double s=double(i)/count;
+        const auto q=Slerp(qa, qb, s);
+        const auto offset=Rotate(q, anchor);
+        Point wrist{};
+        for (std::size_t k=0; k<3; ++k) {wrist[k]=a[k]+s*delta[k]-offset[k];}
+        out.push_back({wrist, q});
+      }
+    };
+  segment(first, raised, initial, initial, result.pregrasp);
+  segment(raised, raised, initial, final, result.pregrasp);
+  segment(raised, above, final, final, result.pregrasp);
+  segment(above, center, final, final, result.descent);
+  return result;
+}
+
+// Keep local Y, the physical jaw opening/tip-line direction, world-horizontal.
+// Pitch is independent: tool +Z need not be exactly world-down.
+inline Quaternion LevelTool(const Quaternion & reference, const Point & direction)
+{
+  const auto z=Unit(direction);
+  const auto aimed=AimTool(reference,z);
+  const auto y=Rotate(aimed,{0,1,0});
+  Point horizontal=Cross({0,0,1},z);
+  if (Dot(horizontal,horizontal)<1e-12) {horizontal={y[0],y[1],0};}
+  horizontal=Unit(horizontal);
+  if (Dot(horizontal,y)<0) {for(double& v:horizontal) {v=-v;}}
+  const double angle=std::atan2(Dot(z,Cross(y,horizontal)),Dot(y,horizontal));
+  return UnitQuaternion(RotateOrientationAboutAxis(aimed,z,angle));
+}
+
+// Reorient about the ORIGINAL level jaw axis, not the previous candidate.
+// The requested physical reference point stays fixed, including for RGB-
+// corrected poses. This is geometry only: the caller must review all paths.
+inline DirectedPose LevelPitchAtSameReference(const DirectedPose & pose,
+  const Quaternion & baseline, const Point & anchor, double angle)
+{
+  const double rad=std::acos(-1.)/180.;
+  double norm=0;
+  for (double v:baseline) {if(!std::isfinite(v))throw std::invalid_argument("Bad baseline");norm+=v*v;}
+  for (double v:pose.orientation) {if(!std::isfinite(v))throw std::invalid_argument("Bad pose");}
+  for (const auto & p:{pose.origin,anchor})for(double v:p) {
+    if(!std::isfinite(v))throw std::invalid_argument("Bad reference");
+  }
+  if(norm<1e-12 || !std::isfinite(angle) || std::abs(angle)>5.*rad+1e-12) {
+    throw std::invalid_argument("Unbounded level pitch");
+  }
+  const auto q=UnitQuaternion(baseline);
+  const auto y=Rotate(q,{0,1,0});
+  if(std::abs(y[2])>1e-6)throw std::invalid_argument("Original jaw line not level");
+  const auto adjusted=UnitQuaternion(RotateOrientationAboutAxis(q,y,angle));
+  if(Rotate(adjusted,{0,0,1})[2]>-std::cos(15.*rad)+1e-12) {
+    throw std::invalid_argument("Outside original near-down cone");
+  }
+  const auto tip=ReferencePoint(pose,anchor), offset=Rotate(adjusted,anchor);
+  return {{tip[0]-offset[0],tip[1]-offset[1],tip[2]-offset[2]},adjusted};
+}
+
+// Level the fingers at the initial high point, then establish a small,
+// explicitly bounded pitch while approaching the ABOVE-center pregrasp.
+// The complete last clearance is vertical translation at a fixed attitude.
+[[gnu::noinline]] inline DirectedApproach LevelNearDownApproach(
+  const Point & origin, const Quaternion & orientation, const Point & center,
+  const Point & anchor, double clearance, double step, double pitch, double bearing_yaw=0.)
+{
+  for(const auto& p:{origin,center,anchor})for(double v:p) {
+    if(!std::isfinite(v))throw std::invalid_argument("Non-finite level geometry");
+  }
+  const double max_pitch=15.*std::acos(-1.)/180.;
+  if(!(std::isfinite(clearance)&&clearance>0&&std::isfinite(step)&&step>=.0001&&
+    std::isfinite(pitch)&&pitch>=0&&pitch<=max_pitch+1e-12&&std::isfinite(bearing_yaw))) {
+    throw std::invalid_argument("Invalid near-down approach parameters");
+  }
+  const auto initial=UnitQuaternion(orientation);
+  const auto first=ReferencePoint({origin,initial},anchor);
+  const double high=std::max(first[2],center[2]+clearance);
+  const Point raised{first[0],first[1],high},above{center[0],center[1],center[2]+clearance};
+  auto horizontal=Point{center[0]-origin[0],center[1]-origin[1],0};
+  if(Dot(horizontal,horizontal)<1e-12)horizontal={1,0,0};
+  horizontal=Unit(horizontal);
+  horizontal=Rotate(UnitQuaternion({0,0,std::sin(bearing_yaw/2),std::cos(bearing_yaw/2)}),horizontal);
+  const Point final_axis{std::sin(pitch)*horizontal[0],std::sin(pitch)*horizontal[1],-std::cos(pitch)};
+  const auto start_axis=Rotate(initial,{0,0,1});
+  const auto level=LevelTool(initial,start_axis);
+  DirectedApproach result;
+  auto append=[&](const Point& tip,const Quaternion& q,auto& out) {
+    const auto offset=Rotate(q,anchor);Point wrist{};
+    for(int k=0;k<3;++k)wrist[k]=tip[k]-offset[k];
+    out.push_back({wrist,q});
+  };
+  auto fixed=[&](const Point& a,const Point& b,const Quaternion& q,auto& out) {
+    const Point d{b[0]-a[0],b[1]-a[1],b[2]-a[2]};
+    const auto n=std::size_t(std::max(1.,std::ceil(std::sqrt(Dot(d,d))/step)));
+    for(std::size_t i=1;i<=n;++i) {
+      Point tip{};for(int k=0;k<3;++k)tip[k]=a[k]+double(i)/n*d[k];append(tip,q,out);
+    }
+  };
+  fixed(first,raised,initial,result.pregrasp);
+  const double roll_angle=QuaternionDistance(initial,level);
+  const auto roll_n=std::size_t(std::max(1.,std::ceil(roll_angle/.02)));
+  for(std::size_t i=1;i<=roll_n;++i)append(raised,Slerp(initial,level,double(i)/roll_n),result.pregrasp);
+  const Point delta{above[0]-raised[0],above[1]-raised[1],above[2]-raised[2]};
+  const auto final=LevelTool(level,final_axis);
+  const double angle=QuaternionDistance(level,final);
+  const auto n=std::size_t(std::max(1.,std::ceil(std::max(
+    (std::sqrt(Dot(delta,delta))+std::sqrt(Dot(anchor,anchor))*angle)/step,angle/.02))));
+  auto previous=level;
+  for(std::size_t i=1;i<=n;++i) {
+    const double s=double(i)/n;
+    const auto interpolated=Slerp(level,final,s);
+    const auto q=LevelTool(previous,Rotate(interpolated,{0,0,1}));
+    Point tip{};for(int k=0;k<3;++k)tip[k]=raised[k]+s*delta[k];
+    append(tip,q,result.pregrasp);previous=q;
+  }
+  fixed(above,center,previous,result.descent);
+  return result;
+}
+
 // A static visible surface is the same reference throughout this approach.
 // First aim the jaws, not the camera, without translating the wrist; then
 // smoothly swing toward the tabletop entry direction while closing the gap.

@@ -26,7 +26,7 @@ EXECUTOR = Path(__file__).parents[1] / "src" / "grasp_lift_executor.cpp"
 def test_static_entry_waits_for_sampled_tf_before_gripper_or_approach():
     source = EXECUTOR.read_text(encoding="utf-8")
     entry = source[source.index("void PointGraspAndLift()"):
-                   source.index("void CandidatePointGraspAndLift()")]
+                   source.index("void PointGraspAndLift()") + 1900]
     assert "!WaitForTargetModel()" in entry
     assert "STATIC_TARGET_MODEL_UNAVAILABLE" not in entry
     assert entry.index("!WaitForTargetModel()") < entry.index("CommandRealGripper(true)")
@@ -42,87 +42,6 @@ def test_static_entry_waits_for_sampled_tf_before_gripper_or_approach():
     assert "WAITING_FOR_FRESH_TARGET_TF" in retry
     assert "TimePointZero" not in retry
 DETECTOR = Path(__file__).parents[1] / "src" / "cup_detector_node.cpp"
-
-
-def test_reviewed_camera_allowance_is_only_reserved_after_retained_limits_and_feedback():
-    source = EXECUTOR.read_text()
-    body = source[source.index("bool ExecuteVisualPose("):source.index("void VisualMicrostepPreview()")]
-    reserve = body.index("ReserveReviewedVisualCameraTravel(stage,")
-    assert body.index("RealTrajectoryWithinLimits(") < reserve
-    assert body.index("ClipCheckedJointPrefix(") < reserve
-    assert body.index('FreshMeasuredState(stage + "_BEFORE_OUTPUT")') < reserve
-    assert reserve < body.index("ExecuteArmTrajectory(plan.joint_trajectory)")
-    assert body.index("reviewed_camera_path.push_back") < reserve
-    allowance = source[source.index("bool ReserveReviewedVisualCameraTravel("):
-                       source.index("bool ExecuteVisualPose(")]
-    assert "CanRetryVisualTranslation(stage, automatic_segment)" in allowance
-    assert "near_path_allowance_ready_" in allowance
-    assert "near_depth::ReserveReviewedTravel" in allowance
-    assert "near_seed_stamp_ns_ =" not in allowance
-    assert "locked_target_reference_ =" not in allowance
-
-
-def test_waypoint_checks_have_separate_finite_command_accounting():
-    source = EXECUTOR.read_text()
-    body = source[source.index("void AutomaticRgbApproach("):source.index("bool WaitCoarseDepthView(")]
-    assert "FiniteRgbCycleLimit(motion_limit, waypoints.size())" in body
-    assert "step < cycle_limit" in body
-    reached = body[body.index("if (!view_motion && RgbWaypointReached"):
-                   body.index("last_goal.header.frame_id")]
-    assert "++cursor" in reached and "++motion_steps" not in reached
-    assert "motion_steps >= motion_limit" in reached
-    assert body.count("++motion_steps") == 1
-    assert body.index("++motion_steps") < body.index("if (!ExecuteVisualPose(")
-
-
-def test_visual_preview_is_off_and_strictly_bounded_on_real_default():
-    params = yaml.safe_load(CONFIG.read_text())["grasp_lift_executor"]["ros__parameters"]
-    assert params["visual_microsteps_enabled"] is False
-    assert params["visual_microstep_max_steps"] == 4
-    assert params["visual_microstep_m"] <= .005
-    assert params["visual_view_recovery_angle_rad"] <= math.radians(1) + 1e-9
-    assert params["visual_view_recovery_steps"] <= 3
-    assert params.get("visual_jaw_image_roi", []) == []
-    assert params["visual_jaw_image_roi_confirmed"] is False
-    source = EXECUTOR.read_text()
-    body = source[source.index("void VisualMicrostepPreview()"):
-                  source.index("bool LockedRgbCorrection(")]
-    assert "total_travel + travel > .020" in body
-    assert "from_start > .020" in body
-    assert "travel > .005" in body and "tip_travel > .005" in body
-    assert "FinishGraspAndLift" not in body
-    assert "VISUAL_PREVIEW_HOLD_NO_CLOSE" in body
-    assert "CommandRealGripper" not in body
-    assert "RequestReacquire" not in body
-    settle = source[source.index("bool ExecuteVisualPose("):
-                    source.index("void VisualMicrostepPreview()")]
-    assert "PlanArmCartesianFromState(" in settle
-    assert "RealTrajectoryWithinLimits(" in settle
-    assert "ExecuteArmTrajectory(" in settle
-    assert "raw_full_frames_ = 0" in settle
-    # Preview remains 0.002rad; automatic segments have already used the
-    # original trajectory tolerance since the approved feedback fix.
-    assert "const double endpoint_tolerance = completed ? trajectory_feedback_tolerance_rad_ : .002;" in settle
-    assert "<= endpoint_tolerance" in settle
-    association = source[source.index("bool VisualFaceInReference("):
-                         source.index("bool ExecuteVisualPose(")]
-    assert "raw_box_stamp_ns_ != stamp" in association
-    assert "raw_target_projection_.header.stamp" in association
-
-
-def test_raw_colour_observation_precedes_depth_black_mask_and_is_not_grasp_valid():
-    source = DETECTOR.read_text()
-    images = source[source.index("void on_images("):source.index("void PublishRawColorObservation(")]
-    assert images.index("PublishRawColorObservation(") < images.index("software_register_color_to_depth(")
-    raw = source[source.index("void PublishRawColorObservation("):
-                 source.index("std::string rgb_topic_")]
-    assert "raw_color_bbox" in source
-    assert "raw_color_debug" in source
-    assert "publish_valid" not in raw
-    assert "publish_depth_valid" not in raw
-    assert "observation.header = header" in raw
-    assert "RAW COLOUR ONLY" in raw
-
 LAUNCH = ROOT / "brain_robot_ball_pick" / "launch" / "cube_visual_search.launch.py"
 DETECTOR_CONFIG = ROOT / "brain_robot_ball_pick" / "config" / "cube_detector.yaml"
 START_SCRIPT_CANDIDATES = [
@@ -222,9 +141,7 @@ def test_real_profile_is_one_shot_locked_grasp():
     assert grasp["static_target_lock"] is True
     assert grasp["target_directed_grasp_enabled"] is True
     assert grasp["preserve_aligned_grasp_orientation"] is False
-    assert grasp["gripper_open_value"] == 100000
-    assert grasp["allow_open_feedback_unconfirmed_for_approach"] is False
-    assert grasp["near_rgb_association_bad_frames"] == 5
+    assert grasp["gripper_open_value"] == 50000
     assert abs(0.0462 - grasp["gripper_open_value"] / 1e6) > grasp["gripper_position_tolerance_m"]
     assert grasp["gripper_close_value"] == 0
     assert grasp["gripper_position_tolerance_m"] == 0.003

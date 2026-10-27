@@ -1,13 +1,13 @@
 piper_camera_mount_tf:
   ros__parameters:
-    # Adopted 2026-10-16: board 9fit+1heldout COLOR-optical hand-eye X.
-    # Paired with Astra's reviewed inverse translation (-R^T*t) correction.
-    # T_G_link = X_G_color * inverse(T_link_color); the approved COLOR X
-    # remains unchanged, and the internal TF now agrees with factory D->C.
-    # Restore mount AND Astra binary/source together, never just one half.
-    # Evidence/rollback: docs/evidence/piper_board_handeye_20261016/internal_tf_pair01/.
-    translation_m: [-0.041971548734476324, 0.06391288457018547, 0.032022636009455124]
-    rotation_rpy_rad: [0.20008101038427822, -1.269534223956201, -0.24293041679986016]
+    # 2026-10-20 paired measured-camera model, approved model-reference trial.
+    # T_G_link = T_G_depthOptical * inverse(T_link_depthOptical).
+    # Restore this mount, cube_detector intrinsics/registration and Astra
+    # depth/IR offsets/internal extrinsics together. Stock finger reference,
+    # limits and collisions are unchanged; formal TCP calibration NOT claimed.
+    # Evidence/rollback: camera_model_stage_20261020.gxiaDw/deployment_manifest.json.
+    translation_m: [-0.06462767228491302, 0.03429771313348896, 0.03552936254080638]
+    rotation_rpy_rad: [-0.13696999953186564, -1.262781134836964, 0.07180270984004339]
     # Historical operator fingertip prior only; not the fitted mount equation.
     operator_tip_optical_m: [0.0, 0.070, 0.105]
     measurement_basis_confirmed: true
@@ -47,8 +47,8 @@ visual_search_controller:
     reset_joint_positions: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
     horizontal_joint: joint1
     vertical_joint: joint5
-    # B2: visual search/alignment may only command J1/J5. J2/J3 assistance
-    # and J4/J6 horizon locks can alter the wrist's forward position.
+    # Normal visual sweep/alignment uses J1/J5. The one-shot, collision-planned
+    # near-look prefix below may also move J2/J3; this is NOT RGB assistance.
     alignment_assist_enabled: false
     alignment_assist_horizontal_joint: joint2
     alignment_assist_vertical_joint: joint3
@@ -67,15 +67,26 @@ visual_search_controller:
     horizontal_search_min: -1.35
     horizontal_search_max: 1.35
     vertical_search_min: -0.60
-    vertical_search_max: 0.95
+    # Include the original observation angle; do not clamp a 70deg near view
+    # to the former 54.4deg far-looking search bound. Physical limit unchanged.
+    vertical_search_max: 1.22108
     search_bounds_relative_to_start: false
     local_horizontal_range: 0.08
     local_vertical_range: 0.12
     # Let the stationary wrist image stabilize BEFORE any scan. Then visit
-    # both sides of a small centered scan, return to its measured center,
-    # and only then use the existing full-search bounds (never enlarge them).
+    # when still target-free, first visit the model-reviewed near view, then
+    # scan locally and finally expand. Current-pose CAN resume skips the prefix.
     initial_search_center_first: true
     initial_search_hold_s: 2.0
+    # 2026-10-22: base edge visible after full-mesh first-hit RGB ray casting;
+    # 121 path samples x 2 openings passed original arm/two-layer scene checks.
+    # Raw driver radians, NOT firmware degrees or new kinematic calibration.
+    # Contrary to an initial sign guess, this candidate INCREASES J3 as well
+    # as J2. J1/J4/J5/J6 remain anchored; all runtime segments use MoveIt.
+    # Model-reference candidate; actual RGB base-edge acceptance still pending.
+    near_search_enabled: true
+    near_search_joint2_target: 1.1344640137963142
+    near_search_joint3_target: -0.6981317007977318
     # On loss, reproject the recent base_link target history into the current
     # wrist-camera frame. This replaces the former fixed J1/J5 direction
     # jump with at most two bounded prediction-guided reacquisition moves.
@@ -126,9 +137,11 @@ visual_search_controller:
     prepare_velocity_scaling: 0.01
     prepare_acceleration_scaling: 0.01
     prepare_planning_time_s: 2.0
-    # The real adapter keeps the previously requested 1/5 speed.  Allow
-    # enough time to reach the fixed simulation observation pose from a
-    # manually recovered physical pose.
+    # Real current->observe only: one fifth of the old planned duration,
+    # at most 0.10 rad/s, below the unchanged adapter 0.189 rad/s cap.
+    # Does not alter reset, search, approach, gripper or carrying speeds.
+    observe_prepare_speed_multiplier: 5.0
+    # Preserve the existing bounded convergence timeout for real feedback.
     prepare_execution_timeout_s: 300.0
     # Interpolate the direct current->observe path below the adapter jump gate.
     prepare_max_joint_step_rad: 0.08
@@ -192,7 +205,7 @@ grasp_lift_executor:
     # and the active ROS driver multiplier is 1. Adapter and loaded finger
     # model share this range. Approach is gated
     # on fresh feedback reaching this command within the existing 3 mm tolerance.
-    gripper_open_value: 100000
+    gripper_open_value: 99000
     # A target-directed approach is forbidden unless the full bounded-open
     # command is physically confirmed by fresh gripper feedback.
     allow_open_feedback_unconfirmed_for_approach: false
@@ -247,6 +260,10 @@ grasp_lift_executor:
     # Compare fresh measured-joint FK with the planned fingertip landing.
     # Allow one <=20 mm fixed-orientation correction; never close far away.
     grasp_landing_tolerance_m: 0.010
+    # Preserve the generic landing sphere, but do not close while the frozen
+    # center is still 8.6mm beyond the reference. Reach its planned tool-Z
+    # depth first; 2mm is a software trial criterion, NOT a TCP certificate.
+    center_capture_depth_tolerance_m: 0.002
     grasp_landing_orientation_tolerance_rad: 0.12
     grasp_landing_max_correction_m: 0.020
     # The generic trajectory gate is intentionally wider for transport. Before
@@ -335,19 +352,15 @@ grasp_lift_executor:
     # allow the official MoveIt-planned pregrasp to finish at that measured
     # rate before declaring execution failure.
     trajectory_feedback_timeout_s: 45.0
-    # J2/J6 use the controller's already-read-back S-V1.9-1 physical range;
-    # the former 1.40/0.80 software envelope made the measured tabletop cube
-    # unreachable. J1/J3/J5 remain at the established task envelope.
-    # Candidate plans are still filtered against this exact range before
-    # publication; an invalid tilt/yaw is skipped instead of disarming the
-    # sole output path.
-    real_trajectory_joint_min: [-1.50, -0.30, -1.40, -0.80, -1.20, -3.14159265359]
-    # J5 positive bound matches the single verified firmware reply +70 deg
-    # and the deployed driver convention. The authorized J4 positive bound
-    # stays at 1.20 rad: calibrated-pose lift needs 1.1733 rad; the previous
-    # 0.80 was a task envelope, not the vendor/model physical joint limit.
-    # Keep the J4 negative bound and every other joint bound unchanged.
-    real_trajectory_joint_max: [1.50, 3.14159265359, 0.40, 1.20, 1.22108, 3.14159265359]
+    # Position bounds synchronized to the six valid 0x473 controller replies
+    # read on 2026-10-18 12:23 +08 and explicitly approved by the operator.
+    # Degrees: J1 +/-150, J2 0..180, J3 -170..0, J4 +/-100,
+    # J5 +/-70, J6 +/-180. These are stored parameters, not measured hard stops.
+    # Preserve the deployed driver's degree-to-ROS convention: deg * 0.017444.
+    # Do not substitute exact pi/180 without also reviewing the driver mapping.
+    # One profile feeds the launch URDF, MoveIt, executor and output adapter.
+    real_trajectory_joint_min: [-2.6166, 0.0, -2.96548, -1.7444, -1.22108, -3.13992]
+    real_trajectory_joint_max: [2.6166, 3.13992, 0.0, 1.7444, 1.22108, 3.13992]
     # Ask MoveIt to search inside the unchanged adapter envelope rather than
     # planning through a wider URDF branch and rejecting it only afterwards.
     real_trajectory_limit_margin_rad: 0.005

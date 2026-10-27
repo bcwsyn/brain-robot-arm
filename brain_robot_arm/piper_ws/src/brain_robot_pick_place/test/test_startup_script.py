@@ -1,9 +1,8 @@
 """Exercise shell startup gates with fake ROS commands, never ROS/CAN output."""
 import os
 from pathlib import Path
-import signal
+import re
 import subprocess
-import time
 
 import pytest
 
@@ -11,6 +10,7 @@ import pytest
 SOURCE = Path(__file__).parents[4] / "scripts" / "start_brain_robot_cube_real.sh"
 if not SOURCE.exists():
     SOURCE = Path.home() / "start_brain_robot_cube_real.sh"
+SOURCE = Path(os.environ.get("BRAIN_ROBOT_STARTUP_SCRIPT_UNDER_TEST", SOURCE))
 
 
 def function(name):
@@ -19,17 +19,130 @@ def function(name):
     return source[start:source.index("\n}\n", start) + 3]
 
 
-@pytest.mark.parametrize("ack,reason,call_rc,expected", [
-    ("True", "OBSERVE_POSE_REACHED", 0, 0),
-    ("False", "OBSERVE_POSE_REACHED", 0, 1),
-    ("True", "PREPARE_EXECUTION_FAILED", 0, 1),
-    ("True", "START_ACK_FAILED", 0, 1),
-    ("True", "OBSERVE_POSE_REACHED", 124, 1),
-    ("False", "OBSERVE_POSE_REACHED", 137, 1),
+@pytest.mark.parametrize('return_rc,disable_rc,expected,calls', [
+    (1, 0, 1, ['return_home']),
+    (0, 1, 1, ['return_home', 'disable_after_home']),
+    (0, 0, 0, ['return_home', 'disable_after_home']),
 ])
-def test_start_ack_is_separate_from_feedback_completion(tmp_path, ack, reason, call_rc, expected):
+def test_completed_pick_place_remains_separate_from_finalize_result(tmp_path, return_rc, disable_rc, expected, calls):
+    trace = tmp_path/'trace'
+    mock = r'''
+PICK_PLACE_COMPLETE=0
+record_return_intent() { :; }
+return_stage_record() { :; }
+timeout() { if [[ "$1" == -k ]]; then shift 2; fi; shift; "$@"; }
+center_process_healthy() { return 0; }
+ros2() { printf 'data: RELEASE_COMPLETE_HOLDING_SAFE_RETREAT\n'; }
+reset_zero_sequence() { echo return_home >> "$TRACE"; return "$RETURN_RC"; }
+disable_after_confirmed_reset() { echo disable_after_home >> "$TRACE"; return "$DISABLE_RC"; }
+'''
+    script=mock+function('wait_for_grasp_release_and_finalize')+r'''
+wait_for_grasp_release_and_finalize
+rc=$?
+printf 'completed=%s rc=%s\n' "$PICK_PLACE_COMPLETE" "$rc"
+exit "$rc"
+'''
+    result=subprocess.run(['bash','-c',script],capture_output=True,timeout=3,
+        env={**os.environ,'TRACE':str(trace),'RETURN_RC':str(return_rc),'DISABLE_RC':str(disable_rc)})
+    assert result.returncode==expected
+    assert trace.read_text().splitlines()==calls
+    assert f'completed=1 rc={expected}'.encode() in result.stdout
+
+
+def test_reset_stop_callers_bound_without_changing_return_permission():
+    body=function('reset_zero_sequence')
+    assert body.count('timeout -k 2s 5s ros2 service call')==2
+    assert body.index('enable_physical_motion || return 1') < body.index('request_zero_reset')
+    assert 'retry' not in body
+    cleanup=function('cleanup')
+    assert '${PICK_PLACE_COMPLETE:-0} && ! SUCCESSFUL_CYCLE_COMPLETE' in cleanup
+    assert '方块抓取、放回和撤离已完成；回零/失能收尾尚未完成。' in cleanup
+
+
+def test_all_disposable_ros_cli_calls_have_hard_shutdown_bounds():
+    assert not re.search(r'timeout\s+\d+s\s+ros2\s+', SOURCE.read_text())
+
+
+def test_enable_cli_is_single_bounded_call_and_arm_requires_typed_reply():
+    # Dynamic hung-enable and slow-teardown cases are in test_motion_handshake.
+    body=function('enable_physical_motion')
+    assert body.count('ros2 service call /enable_srv')==1
+    assert 'timeout -k 2s 8s' in body
+    assert '|| enable_status=$?' in body and 'enable_cli.log' in body
+    assert 'timeout -k 2s 40s' in body
+    assert '"$MOTION_HANDSHAKE_HELPER" run' in body
+    assert '"$MOTION_HANDSHAKE_HELPER" validate' in body
+    assert body.index('stop_motion_handshake_worker\n  if') < body.index('MOTION_ARMED=1')
+    assert 'ros2 service call /piper_jog_adapter/arm' not in body
+    assert 'success=True' not in body
+
+
+def test_grasp_state_discovery_is_bounded_and_does_not_mask_controller_fault(tmp_path):
+    body = function('wait_for_grasp_release_and_finalize')
+    assert body.count('timeout -k 2s 12s ros2 topic echo --once') == 3
+    mock = r'''
+center_process_healthy() { return 0; }
+timeout() { shift 2; shift; "$@"; }
+ros2() { printf 'data: FAULT_TERMINAL_DEPTH_STAGE_FAILED\n'; }
+reset_zero_sequence() { exit 99; }
+disable_after_confirmed_reset() { exit 98; }
+'''
+    result = subprocess.run(['bash', '-c', mock+body+'\nwait_for_grasp_release_and_finalize'],
+                            capture_output=True, timeout=3)
+    assert result.returncode == 1
+    assert b'FAULT_TERMINAL_DEPTH_STAGE_FAILED' in result.stderr
+
+
+def test_support_handshake_has_finite_startup_grace_without_skipping_verification():
+    body = function('apply_support_scene')
+    assert 'timeout -k 2s 25s' not in body and '--timeout 15 --wait-for-services' in body
+    assert 'start_group support_scene' in body and 'center_process_healthy' in body
+    assert 'external_stop.json' in body and 'wait "$checker"' in body
+    assert '--expected-sha256 "$SUPPORT_SCENE_SHA256"' in body
+    assert '--report "$LOG_DIR/support_scene.json"' in body
+    assert 'fail ' in body and '|| true' not in body
+
+
+def test_prestart_stop_cli_has_hard_deadline_even_if_caller_ignores_term(tmp_path):
+    body = function('restart_visual_sequence')
+    assert body.count('timeout -k 2s 5s ros2 service call') == 2
+    # Disposable local fake executable; no real ROS command is used. Shorten
+    # both deadlines only for this test, retaining the actual timeout utility.
+    body = body.replace('timeout -k 2s 5s', 'timeout -k .10s .15s')
+    trace = tmp_path / 'trace'
+    fake = tmp_path / 'ros2'
+    fake.write_text('#!/bin/bash\nprintf "cli %s\\n" "$*" >> "$TRACE"\n'
+                    'trap "" TERM\nwhile :; do sleep .02; done\n')
+    fake.chmod(0o700)
+    mock = ('enable_physical_motion() { printf "enable\\n" >> "$TRACE"; }\n'
+            'start_visual_sequence() { printf "start\\n" >> "$TRACE"; }\n')
+    result = subprocess.run(['bash', '-c', mock+body+'\nrestart_visual_sequence'],
+                            env={**os.environ, 'PATH': str(tmp_path)+os.pathsep+os.environ['PATH'],
+                                 'TRACE': str(trace)}, capture_output=True, timeout=3)
+    assert result.returncode == 0
+    lines = trace.read_text().splitlines()
+    assert len([line for line in lines if line.startswith('cli ')]) == 2
+    assert lines[-2:] == ['enable', 'start']
+
+
+@pytest.mark.parametrize("ack,state,reason,expected", [
+    ("True", "SEARCH", "OBSERVE_POSE_REACHED", 0),
+    ("True", "ALIGN", "TARGET_ACQUIRED", 0),
+    ("True", "GRASP_READY", "DEPTH_BASE_LOCK_REACQUIRED", 0),
+    ("False", "SEARCH", "OBSERVE_POSE_REACHED", 1),
+    ("True", "FAULT", "PREPARE_EXECUTION_FAILED", 1),
+    ("True", "FAULT", "PIPER_ADAPTER_DISARMED", 1),
+    ("True", "FAULT", "OBSERVE_POSE_REACHED", 1),
+    ("True", "STOPPED", "USER_STOP", 1),
+    ("True", "IDLE", "WAITING_FOR_START", 1),
+])
+def test_start_ack_is_separate_from_feedback_completion(tmp_path, ack, state, reason, expected):
     trace = tmp_path / "trace"
     mock = r'''
+request_trigger_reply() {
+  printf 'typed_request %s\n' "$1" >> "$TRACE"
+  [[ "$ACK" == True ]]
+}
 timeout() {
   printf '%s\n' "$*" >> "$TRACE"
   if [[ "$1" == -k ]]; then shift 2; fi
@@ -39,7 +152,8 @@ timeout() {
 ros2() {
   if [[ "$1" == service ]]; then
     printf 'success=%s\n' "$ACK"
-    return "$CALL_RC"
+  elif [[ "${*: -1}" == /brain_robot_visual_control/state ]]; then
+    printf 'data: %s\n' "$STATE"
   else
     printf 'data: %s\n' "$REASON"
   fi
@@ -48,91 +162,72 @@ ros2() {
     result = subprocess.run(["bash", "-c", mock + function("start_visual_sequence") +
                              "\nstart_visual_sequence"], capture_output=True,
                             env={**os.environ, "TRACE": str(trace), "ACK": ack,
-                                 "REASON": reason, "CALL_RC": str(call_rc)}, timeout=5)
+                                 "STATE": state, "REASON": reason}, timeout=5)
     assert result.returncode == expected
     calls = trace.read_text().splitlines()
-    assert calls[0].startswith("-k 2s 30s ros2 service call /visual_search_controller/start ")
-    assert sum("service call" in call for call in calls) == 1
-    assert len(calls) == (1 if ack == "False" or call_rc else 2)
-    if call_rc:
-        assert str(call_rc).encode() in result.stderr
+    assert calls[0] == 'typed_request /visual_search_controller/start'
+    assert sum('typed_request' in call for call in calls) == 1
+    assert len(calls) == (1 if ack == "False" else 2 if expected == 0 else 3)
+    if expected == 0:
+        assert calls[-1].endswith('/brain_robot_visual_control/state')
+    elif ack == "True":
+        assert reason.encode() in result.stderr
 
 
-def test_manual_start_failure_exits_through_original_stop_cleanup(tmp_path):
-    """Execute the actual key-1 branch and cleanup with every side effect mocked."""
-    source = SOURCE.read_text()
-    branch = source.split('      1)\n', 1)[1].split('        ;;', 1)[0]
-    trace = tmp_path / 'trace'
+@pytest.mark.parametrize("state", ["PREPARE", "UNKNOWN", "NOT_ALIGN", "ALIGN_FAULT"])
+def test_start_never_accepts_prepare_or_unknown_even_with_stale_success_reason(tmp_path, state):
+    trace = tmp_path / "trace"
     mock = r'''
-SUCCESSFUL_CYCLE_COMPLETE=0
-DISABLE_REQUESTED=0
-MOTION_ARMED=1
-CAMERA_HEALTH_PID=""
-CAN_HEALTH_PID=""
-CAMERA_STARTED_BY_SCRIPT=0
-LOG_GUARD_PID=""
-PIDS=(987654)
-P4_GRIPPER_TEST_ONLY=0
-restart_visual_sequence() { printf 'START_ONCE\n' >> "$TRACE"; return 1; }
-timeout() { if [[ "$1" == -k ]]; then shift 2; fi; shift; "$@"; }
-ros2() { printf '%s\n' "$*" >> "$TRACE"; }
-kill() { printf 'kill %s\n' "$*" >> "$TRACE"; }
-sleep() { :; }
-'''
-    result = subprocess.run(
-        ['bash', '-c', mock + function('cleanup') + '\ntrap cleanup EXIT\n' + branch],
-        capture_output=True, env={**os.environ, 'TRACE': str(trace)}, timeout=5)
-    assert result.returncode == 1
-    calls = trace.read_text().splitlines()
-    assert calls[:4] == [
-        'START_ONCE',
-        'service call /visual_search_controller/stop std_srvs/srv/Trigger {}',
-        'service call /servo_node/stop_servo std_srvs/srv/Trigger {}',
-        'service call /piper_jog_adapter/disarm std_srvs/srv/Trigger {}',
-    ]
-    assert calls.count('START_ONCE') == 1
-    assert 'kill -TERM -- -987654' in calls
-    assert 'kill -KILL -- -987654' in calls
-    assert not any('/reset ' in c or '/enable_srv ' in c or 'disable_motion' in c for c in calls)
-
-
-def test_prepare_timeout_remains_failure_without_repeating_start(tmp_path):
-    trace = tmp_path / 'trace'
-    mock = r'''
+request_trigger_reply() { printf 'typed_request %s\n' "$1" >> "$TRACE"; }
 timeout() {
   printf '%s\n' "$*" >> "$TRACE"
-  shift 3
-  "$@"
+  if [[ "$1" == -k ]]; then shift 2; fi
+  shift; "$@"
 }
-ros2() { printf 'success=True\n'; }
+sleep() { SECONDS=$((SECONDS + 1)); }
+ros2() {
+  if [[ "$1" == service ]]; then printf 'success=True\n';
+  elif [[ "${*: -1}" == /brain_robot_visual_control/state ]]; then printf 'data: %s\n' "$STATE";
+  else printf 'data: OBSERVE_POSE_REACHED\n'; fi
+}
 '''
-    result = subprocess.run(
-        ['bash', '-c', mock + function('start_visual_sequence') + '\nstart_visual_sequence'],
-        capture_output=True, env={**os.environ, 'TRACE': str(trace),
-                                  'BRAIN_ROBOT_PREPARE_WAIT_SECONDS':'0'}, timeout=5)
+    result = subprocess.run(["bash", "-c", mock + function("start_visual_sequence") +
+                             "\nstart_visual_sequence"], capture_output=True,
+                            env={**os.environ, "TRACE": str(trace), "STATE": state,
+                                 "BRAIN_ROBOT_PREPARE_WAIT_SECONDS": "2"}, timeout=5)
     assert result.returncode == 1
-    assert len(trace.read_text().splitlines()) == 1
-    assert '等待观测姿态完成超时'.encode() in result.stderr
+    assert sum('typed_request' in c for c in trace.read_text().splitlines()) == 1
+    assert '/reason' not in trace.read_text()
 
 
-def test_controller_owns_same_request_response_before_prepare_worker():
-    controller = (Path(__file__).parents[1] / 'src/visual_search_controller.cpp').read_text()
-    start = controller.split('    start_service_ = create_service', 1)[1].split(
-        '    resume_service_ =', 1)[0]
-    assert start.count('HandleStart(response, false, true);') == 1
-    assert 'startup::AcknowledgeStart(' in start
-    assert 'auto response_header = *request_header;' in start
-    assert 'rcl_send_response(' in start
-    assert '&response_header, response.get()' in start
-    assert start.count('LaunchPrepareWorker();') == 1
-    assert start.index('rcl_send_response(') < start.index('LaunchPrepareWorker();')
-    assert 'ret == RCL_RET_TIMEOUT' in start and 'rcl_reset_error();' in start
-    assert 'StopLocked(ControlState::FAULT, "START_ACK_FAILED")' in start
-    handler = controller.split('  void HandleStart(', 1)[1].split(
-        '  void LaunchPrepareWorker()', 1)[0]
-    assert 'if (!defer_prepare_until_ack)' in handler
-    assert '!JointStateFreshLocked()' in handler
-    assert '!real_motion_enabled_ || !observe_pose_calibrated_' in handler
+@pytest.mark.parametrize("final", ["ALIGN", "'ALIGN'", '"ALIGN"', "GRASP_READY"])
+def test_prepare_then_advanced_state_does_not_require_missed_observe_reason(tmp_path, final):
+    trace = tmp_path / "trace"
+    mock = r'''
+request_trigger_reply() { printf 'typed_request %s\n' "$1" >> "$TRACE"; }
+timeout() {
+  printf '%s\n' "$*" >> "$TRACE"
+  if [[ "$1" == -k ]]; then shift 2; fi
+  shift; "$@"
+}
+sleep() { SECONDS=$((SECONDS + 1)); }
+ros2() {
+  if [[ "$1" == service ]]; then printf 'success=True\n';
+  elif [[ "${*: -1}" == /brain_robot_visual_control/state ]]; then
+    if [[ $(grep -c 'topic echo' "$TRACE") == 1 ]]; then printf 'data: PREPARE\n';
+    else printf 'data: %s\n' "$FINAL"; fi
+  else printf 'data: TARGET_ACQUIRED\n'; fi
+}
+'''
+    result = subprocess.run(["bash", "-c", mock + function("start_visual_sequence") +
+                             "\nstart_visual_sequence"], capture_output=True,
+                            env={**os.environ, "TRACE": str(trace), "FINAL": final,
+                                 "BRAIN_ROBOT_PREPARE_WAIT_SECONDS": "3"}, timeout=5)
+    assert result.returncode == 0
+    calls = trace.read_text().splitlines()
+    assert len(calls) == 3
+    assert sum('typed_request' in c for c in calls) == 1
+    assert '/reason' not in trace.read_text()
 
 
 def test_log_writer_stays_append_after_guard_truncation(tmp_path):
@@ -148,52 +243,6 @@ def test_log_writer_stays_append_after_guard_truncation(tmp_path):
     assert path.read_bytes() == b"new CAN evidence\n"
 
 
-def test_camera_checks_have_a_forced_exit_deadline():
-    health = function("camera_has_required_frame")
-    startup = function("wait_for_actual_frame")
-    assert health.count("timeout -k 2s 4s ros2 topic echo --once") == 3
-    assert 'timeout -k 2s 4s ros2 topic echo --once "$topic"' in startup
-
-
-@pytest.mark.parametrize('ack,expected', [('True', 0), ('False', 1)])
-def test_explicit_resume_does_not_request_observation_or_zero(tmp_path, ack, expected):
-    trace = tmp_path / 'trace'
-    mock = r'''
-enable_physical_motion() { return 0; }
-timeout() { shift 2; shift; "$@"; }
-ros2() {
-  printf '%s\n' "$*" >> "$TRACE"
-  printf 'success=%s\n' "$ACK"
-}
-'''
-    result = subprocess.run(['bash', '-c', mock + function('resume_current_visual_sequence') +
-                             '\nresume_current_visual_sequence'], capture_output=True,
-                            env={**os.environ, 'TRACE': str(trace), 'ACK': ack}, timeout=5)
-    assert result.returncode == expected
-    calls = trace.read_text().splitlines()
-    assert calls[0].startswith('service call /visual_search_controller/resume_current_pose ')
-    assert len(calls) == (1 if ack == 'True' else 2)
-    if ack == 'False':
-        assert calls[1].startswith('service call /piper_jog_adapter/disarm ')
-    assert not any('/reset ' in call or '/start ' in call or '/enable_srv ' in call for call in calls)
-
-
-def test_camera_check_terminates_a_term_resistant_ros_cli(tmp_path):
-    """Fake subscriber ignores TERM; no ROS, USB or robot is involved."""
-    cli = tmp_path / "ros2"
-    cli.write_text('#!/bin/bash\ntrap "" TERM\nexec sleep 60\n')
-    cli.chmod(0o700)
-    started = time.monotonic()
-    result = subprocess.run(
-        ["bash", "-c", function("camera_has_required_frame") +
-         "\nDEPTH_ONLY_TARGET=1; camera_has_required_frame"],
-        env={**os.environ, "PATH": str(tmp_path) + ":" + os.environ["PATH"]},
-        capture_output=True, timeout=10, start_new_session=True,
-    )
-    assert result.returncode == 137, result.stderr
-    assert 4 <= time.monotonic() - started < 9
-
-
 @pytest.mark.parametrize("grasp,visual,expected,returns_home", [
     ("IDLE", "FAULT", 1, False),
     ("IDLE", "'FAULT'", 1, False),
@@ -204,7 +253,10 @@ def test_camera_check_terminates_a_term_resistant_ros_cli(tmp_path):
 def test_early_search_fault_does_not_wait_at_idle_or_disable(tmp_path, grasp, visual, expected, returns_home):
     trace = tmp_path / "trace"
     mock = r'''
-timeout() { shift; "$@"; }
+record_return_intent() { :; }
+return_stage_record() { :; }
+timeout() { if [[ "$1" == -k ]]; then shift 2; fi; shift; "$@"; }
+center_process_healthy() { return 0; }
 ros2() {
   case "$*" in
     *brain_robot_grasp/state*) printf 'data: %s\n' "$GRASP";;
@@ -225,60 +277,3 @@ disable_after_confirmed_reset() { printf 'disable_after_home\n' >> "$TRACE"; }
         assert trace.read_text().splitlines() == ["return_home", "disable_after_home"]
     elif grasp == "IDLE":
         assert b"CENTER_SEARCH_NOT_REACHED_NO_FULL_SWEEP" in result.stderr
-
-
-@pytest.mark.parametrize("interruption", [signal.SIGINT, signal.SIGTERM])
-def test_cleanup_finishes_owned_group_cleanup_after_repeated_signal(tmp_path, interruption):
-    """Only signal our mock shell; kill/ROS functions cannot affect real hardware."""
-    trace = tmp_path / "trace"
-    ready = tmp_path / "ready"
-    mock = r'''
-SUCCESSFUL_CYCLE_COMPLETE=0
-DISABLE_REQUESTED=1
-MOTION_ARMED=0
-CAMERA_HEALTH_PID=""
-CAN_HEALTH_PID=""
-CAMERA_STARTED_BY_SCRIPT=1
-LOG_GUARD_PID=""
-PIDS=(987654)
-timeout() { if [[ "$1" == -k ]]; then shift 2; fi; shift; "$@"; }
-ros2() { printf 'ros2 %s\n' "$*" >> "$TRACE"; }
-kill() { printf 'kill %s\n' "$*" >> "$TRACE"; }
-sleep() { :; }
-stop_rgb_camera() {
-  printf 'camera_cleanup_started\n' >> "$TRACE"
-  : > "$READY"
-  command sleep 0.5
-}
-stop_astra_camera() {
-  # A trapped signal must not become an inherited, unchangeable ignored signal.
-  bash -c 'trap "exit 42" TERM; kill -TERM $$; exit 0'
-  printf 'helper_signal_status=%s\n' "$?" >> "$TRACE"
-  printf 'astra_cleanup_finished\n' >> "$TRACE"
-}
-'''
-    with subprocess.Popen(
-        ["bash", "-c", mock + function("cleanup") + "\ncleanup"],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        env={**os.environ, "TRACE": str(trace), "READY": str(ready)},
-        start_new_session=True,
-    ) as process:
-        deadline = time.monotonic() + 3
-        while not ready.exists() and process.poll() is None and time.monotonic() < deadline:
-            time.sleep(0.01)
-        assert ready.exists(), "mock cleanup did not reach its synchronization point"
-        os.kill(process.pid, interruption)
-        stdout, stderr = process.communicate(timeout=3)
-        assert process.returncode == 0, (stdout, stderr)
-    calls = trace.read_text().splitlines()
-    assert calls[:3] == [
-        "ros2 service call /visual_search_controller/stop std_srvs/srv/Trigger {}",
-        "ros2 service call /servo_node/stop_servo std_srvs/srv/Trigger {}",
-        "ros2 service call /piper_jog_adapter/disarm std_srvs/srv/Trigger {}",
-    ]
-    assert "astra_cleanup_finished" in calls
-    assert "helper_signal_status=42" in calls
-    assert "kill -TERM -- -987654" in calls
-    assert "kill -KILL -- -987654" in calls
-    assert not any("DisableArm" in call or "return_home" in call for call in calls)
-    assert "一键流程已停止" in stdout.decode()

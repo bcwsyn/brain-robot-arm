@@ -2,6 +2,7 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <cstring>
 #include <future>
 #include <limits>
 #include <memory>
@@ -26,6 +27,7 @@
 #include <moveit_msgs/msg/robot_trajectory.hpp>
 #include <moveit_msgs/srv/get_position_ik.hpp>
 #include <rclcpp/rclcpp.hpp>
+#include "brain_robot_pick_place/matched_observation_wait.hpp"
 #include <rclcpp/parameter_client.hpp>
 #include <sensor_msgs/msg/camera_info.hpp>
 #include <sensor_msgs/msg/image.hpp>
@@ -49,8 +51,13 @@
 #include "brain_robot_pick_place/target_model_wait.hpp"
 #include "brain_robot_pick_place/visual_grasp_feedback.hpp"
 #include "brain_robot_pick_place/near_depth_tracking.hpp"
+#include "brain_robot_pick_place/frozen_cuboid_rgb.hpp"
 #include "brain_robot_pick_place/rgbd_observation.hpp"
 #include "brain_robot_pick_place/center_observation.hpp"
+#include "brain_robot_pick_place/runtime_recovery_journal.hpp"
+#include "brain_robot_pick_place/frozen_model_checkpoint.hpp"
+#include "brain_robot_pick_place/deferred_start_reply.hpp"
+#include "brain_robot_pick_place/start_response_transport.hpp"
 
 namespace brain_robot_pick_place
 {
@@ -66,8 +73,21 @@ public:
   : Node("grasp_lift_executor", options)
   {
     LoadParameters();
+    const auto environment=[](const char * name) {
+        const auto value=std::getenv(name);return value ? std::string(value) : std::string();};
+    checkpoint_session_=environment("BRAIN_ROBOT_FROZEN_RESUME_SESSION");
+    checkpoint_output_=environment("BRAIN_ROBOT_FROZEN_RESUME_OUTPUT");
+    checkpoint_input_=environment("BRAIN_ROBOT_FROZEN_RESUME_INPUT");
+    checkpoint_permit_=environment("BRAIN_ROBOT_FROZEN_RESUME_PERMIT");
+    checkpoint_veto_=environment("BRAIN_ROBOT_FROZEN_RESUME_VETO");
+    checkpoint_geometry_=ParameterOr<std::string>("frozen_resume_geometry_sha256","");
     tf_buffer_ = std::make_unique<tf2_ros::Buffer>(get_clock());
-    tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
+    // Dynamic robot states are time-sensitive: do not queue a hundred old
+    // samples or wait for their retransmission before receiving current TF.
+    // Keep the dedicated listener thread and original reliable/transient-local
+    // static TF subscription. Buffer history and exact-time checks are unchanged.
+    tf_listener_ = std::make_shared<tf2_ros::TransformListener>(
+      *tf_buffer_, this, true, tf2_ros::DynamicListenerQoS(1).best_effort());
 
     scene_ready_publisher_ = create_publisher<std_msgs::msg::Bool>(
       scene_ready_topic_, rclcpp::QoS(1).transient_local());
@@ -128,6 +148,13 @@ public:
         }
         HandleVisualState(message->data);
       });
+    // The four-thread executor cannot parallelize entities in its DEFAULT
+    // mutually-exclusive group. Keep short RGB reception independent from
+    // high-rate feedback/MoveIt/service work, but serialize RGB callbacks
+    // with each other and retain visual_mutex_ for worker-side snapshots.
+    rgb_observation_group_ = create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    rclcpp::SubscriptionOptions rgb_options;
+    rgb_options.callback_group = rgb_observation_group_;
     raw_bbox_subscription_ = create_subscription<geometry_msgs::msg::PolygonStamped>(
       "/brain_robot_vision/raw_color_bbox", rclcpp::QoS(1).reliable(),
       [this](const geometry_msgs::msg::PolygonStamped::SharedPtr message) {
@@ -150,26 +177,26 @@ public:
         raw_box_valid_ = true;
         raw_box_stamp_ns_ = stamp.nanoseconds();
         raw_box_received_ = std::chrono::steady_clock::now();
-      });
+      }, rgb_options);
     raw_projection_subscription_ = create_subscription<geometry_msgs::msg::PointStamped>(
       "/brain_robot_vision/raw_target_projection", rclcpp::QoS(1).reliable(),
       [this](const geometry_msgs::msg::PointStamped::SharedPtr message) {
         std::lock_guard<std::mutex> lock(visual_mutex_);
         raw_target_projection_ = *message;
-      });
+      }, rgb_options);
     qualified_bbox_subscription_ = create_subscription<geometry_msgs::msg::PolygonStamped>(
       "/brain_robot_vision/qualified_color_bbox", rclcpp::QoS(1).reliable(),
       [this](const geometry_msgs::msg::PolygonStamped::SharedPtr message) {
         std::lock_guard<std::mutex> lock(visual_mutex_);
         qualified_box_message_ = *message;  // Empty explicitly invalidates the last shape.
         qualified_box_received_ = std::chrono::steady_clock::now();
-      });
+      }, rgb_options);
     raw_info_subscription_ = create_subscription<sensor_msgs::msg::CameraInfo>(
       "/brain_robot_vision/raw_color_info", rclcpp::QoS(1).reliable(),
       [this](const sensor_msgs::msg::CameraInfo::SharedPtr message) {
         std::lock_guard<std::mutex> lock(visual_mutex_);
         raw_image_info_ = *message;
-      });
+      }, rgb_options);
     qualified_mask_subscription_ = create_subscription<sensor_msgs::msg::Image>(
       "/brain_robot_vision/qualified_color_mask", rclcpp::QoS(1).reliable(),
       [this](const sensor_msgs::msg::Image::SharedPtr message) {
@@ -177,7 +204,7 @@ public:
         qualified_masks_[rclcpp::Time(message->header.stamp).nanoseconds()] =
           {message, std::chrono::steady_clock::now()};
         while (qualified_masks_.size() > 24) {qualified_masks_.erase(qualified_masks_.begin());}
-      });
+      }, rgb_options);
     raw_mask_subscription_ = create_subscription<sensor_msgs::msg::Image>(
       "/brain_robot_vision/raw_color_mask", rclcpp::QoS(1).reliable(),
       [this](const sensor_msgs::msg::Image::SharedPtr message) {
@@ -185,30 +212,63 @@ public:
         raw_masks_[rclcpp::Time(message->header.stamp).nanoseconds()] =
           {message, std::chrono::steady_clock::now()};
         while (raw_masks_.size() > 24) {raw_masks_.erase(raw_masks_.begin());}
-      });
+      }, rgb_options);
     if (near_depth_rgb_tracking_enabled_ && !simulation_only_) {
-      detector_parameters_ = std::make_shared<rclcpp::AsyncParametersClient>(this, "/cube_detector");
+      calibration_callback_group_ = create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+      detector_parameters_ = std::make_shared<rclcpp::AsyncParametersClient>(this, "/cube_detector",
+        rmw_qos_profile_parameters, calibration_callback_group_);
       calibration_timer_ = create_wall_timer(std::chrono::milliseconds(500), [this]() {
-          if (calibration_request_pending_ || !detector_parameters_->service_is_ready()) {return;}
+          if (calibration_request_pending_) {
+            if (std::chrono::steady_clock::now()-calibration_request_started_ <
+              std::chrono::seconds(5)) {return;}
+            calibration_request_pending_ = false;
+            ++calibration_request_generation_;  // Ignore a late superseded reply.
+            RCLCPP_WARN(get_logger(), "DETECTOR_CALIBRATION_REQUEST_TIMEOUT attempt=%u NO_OUTPUT",
+              calibration_request_count_);
+          }
+          if (calibration_request_count_ >= 3) {
+            calibration_timer_->cancel();
+            PublishDiagnostic("DETECTOR_CALIBRATION_RETRIES_EXHAUSTED_NO_OUTPUT");
+            return;
+          }
+          if (!detector_parameters_->service_is_ready()) {
+            RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 5000,
+              "DETECTOR_CALIBRATION_SERVICE_NOT_READY_NO_OUTPUT");
+            return;
+          }
           calibration_request_pending_ = true;
+          calibration_request_started_ = std::chrono::steady_clock::now();
+          const auto generation = ++calibration_request_generation_;
+          ++calibration_request_count_;
+          RCLCPP_INFO(get_logger(), "DETECTOR_CALIBRATION_REQUEST attempt=%u", calibration_request_count_);
           detector_parameters_->get_parameters({"software_registration_enabled",
             "color_calibration_width", "color_calibration_height", "color_fx", "color_fy",
             "color_cx", "color_cy", "color_mirror_horizontal", "depth_to_color_rotation",
-            "depth_to_color_translation_m"},
-            [this](std::shared_future<std::vector<rclcpp::Parameter>> future) {
+            "depth_to_color_translation_m", "color_distortion"},
+            [this, generation](std::shared_future<std::vector<rclcpp::Parameter>> future) {
+              if (generation != calibration_request_generation_) {return;}
               calibration_request_pending_ = false;
               try {
                 const auto p = future.get();
-                if (p.size() != 10 || !p[0].as_bool()) {return;}
+                if (p.size() != 11 || !p[0].as_bool()) {
+                  RCLCPP_WARN(get_logger(), "DETECTOR_CALIBRATION_INVALID_PARAMETER_SET_NO_OUTPUT");
+                  return;
+                }
                 const auto r = p[8].as_double_array(), t = p[9].as_double_array();
-                if (r.size() != 9 || t.size() != 3) {return;}
+                const auto d = p[10].as_double_array();
+                if (r.size() != 9 || t.size() != 3 || d.size() != 5) {
+                  RCLCPP_WARN(get_logger(), "DETECTOR_CALIBRATION_INVALID_ARRAYS_NO_OUTPUT");return;
+                }
                 near_depth::Calibration c;
                 c.width = p[1].as_int(); c.height = p[2].as_int();
                 c.fx = p[3].as_double(); c.fy = p[4].as_double();
                 c.cx = p[5].as_double(); c.cy = p[6].as_double(); c.mirror = p[7].as_bool();
                 std::copy(r.begin(), r.end(), c.rotation.begin());
                 std::copy(t.begin(), t.end(), c.translation.begin());
-                if (!near_depth::Valid(c)) {return;}
+                std::copy(d.begin(), d.end(), c.distortion.begin());
+                if (!near_depth::Valid(c)) {
+                  RCLCPP_WARN(get_logger(), "DETECTOR_CALIBRATION_INVALID_MODEL_NO_OUTPUT");return;
+                }
                 {
                   std::lock_guard<std::mutex> lock(visual_mutex_);
                   near_calibration_ = c;
@@ -220,7 +280,7 @@ public:
                 RCLCPP_WARN(get_logger(), "Cannot read detector calibration: %s", error.what());
               }
             });
-        });
+        }, calibration_callback_group_);
     }
     target_point_subscription_ = create_subscription<geometry_msgs::msg::PointStamped>(
       target_point_topic_, rclcpp::QoS(1).reliable(),
@@ -380,34 +440,45 @@ public:
         target_valid_received_time_ = std::chrono::steady_clock::now();
         depth_valid_received_time_ = target_valid_received_time_;
       });
+    // Actual feedback must not queue behind target/model/service callbacks.
+    // Keep only the newest received sample, without changing its source stamp
+    // or the downstream freshness checks; this group never commands motion.
+    feedback_observation_group_ = create_callback_group(
+      rclcpp::CallbackGroupType::MutuallyExclusive, false);
+    rclcpp::SubscriptionOptions feedback_options;
+    feedback_options.callback_group = feedback_observation_group_;
     joint_state_subscription_ = create_subscription<sensor_msgs::msg::JointState>(
-      "/joint_states", rclcpp::SensorDataQoS(),
+      "/joint_states", rclcpp::SensorDataQoS().keep_last(1),
       [this](const sensor_msgs::msg::JointState::SharedPtr message) {
         std::lock_guard<std::mutex> lock(feedback_mutex_);
         latest_joint_state_ = *message;
         joint_state_received_time_ = std::chrono::steady_clock::now();
-      });
+      }, feedback_options);
     gripper_feedback_subscription_ = create_subscription<sensor_msgs::msg::JointState>(
-      gripper_feedback_topic_, rclcpp::SensorDataQoS(),
+      gripper_feedback_topic_, rclcpp::SensorDataQoS().keep_last(1),
       [this](const sensor_msgs::msg::JointState::SharedPtr message) {
         std::lock_guard<std::mutex> lock(feedback_mutex_);
         latest_gripper_feedback_ = *message;
         gripper_feedback_received_time_ = std::chrono::steady_clock::now();
-      });
+      }, feedback_options);
     if (gentle_gripper_enabled_) {
       p4_gripper_status_subscription_ = create_subscription<std_msgs::msg::UInt8>(
-        "/piper/gripper_status", rclcpp::SensorDataQoS(),
+        "/piper/gripper_status", rclcpp::SensorDataQoS().keep_last(1),
         [this](const std_msgs::msg::UInt8::SharedPtr message) {
           std::lock_guard<std::mutex> lock(feedback_mutex_);
           p4_gripper_status_ = message->data;
-        });
+        }, feedback_options);
     }
     emergency_stop_subscription_ = create_subscription<std_msgs::msg::Bool>(
       emergency_stop_topic_, rclcpp::QoS(10),
-      [this](const std_msgs::msg::Bool::SharedPtr message) {
+      [this](const std_msgs::msg::Bool::SharedPtr message, const rclcpp::MessageInfo & info) {
         if (!message->data) {
           return;
         }
+        const auto & own_gid = software_stop_publisher_->get_gid();
+        const auto & source_gid = info.get_rmw_message_info().publisher_gid;
+        RecordRecoveryEvent(std::memcmp(own_gid.data, source_gid.data, RMW_GID_STORAGE_SIZE) == 0 ?
+          "SOFTWARE_STOP" : "EXTERNAL_STOP");
         if (p4_open_loop_enabled_) {p4_emergency_stop_latched_ = true;}
         cancel_requested_ = true;
         const auto arm = arm_;
@@ -422,9 +493,23 @@ public:
         RestoreUnattachedCup();
         PublishState("FAULT_ESTOP");
       });
+    can_fault_stop_subscription_ = create_subscription<std_msgs::msg::Bool>(
+      "/brain_robot_control/can_fault_stop", rclcpp::QoS(10),
+      [this](const std_msgs::msg::Bool::SharedPtr message) {
+        if (!message->data) {return;}
+        RecordRecoveryEvent("CAN_FAULT_STOP");
+        // Use the original stop path; only its provenance is distinguished.
+        // No latch is cleared and no motion is resumed by this callback.
+        software_stop_publisher_->publish(*message);
+      });
     cup_follow_client_ = create_client<std_srvs::srv::SetBool>(cup_follow_service_);
     servo_stop_client_ = create_client<std_srvs::srv::Trigger>(servo_stop_service_);
     adapter_disarm_client_ = create_client<std_srvs::srv::Trigger>("/piper_jog_adapter/disarm");
+    observation_pause_callback_group_ = create_callback_group(
+      rclcpp::CallbackGroupType::MutuallyExclusive, false);
+    adapter_observation_pause_client_ = create_client<std_srvs::srv::Trigger>(
+      "/piper_jog_adapter/pause_for_observation", rmw_qos_profile_services_default,
+      observation_pause_callback_group_);
     compute_ik_client_ = create_client<moveit_msgs::srv::GetPositionIK>("/compute_ik");
     execute_service_ = create_service<std_srvs::srv::Trigger>(
       "~/execute", [this](
@@ -454,10 +539,11 @@ public:
             response->message = "P4 cannot clear an emergency stop or start from a controller fault.";
             return;
           }
-          if (!real_grasp_enabled_ || (!p4_open_loop_enabled_ && visual_state != "GRASP_READY")) {
+          if (!real_grasp_enabled_ || (!p4_open_loop_enabled_ &&
+            visual_state != "ALIGN_COMPLETE" && visual_state != "GRASP_READY")) {
             response->success = false;
             response->message =
-              "Real grasp requires real_grasp_enabled=true and current state GRASP_READY.";
+              "Real sequence requires real_grasp_enabled=true and completed visual alignment.";
             return;
           }
           if (!p4_open_loop_enabled_ && !DepthStillTrusted()) {
@@ -476,6 +562,25 @@ public:
           "P4 sequence started from the explicitly frozen board/RGB target." :
           "Real grasp sequence started from the camera target.";
       });
+
+    frozen_resume_service_=create_service<std_srvs::srv::Trigger>("~/resume_frozen",
+      [this](const rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr service,
+        const std::shared_ptr<rmw_request_id_t> header,
+        const std_srvs::srv::Trigger::Request::SharedPtr) {
+        auto response=std::make_shared<std_srvs::srv::Trigger::Response>();
+        if (pending_frozen_reply_) {
+          response->success=false;response->message="Frozen resume reply pending; no second request accepted.";
+          SendFrozenResumeReply(service,header,response);return;
+        }
+        response->success=FrozenResumeRequestReady();
+        response->message=response->success ? "Frozen resume accepted; current RGB/TF, original planning and jaw checks still required." :
+          "Frozen resume rejected: missing permit, model, feedback, interfaces, or cancelled/busy controller.";
+        if (response->success) {checkpoint_resume_consumed_=true;}
+        pending_frozen_reply_=std::make_shared<PendingFrozenReply>(service,header,response,
+          std::chrono::steady_clock::now()+std::chrono::seconds(2));
+        PollFrozenResumeReply();
+      });
+    frozen_reply_timer_=create_wall_timer(std::chrono::milliseconds(50),[this](){PollFrozenResumeReply();});
 
     if (p4_open_loop_enabled_ && p4_gripper_test_only_) {
       gripper_test_service_ = create_service<std_srvs::srv::Trigger>(
@@ -503,6 +608,46 @@ public:
     }
     PublishSceneReady(false);
     PublishState(p4_open_loop_enabled_ ? "P4_WAITING_FOR_EXPLICIT_EXECUTE" : "WAITING_FOR_LEVEL_ALIGN");
+    // A separate group in the main four-thread executor still competes with
+    // image/TF/MoveIt callbacks. Reserve this executor for the pause reply only;
+    // it cannot publish motion or acknowledge cancellation on the adapter's behalf.
+    observation_pause_executor_ =
+      std::make_unique<rclcpp::executors::SingleThreadedExecutor>();
+    observation_pause_executor_->add_callback_group(
+      observation_pause_callback_group_, get_node_base_interface());
+    // Measured feedback must keep running even when the shared executor is
+    // occupied by perception/model callbacks. This executor only stores real
+    // samples; source stamps, QoS and all motion freshness gates are unchanged.
+    feedback_observation_executor_ =
+      std::make_unique<rclcpp::executors::SingleThreadedExecutor>();
+    feedback_observation_executor_->add_callback_group(
+      feedback_observation_group_, get_node_base_interface());
+    // Start last, and unwind both threads if thread creation itself fails.
+    try {
+      feedback_observation_thread_ = std::thread([this]() {
+        try {
+          feedback_observation_executor_->spin();
+        } catch (const std::exception & exception) {
+          cancel_requested_ = true;
+          RCLCPP_ERROR(get_logger(), "Measured feedback executor stopped: %s", exception.what());
+        }
+      });
+      observation_pause_thread_ = std::thread([this]() {
+        try {
+          observation_pause_executor_->spin();
+        } catch (const std::exception & exception) {
+          cancel_requested_ = true;
+          RCLCPP_ERROR(get_logger(), "Pause response executor stopped: %s", exception.what());
+        }
+      });
+    } catch (...) {
+      cancel_requested_ = true;
+      feedback_observation_executor_->cancel();
+      observation_pause_executor_->cancel();
+      if (feedback_observation_thread_.joinable()) {feedback_observation_thread_.join();}
+      if (observation_pause_thread_.joinable()) {observation_pause_thread_.join();}
+      throw;
+    }
   }
 
   ~GraspLiftExecutor() override
@@ -516,6 +661,15 @@ public:
     }
     if (worker_.joinable()) {
       worker_.join();
+    }
+    feedback_observation_executor_->cancel();
+    if (feedback_observation_thread_.joinable()) {
+      feedback_observation_thread_.join();
+    }
+    // Keep response handling alive until the cancelled worker has finished.
+    observation_pause_executor_->cancel();
+    if (observation_pause_thread_.joinable()) {
+      observation_pause_thread_.join();
     }
   }
 
@@ -672,6 +826,8 @@ private:
     surface_insertion_fraction_ = ParameterOr<double>("surface_insertion_fraction", 0.4);
     surface_insertion_max_m_ = ParameterOr<double>("surface_insertion_max_m", 0.012);
     grasp_landing_tolerance_m_ = ParameterOr<double>("grasp_landing_tolerance_m", 0.008);
+    center_capture_depth_tolerance_m_ = ParameterOr<double>(
+      "center_capture_depth_tolerance_m", 0.002);
     grasp_landing_orientation_tolerance_rad_ = ParameterOr<double>(
       "grasp_landing_orientation_tolerance_rad", 0.05);
     grasp_landing_max_correction_m_ = ParameterOr<double>("grasp_landing_max_correction_m", 0.020);
@@ -795,6 +951,9 @@ private:
       std::isfinite(surface_insertion_max_m_))) &&
       (simulation_only_ || !top_down_grasp_enabled_ ||
       (grasp_landing_tolerance_m_ > 0.0 &&
+      std::isfinite(center_capture_depth_tolerance_m_) &&
+      center_capture_depth_tolerance_m_ > 0.0 &&
+      center_capture_depth_tolerance_m_ <= grasp_landing_tolerance_m_ &&
       grasp_landing_orientation_tolerance_rad_ > 0.0 &&
       grasp_landing_orientation_tolerance_rad_ <= orientation_tolerance_ &&
       grasp_landing_max_correction_m_ >= grasp_landing_tolerance_m_ &&
@@ -892,6 +1051,10 @@ private:
       (simulation_only_ && !gripper_)) {
       return;
     }
+    if (visual_state == "PREPARE" || visual_state == "STOPPED") {
+      std::lock_guard<std::mutex> lock(state_mutex_);
+      alignment_handoff_consumed_ = false;
+    }
     if (visual_state == "LEVEL_ALIGN") {
       bool start_worker = false;
       {
@@ -907,16 +1070,18 @@ private:
       }
       return;
     }
-    if (visual_state == "GRASP_READY") {
+    if (visual_state == "ALIGN_COMPLETE" || visual_state == "GRASP_READY") {
       if (!auto_execute_) {
         return;
       }
       bool start_worker = false;
       {
         std::lock_guard<std::mutex> lock(state_mutex_);
+        if (visual_state == "ALIGN_COMPLETE" && alignment_handoff_consumed_) {return;}
         grasp_requested_ = true;
         cancel_requested_ = false;
         start_worker = !worker_active_ && (prepared_ || prepare_on_grasp_ready_);
+        if (start_worker && visual_state == "ALIGN_COMPLETE") {alignment_handoff_consumed_ = true;}
       }
       if (start_worker) {
         StartWorker();
@@ -947,6 +1112,7 @@ private:
       worker_active_ = true;
     }
     worker_ = std::thread([this]() {
+      const bool frozen_resume=checkpoint_resume_requested_.exchange(false);
       bool needs_prepare = false;
       {
         std::lock_guard<std::mutex> lock(state_mutex_);
@@ -966,7 +1132,8 @@ private:
         grasp_requested = grasp_requested_;
       }
       if (prepared && grasp_requested && !cancel_requested_) {
-        if (p4_gripper_test_only_) {P4GripperOnlyTest();} else {PointGraspAndLift();}
+        if (frozen_resume) {ResumeFrozenAndGrasp();}
+        else if (p4_gripper_test_only_) {P4GripperOnlyTest();} else {PointGraspAndLift();}
       }
       std::lock_guard<std::mutex> lock(state_mutex_);
       worker_active_ = false;
@@ -1042,25 +1209,53 @@ private:
     near_seed_stamp_ns_ = near_last_image_stamp_ns_ = 0;
     near_seed_image_stamp_ns_ = 0;  // Diagnostic provenance only, never an age gate.
     near_last_command_image_stamp_ns_ = 0;
+    matched_observation_waiting_ = false;
+    real_trajectory_observation_active_ = false;
+    real_trajectory_paused_for_observation_ = false;
+    near_observation_timing_unavailable_ = false;
     near_last_full_rgb_view_ = {};
     near_last_visible_rgb_box_ = {};
     near_view_recovery_ = false;
     near_camera_travel_m_ = 0;
     near_path_allowance_ready_ = false;
+    frozen_travel_review_requested_ = false;
+    frozen_travel_reservation_refused_ = false;
+    frozen_travel_review_only_ = false;
     near_last_mode_predicted_ = false;
     near_depth_tracking_active_ = false;
     coarse_depth_tracking_ = false;
     coarse_motion_in_progress_ = false;
     terminal_target_frozen_ = false;
+    checkpoint_model_committed_=false;
+    checkpoint_final_center_ready_=false;
+    guidance_near_models_.clear();guidance_last_center_attempt_stamp_=0;
+    checkpoint_original_retreat_ready_=false;
+    checkpoint_original_retreat_={};
     reliable_depth_models_.clear();
+    coarse_handoff_evidence_.Reset();
+    coarse_history_repair_waiting_ = false;
+    terminal_freeze_rejection_reason_.clear();
+    near_observation_rejection_reason_.clear();
+    // Rough localisation authorizes only the existing bounded depth stage,
+    // never a terminal pose or a close without the measured centre.
+    coarse_localization_active_ = geometric_center_grasp_enabled_ &&
+      automatic_rgb_approach_enabled_ && quality_driven_depth_stage_enabled_ &&
+      terminal_depth_stage_enabled_ && !simulation_only_;
+    struct CoarseLocalizationScope
+    {
+      bool & active;
+      ~CoarseLocalizationScope() {active = false;}
+    } coarse_localization_scope{coarse_localization_active_};
     coarse_depth_quality_declined_ = false;
     struct TrackingScope
     {
       bool & active;
       ~TrackingScope() {active = false;}
     } tracking_scope{near_depth_tracking_active_};
-    if (!StopServo()) {
-      Fail("SERVO_STOP_FAILED");
+    if (!StopServo(!simulation_only_ && automatic_rgb_approach_enabled_ && !p4_open_loop_enabled_)) {
+      // The stop callback owns cancellation/ESTOP reporting. Do not append an
+      // unrelated service fault that would veto an otherwise reviewed CAN recovery.
+      if (!cancel_requested_ && rclcpp::ok()) {Fail("SERVO_STOP_FAILED");}
       return;
     }
     // Hold after ALIGN until a fresh observation has its exact sampled TF.
@@ -1071,18 +1266,12 @@ private:
     }
     if (near_depth_rgb_tracking_enabled_ && !simulation_only_) {
       geometry_msgs::msg::PointStamped observed;
-      bool predicted = false;
-      rclcpp::Time image_time(0, 0, get_clock()->get_clock_type());
+      LockedRgbView seed_view;
       // Capture the same-image shape/depth seed BEFORE gripper/pregrasp output.
       // Boundedly tolerate normal callback/TF ordering, never substitute latest TF.
-      const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(600);
-      while (rclcpp::ok() && !cancel_requested_ && !near_seed_.valid &&
-        std::chrono::steady_clock::now() < deadline)
-      {
-        ObserveLockedTarget(observed, image_time, predicted);
-        if (!near_seed_.valid) {std::this_thread::sleep_for(std::chrono::milliseconds(20));}
+      if (!WaitCoarseDepthView(observed, seed_view) || !near_seed_.valid) {
+        Fail("NEAR_RGB_RELIABLE_SEED_UNAVAILABLE"); return;
       }
-      if (!near_seed_.valid) {Fail("NEAR_RGB_RELIABLE_SEED_UNAVAILABLE"); return;}
       near_depth_tracking_active_ = true;
     }
     if (!simulation_only_) {
@@ -1680,6 +1869,346 @@ private:
     rgbd_observation::Snapshot quality;
   };
 
+  // A rejected history-repair observation must not advance the live motion
+  // model. Reuse the SAME observation checks against these worker-local copies,
+  // rather than rolling back shared state or copying the observation algorithm.
+  struct CoarseObservationDraft
+  {
+    geometry_msgs::msg::PointStamped locked_target_reference_;
+    near_depth::Seed near_seed_;
+    int near_rgb_association_bad_frames_seen_{};
+    int64_t near_last_bad_association_stamp_ns_{}, near_seed_stamp_ns_{}, near_seed_image_stamp_ns_{};
+    int64_t near_last_image_stamp_ns_{};
+    tf2::Vector3 near_last_camera_origin_;
+    double near_camera_travel_m_{};
+    bool near_last_mode_predicted_{}, near_view_recovery_{};
+    bool near_observation_timing_unavailable_{}, near_observation_feedback_unavailable_{};
+    visual_grasp::Box near_last_visible_rgb_box_;
+    LockedRgbView near_last_full_rgb_view_;
+    std::vector<ReliableDepthModel> reliable_depth_models_;
+  };
+
+  CoarseObservationDraft DraftCoarseObservation()
+  {
+    CoarseObservationDraft draft;
+    std::lock_guard<std::mutex> lock(target_mutex_);
+    draft.locked_target_reference_ = locked_target_reference_;
+    draft.near_seed_ = near_seed_;
+    draft.near_rgb_association_bad_frames_seen_ = near_rgb_association_bad_frames_seen_;
+    draft.near_last_bad_association_stamp_ns_ = near_last_bad_association_stamp_ns_;
+    draft.near_seed_stamp_ns_ = near_seed_stamp_ns_;
+    draft.near_seed_image_stamp_ns_ = near_seed_image_stamp_ns_;
+    draft.near_last_image_stamp_ns_ = near_last_image_stamp_ns_;
+    draft.near_last_camera_origin_ = near_last_camera_origin_;
+    draft.near_camera_travel_m_ = near_camera_travel_m_;
+    draft.near_last_mode_predicted_ = near_last_mode_predicted_;
+    draft.near_view_recovery_ = near_view_recovery_;
+    draft.near_last_visible_rgb_box_ = near_last_visible_rgb_box_;
+    draft.near_last_full_rgb_view_ = near_last_full_rgb_view_;
+    draft.reliable_depth_models_ = reliable_depth_models_;
+    return draft;
+  }
+
+  bool ReliableDepthCentersConsistent() const
+  {
+    if (reliable_depth_models_.size() != 3) {return false;}
+    std::array<geometry_msgs::msg::Point, 3> centers;
+    std::int64_t previous = 0;
+    for (std::size_t i = 0; i < centers.size(); ++i) {
+      const auto & model = reliable_depth_models_[i];
+      if (!model.quality.qualified || model.reference.header.frame_id != lift_reference_frame_ ||
+        model.view.stamp_ns <= previous ||
+        (geometric_center_grasp_enabled_ && (!model.view.geometric_center_valid ||
+        model.view.geometric_center.source.header.frame_id != lift_reference_frame_ ||
+        rclcpp::Time(model.view.geometric_center.source.header.stamp).nanoseconds() != model.view.stamp_ns)))
+      {return false;}
+      previous = model.view.stamp_ns;
+      centers[i] = geometric_center_grasp_enabled_ ? model.view.geometric_center.center : model.reference.point;
+    }
+    return rgbd_observation::ConsistentCenters(centers, grasp_landing_tolerance_m_);
+  }
+
+  struct PendingFrozenReply {
+    rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr service;
+    std::shared_ptr<rmw_request_id_t> header;
+    std_srvs::srv::Trigger::Response::SharedPtr response;
+    startup::DeferredStartReply reply;
+    PendingFrozenReply(const rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr & s,
+      const std::shared_ptr<rmw_request_id_t> & h,const std_srvs::srv::Trigger::Response::SharedPtr & r,
+      std::chrono::steady_clock::time_point deadline):service(s),header(h),response(r),reply(r->success,deadline) {}
+  };
+
+  bool FreshFrozenResumeFeedback()
+  {
+    std::lock_guard<std::mutex> lock(feedback_mutex_);
+    const auto current=std::chrono::steady_clock::now();
+    const auto fresh=[&](const sensor_msgs::msg::JointState & q,const auto & received) {
+        const double age=(now()-rclcpp::Time(q.header.stamp,get_clock()->get_clock_type())).seconds();
+        return received!=std::chrono::steady_clock::time_point{} && age>=0 && age<=target_timeout_s_ &&
+          std::chrono::duration<double>(current-received).count()<=target_timeout_s_;};
+    if (!fresh(latest_joint_state_,joint_state_received_time_) ||
+      !fresh(latest_gripper_feedback_,gripper_feedback_received_time_)) {return false;}
+    for (int i=1;i<=6;++i) {
+      if (!std::isfinite(JointPosition(latest_joint_state_,"joint"+std::to_string(i)))) {return false;}
+    }
+    const double opening=JointPosition(latest_gripper_feedback_,"gripper");
+    return near_depth::PlausibleOpening(opening) &&
+      std::abs(opening-double(gripper_open_value_)/1000000.0)<=gripper_position_tolerance_m_;
+  }
+
+  bool FrozenResumePermitValid()
+  {
+    return frozen_checkpoint::Permit(checkpoint_permit_,checkpoint_session_,checkpoint_input_,checkpoint_veto_,
+      std::chrono::duration_cast<std::chrono::nanoseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+  }
+
+  bool FrozenResumeRequestReady(bool pending=false)
+  {
+    {
+      std::lock_guard<std::mutex> lock(state_mutex_);
+      if (worker_active_ || cancel_requested_ || (!pending && checkpoint_resume_consumed_) ||
+        (!last_visual_state_.empty() && last_visual_state_!="IDLE")) {return false;}
+    }
+    if (!configuration_ok_ || !real_grasp_enabled_ || simulation_only_ || p4_open_loop_enabled_ ||
+      checkpoint_output_.empty() || !target_directed_grasp_enabled_ || !top_down_grasp_enabled_ ||
+      candidate_grasp_enabled_ || depth_only_target_enabled_ || visual_microsteps_enabled_ ||
+      !fresh_jaw_capture_required_ || !CenterReferenceFrameSupported() ||
+      !geometric_center_grasp_enabled_ || !automatic_rgb_approach_enabled_ || !CenterReferenceReady() ||
+      !arm_ || !planning_scene_ || !FrozenResumePermitValid() || !FreshFrozenResumeFeedback()) {return false;}
+    frozen_checkpoint::Model model;
+    return frozen_checkpoint::Load(checkpoint_input_,checkpoint_session_,checkpoint_geometry_,model) &&
+      FrozenModelMatchesConfiguration(model,checkpoint_session_,checkpoint_geometry_);
+  }
+
+  startup::ReplyStatus SendFrozenResumeReply(
+    const rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr & service,
+    const std::shared_ptr<rmw_request_id_t> & header,
+    const std_srvs::srv::Trigger::Response::SharedPtr & response)
+  {
+    rcl_ret_t code=RCL_RET_OK;const char * detail="";
+    const auto result=startup::SendCheckedStartResponse(service->get_service_handle().get(),*header,response.get(),code,detail);
+    if (result!=startup::ReplyStatus::SENT) {
+      RCLCPP_WARN(get_logger(),"FROZEN_RESUME_REPLY_NOT_SENT code=%d detail=%s",int(code),detail);rcl_reset_error();
+    }
+    return result;
+  }
+
+  void PollFrozenResumeReply()
+  {
+    const auto pending=pending_frozen_reply_;if (!pending) {return;}
+    const auto state=pending->reply.Poll([](){return std::chrono::steady_clock::now();},
+      [this](){return FrozenResumeRequestReady(true);},
+      [&](){return SendFrozenResumeReply(pending->service,pending->header,pending->response);},
+      [this]() {
+        {std::lock_guard<std::mutex> lock(state_mutex_);
+          checkpoint_resume_requested_=true;grasp_requested_=true;prepared_=true;}
+        StartWorker();
+      },
+      [this](){cancel_requested_=true;PublishDiagnostic("FROZEN_RESUME_ACK_FAILED_NO_WORKER");
+        PublishState("FAULT_FROZEN_RESUME_ACK_FAILED");});
+    if (state!=startup::ReplyProgress::PENDING) {pending_frozen_reply_.reset();}
+  }
+
+  void ResumeFrozenAndGrasp()
+  {
+    PublishState("FROZEN_MODEL_RESUME_CHECKING");
+    frozen_checkpoint::Model model;
+    if (cancel_requested_ || !FrozenResumePermitValid() || !FreshFrozenResumeFeedback() ||
+      !frozen_checkpoint::Load(checkpoint_input_,checkpoint_session_,checkpoint_geometry_,model) ||
+      (model.final_center_ready && !model.reviewed_allowance_ready) || !FreshMeasuredState("FROZEN_RESUME_START") ||
+      !InstallFrozenModel(model,checkpoint_session_,checkpoint_geometry_))
+    {Fail("FROZEN_RESUME_MODEL_OR_FEEDBACK_REJECTED");return;}
+    checkpoint_resume_active_=model.reviewed_allowance_ready;
+    checkpoint_resume_max_travel_m_=model.reviewed_max_travel_m;
+    struct Scope {bool & flag;~Scope(){flag=false;}} scope{checkpoint_resume_active_};
+    geometry_msgs::msg::PointStamped reference;rclcpp::Time stamp(0,0,get_clock()->get_clock_type());
+    bool predicted=false;
+    bool observed=false;
+    {
+      // Current RGB/TF can be checked before the remaining travel is reviewed.
+      // This scope cannot publish arm output or authorize a jaw check.
+      struct ReviewScope {bool & flag;~ReviewScope(){flag=false;}} review{frozen_travel_review_only_};
+      frozen_travel_review_only_=true;
+      observed=ObserveLockedTarget(reference,stamp,predicted,nullptr,nullptr,nullptr,nullptr,true);
+    }
+    if (!observed ||
+      cancel_requested_ || !FreshFrozenResumeFeedback() || !StopServo())
+    {Fail("FROZEN_RESUME_CURRENT_RGB_TF_REJECTED");return;}
+    PublishDiagnostic("FROZEN_WORLD_CENTER_RESTORED_ORIGINAL_STAMP_NO_NEW_DEPTH_NO_OLD_TRAJECTORY");
+    if (checkpoint_final_center_ready_ && FreshFaceInsideJaws()) {
+      geometry_msgs::msg::PoseStamped retreat;
+      if (!FrozenOriginalRetreat(retreat))
+      {Fail("FROZEN_RESUME_ORIGINAL_RETREAT_MISSING_NO_CLOSE");return;}
+      if (!ReviewFrozenRetreatBeforeClose(retreat))
+      {Fail("FROZEN_RESUME_RETREAT_REVIEW_FAILED_NO_CLOSE");return;}
+      FinishGraspAndLift(retreat);return;
+    }
+    // The ordinary target-directed method retains all original full planning,
+    // bounded RGB correction, capture, gentle-close, lift and release gates.
+    TargetDirectedPointGraspAndLift();
+  }
+
+  bool ReviewFrozenRetreatBeforeClose(const geometry_msgs::msg::PoseStamped & retreat)
+  {
+    // A short remaining descent no longer contains the original 24mm retreat
+    // as its pregrasp waypoint. Review that complete lift separately BEFORE
+    // closing, from fresh actual joints, with the original scene and limits.
+    const auto state=FreshMeasuredState("FROZEN_RESUME_RETREAT_REVIEW");
+    if (!state || cancel_requested_ || retreat.header.frame_id!=lift_reference_frame_) {return false;}
+    moveit_msgs::msg::RobotTrajectory reviewed;std::string rejection;
+    return PlanArmCartesianWaypointsFromState({retreat.pose},lift_reference_frame_,
+      "FROZEN_RESUME_RETREAT_REVIEW",state,reviewed) &&
+      RealTrajectoryWithinLimits(reviewed.joint_trajectory,rejection);
+  }
+
+  bool RetainOriginalRetreat(const geometry_msgs::msg::PoseStamped & candidate)
+  {
+    // A resume's pregrasp can be only a remaining-tail midpoint. Never replace
+    // the original full approach's exit intent with that midpoint or +24mm.
+    if (checkpoint_resume_active_) {
+      geometry_msgs::msg::PoseStamped retained;
+      return FrozenOriginalRetreat(retained);
+    }
+    const auto & p=candidate.pose;
+    if (cancel_requested_ || candidate.header.frame_id!=lift_reference_frame_ ||
+      lift_reference_frame_!="base_link" || !frozen_checkpoint::ValidRetreat(
+        {{p.position.x,p.position.y,p.position.z},
+         {p.orientation.x,p.orientation.y,p.orientation.z,p.orientation.w}})) {return false;}
+    checkpoint_original_retreat_=candidate;
+    checkpoint_original_retreat_.header.stamp={}; // Intent, not a fresh measurement.
+    checkpoint_original_retreat_ready_=true;return true;
+  }
+
+  bool FrozenOriginalRetreat(geometry_msgs::msg::PoseStamped & destination) const
+  {
+    if (cancel_requested_ || !checkpoint_original_retreat_ready_ ||
+      checkpoint_original_retreat_.header.frame_id!=lift_reference_frame_) {return false;}
+    const auto & p=checkpoint_original_retreat_.pose;
+    if (!frozen_checkpoint::ValidRetreat({{p.position.x,p.position.y,p.position.z},
+      {p.orientation.x,p.orientation.y,p.orientation.z,p.orientation.w}})) {return false;}
+    destination=checkpoint_original_retreat_;return true;
+  }
+
+  // Staged data-transfer helpers only. A restored model is NOT permission to
+  // start a worker or move. The resume caller must still gate journal, real
+  // feedback, current exact-image RGB/TF, planning scene and original jaw checks.
+  frozen_checkpoint::Model ExportFrozenModel(
+    const std::string & session,const std::string & geometry_sha256)
+  {
+    if (!checkpoint_model_committed_ || !LockedRgbContinuationReady())
+    {throw std::invalid_argument("No committed frozen center");}
+    frozen_checkpoint::Model m;m.session=session;m.geometry_sha256=geometry_sha256;
+    m.final_center_ready=checkpoint_final_center_ready_;
+    {
+      std::lock_guard<std::mutex> lock(target_mutex_);
+      m.cube=locked_center_;m.object_size=locked_object_size_m_;m.object_min_size=locked_object_min_size_m_;
+    }
+    m.calibration=near_last_full_rgb_view_.calibration;
+    m.width=near_last_full_rgb_view_.width;m.height=near_last_full_rgb_view_.height;
+    m.seed_box=near_seed_.box;m.seed_color_z=near_seed_.color_z;
+    m.last_box=near_last_visible_rgb_box_;m.last_rgb_stamp_ns=near_last_image_stamp_ns_;
+    m.camera_travel=near_camera_travel_m_;
+    m.seed_camera_origin=checkpoint_seed_camera_origin_;
+    m.last_camera_origin={near_last_camera_origin_.x(),near_last_camera_origin_.y(),near_last_camera_origin_.z()};
+    m.reviewed_allowance_ready=near_path_allowance_ready_;m.reviewed_max_age_s=near_path_max_age_s_;
+    m.reviewed_max_travel_m=near_path_max_travel_m_;m.reviewed_camera_travel_m=near_reviewed_camera_travel_m_;
+    m.checked_camera_offset=near_checked_camera_offset_;
+    m.original_retreat_ready=checkpoint_original_retreat_ready_;
+    if(m.original_retreat_ready) {
+      const auto & p=checkpoint_original_retreat_.pose;
+      if(checkpoint_original_retreat_.header.frame_id!="base_link")
+      {throw std::invalid_argument("Original retreat reference changed");}
+      m.original_retreat={{p.position.x,p.position.y,p.position.z},
+        {p.orientation.x,p.orientation.y,p.orientation.z,p.orientation.w}};
+    }
+    if (!frozen_checkpoint::Valid(m)) {throw std::invalid_argument("Incomplete frozen checkpoint");}
+    return m;
+  }
+
+  bool PersistFrozenModel()
+  {
+    if (checkpoint_session_.empty() && checkpoint_output_.empty()) {return true;}
+    if (checkpoint_session_.empty() || checkpoint_output_.empty() || checkpoint_geometry_.empty())
+    {return false;}
+    try {
+      const auto model=ExportFrozenModel(checkpoint_session_,checkpoint_geometry_);
+      const auto bytes=frozen_checkpoint::Encode(model);
+      struct stat saved{};
+      if (checkpoint_last_saved_path_==checkpoint_output_ && bytes==checkpoint_last_saved_payload_ &&
+        ::lstat(checkpoint_output_.c_str(),&saved)==0 && frozen_checkpoint::PrivateFile(saved) &&
+        std::size_t(saved.st_size)==bytes.size()) {return true;}
+      if (!frozen_checkpoint::Save(checkpoint_output_,model)) {return false;}
+      checkpoint_last_saved_path_=checkpoint_output_;checkpoint_last_saved_payload_=bytes;return true;
+    } catch (const std::exception & error) {
+      RCLCPP_ERROR(get_logger(),"Frozen checkpoint not committed: %s",error.what());return false;
+    }
+  }
+
+  bool FrozenModelMatchesConfiguration(const frozen_checkpoint::Model & m,
+    const std::string & session,const std::string & geometry_sha256)
+  {
+    if (!frozen_checkpoint::Valid(m) || m.session!=session || m.geometry_sha256!=geometry_sha256 ||
+      !geometric_center_grasp_enabled_ || !automatic_rgb_approach_enabled_ ||
+      !static_target_lock_ || !near_depth_rgb_tracking_enabled_ || p4_open_loop_enabled_ ||
+      cancel_requested_ || !CenterReferenceReady() || lift_reference_frame_!="base_link") {return false;}
+    {
+      std::lock_guard<std::mutex> lock(visual_mutex_);
+      const auto & a=near_calibration_;const auto & b=m.calibration;
+      if (!near_calibration_ready_ || a.width!=b.width || a.height!=b.height ||
+        a.fx!=b.fx || a.fy!=b.fy || a.cx!=b.cx || a.cy!=b.cy || a.mirror!=b.mirror ||
+        a.rotation!=b.rotation || a.translation!=b.translation || a.distortion!=b.distortion)
+      {return false;}
+    }
+    return true;
+  }
+
+  bool InstallFrozenModel(const frozen_checkpoint::Model & m,
+    const std::string & session,const std::string & geometry_sha256)
+  {
+    if (!FrozenModelMatchesConfiguration(m,session,geometry_sha256)) {return false;}
+    checkpoint_final_center_ready_=m.final_center_ready;
+    guidance_near_models_.clear();guidance_last_center_attempt_stamp_=0;
+    {
+      std::lock_guard<std::mutex> lock(target_mutex_);
+      locked_center_=m.cube;locked_center_valid_=true;
+      locked_target_reference_.header=m.cube.source.header;
+      locked_target_reference_.point=m.cube.source.point;
+      locked_object_size_m_=m.object_size;locked_object_min_size_m_=m.object_min_size;
+    }
+    near_seed_={m.seed_box,m.seed_color_z,true};
+    near_seed_stamp_ns_=near_seed_image_stamp_ns_=frozen_checkpoint::Stamp(m.cube.source.header.stamp);
+    near_last_image_stamp_ns_=near_last_command_image_stamp_ns_=m.last_rgb_stamp_ns;
+    near_last_visible_rgb_box_=m.last_box;
+    near_last_camera_origin_=tf2::Vector3(m.last_camera_origin[0],m.last_camera_origin[1],m.last_camera_origin[2]);
+    checkpoint_seed_camera_origin_=m.seed_camera_origin;near_camera_travel_m_=m.camera_travel;
+    checkpoint_original_retreat_ready_=m.original_retreat_ready;
+    checkpoint_original_retreat_={};
+    if(m.original_retreat_ready) {
+      checkpoint_original_retreat_.header.frame_id="base_link";
+      auto & p=checkpoint_original_retreat_.pose;
+      p.position.x=m.original_retreat.origin[0];p.position.y=m.original_retreat.origin[1];
+      p.position.z=m.original_retreat.origin[2];
+      p.orientation.x=m.original_retreat.orientation[0];p.orientation.y=m.original_retreat.orientation[1];
+      p.orientation.z=m.original_retreat.orientation[2];p.orientation.w=m.original_retreat.orientation[3];
+    }
+    near_path_allowance_ready_=m.reviewed_allowance_ready;near_path_max_age_s_=m.reviewed_max_age_s;
+    near_path_max_travel_m_=m.reviewed_max_travel_m;near_reviewed_camera_travel_m_=m.reviewed_camera_travel_m;
+    near_checked_camera_offset_=m.checked_camera_offset;
+    near_last_full_rgb_view_={};near_last_full_rgb_view_.valid=true;
+    near_last_full_rgb_view_.known_target_contour=true;near_last_full_rgb_view_.box=m.last_box;
+    near_last_full_rgb_view_.calibration=m.calibration;
+    near_last_full_rgb_view_.width=m.width;near_last_full_rgb_view_.height=m.height;
+    near_last_full_rgb_view_.stamp_ns=m.last_rgb_stamp_ns;
+    near_last_full_rgb_view_.geometric_center=m.cube;near_last_full_rgb_view_.geometric_center_valid=true;
+    near_last_full_rgb_view_.target_reference=Eigen::Vector3d(m.cube.source.point.x,m.cube.source.point.y,m.cube.source.point.z);
+    near_last_full_rgb_view_.camera_origin_reference=Eigen::Vector3d(m.last_camera_origin[0],m.last_camera_origin[1],m.last_camera_origin[2]);
+    checkpoint_model_committed_=true;
+    target_model_locked_=true;terminal_target_frozen_=true;coarse_depth_tracking_=false;
+    coarse_motion_in_progress_=false;coarse_localization_active_=false;near_depth_tracking_active_=true;
+    return true;
+  }
+
   bool LockedRgbContinuationReady() const
   {
     // Initial recognition/coarse depth still require their original shape gate.
@@ -1692,14 +2221,252 @@ private:
       near_last_full_rgb_view_.valid;
   }
 
+  matched_observation::Sample ObservationWaitFeedbackStatus(
+    std::vector<double> * actual = nullptr, int64_t * source_stamp_ns = nullptr)
+  {
+    std::lock_guard<std::mutex> lock(feedback_mutex_);
+    const auto & q = latest_joint_state_;
+    const auto stamp_ns = rclcpp::Time(q.header.stamp, get_clock()->get_clock_type()).nanoseconds();
+    const double age = (now().nanoseconds()-stamp_ns)*1e-9;
+    const bool received = joint_state_received_time_ != std::chrono::steady_clock::time_point{};
+    const double receipt_age = std::chrono::duration<double>(
+      std::chrono::steady_clock::now()-joint_state_received_time_).count();
+    std::vector<double> positions;
+    bool complete = stamp_ns > 0;
+    for (int axis=1; axis<=6; ++axis) {
+      positions.push_back(JointPosition(q, "joint"+std::to_string(axis)));
+      complete = complete && std::isfinite(positions.back());
+    }
+    const auto status = matched_observation::FeedbackSample(
+      received, age, receipt_age, complete, target_timeout_s_);
+    if (status != matched_observation::Sample::READY) {
+      RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+        "RGB_TF_WAIT_FEEDBACK_UNAVAILABLE stamp_ns=%ld source_age_s=%.6f receipt_age_s=%.6f "
+        "fresh_limit_s=%.6f received=%d trajectory_active=%d pause_ack=%d NO_AGE_EXTENSION",
+        stamp_ns, age, receipt_age, target_timeout_s_, received,
+        real_trajectory_observation_active_, real_trajectory_paused_for_observation_);
+      return status;
+    }
+    if (actual) {*actual=positions;}
+    if (source_stamp_ns) {*source_stamp_ns=stamp_ns;}
+    return status;
+  }
+
+  bool BeginMatchedObservationWait(bool wait_through_feedback_gaps = false)
+  {
+    const auto pause_started = std::chrono::steady_clock::now();
+    const auto pause_rejected = [this, pause_started](const char * reason) {
+        RCLCPP_ERROR(get_logger(), "RGB_TF_PAUSE_FAILED reason=%s elapsed_ms=%.3f",
+          reason, std::chrono::duration<double, std::milli>(
+            std::chrono::steady_clock::now()-pause_started).count());
+        PublishDiagnostic(std::string("RGB_TF_PAUSE_FAILED:")+reason);
+        return false;
+      };
+    // Also cancel the adapter's preceding completed/holding path before a
+    // preflight wait. Merely not publishing a new plan does not stop its output.
+    if (!real_trajectory_paused_for_observation_) {
+      if (!adapter_observation_pause_client_->service_is_ready())
+      {return pause_rejected("SERVICE_UNAVAILABLE");}
+      const auto reply_deadline = pause_started +
+        std::chrono::duration<double>(trajectory_feedback_timeout_s_);
+      RCLCPP_INFO(get_logger(), "RGB_TF_PAUSE_REQUEST response_wait_budget_s=%.3f "
+        "NO_NEW_TRAJECTORY_UNTIL_ACK", trajectory_feedback_timeout_s_);
+      auto future = adapter_observation_pause_client_->async_send_request(
+        std::make_shared<std_srvs::srv::Trigger::Request>());
+      const auto reply_wait = matched_observation::AwaitPauseReply(
+        [this]() {return rclcpp::ok() && !cancel_requested_;},
+        [&future]() {return future.wait_for(std::chrono::milliseconds(20)) == std::future_status::ready;},
+        [&]() {return !wait_through_feedback_gaps &&
+          std::chrono::steady_clock::now() >= reply_deadline;},
+        [this, pause_started]() {
+          if (std::chrono::steady_clock::now()-pause_started >= std::chrono::milliseconds(600)) {
+            RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+              "RGB_TF_PAUSE_AWAITING_ACK NO_NEW_TRAJECTORY NO_ASSUMED_HOLD NO_AGE_EXTENSION");
+          }
+        });
+      if (reply_wait != matched_observation::ReplyWait::READY) {
+        adapter_observation_pause_client_->remove_pending_request(future);
+        if (reply_wait == matched_observation::ReplyWait::CANCELLED)
+        {return pause_rejected("CANCELLED_OR_SHUTDOWN");}
+        return pause_rejected("RESPONSE_WAIT_BUDGET_EXPIRED");
+      }
+      const auto response = future.get();
+      if (!response || !response->success) {return pause_rejected("RESPONSE_REJECTED");}
+      if (!matched_observation::ParsePauseTarget(response->message, observation_pause_target_))
+      {return pause_rejected("INVALID_LAST_COMMAND_RECEIPT");}
+      if (cancel_requested_ || !rclcpp::ok()) {return pause_rejected("CANCELLED_OR_SHUTDOWN");}
+      RCLCPP_INFO(get_logger(), "RGB_TF_PAUSE_ACK elapsed_ms=%.3f message=%s",
+        std::chrono::duration<double, std::milli>(
+          std::chrono::steady_clock::now()-pause_started).count(), response->message.c_str());
+      real_trajectory_paused_for_observation_ = true;
+    }
+    // Ack discards the old path. A timing gap can now wait WITHOUT output;
+    // invalid feedback/cancellation still fail, and freshness is not relaxed.
+    auto deadline = std::chrono::steady_clock::now() +
+      std::chrono::duration<double>(trajectory_feedback_timeout_s_);
+    auto previous_feedback_check = std::chrono::steady_clock::now();
+    matched_observation::StationaryWindow stability;
+    while (rclcpp::ok() && !cancel_requested_ &&
+      (wait_through_feedback_gaps || std::chrono::steady_clock::now() < deadline)) {
+      std::vector<double> actual;
+      int64_t stamp_ns=0;
+      const auto feedback = ObservationWaitFeedbackStatus(&actual, &stamp_ns);
+      if (feedback == matched_observation::Sample::REJECTED)
+      {return pause_rejected("INVALID_ACTUAL_FEEDBACK");}
+      const auto feedback_checked = std::chrono::steady_clock::now();
+      // This opt-in is used only after a settle-feedback gap. Keep the old
+      // physical settling budget, but do not spend it while feedback is absent.
+      // A pending pause request is NOT resent; source/receipt ages stay intact.
+      if (wait_through_feedback_gaps &&
+        feedback == matched_observation::Sample::FEEDBACK_UNAVAILABLE) {
+        deadline += feedback_checked - previous_feedback_check;
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+          "SETTLE_WAIT_FRESH_FEEDBACK PAUSE_ACKNOWLEDGED NO_OUTPUT KEEP_TARGET_NO_AGE_EXTENSION");
+      }
+      previous_feedback_check = feedback_checked;
+      if (wait_through_feedback_gaps &&
+        feedback != matched_observation::Sample::FEEDBACK_UNAVAILABLE &&
+        feedback_checked >= deadline) {break;}
+      // Cancellation is not exact endpoint arrival. Keep command/actual
+      // compatibility at the ORIGINAL trajectory landing tolerance, separately
+      // from StationaryWindow's unchanged 0.002 rad / 0.5 s measured stability.
+      // The cancelled path still cannot be replayed; recovery replans from
+      // fresh actual state under the original path/collision/limit checks.
+      if (feedback == matched_observation::Sample::FEEDBACK_UNAVAILABLE ||
+        !matched_observation::PauseTargetReached(actual, observation_pause_target_,
+          trajectory_feedback_tolerance_rad_))
+      {stability.Reset();}
+      else if (stability.Observe(actual, stamp_ns, std::chrono::duration<double>(
+          std::chrono::steady_clock::now().time_since_epoch()).count()))
+      {break;}
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    if (cancel_requested_ || !rclcpp::ok()) {return pause_rejected("CANCELLED_OR_SHUTDOWN");}
+    if (std::chrono::steady_clock::now() >= deadline) {return pause_rejected("SETTLE_TIMEOUT");}
+    RCLCPP_INFO(get_logger(), "RGB_TF_PAUSE_SETTLED original_landing_tolerance_rad=%.6f "
+      "measured_stationary_tolerance_rad=0.002 measured_stationary_span_s=0.5 "
+      "REPLAN_FROM_ACTUAL_NOT_OLD_ENDPOINT", trajectory_feedback_tolerance_rad_);
+    PublishDiagnostic("RGB_TF_OLD_TRAJECTORY_CANCELLED_ACK_AND_SETTLED_NO_REPLAY");
+    if (!matched_observation_waiting_) {
+      {
+        std::lock_guard<std::mutex> lock(published_state_mutex_);
+        matched_observation_resume_state_ = last_published_state_;
+      }
+      matched_observation_waiting_ = true;
+      PublishState("WAITING_FOR_MATCHED_RGB_TF");
+      RCLCPP_INFO(get_logger(), "RGB_TF_WAIT_HOLD KEEP_TARGET_AND_STAGE NO_NEW_MOTION_OUTPUT");
+    }
+    return true;
+  }
+
   bool ObserveLockedTarget(
+    geometry_msgs::msg::PointStamped & reference, rclcpp::Time & image_time,
+    bool & predicted, geometry_msgs::msg::PolygonStamped * observed_box = nullptr,
+    sensor_msgs::msg::CameraInfo * observed_info = nullptr,
+    near_depth::Calibration * observed_calibration = nullptr,
+    LockedRgbView * observed_view = nullptr, bool allow_bounded_compensation = false,
+    bool wait_for_matching = true)
+  {
+    const auto attempt = [&]() {
+      const bool repair_history = geometric_center_grasp_enabled_ &&
+        automatic_rgb_approach_enabled_ && quality_driven_depth_stage_enabled_ &&
+        coarse_depth_tracking_ && !coarse_motion_in_progress_ && !terminal_target_frozen_ &&
+        !simulation_only_ && !p4_open_loop_enabled_ &&
+        reliable_depth_models_.size() == 3 && !ReliableDepthCentersConsistent();
+      if (repair_history) {
+        coarse_history_repair_waiting_ = true;
+        coarse_handoff_evidence_.Reset();  // An inconsistent group cannot vote to freeze.
+        const auto previous_source = reliable_depth_models_.back().view.stamp_ns;
+        auto draft = DraftCoarseObservation();
+        LockedRgbView candidate;
+        const bool evaluated = ObserveLockedTargetOnce(reference, image_time, predicted,
+          observed_box, observed_info, observed_calibration, &candidate,
+          allow_bounded_compensation, &draft);
+        near_observation_timing_unavailable_ = draft.near_observation_timing_unavailable_;
+        near_observation_feedback_unavailable_ = draft.near_observation_feedback_unavailable_;
+        const double age = (now()-image_time).seconds();
+        if (evaluated && !cancel_requested_ && rclcpp::ok() && candidate.valid &&
+          candidate.measured_rgbd && !candidate.recovering && candidate.geometric_center_valid &&
+          !predicted && candidate.stamp_ns > previous_source && age >= 0 && age <= target_timeout_s_ &&
+          ObservationWaitFeedbackStatus() == matched_observation::Sample::READY &&
+          draft.reliable_depth_models_.size() == 3 &&
+          draft.reliable_depth_models_.back().view.stamp_ns == candidate.stamp_ns)
+        {
+          // The complete original checks succeeded. Adopt ONLY the candidate
+          // history, not this draft's reference/seed/travel or a motion plan.
+          reliable_depth_models_ = std::move(draft.reliable_depth_models_);
+          RCLCPP_INFO(get_logger(), "COARSE_CENTER_HISTORY_REPAIR stamp=%ld consistent=%d "
+            "NEW_FULLY_CHECKED_CENTER_ONLY NO_LIVE_MOTION_MODEL_COMMIT",
+            candidate.stamp_ns, ReliableDepthCentersConsistent());
+        }
+        return false;  // Re-enter the normal original path with a fresh observation.
+      }
+      const bool observed = ObserveLockedTargetOnce(reference, image_time, predicted, observed_box,
+        observed_info, observed_calibration, observed_view, allow_bounded_compensation);
+      if (observed) {coarse_history_repair_waiting_ = false;}
+      return observed;
+    };
+    if (!wait_for_matching || !automatic_rgb_approach_enabled_ || simulation_only_ || p4_open_loop_enabled_ ||
+      !near_depth_tracking_active_ || !allow_bounded_compensation) {return attempt();}
+    return matched_observation::Wait(
+      [this]() {return rclcpp::ok() && !cancel_requested_;},
+      [&]() {
+        const auto before = ObservationWaitFeedbackStatus();
+        if (before != matched_observation::Sample::READY) {return before;}
+        const bool observed = attempt();
+        const auto after = ObservationWaitFeedbackStatus();
+        if (after != matched_observation::Sample::READY) {return after;}
+        if (observed) {return matched_observation::Sample::READY;}
+        if (near_observation_feedback_unavailable_)
+        {return matched_observation::Sample::FEEDBACK_UNAVAILABLE;}
+        return near_observation_timing_unavailable_ ?
+          matched_observation::Sample::TIMING_UNAVAILABLE : matched_observation::Sample::REJECTED;
+      },
+      [this]() {return BeginMatchedObservationWait();},
+      [this]() {
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+          "RGB_TF_WAIT_NEXT_FRESH_PAIR SAME_TARGET_NO_AGE_EXTENSION_NO_MOTION");
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      },
+      [this](bool waited) {
+        if (waited || matched_observation_waiting_) {
+          ++matched_observation_generation_;
+          matched_observation_waiting_ = false;
+          PublishState(matched_observation_resume_state_);
+          RCLCPP_INFO(get_logger(),
+            "RGB_TF_WAIT_RECOVERED generation=%zu FRESH_PAIR_REPLAN_FROM_ACTUAL_NO_OLD_PATH",
+            matched_observation_generation_);
+        }
+      });
+  }
+
+  bool ObserveLockedTargetOnce(
     geometry_msgs::msg::PointStamped & reference, rclcpp::Time & image_time,
     bool & predicted,
     geometry_msgs::msg::PolygonStamped * observed_box = nullptr,
     sensor_msgs::msg::CameraInfo * observed_info = nullptr,
     near_depth::Calibration * observed_calibration = nullptr,
-    LockedRgbView * observed_view = nullptr, bool allow_bounded_compensation = false)
+    LockedRgbView * observed_view = nullptr, bool allow_bounded_compensation = false,
+    CoarseObservationDraft * draft = nullptr)
   {
+    auto & locked_target_reference_ = draft ? draft->locked_target_reference_ : this->locked_target_reference_;
+    auto & near_seed_ = draft ? draft->near_seed_ : this->near_seed_;
+    auto & near_rgb_association_bad_frames_seen_ = draft ? draft->near_rgb_association_bad_frames_seen_ : this->near_rgb_association_bad_frames_seen_;
+    auto & near_last_bad_association_stamp_ns_ = draft ? draft->near_last_bad_association_stamp_ns_ : this->near_last_bad_association_stamp_ns_;
+    auto & near_seed_stamp_ns_ = draft ? draft->near_seed_stamp_ns_ : this->near_seed_stamp_ns_;
+    auto & near_seed_image_stamp_ns_ = draft ? draft->near_seed_image_stamp_ns_ : this->near_seed_image_stamp_ns_;
+    auto & near_last_image_stamp_ns_ = draft ? draft->near_last_image_stamp_ns_ : this->near_last_image_stamp_ns_;
+    auto & near_last_camera_origin_ = draft ? draft->near_last_camera_origin_ : this->near_last_camera_origin_;
+    auto & near_camera_travel_m_ = draft ? draft->near_camera_travel_m_ : this->near_camera_travel_m_;
+    auto & near_last_mode_predicted_ = draft ? draft->near_last_mode_predicted_ : this->near_last_mode_predicted_;
+    auto & near_view_recovery_ = draft ? draft->near_view_recovery_ : this->near_view_recovery_;
+    auto & near_last_visible_rgb_box_ = draft ? draft->near_last_visible_rgb_box_ : this->near_last_visible_rgb_box_;
+    auto & near_last_full_rgb_view_ = draft ? draft->near_last_full_rgb_view_ : this->near_last_full_rgb_view_;
+    auto & reliable_depth_models_ = draft ? draft->reliable_depth_models_ : this->reliable_depth_models_;
+    auto & near_observation_timing_unavailable_ = draft ? draft->near_observation_timing_unavailable_ : this->near_observation_timing_unavailable_;
+    auto & near_observation_feedback_unavailable_ = draft ? draft->near_observation_feedback_unavailable_ : this->near_observation_feedback_unavailable_;
+    near_observation_timing_unavailable_ = false;
+    near_observation_feedback_unavailable_ = false;
     predicted = false;
     if (!near_depth_rgb_tracking_enabled_ || !static_target_lock_ ||
       !target_model_locked_ || depth_only_target_enabled_) {return false;}
@@ -1711,7 +2478,10 @@ private:
     std::chrono::steady_clock::time_point received;
     {
       std::lock_guard<std::mutex> lock(visual_mutex_);
-      if (!near_calibration_ready_) {return false;}
+      if (!near_calibration_ready_) {
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+          "NEAR_RGB_REJECTED:DETECTOR_CALIBRATION_NOT_READY");return false;
+      }
       message = qualified_box_message_; info = raw_image_info_;
       received = qualified_box_received_; calibration = near_calibration_;
       if (LockedRgbContinuationReady() && raw_box_valid_ &&
@@ -1756,7 +2526,11 @@ private:
       if (observed_calibration) {*observed_calibration = calibration;}
     }
     auto steady = std::chrono::steady_clock::now();
-    const auto reject = [this](const char * reason) {
+    const auto reject = [&](const char * reason) {
+        near_observation_rejection_reason_ = reason;
+        near_observation_feedback_unavailable_ = std::strcmp(reason,"STALE_ACTUAL_FEEDBACK") == 0;
+        near_observation_timing_unavailable_ = std::strcmp(reason,"STALE_RGB") == 0 ||
+          std::strcmp(reason,"EXACT_IMAGE_TF_UNAVAILABLE") == 0;
         RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000, "NEAR_RGB_REJECTED:%s", reason);
         return false;
       };
@@ -1767,7 +2541,25 @@ private:
     double image_age = (now() - image_time).seconds();
     double receipt_age = std::chrono::duration<double>(steady - received).count();
     if (image_time.nanoseconds() <= 0 || image_age < 0 || image_age > target_timeout_s_ ||
-      receipt_age > target_timeout_s_) {return reject("STALE_RGB");}
+      receipt_age > target_timeout_s_) {
+      // Evidence on failure, not a freshness extension or a synthesized box.
+      int64_t raw_stamp = 0, qualified_stamp = 0, info_stamp = 0;
+      bool raw_valid = false;
+      std::size_t qualified_points = 0;
+      {
+        std::lock_guard<std::mutex> lock(visual_mutex_);
+        raw_stamp = raw_box_stamp_ns_; raw_valid = raw_box_valid_;
+        qualified_stamp = rclcpp::Time(qualified_box_message_.header.stamp).nanoseconds();
+        qualified_points = qualified_box_message_.polygon.points.size();
+        info_stamp = rclcpp::Time(raw_image_info_.header.stamp).nanoseconds();
+      }
+      RCLCPP_WARN(get_logger(),
+        "RGB_FRESHNESS_REJECT selected_stamp=%ld image_age_s=%.6f receipt_age_s=%.6f "
+        "raw_stamp=%ld raw_valid=%d qualified_stamp=%ld qualified_points=%zu info_stamp=%ld",
+        image_time.nanoseconds(), image_age, receipt_age, raw_stamp, raw_valid,
+        qualified_stamp, qualified_points, info_stamp);
+      return reject("STALE_RGB");
+    }
     if (image_time.nanoseconds() < near_last_image_stamp_ns_) {
       return reject("OUT_OF_ORDER_RGB");
     }
@@ -1804,7 +2596,7 @@ private:
       automatic_rgb_approach_enabled_ && quality_driven_depth_stage_enabled_ &&
       coarse_depth_tracking_ && coarse_motion_in_progress_;
     if (monitor_coarse_step_model && (cancel_requested_ || !rclcpp::ok())) {return false;}
-    const auto coarse_quality_declined = [this](const rgbd_observation::Snapshot & quality) {
+    const auto coarse_quality_declined = [&](const rgbd_observation::Snapshot & quality) {
         if (!coarse_depth_tracking_ || coarse_motion_in_progress_ ||
           !quality_driven_depth_stage_enabled_) {return false;}
         std::vector<rgbd_observation::Snapshot> history;
@@ -1825,13 +2617,24 @@ private:
         const double age = (now()-image_time).seconds();
         const double receipt_age_now = std::chrono::duration<double>(current-received).count();
         std::string missing;
+        bool optional_center_unavailable = false;
         {
           std::lock_guard<std::mutex> lock(target_mutex_);
           const auto rgbd = rgbd_observations_.find(image_time.nanoseconds());
           if (rgbd == rgbd_observations_.end()) {missing = "RGBD_CACHE_MISSING";}
-          else if (rgbd->second.first.qualified && !coarse_quality_declined(rgbd->second.first) &&
+          else if (rgbd->second.first.qualified && (!coarse_quality_declined(rgbd->second.first) || draft) &&
             center_observations_.find(image_time.nanoseconds()) == center_observations_.end())
-          {missing = "CENTER_CACHE_MISSING";}
+          {
+            // The fitted center arrives after RGB-D. Rough localisation used
+            // to skip this wait and repeatedly miss otherwise valid centers,
+            // leaving no reliable world model when close-range depth declined.
+            // Final/collecting stages remain strict. A rough-only fallback is
+            // still allowed within the original, UNEXTENDED source-age budget.
+            if (draft || !coarse_localization_active_ || collecting_terminal_center_ ||
+              center_observation::OptionalPairWindowOpen(age, receipt_age_now, target_timeout_s_))
+            {missing = "CENTER_CACHE_MISSING";}
+            else {optional_center_unavailable = true;}
+          }
           // A declined (even generically qualified) observation must reach
           // the original model handoff below, not wait for an unproducible
           // centre. Waiting cannot repair its measured support.
@@ -1855,7 +2658,11 @@ private:
           return false;
         }
         if (missing.empty()) {
-          if (waited) {
+          if (optional_center_unavailable) {
+            RCLCPP_INFO(get_logger(),
+              "AUTO1_COARSE_RGBD_ONLY_CENTER_NOT_READY image_stamp=%ld "
+              "image_age_s=%.6f NO_FINAL_CENTER_NO_CLOSE", image_time.nanoseconds(), age);
+          } else if (waited) {
             RCLCPP_INFO(get_logger(),
               "AUTO1_CENTER_PAIR_READY image_stamp=%ld waited_s=%.6f SAME_PINNED_IMAGE",
               image_time.nanoseconds(), std::chrono::duration<double>(current-started).count());
@@ -1882,9 +2689,11 @@ private:
     rgbd_observation::Snapshot quality;
     bool quality_matched = false;
     bool measured_same_image = false;
+    bool center_model_committed = false;
     {
       std::lock_guard<std::mutex> lock(target_mutex_);
       reference = locked_target_reference_;  // Immutable after the deliberate terminal commit.
+      center_model_committed = locked_center_valid_;
       measured = target_point_camera_;
       measured_size = target_size_;
       const auto fresh = [&](const auto & t) {
@@ -1909,8 +2718,20 @@ private:
       }
     }
     if (monitor_coarse_step_model) {measured_same_image = false;}
-    if (quality_matched) {
-      if (coarse_quality_declined(quality)) {
+    if (!draft && quality_matched && coarse_depth_tracking_ && !coarse_motion_in_progress_ &&
+      quality_driven_depth_stage_enabled_) {
+      const bool declined = coarse_quality_declined(quality);
+      const bool confirmed = coarse_handoff_evidence_.Observe(quality, declined,
+        ReliableDepthCentersConsistent(), target_timeout_s_);
+      if (declined) {
+        if (!confirmed) {
+          RCLCPP_INFO(get_logger(), "COARSE_RGBD_HANDOFF_PENDING stamp=%ld qualified=%d "
+            "samples=%.0f coverage=%.6f span=%.6f centers_consistent=%d "
+            "WAIT_NEW_QUALIFIED_FRAME_NO_FREEZE_NO_MOTION",
+            image_time.nanoseconds(), quality.qualified, quality.samples, quality.coverage,
+            quality.span, ReliableDepthCentersConsistent());
+          return reject("COARSE_DEPTH_HANDOFF_UNCONFIRMED_WAIT_NEW_FRAME");
+        }
         coarse_depth_quality_declined_ = true;
         RCLCPP_INFO(get_logger(), "COARSE_RGBD_QUALITY_HANDOFF stamp=%ld qualified=%d "
           "samples=%.0f coverage=%.6f span=%.6f KEEP_LAST_RELIABLE_WORLD_MODEL",
@@ -1974,7 +2795,8 @@ private:
         tf2::doTransform(measured, source_reference, transform);
         std::lock_guard<std::mutex> lock(target_mutex_);
         std::string reason;
-        if (!CenterForSurfaceLocked(source_reference, measured_center, &reason)) {
+        if (!CenterForSurfaceLocked(source_reference, measured_center, &reason) &&
+          !coarse_localization_active_) {
           RCLCPP_WARN(get_logger(),
             "AUTO1_CENTER_CHECK_REJECT image_stamp=%ld surface_stamp=%ld reason=%s "
             "surface_frame=%s measured_frame=%s image_age_s=%.6f",
@@ -2027,6 +2849,36 @@ private:
           box.bottom < expected.y - half_h || box.top > expected.y + half_h)
         {return reject("CLIPPED_RGB_IDENTITY_MISMATCH");}
         rgb_delta = {ray.x()-camera.point.x, ray.y()-camera.point.y, ray.z()-camera.point.z};
+      } else if (automatic_rgb_approach_enabled_ && geometric_center_grasp_enabled_ &&
+        terminal_target_frozen_ && center_model_committed &&
+        !coarse_depth_tracking_ && !p4_open_loop_enabled_) {
+        // Compare the same frozen cuboid's current-view RGB footprint, not
+        // the historical measured surface ray with a changing silhouette.
+        center_observation::Snapshot frozen;
+        bool matching_model = false;
+        {
+          std::lock_guard<std::mutex> lock(target_mutex_);
+          matching_model = locked_center_valid_ &&
+            SameCenterSurface(reference, locked_center_.source);
+          if (matching_model) {frozen = locked_center_;}
+        }
+        if (!matching_model) {return reject("FROZEN_RGB_CENTER_MODEL_MISMATCH");}
+        const auto local = TransformCenter(frozen, camera_from_reference);
+        std::array<std::array<double, 3>, 8> corners;
+        for (std::size_t i = 0; i < corners.size(); ++i) {
+          corners[i] = {local.corners[i].x, local.corners[i].y, local.corners[i].z};
+        }
+        near_depth::Projection expected;
+        if (!near_depth::FrozenCuboidRgbResidual(calibration,
+            {local.center.x, local.center.y, local.center.z}, corners, box,
+            info.width, info.height, rgb_delta, &expected)) {
+          return reject("FROZEN_RGB_CUBOID_PROJECTION_UNAVAILABLE");
+        }
+        RCLCPP_INFO(get_logger(), "FROZEN_RGB_CUBOID_REFERENCE image_stamp=%ld "
+          "measurement_stamp=%ld model_uv=(%.9f,%.9f) observed_uv=(%.9f,%.9f) "
+          "SAME_FROZEN_CENTER_AND_CORNERS_NOT_NEW_DEPTH",
+          image_time.nanoseconds(), rclcpp::Time(frozen.source.header.stamp).nanoseconds(),
+          expected.x, expected.y, (box.left+box.right)/2, (box.top+box.bottom)/2);
       } else if (!near_depth::RgbResidual(calibration,
           {camera.point.x, camera.point.y, camera.point.z}, box, info.width, info.height, rgb_delta))
       {return reject("INVALID_RGB_CORRECTION");}
@@ -2114,7 +2966,10 @@ private:
         if (const auto reason = near_depth::PredictionRejection(near_seed_, evidence, box, projection,
             target_timeout_s_,
             near_path_allowance_ready_ ? near_path_max_age_s_ : near_depth_prediction_max_age_s_,
-            near_path_allowance_ready_ ? near_path_max_travel_m_ : near_depth_prediction_max_travel_m_,
+            frozen_travel_review_only_ && checkpoint_resume_active_ && terminal_target_frozen_ &&
+              checkpoint_model_committed_ && !coarse_depth_tracking_ ?
+              std::max(near_path_max_travel_m_,evidence.camera_travel_m) :
+              (near_path_allowance_ready_ ? near_path_max_travel_m_ : near_depth_prediction_max_travel_m_),
             correction.norm(), visual_target_association_m_, recovering, info.width, info.height,
             allow_bounded_compensation, identity_continuous))
         {
@@ -2180,6 +3035,14 @@ private:
                 "same live RGB identity retained; frozen target and final jaw check unchanged.");
             }
           } else {
+            if (checkpoint_resume_active_ && !frozen_travel_review_only_ &&
+              !real_trajectory_observation_active_ && terminal_target_frozen_ &&
+              std::string(reason)=="PREDICTION_RANGE_EXHAUSTED" &&
+              evidence.seed_age_s<=near_path_max_age_s_ &&
+              evidence.camera_travel_m>near_path_max_travel_m_) {
+              frozen_travel_review_requested_=true;
+              PublishDiagnostic("FROZEN_OBSERVED_TRAVEL_REVIEW_REQUIRED_NO_OUTPUT");
+            }
             return reject(reason);
           }
         }
@@ -2201,7 +3064,8 @@ private:
       view.valid = true; view.recovering = recovering; view.box = box;
       view.known_target_contour = known_target_contour;
       view.measured_rgbd = measured_same_image;
-      if (need_measured_center) {
+      if (need_measured_center && measured_center.source.header.stamp == measured.header.stamp &&
+        !measured_center.source.header.frame_id.empty()) {
         view.geometric_center = measured_center;
         view.geometric_center_valid = true;
       }
@@ -2230,12 +3094,15 @@ private:
       if (!recovering) {near_last_full_rgb_view_ = view;}
       if (coarse_depth_tracking_ && !coarse_motion_in_progress_ &&
         quality_driven_depth_stage_enabled_ && quality_matched && quality.qualified &&
+        (!geometric_center_grasp_enabled_ || view.geometric_center_valid) &&
         view.measured_rgbd && (reliable_depth_models_.empty() ||
         view.stamp_ns > reliable_depth_models_.back().view.stamp_ns)) {
         reliable_depth_models_.push_back({reference, view, quality});
         if (reliable_depth_models_.size() > 3) {reliable_depth_models_.erase(reliable_depth_models_.begin());}
       }
       if (observed_view) {*observed_view = view;}
+      if (!frozen_travel_review_only_ && checkpoint_model_committed_ && terminal_target_frozen_ && !coarse_depth_tracking_ && !PersistFrozenModel())
+      {return reject("FROZEN_CHECKPOINT_NOT_COMMITTED");}
       return true;
     } catch (const tf2::TransformException & error) {
       RCLCPP_WARN(get_logger(), "NEAR_RGB_EXACT_TF_FAILED image_stamp=%ld error=%s",
@@ -2274,23 +3141,56 @@ private:
 
   bool WaitApproachVisualBox()
   {
-    const auto deadline = std::chrono::steady_clock::now() +
-      std::chrono::duration<double>(target_timeout_s_);
-    while (rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now() < deadline) {
-      visual_grasp::Box box{};
-      if (ReadVisualBox(box, false)) {
+    const auto frame_ready = [this]() {
+        visual_grasp::Box box{};
+        if (!ReadVisualBox(box, false)) {return false;}
         std::lock_guard<std::mutex> lock(visual_mutex_);
         const bool qualified_same_frame = qualified_box_message_.polygon.points.size() == 4 &&
           rclcpp::Time(qualified_box_message_.header.stamp).nanoseconds() == raw_box_stamp_ns_;
         const bool clipped_known_frame = qualified_box_message_.polygon.points.empty() &&
           near_last_full_rgb_view_.valid && near_depth::Cropped(raw_box_,
           raw_image_info_.width, raw_image_info_.height);
-        if (raw_box_stamp_ns_ > near_last_command_image_stamp_ns_ &&
-          (qualified_same_frame || clipped_known_frame || LockedRgbContinuationReady())) {return true;}
-      }
+        return raw_box_stamp_ns_ > near_last_command_image_stamp_ns_ &&
+          (qualified_same_frame || clipped_known_frame || LockedRgbContinuationReady());
+      };
+    const auto deadline = std::chrono::steady_clock::now() +
+      std::chrono::duration<double>(target_timeout_s_);
+    while (rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now() < deadline) {
+      if (frame_ready()) {return true;}
       std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
-    return false;
+    // The unchanged per-frame freshness limit is not an overall acquisition
+    // deadline. Only the original real AUTO1 near-approach may retain its task
+    // and wait; other modes keep the previous bounded behavior.
+    if (!rclcpp::ok() || cancel_requested_ || !automatic_rgb_approach_enabled_ ||
+      simulation_only_ || p4_open_loop_enabled_ || !near_depth_tracking_active_) {return false;}
+    return matched_observation::Wait(
+      [this]() {return rclcpp::ok() && !cancel_requested_;},
+      [&]() {
+        const auto before = ObservationWaitFeedbackStatus();
+        if (before != matched_observation::Sample::READY) {return before;}
+        const bool observed = frame_ready();
+        const auto after = ObservationWaitFeedbackStatus();
+        if (after != matched_observation::Sample::READY) {return after;}
+        return observed ? matched_observation::Sample::READY :
+          matched_observation::Sample::TIMING_UNAVAILABLE;
+      },
+      [this]() {return BeginMatchedObservationWait();},
+      [this]() {
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+          "RGB_APPROACH_WAIT_NEXT_FRESH_BOX SAME_TARGET_AND_STAGE NO_AGE_EXTENSION_NO_MOTION");
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+      },
+      [this](bool waited) {
+        if (waited || matched_observation_waiting_) {
+          ++matched_observation_generation_;
+          matched_observation_waiting_ = false;
+          PublishState(matched_observation_resume_state_);
+          RCLCPP_INFO(get_logger(),
+            "RGB_APPROACH_WAIT_RECOVERED generation=%zu RECHECK_ACTUAL_RGB_TF_NO_OLD_PATH",
+            matched_observation_generation_);
+        }
+      });
   }
 
   bool VisualFaceInReference(geometry_msgs::msg::PointStamped & result)
@@ -2392,6 +3292,12 @@ private:
            stage.rfind("AUTOMATIC_RGB_STEP_", 0) == 0;
   }
 
+  bool LevelTopDownActive() const
+  {
+    return !simulation_only_ && geometric_center_grasp_enabled_ &&
+           automatic_rgb_approach_enabled_ && terminal_target_frozen_ && !coarse_depth_tracking_;
+  }
+
   static geometry_msgs::msg::PoseStamped VisualTranslationPrefix(
     const geometry_msgs::msg::PoseStamped & target, const Eigen::Isometry3d & current,
     double tip_offset, double fraction, const grasp_geometry::Point * capture_reference = nullptr)
@@ -2422,6 +3328,17 @@ private:
       near_depth_tracking_active_ && !coarse_depth_tracking_;
   }
 
+  bool CanRetryVisualLocalOrientation(const std::string & stage, bool automatic_segment) const
+  {
+    // Reuse the same-tip local axes before centre freeze as well. Scaling the
+    // original turn cannot produce an alternative when coarse motion is straight.
+    // This does not enable fine-only translation shortening or travel allowances.
+    return CanRetryVisualTranslation(stage, automatic_segment) ||
+      (CanRetryVisualOrientation(stage, automatic_segment) && coarse_depth_tracking_ &&
+      coarse_motion_in_progress_ && !terminal_target_frozen_ &&
+      stage.rfind("AUTOMATIC_RGB_STEP_COARSE_", 0) == 0);
+  }
+
   bool ClipCheckedJointPrefix(trajectory_msgs::msg::JointTrajectory & trajectory,
     std::size_t accepted_points, const std::string & stage, bool automatic_segment)
   {
@@ -2440,10 +3357,26 @@ private:
     }
     try {
       const double arc = near_depth::ReviewedCameraArc(camera_path);
-      const auto budget = near_depth::ReserveReviewedTravel(near_reviewed_camera_travel_m_,
+      if (checkpoint_resume_active_ &&
+        (!std::isfinite(near_camera_travel_m_) || near_camera_travel_m_ < 0 ||
+        !std::isfinite(checkpoint_resume_max_travel_m_) || checkpoint_resume_max_travel_m_ <= 0)) {
+        throw std::invalid_argument("Invalid resumed measured travel or absolute cap");
+      }
+      const double charged = checkpoint_resume_active_ ?
+        std::max(near_reviewed_camera_travel_m_, near_camera_travel_m_) : near_reviewed_camera_travel_m_;
+      const auto budget = near_depth::ReserveReviewedTravel(charged,
         near_path_max_travel_m_, arc, near_depth_prediction_max_travel_m_);
+      // A microsegment alone cannot extend a resumed allowance. Request a full
+      // remaining-path review BEFORE output; do not charge this unissued plan.
+      if (checkpoint_resume_active_ && budget.first>checkpoint_resume_max_travel_m_+1e-12) {
+        frozen_travel_review_requested_=true;
+        frozen_travel_reservation_refused_=true;
+        PublishDiagnostic(stage+"_FROZEN_REMAINING_TRAVEL_REVIEW_REQUIRED_NO_OUTPUT");return false;
+      }
+      frozen_travel_reservation_refused_=false;
       near_reviewed_camera_travel_m_ = budget.first;
-      near_path_max_travel_m_ = budget.second;
+      near_path_max_travel_m_ = checkpoint_resume_active_ ?
+        std::min(budget.second, checkpoint_resume_max_travel_m_) : budget.second;
       RCLCPP_INFO(get_logger(), "%s REVIEWED_CAMERA_TRAVEL segment_arc=%.9f "
         "reviewed_total=%.9f measured_total=%.9f allowance=%.9f "
         "ORIGINAL_EPISODE_SLACK_NOT_NEW_DEPTH", stage.c_str(), arc,
@@ -2455,14 +3388,84 @@ private:
     }
   }
 
+  bool ReleaseUnissuedReviewedVisualCameraTravel(const std::string & stage,
+    bool automatic_segment, double previous_reviewed, double previous_limit)
+  {
+    if (!CanRetryVisualTranslation(stage, automatic_segment) || !near_path_allowance_ready_) {
+      return true;
+    }
+    // Called ONLY on ExecuteArmTrajectory's explicit pre-publication flag.
+    // Never refund emitted, interrupted or unknown-result trajectories.
+    for (double value : {previous_reviewed, previous_limit, near_camera_travel_m_}) {
+      if (!std::isfinite(value) || value < 0) {return false;}
+    }
+    const double charged = std::max(previous_reviewed, near_camera_travel_m_);
+    const double limit = std::max(previous_limit, charged);
+    if (previous_limit <= 0 || (checkpoint_resume_active_ &&
+      (!std::isfinite(checkpoint_resume_max_travel_m_) || checkpoint_resume_max_travel_m_ <= 0 ||
+      limit > checkpoint_resume_max_travel_m_+1e-12))) {return false;}
+    near_reviewed_camera_travel_m_ = charged;
+    near_path_max_travel_m_ = limit;
+    if (!PersistFrozenModel()) {
+      PublishDiagnostic(stage+"_UNISSUED_TRAVEL_CHECKPOINT_FAILED");return false;
+    }
+    PublishDiagnostic(stage+"_UNISSUED_TRAVEL_RELEASED_MEASURED_AND_PRIOR_ISSUED_RETAINED");
+    return true;
+  }
+
+  bool SearchCoarseLocalAttitude(
+    const geometry_msgs::msg::PoseStamped & target,
+    const std::shared_ptr<moveit::core::RobotState> & state,const std::string & stage,
+    double tip_limit,double angle_limit,trajectory_msgs::msg::JointTrajectory * completed,
+    geometry_msgs::msg::PoseStamped * selected_goal,bool * reachable_attitude_selected,
+    bool coarse_nullspace_escape,bool require_forward_progress,bool * planning_blocked,
+    bool * pre_output_replan = nullptr, bool * observation_replan = nullptr)
+  {
+    if (cancel_requested_) {return false;}
+    if (!completed || coarse_nullspace_escape || !coarse_depth_tracking_ ||
+      !coarse_motion_in_progress_ || terminal_target_frozen_ ||
+      stage.rfind("AUTOMATIC_RGB_STEP_COARSE_",0)!=0) {
+      if (planning_blocked) {*planning_blocked=true;}
+      return false;
+    }
+    const auto anchor=ApproachAnchor();
+    for (const double degrees : {-2.,2.,-5.,5.}) {
+      for (const int axis : {0,1}) {
+        const Eigen::Vector3d local_axis=axis==0 ?
+          Eigen::Vector3d::UnitX().eval() : Eigen::Vector3d::UnitY().eval();
+        const auto candidate=LocalVisualAttitudeAtSameTip(target,
+          gripper_tip_offset_m_,local_axis,degrees*std::acos(-1.)/180.,&anchor);
+        const auto label=stage+"_NULLSPACE_ESCAPE_"+(axis==0 ? "X_" : "Y_")+
+          std::to_string(static_cast<int>(degrees));
+        bool candidate_blocked=false;
+        if (ExecuteVisualPose(candidate,state,label,tip_limit,angle_limit,
+          completed,selected_goal,reachable_attitude_selected,true,
+          require_forward_progress,&candidate_blocked,pre_output_replan,
+          observation_replan)) {return true;}
+        // Never search another motion after output or a feedback failure.
+        if (cancel_requested_ || !candidate_blocked) {return false;}
+      }
+    }
+    PublishDiagnostic(stage+"_NO_OBSERVABLE_LOCAL_ESCAPE_HOLD");
+    if (planning_blocked) {*planning_blocked=true;}
+    return false;
+  }
+
   bool ExecuteVisualPose(
     const geometry_msgs::msg::PoseStamped & target,
     const std::shared_ptr<moveit::core::RobotState> & state, const std::string & stage,
     double tip_limit = .005, double angle_limit = .017453293,
     trajectory_msgs::msg::JointTrajectory * completed = nullptr,
     geometry_msgs::msg::PoseStamped * selected_goal = nullptr,
-    bool * reachable_attitude_selected = nullptr)
+    bool * reachable_attitude_selected = nullptr,
+    bool coarse_nullspace_escape = false, bool require_forward_progress = false,
+    bool * planning_blocked = nullptr, bool * pre_output_replan = nullptr,
+    bool * observation_replan = nullptr)
   {
+    if (planning_blocked) {*planning_blocked=false;}
+    if (pre_output_replan) {*pre_output_replan=false;}
+    if (observation_replan) {*observation_replan=false;}
+    if (frozen_travel_review_only_) {return false;}
     moveit_msgs::msg::RobotTrajectory plan;
     // Analysis topic only: expose the EXACT requested pose before planning.
     // It is not an adapter command and cannot execute a failed path.
@@ -2489,7 +3492,8 @@ private:
     if (planned && !RealTrajectoryWithinLimits(plan.joint_trajectory, rejection, inward_start)) {
       PublishDiagnostic(stage + ":" + rejection); planned = false;
     }
-    if (!planned && CanRetryVisualOrientation(stage, completed != nullptr)) {
+    if (!planned && !coarse_nullspace_escape && !LevelTopDownActive() &&
+      CanRetryVisualOrientation(stage, completed != nullptr)) {
       const Eigen::Isometry3d current = state->getGlobalLinkTransform(target.header.frame_id).inverse() *
         state->getGlobalLinkTransform(end_effector_link_);
       // Try smaller toward-target turns first, then bounded reverse turns.
@@ -2518,10 +3522,11 @@ private:
         break;
       }
     }
-    // Only frozen fine RGB approach, not coarse depth tracking or preview.
-    // Independent local axes can avoid a joint-bound branch that scaling the
-    // original turn cannot. Full plans still pass all unchanged prefix checks.
-    if (!planned && CanRetryVisualTranslation(stage, completed != nullptr)) {
+    // Independent local axes also let a straight coarse step redistribute
+    // joint motion. Preserve the requested capture point, then retain every
+    // existing full-plan, collision, position and executed-prefix step check.
+    if (!planned && !coarse_nullspace_escape && !LevelTopDownActive() &&
+      CanRetryVisualLocalOrientation(stage, completed != nullptr)) {
       for (const double degrees : {-2., 2., -5., 5.}) {
         for (const int axis : {0, 1}) {
           const Eigen::Vector3d local_axis = axis == 0 ?
@@ -2577,7 +3582,10 @@ private:
         break;
       }
     }
-    if (!planned) {return false;}
+    if (!planned) {
+      if (planning_blocked) {*planning_blocked=true;}
+      return false;
+    }
     const auto start_pose = state->getGlobalLinkTransform(end_effector_link_);
     const Eigen::Vector3d local_tip(0, 0, gripper_tip_offset_m_);
     const Eigen::Vector3d local_capture(anchor[0], anchor[1], anchor[2]);
@@ -2603,7 +3611,10 @@ private:
         if (ClipCheckedJointPrefix(plan.joint_trajectory, accepted_points, stage, completed != nullptr)) {
           break;
         }
-        PublishDiagnostic(stage + "_JOINT_TRAVEL_LIMIT"); return false;
+        PublishDiagnostic(stage + "_JOINT_TRAVEL_LIMIT");
+        return SearchCoarseLocalAttitude(target,state,stage,tip_limit,angle_limit,
+          completed,selected_goal,reachable_attitude_selected,coarse_nullspace_escape,
+          require_forward_progress,planning_blocked,pre_output_replan,observation_replan);
       }
       planned.update();
       const auto & pose = planned.getGlobalLinkTransform(end_effector_link_);
@@ -2630,7 +3641,10 @@ private:
           PublishDiagnostic(stage + "_CHECKED_PREFIX_CLIPPED_REPLAN_NEXT_FRAME");
           break;
         }
-        PublishDiagnostic(stage + "_POSE_STEP_BOUND_REJECTED"); return false;
+        PublishDiagnostic(stage + "_POSE_STEP_BOUND_REJECTED");
+        return SearchCoarseLocalAttitude(target,state,stage,tip_limit,angle_limit,
+          completed,selected_goal,reachable_attitude_selected,coarse_nullspace_escape,
+          require_forward_progress,planning_blocked,pre_output_replan,observation_replan);
       }
       const auto checked_camera = pose * camera_offset;
       reviewed_camera_path.push_back({checked_camera.x(), checked_camera.y(), checked_camera.z()});
@@ -2641,23 +3655,74 @@ private:
     if (inward_start && !RealTrajectoryWithinLimits(plan.joint_trajectory, rejection, inward_start)) {
       PublishDiagnostic(stage + ":" + rejection); return false;
     }
+    if (completed && coarse_depth_tracking_ && coarse_motion_in_progress_ &&
+      !terminal_target_frozen_ && stage.rfind("AUTOMATIC_RGB_STEP_COARSE_", 0) == 0) {
+      moveit::core::RobotState endpoint(*state);
+      const auto & end = plan.joint_trajectory.points.back();
+      for (std::size_t i=0; i<plan.joint_trajectory.joint_names.size(); ++i) {
+        endpoint.setVariablePosition(plan.joint_trajectory.joint_names[i],end.positions[i]);
+      }
+      endpoint.update();
+      const auto & finish=endpoint.getGlobalLinkTransform(end_effector_link_);
+      const Eigen::Vector3d start_capture=start_pose*local_capture;
+      const Eigen::Vector3d finish_capture=finish*local_capture;
+      const double turn=Eigen::Quaterniond(start_pose.rotation()).angularDistance(
+        Eigen::Quaterniond(finish.rotation()));
+      const auto & frame=state->getGlobalLinkTransform(target.header.frame_id);
+      const Eigen::Quaterniond wanted_q(target.pose.orientation.w,target.pose.orientation.x,
+        target.pose.orientation.y,target.pose.orientation.z);
+      const Eigen::Vector3d wanted_capture=frame*(Eigen::Vector3d(target.pose.position.x,
+        target.pose.position.y,target.pose.position.z)+wanted_q.normalized()*local_capture);
+      const bool forward_ok=!require_forward_progress || visual_grasp::CoarseForwardProgress(
+        {start_capture.x(),start_capture.y(),start_capture.z()},
+        {finish_capture.x(),finish_capture.y(),finish_capture.z()},
+        {wanted_capture.x(),wanted_capture.y(),wanted_capture.z()});
+      if (!visual_grasp::ObservableCoarseStep(
+        {start_capture.x(),start_capture.y(),start_capture.z()},
+        {finish_capture.x(),finish_capture.y(),finish_capture.z()},turn) || !forward_ok) {
+        PublishDiagnostic(stage+"_NULLSPACE_PREFIX_NO_OUTPUT");
+        return SearchCoarseLocalAttitude(target,state,stage,tip_limit,angle_limit,
+          completed,selected_goal,reachable_attitude_selected,coarse_nullspace_escape,
+          require_forward_progress,planning_blocked,pre_output_replan,observation_replan);
+      }
+      RCLCPP_INFO(get_logger(),"%s COARSE_CHECKED_PREFIX capture_displacement=%.9f tool_turn=%.9f",
+        stage.c_str(),(finish_capture-start_capture).norm(),turn);
+    }
     const auto before_output = FreshMeasuredState(stage + "_BEFORE_OUTPUT");
-    if (!before_output) {return false;}
+    if (!before_output) {
+      if (pre_output_replan && !cancel_requested_ && rclcpp::ok()) {*pre_output_replan=true;}
+      return false;
+    }
     for (const auto & name : plan.joint_trajectory.joint_names) {
       if (std::abs(before_output->getVariablePosition(name) -
           state->getVariablePosition(name)) > (completed ? trajectory_feedback_tolerance_rad_ : .002)) {
         RCLCPP_WARN(get_logger(), "%s start changed: %s planned=%.9f measured=%.9f",
           stage.c_str(), name.c_str(), state->getVariablePosition(name),
           before_output->getVariablePosition(name));
-        PublishDiagnostic(stage + "_START_FEEDBACK_CHANGED"); return false;
+        PublishDiagnostic(stage + "_START_FEEDBACK_CHANGED");
+        if (pre_output_replan && !cancel_requested_ && rclcpp::ok()) {*pre_output_replan=true;}
+        return false;
       }
     }
     // Only after full planning, original limits/step checks, suffix clipping
     // and fresh start feedback. Nothing reserves a failed or unexecuted suffix.
+    const double previous_reviewed_travel = near_reviewed_camera_travel_m_;
+    const double previous_travel_limit = near_path_max_travel_m_;
     if (!ReserveReviewedVisualCameraTravel(stage, completed != nullptr, reviewed_camera_path)) {
       return false;
     }
-    if (!ExecuteArmTrajectory(plan.joint_trajectory)) {return false;}
+    bool observation_unavailable_before_output=false, observation_interrupted=false;
+    if (!ExecuteArmTrajectory(plan.joint_trajectory,&observation_unavailable_before_output,
+        &observation_interrupted)) {
+      if (observation_unavailable_before_output &&
+        !ReleaseUnissuedReviewedVisualCameraTravel(stage, completed != nullptr,
+          previous_reviewed_travel, previous_travel_limit)) {return false;}
+      if (observation_replan && observation_interrupted && !cancel_requested_ && rclcpp::ok())
+      {*observation_replan=true;}
+      if (pre_output_replan && observation_unavailable_before_output &&
+        !cancel_requested_ && rclcpp::ok()) {*pre_output_replan=true;}
+      return false;
+    }
     const auto & end = plan.joint_trajectory.points.back();
     const auto deadline = std::chrono::steady_clock::now() +
       std::chrono::duration<double>(trajectory_feedback_timeout_s_);
@@ -2666,7 +3731,23 @@ private:
     std::vector<double> settled_positions;
     while (rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now() < deadline) {
       const auto measured = FreshMeasuredState(stage + "_SETTLE");
-      if (!measured) {return false;}
+      if (!measured) {
+        // The path has been emitted: never treat a feedback gap as permission
+        // to try another pose immediately. Cancel that adapter path, confirm
+        // fresh actual stability, then let the existing caller replan once.
+        // Structural/model errors and all non-AUTO1 paths keep their rejection.
+        if (observation_replan && automatic_rgb_approach_enabled_ &&
+          near_depth_tracking_active_ && !simulation_only_ && !p4_open_loop_enabled_ &&
+          rclcpp::ok() && !cancel_requested_ && arm_ && arm_->getRobotModel() &&
+          ObservationWaitFeedbackStatus() != matched_observation::Sample::REJECTED) {
+          PublishDiagnostic(stage + "_WAIT_FEEDBACK_CANCEL_OLD_PATH_KEEP_TARGET");
+          if (BeginMatchedObservationWait(true)) {
+            *observation_replan = true;
+            PublishDiagnostic(stage + "_FEEDBACK_RECOVERED_REPLAN_FROM_ACTUAL_NO_REPLAY");
+          }
+        }
+        return false;
+      }
       bool reached = true;
       for (std::size_t i = 0; i < plan.joint_trajectory.joint_names.size(); ++i) {
         reached = reached && std::abs(measured->getVariablePosition(
@@ -2885,8 +3966,12 @@ private:
     }
     const auto color = (candidate * tool_to_color).inverse() * gaze_target;
     if (color.z() <= .001) {return false;}
-    double u = c.fx*color.x()/color.z() + c.cx;
-    const double v = c.fy*color.y()/color.z() + c.cy;
+    // The guard sees the same RAW color image as association and closure.
+    double xd, yd;
+    if (!color_lens::Distort(color.x()/color.z(), color.y()/color.z(),
+        c.distortion, xd, yd)) {return false;}
+    double u = c.fx*xd + c.cx;
+    const double v = c.fy*yd + c.cy;
     if (c.mirror) {u = c.width - 1 - u;}
     const double x = u/(c.width-1)*(view.width-1)/view.width;
     const double y = v/(c.height-1)*(view.height-1)/view.height;
@@ -2900,17 +3985,20 @@ private:
     double ray_u = desired_x*view.width*(c.width-1)/(view.width-1);
     const double ray_v = desired_y*view.height*(c.height-1)/(view.height-1);
     if (c.mirror) {ray_u = c.width - 1 - ray_u;}
+    double ray_x, ray_y;
+    if (!color_lens::Undistort((ray_u-c.cx)/c.fx, (ray_v-c.cy)/c.fy,
+        c.distortion, ray_x, ray_y)) {return false;}
     if (geometric_center_grasp_enabled_) {
       // View-only turns preserve c_G; never translate away from C merely to
       // centre the image or restore full view. Original identity checks stay.
       return visual_grasp::AimCameraAtFixedTip(nominal, camera_pose,
         {gaze_target.x(), gaze_target.y(), gaze_target.z()},
-        {(ray_u-c.cx)/c.fx, (ray_v-c.cy)/c.fy, 1}, ApproachAnchor());
+        {ray_x, ray_y, 1}, ApproachAnchor());
     }
     bool translated = false;
     const bool aimed = visual_grasp::AimCameraWithTranslation(nominal, camera_pose,
       {view.target_reference.x(), view.target_reference.y(), view.target_reference.z()},
-      {(ray_u-c.cx)/c.fx, (ray_v-c.cy)/c.fy, 1}, gripper_tip_offset_m_,
+      {ray_x, ray_y, 1}, gripper_tip_offset_m_,
       .01745329252, near_depth_prediction_max_travel_m_, translated);
     PublishDiagnostic(aimed ? (translated ? "RGB_CENTER_JOINT_POSITION_ATTITUDE_RECOVERY" :
       "RGB_CENTER_TIP_PATH_PRESERVED") : "RGB_CENTER_RECOVERY_NO_FEASIBLE_GEOMETRY");
@@ -2942,6 +4030,37 @@ private:
       position, angle, completed);
   }
 
+  static bool RgbCaptureWaypointReached(
+    const grasp_geometry::DirectedPose & current,
+    const grasp_geometry::DirectedPose & nominal, const grasp_geometry::Point & anchor,
+    double position_tolerance, double angle_tolerance, double depth_tolerance,
+    const grasp_geometry::DirectedPose * completed_reachable = nullptr)
+  {
+    namespace gg = grasp_geometry;
+    if (!std::isfinite(depth_tolerance) || depth_tolerance <= 0. ||
+      depth_tolerance > position_tolerance ||
+      !RgbWaypointReached(current, nominal, anchor, position_tolerance,
+        angle_tolerance, completed_reachable)) {return false;}
+    const auto a = gg::ReferencePoint(current, anchor);
+    const auto b = gg::ReferencePoint(nominal, anchor);
+    const gg::Point remaining{b[0]-a[0], b[1]-a[1], b[2]-a[2]};
+    const auto axis = gg::Rotate(current.orientation, {0, 0, 1});
+    return std::abs(gg::Dot(remaining, axis)) <= depth_tolerance;
+  }
+
+  bool MeasuredToolPoseInReference(const moveit::core::RobotState & state,
+    Eigen::Isometry3d & pose) const
+  {
+    const auto & model = state.getRobotModel();
+    if (!model->hasLinkModel(lift_reference_frame_) || !model->hasLinkModel(end_effector_link_))
+    {return false;}
+    // getGlobalLinkTransform is in the model root, NOT automatically in the
+    // target's base_link frame. An external base mount makes these differ.
+    pose = state.getGlobalLinkTransform(lift_reference_frame_).inverse() *
+      state.getGlobalLinkTransform(end_effector_link_);
+    return pose.matrix().allFinite();
+  }
+
   void AutomaticRgbApproach(
     const std::vector<geometry_msgs::msg::Pose> & pre_waypoints,
     const std::vector<geometry_msgs::msg::Pose> & descent_waypoints,
@@ -2956,6 +4075,7 @@ private:
     }
     std::vector<geometry_msgs::msg::Pose> waypoints = pre_waypoints;
     waypoints.insert(waypoints.end(), descent_waypoints.begin(), descent_waypoints.end());
+    const auto original_waypoints=waypoints;  // Never accumulate candidate pitch.
     const double angle_limit = .01745329252;
     double camera_arc = 0, tip_arc = 0, angle_arc = 0, planned_seconds = 0;
     Eigen::Isometry3d tool_to_camera = Eigen::Isometry3d::Identity();
@@ -3008,13 +4128,30 @@ private:
       iterations < 1 || camera_arc < 0 || age <= 0) {
       Fail("AUTOMATIC_RGB_PATH_BUDGET_INVALID"); return;
     }
-    near_path_max_travel_m_ = near_camera_travel_m_ + camera_arc + extra;
-    near_reviewed_camera_travel_m_ = near_camera_travel_m_;
+    // Reservation can precede measured motion. After a restart conservatively
+    // charge both, including an interrupted segment, instead of refunding it.
+    const double consumed_travel=checkpoint_resume_active_ ?
+      std::max(near_camera_travel_m_,near_reviewed_camera_travel_m_) : near_camera_travel_m_;
+    double new_max_travel=consumed_travel+camera_arc+extra;
+    double new_max_age=std::max(near_depth_prediction_max_age_s_,age+
+      (now().nanoseconds()-near_seed_stamp_ns_)*1e-9);
+    if (checkpoint_resume_active_ && !frozen_checkpoint::ReconcileReviewedRemainingBudget(near_path_allowance_ready_,
+      near_path_max_age_s_,near_path_max_travel_m_,(now().nanoseconds()-near_seed_stamp_ns_)*1e-9,
+      consumed_travel,planned_seconds,camera_arc,new_max_age,new_max_travel))
+    {Fail("FROZEN_RESUME_REMAINING_BUDGET_REJECTED");return;}
+    near_path_max_travel_m_ = new_max_travel;
+    if (checkpoint_resume_active_) {checkpoint_resume_max_travel_m_=new_max_travel;}
+    near_reviewed_camera_travel_m_ = consumed_travel;
     near_checked_camera_offset_ = {tool_to_camera.translation().x(),
       tool_to_camera.translation().y(), tool_to_camera.translation().z()};
-    near_path_max_age_s_ = std::max(near_depth_prediction_max_age_s_, age +
-      (now().nanoseconds() - near_seed_stamp_ns_) * 1e-9);
+    near_path_max_age_s_ = new_max_age;
     near_path_allowance_ready_ = true;
+    geometry_msgs::msg::PoseStamped original_retreat;
+    original_retreat.header.frame_id=lift_reference_frame_;
+    original_retreat.pose=pre_waypoints.back();
+    if(!RetainOriginalRetreat(original_retreat))
+    {Fail("FROZEN_RESUME_ORIGINAL_RETREAT_MISSING_NO_CLOSE");return;}
+    if (!PersistFrozenModel()) {Fail("FROZEN_CHECKPOINT_NOT_COMMITTED");return;}
     RCLCPP_INFO(get_logger(),
       "AUTOMATIC_RGB_CHECKED_PATH camera_arc=%.4f tip_arc=%.4f extra=%.4f max_steps=%.0f",
       camera_arc, tip_arc, extra, iterations);
@@ -3035,24 +4172,48 @@ private:
     std::size_t completed_reachable_cursor = waypoints.size() + 1;
     for (std::size_t step = 0; rclcpp::ok() && !cancel_requested_ &&
       visual_grasp::ApproachCycleActive(cursor, waypoints.size(), continue_capture,
-      step, cycle_limit); ++step)
+      step, cycle_limit);)
     {
       if (!WaitApproachVisualBox()) {Fail("AUTOMATIC_RGB_FRESH_TARGET_UNAVAILABLE"); return;}
-      const auto state = FreshMeasuredState("AUTOMATIC_RGB_APPROACH");
       Eigen::Vector3d correction;
       LockedRgbView view;
-      if (!state || !LockedRgbCorrection(correction, &view)) {
+      if (!LockedRgbCorrection(correction, &view)) {
+        if (frozen_travel_review_requested_ && !cancel_requested_ && rclcpp::ok()) {
+          if (!ReviewFrozenRemainingTravel(waypoints,cursor,pre_waypoints.size(),tool_to_camera)) {
+            if (!cancel_requested_ && rclcpp::ok()) {Fail("FROZEN_REMAINING_TRAVEL_REVIEW_INVALID");}
+            return;
+          }
+          completed_reachable_cursor=waypoints.size()+1;
+          continue;
+        }
         Fail("AUTOMATIC_RGB_LOCKED_OBSERVATION_UNAVAILABLE"); return;
       }
-      const auto & fk = state->getGlobalLinkTransform(end_effector_link_);
+      const auto state = FreshMeasuredState("AUTOMATIC_RGB_APPROACH");
+      if (!state) {Fail("AUTOMATIC_RGB_LOCKED_OBSERVATION_UNAVAILABLE"); return;}
+      Eigen::Isometry3d fk;
+      if (!MeasuredToolPoseInReference(*state, fk)) {
+        Fail("AUTOMATIC_RGB_REFERENCE_FRAME_UNAVAILABLE"); return;
+      }
       const Eigen::Quaterniond q(fk.rotation());
       const gg::DirectedPose current{{fk.translation().x(), fk.translation().y(), fk.translation().z()},
         {q.x(), q.y(), q.z(), q.w()}};
       const bool capture_phase = cursor == waypoints.size();
+      if (!checkpoint_final_center_ready_) {
+        const int promoted=TryFinalizeGuidanceCenter(view.stamp_ns);
+        if(promoted<0) {Fail("GUIDANCE_FINAL_CENTER_COMMIT_FAILED_NO_CLOSE");return;}
+        if(promoted>0) {TargetDirectedPointGraspAndLift();return;}
+        // The already checked high path is steering only. Never execute its
+        // old-model descent, even if that model's internal jaw check passes.
+        if(cursor>=pre_waypoints.size()) {
+          if(!WaitFinalizeGuidanceCenter())
+          {if(!cancel_requested_)Fail("GUIDANCE_NEAR_CENTER_UNAVAILABLE_NO_CLOSE");return;}
+          TargetDirectedPointGraspAndLift();return;
+        }
+      }
       // Stop approaching as soon as the original capture checks pass, even
       // before the last waypoint or with a partially clipped, associated cube.
       // A nonempty executed trajectory retains the original landing review.
-      if (view.valid && !last_trajectory.points.empty() && FreshFaceInsideJaws()) {
+      if (checkpoint_final_center_ready_ && view.valid && !last_trajectory.points.empty() && FreshFaceInsideJaws()) {
         capture_confirmed = true;
         RCLCPP_INFO(get_logger(), "AUTOMATIC_RGB_EARLY_CAPTURE_CONFIRMED waypoint=%zu/%zu "
           "ORIGINAL_JAW_CHECKS_NO_FULL_VIEW_REQUIREMENT", cursor, waypoints.size());
@@ -3069,6 +4230,9 @@ private:
       const auto & pose = waypoints[std::min(cursor, waypoints.size() - 1)];
       gg::DirectedPose nominal{{pose.position.x, pose.position.y, pose.position.z},
         {pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w}};
+      // Do not let image-position residuals move the lift/attitude-establishment
+      // stages downward or sideways. The checked high path comes first.
+      if (LevelTopDownActive() && cursor < pre_waypoints.size()) {correction.setZero();}
       const double scale = correction.norm() > extra ? extra / correction.norm() : 1.;
       if (scale < 1) {
         RCLCPP_INFO(get_logger(), "RGB_CORRECTION_CLAMPED estimate=%.6f applied=%.6f "
@@ -3081,7 +4245,10 @@ private:
       // is not used as new depth; keep the checked path and bounded correction
       // instead of replacing forward motion with full-view restoration.
       for (int i = 0; i < 3; ++i) {nominal.origin[i] += correction[i]*scale;}
-      const bool gaze = GuardApproachView(nominal, tool_to_camera, view, desired);
+      // The checked high-level orientation belongs to the grasp, not the
+      // camera. RGB still corrects translation using the frozen 3-D model.
+      const bool gaze = !LevelTopDownActive() &&
+        GuardApproachView(nominal, tool_to_camera, view, desired);
       gg::DirectedPose goal;
       try {
         goal = visual_grasp::CorrectedPoseStep(current, nominal,
@@ -3095,8 +4262,18 @@ private:
       // may be skipped under the original 10mm/0.12rad landing tolerance.
       const bool view_motion = capture_phase && gaze && !RgbWaypointReached(current, goal,
         ApproachAnchor(), 1e-6, 1e-6);
-      if (!view_motion && RgbWaypointReached(current, nominal, ApproachAnchor(),
-        grasp_landing_tolerance_m_, grasp_landing_orientation_tolerance_rad_, selected)) {
+      // A final corrected goal still several mm away is not reached merely
+      // because it fits the 10mm intermediate-waypoint sphere. Use the existing
+      // capture depth tolerance at the terminal goal, without changing the
+      // earlier route, step bounds, collision checks or finite motion budget.
+      const double waypoint_angle_tolerance = LevelTopDownActive() ? angle_limit :
+        grasp_landing_orientation_tolerance_rad_;
+      const bool waypoint_reached = center_capture && capture_phase ?
+        RgbCaptureWaypointReached(current, nominal, ApproachAnchor(), grasp_landing_tolerance_m_,
+          waypoint_angle_tolerance, center_capture_depth_tolerance_m_, selected) :
+        RgbWaypointReached(current, nominal, ApproachAnchor(), grasp_landing_tolerance_m_,
+          waypoint_angle_tolerance, selected);
+      if (!view_motion && waypoint_reached) {
         if (capture_phase) {
           // No unverified forward distance is invented. Wait for another
           // fresh image within the SAME finite cycle/motion/travel budgets.
@@ -3108,7 +4285,7 @@ private:
             selected ? "COMPLETED_REACHABLE" : "NOMINAL");
           ++cursor; completed_reachable_cursor = waypoints.size() + 1;
         }
-        continue;
+        ++step;continue;
       }
       if (motion_steps >= motion_limit) {
         Fail("AUTOMATIC_RGB_CHECKED_MOTION_BUDGET_EXHAUSTED_NO_CLOSE"); return;
@@ -3132,10 +4309,47 @@ private:
       ++motion_steps;
       RCLCPP_INFO(get_logger(), "AUTOMATIC_RGB_MOTION_BUDGET commands=%zu/%zu cycle=%zu/%zu "
         "WAYPOINT_CHECKS_NOT_MOTION", motion_steps, motion_limit, step, cycle_limit);
+      bool pre_output_replan=false, observation_replan=false, planning_blocked=false;
+      const auto generation_before_plan = matched_observation_generation_;
+      frozen_travel_reservation_refused_=false;
       if (!ExecuteVisualPose(last_goal, state, "AUTOMATIC_RGB_STEP_" + std::to_string(step),
-        approach_microstep_m_, angle_limit, &last_trajectory, &last_goal, &selected_reachable)) {
+        approach_microstep_m_, angle_limit, &last_trajectory, &last_goal, &selected_reachable,
+        false, false, &planning_blocked, &pre_output_replan, &observation_replan)) {
+        if (planning_blocked && LevelTopDownActive() && checkpoint_final_center_ready_ &&
+          !cancel_requested_ && rclcpp::ok()) {
+          --motion_steps;  // Explicit planning rejection: no arm output occurred.
+          const bool adopted=TryLevelAttitudeReplan(original_waypoints,waypoints,cursor,
+            pre_waypoints.size(),goal,correction,view.stamp_ns,tool_to_camera,state);
+          completed_reachable_cursor=waypoints.size()+1;
+          if (!adopted) {
+            PublishDiagnostic("FROZEN_LEVEL_ATTITUDE_WAIT_VALID_PATH_NO_OUTPUT");
+            std::this_thread::sleep_for(std::chrono::milliseconds(250));
+          }
+          // Both outcomes reacquire the original RGB/TF/feedback admission.
+          // A planning-only review consumes no motion or observation quota.
+          continue;
+        }
+        if (frozen_travel_reservation_refused_ && !cancel_requested_ && rclcpp::ok()) {
+          --motion_steps;  // Reservation refused BEFORE ExecuteArmTrajectory.
+          if (!ReviewFrozenRemainingTravel(waypoints,cursor,pre_waypoints.size(),tool_to_camera)) {
+            if (!cancel_requested_ && rclcpp::ok()) {Fail("FROZEN_REMAINING_TRAVEL_REVIEW_INVALID");}
+            return;
+          }
+          completed_reachable_cursor=waypoints.size()+1;
+          // Discard this microplan. Next iteration gets new RGB, TF and actual
+          // state; a no-output budget review consumes no motion/cycle quota.
+          continue;
+        }
+        if ((observation_replan || (pre_output_replan &&
+            matched_observation_generation_ != generation_before_plan)) &&
+          !cancel_requested_ && rclcpp::ok()) {
+          completed_reachable_cursor = waypoints.size()+1;
+          PublishDiagnostic("RGB_TF_DISCARD_PLAN_REACQUIRE_REPLAN_SAME_WAYPOINT_NO_REPLAY");
+          ++step;continue;
+        }
         Fail("AUTOMATIC_RGB_STEP_EXECUTION_FAILED"); return;
       }
+      ++step;
       completed_reachable_cursor = waypoints.size() + 1;
       if (selected_reachable) {
         const auto & p = last_goal.pose;
@@ -3145,58 +4359,468 @@ private:
       }
     }
     if (cancel_requested_) {return;}
-    if (!capture_confirmed || last_trajectory.points.empty() ||
+    if (!checkpoint_final_center_ready_ || !capture_confirmed || last_trajectory.points.empty() ||
       !WaitApproachVisualBox() || !FreshFaceInsideJaws() ||
       !EnsureRealTopDownLanding(last_goal, last_trajectory)) {
       Fail("AUTOMATIC_RGB_CAPTURE_UNCONFIRMED_NO_CLOSE"); return;
     }
     geometry_msgs::msg::PoseStamped retreat;
     retreat.header = last_goal.header; retreat.pose = pre_waypoints.back();
+    if (checkpoint_resume_active_) {
+      if (!FrozenOriginalRetreat(retreat))
+      {Fail("FROZEN_RESUME_ORIGINAL_RETREAT_MISSING_NO_CLOSE");return;}
+      if (!ReviewFrozenRetreatBeforeClose(retreat))
+      {Fail("FROZEN_RESUME_RETREAT_REVIEW_FAILED_NO_CLOSE");return;}
+    }
     PublishDiagnostic("AUTOMATIC_RGB_MODEL_CAPTURE_CONFIRMED");
     FinishGraspAndLift(retreat);
   }
 
-  bool WaitCoarseDepthView(geometry_msgs::msg::PointStamped & reference, LockedRgbView & view)
+  // Called only between completed arm segments or while holding. A worker-local
+  // observation draft reuses every original same-frame/TF/feedback/identity
+  // check without replacing the steering model while near samples accumulate.
+  int TryFinalizeGuidanceCenter(int64_t live_stamp)
   {
+    if(checkpoint_final_center_ready_) {return 1;}
+    if(cancel_requested_ || !rclcpp::ok() || !terminal_target_frozen_ ||
+      !checkpoint_model_committed_ || live_stamp<=guidance_last_center_attempt_stamp_) {return 0;}
+    {
+      std::lock_guard<std::mutex> lock(target_mutex_);
+      const auto c=center_observations_.find(live_stamp);
+      const auto d=rgbd_observations_.find(live_stamp);
+      if(c==center_observations_.end() || d==rgbd_observations_.end() ||
+        !d->second.first.qualified || d->second.first.coverage<.5 || d->second.first.samples<100)
+      {return 0;}
+    }
+    auto draft=DraftCoarseObservation();
+    draft.reliable_depth_models_=guidance_near_models_;
+    struct Flags {
+      GraspLiftExecutor & n;bool frozen,coarse,moving,local;
+      explicit Flags(GraspLiftExecutor & value):n(value),frozen(n.terminal_target_frozen_),
+        coarse(n.coarse_depth_tracking_),moving(n.coarse_motion_in_progress_),local(n.coarse_localization_active_) {
+        n.terminal_target_frozen_=false;n.coarse_depth_tracking_=true;
+        n.coarse_motion_in_progress_=false;n.coarse_localization_active_=true;
+      }
+      ~Flags(){n.terminal_target_frozen_=frozen;n.coarse_depth_tracking_=coarse;
+        n.coarse_motion_in_progress_=moving;n.coarse_localization_active_=local;}
+    } flags(*this);
+    geometry_msgs::msg::PointStamped point;
+    rclcpp::Time stamp(0,0,get_clock()->get_clock_type());bool predicted=false;LockedRgbView candidate;
+    if(!ObserveLockedTargetOnce(point,stamp,predicted,nullptr,nullptr,nullptr,&candidate,true,&draft) ||
+      predicted || !candidate.valid || candidate.recovering || !candidate.measured_rgbd ||
+      !candidate.geometric_center_valid ||
+      candidate.measured_color_range_m>terminal_depth_lock_range_m_+grasp_landing_tolerance_m_)
+    {return 0;}
+    if(candidate.stamp_ns<=guidance_last_center_attempt_stamp_) {return 0;}
+    guidance_last_center_attempt_stamp_=candidate.stamp_ns;
+    guidance_near_models_=std::move(draft.reliable_depth_models_);
+    auto previous=std::move(reliable_depth_models_);
+    reliable_depth_models_=guidance_near_models_;
+    const bool consistent=ReliableDepthCentersConsistent();
+    if(!consistent) {
+      reliable_depth_models_=std::move(previous);
+      RCLCPP_INFO(get_logger(),"GUIDANCE_NEAR_CENTER_COLLECTED stamp=%ld history=%zu "
+        "NO_STEERING_MODEL_MUTATION_NO_CLOSE",candidate.stamp_ns,guidance_near_models_.size());
+      return 0;
+    }
+    const auto old_source=near_seed_stamp_ns_;
+    // This is a NEW real near measurement, not renewal of the old model. Its
+    // full original path and retreat will be planned before any next output.
+    checkpoint_original_retreat_ready_=false;checkpoint_original_retreat_={};
+    checkpoint_resume_active_=false;
+    if(!FreezeReliableDepthModel("NEAR_CENTER_REFINED_AFTER_TEMPORARY_GUIDANCE")) {return -1;}
+    if(!checkpoint_final_center_ready_) {return -1;}
+    guidance_near_models_.clear();
+    RCLCPP_INFO(get_logger(),"GUIDANCE_FINAL_CENTER_COMMITTED old_stamp=%ld new_stamp=%ld "
+      "center_base=(%.9f,%.9f,%.9f) REPLAN_ORIGINAL_PATH_AND_RETREAT_NO_OLD_TRAJECTORY",
+      old_source,near_seed_stamp_ns_,locked_center_.center.x,locked_center_.center.y,locked_center_.center.z);
+    return 1;
+  }
+
+  bool WaitFinalizeGuidanceCenter()
+  {
+    PublishState("TERMINAL_CENTER_ACQUISITION_HOLDING");
+    const auto deadline=std::chrono::steady_clock::now()+std::chrono::duration<double>(scene_wait_s_);
+    while(rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now()<deadline) {
+      int64_t stamp=0;
+      {std::lock_guard<std::mutex> lock(visual_mutex_);
+        stamp=rclcpp::Time(qualified_box_message_.header.stamp).nanoseconds();}
+      const int result=TryFinalizeGuidanceCenter(stamp);
+      if(result!=0) {return result>0;}
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    return false;
+  }
+
+  // Only preview the SAME prefix bounds enforced again by ExecuteVisualPose.
+  // A feasible full candidate is not enough if its first executable prefix is
+  // rejected or consists solely of cancelling wrist-joint motion.
+  bool LevelAttitudePrefixUsable(const trajectory_msgs::msg::JointTrajectory & trajectory,
+    const moveit::core::RobotState & start) const
+  {
+    if (trajectory.points.empty()) {return false;}
+    const auto anchor=ApproachAnchor();
+    const Eigen::Vector3d capture(anchor[0],anchor[1],anchor[2]);
+    const Eigen::Vector3d tip(0,0,gripper_tip_offset_m_);
+    const auto initial=start.getGlobalLinkTransform(end_effector_link_);
+    const double angle_limit=.01745329252;
+    const double wrist_limit=approach_microstep_m_+2*gripper_tip_offset_m_*std::sin(angle_limit/2);
+    std::size_t accepted=0;Eigen::Isometry3d last=initial;
+    for (const auto & point:trajectory.points) {
+      if (point.positions.size()!=trajectory.joint_names.size()) {return false;}
+      moveit::core::RobotState sample(start);bool inside=true;
+      for (std::size_t i=0;i<point.positions.size();++i) {
+        if (!std::isfinite(point.positions[i]) || std::abs(point.positions[i]-
+          start.getVariablePosition(trajectory.joint_names[i]))>.08) {inside=false;break;}
+        sample.setVariablePosition(trajectory.joint_names[i],point.positions[i]);
+      }
+      if (!inside) {break;}
+      sample.update();const auto pose=sample.getGlobalLinkTransform(end_effector_link_);
+      if ((pose.translation()-initial.translation()).norm()>wrist_limit+1e-6 ||
+        (pose*tip-initial*tip).norm()>approach_microstep_m_+1e-6 ||
+        (pose*capture-initial*capture).norm()>approach_microstep_m_+1e-6 ||
+        Eigen::Quaterniond(initial.rotation()).angularDistance(Eigen::Quaterniond(pose.rotation()))>
+          angle_limit+1e-6) {break;}
+      ++accepted;last=pose;
+    }
+    return accepted>=2 && ((last*capture-initial*capture).norm()>=.00025 ||
+      Eigen::Quaterniond(initial.rotation()).angularDistance(Eigen::Quaterniond(last.rotation()))>=.002);
+  }
+
+  bool TryLevelAttitudeReplan(const std::vector<geometry_msgs::msg::Pose> & original,
+    std::vector<geometry_msgs::msg::Pose> & waypoints,std::size_t cursor,std::size_t pre_count,
+    const grasp_geometry::DirectedPose & failed_goal,const Eigen::Vector3d & correction,
+    int64_t image_stamp,const Eigen::Isometry3d & tool_to_camera,
+    const std::shared_ptr<moveit::core::RobotState> & start)
+  {
+    namespace gg=grasp_geometry;
+    if (cancel_requested_ || !LevelTopDownActive() || !checkpoint_final_center_ready_ ||
+      !checkpoint_model_committed_ || !locked_center_valid_ || !arm_ || !start ||
+      real_trajectory_observation_active_ || original.size()!=waypoints.size() ||
+      cursor>=original.size() || pre_count>original.size() || !correction.allFinite() ||
+      !tool_to_camera.matrix().allFinite() || image_stamp<=0) {return false;}
+    geometry_msgs::msg::PoseStamped retreat;
+    if (!FrozenOriginalRetreat(retreat)) {return false;}
+    const auto anchor=ApproachAnchor();const auto & base=original[cursor].orientation;
+    const gg::Quaternion baseline{base.x,base.y,base.z,base.w};
+    const double scale=correction.norm()>near_depth_prediction_max_travel_m_ ?
+      near_depth_prediction_max_travel_m_/correction.norm():1.;
+    for (double degrees:{-1.,1.,-2.,2.,-5.,5.}) {
+      if (cancel_requested_ || !rclcpp::ok()) {return false;}
+      auto candidate=waypoints;
+      geometry_msgs::msg::PoseStamped next;next.header.frame_id=lift_reference_frame_;
+      try {
+        const auto to_message=[](const gg::DirectedPose & p) {
+            geometry_msgs::msg::Pose result;
+            result.position.x=p.origin[0];result.position.y=p.origin[1];result.position.z=p.origin[2];
+            result.orientation.x=p.orientation[0];result.orientation.y=p.orientation[1];
+            result.orientation.z=p.orientation[2];result.orientation.w=p.orientation[3];return result;
+          };
+        const double angle=degrees*std::acos(-1.)/180.;
+        const auto adjusted=gg::LevelPitchAtSameReference(failed_goal,baseline,anchor,angle);
+        if (gg::QuaternionDistance(adjusted.orientation,failed_goal.orientation)<1e-6) {continue;}
+        next.pose=to_message(adjusted);
+        for (std::size_t i=cursor;i<candidate.size();++i) {
+          const auto & p=original[i];
+          const gg::DirectedPose nominal{{p.position.x,p.position.y,p.position.z},
+            {p.orientation.x,p.orientation.y,p.orientation.z,p.orientation.w}};
+          // The adopted attitude carries through every remaining waypoint;
+          // all physical reference positions, including height, are unchanged.
+          candidate[i]=to_message(gg::LevelPitchAtSameReference(nominal,
+            nominal.orientation,anchor,angle));
+        }
+      } catch (const std::invalid_argument &) {continue;}
+      std::vector<geometry_msgs::msg::Pose> remaining(candidate.begin()+cursor,candidate.end());
+      for (std::size_t i=0;i<remaining.size();++i) {
+        if (cursor+i<pre_count) {continue;}
+        remaining[i].position.x+=correction.x()*scale;
+        remaining[i].position.y+=correction.y()*scale;
+        remaining[i].position.z+=correction.z()*scale;
+      }
+      moveit_msgs::msg::RobotTrajectory entry,tail,withdrawal;std::string rejection;
+      const std::string label="FROZEN_LEVEL_ATTITUDE_"+std::to_string(degrees);
+      if (!PlanArmCartesianFromState(next,label,start,entry) ||
+        !RealTrajectoryWithinLimits(entry.joint_trajectory,rejection) ||
+        !LevelAttitudePrefixUsable(entry.joint_trajectory,*start)) {continue;}
+      const auto entry_end=StateAtTrajectoryEnd(entry.joint_trajectory,label+"_ENTRY_END");
+      if (!entry_end || !PlanArmCartesianWaypointsFromState(remaining,lift_reference_frame_,
+          label+"_REMAINING",entry_end,tail) ||
+        !RealTrajectoryWithinLimits(tail.joint_trajectory,rejection)) {continue;}
+      const auto landing=StateAtTrajectoryEnd(tail.joint_trajectory,label+"_LANDING");
+      if (!landing || !PlanArmCartesianFromState(retreat,label+"_ORIGINAL_RETREAT",landing,withdrawal) ||
+        !RealTrajectoryWithinLimits(withdrawal.joint_trajectory,rejection)) {continue;}
+      moveit::core::RobotState sampled(*start);std::vector<gg::Point> cameras;
+      const auto camera=[&]() {const auto p=(sampled.getGlobalLinkTransform(end_effector_link_)*
+          tool_to_camera).translation();cameras.push_back({p.x(),p.y(),p.z()});};
+      camera();double seconds=0;
+      for (const auto * plan:{&entry,&tail}) {
+        for (const auto & point:plan->joint_trajectory.points) {
+          for (std::size_t i=0;i<point.positions.size();++i) {
+            sampled.setVariablePosition(plan->joint_trajectory.joint_names[i],point.positions[i]);
+          }
+          sampled.update();camera();
+        }
+        const auto & d=plan->joint_trajectory.points.back().time_from_start;
+        seconds+=d.sec+d.nanosec*1e-9;
+      }
+      const auto after=FreshMeasuredState(label+"_COMMIT");bool unchanged=bool(after);
+      for (const auto & name:entry.joint_trajectory.joint_names) {
+        if (!after || std::abs(after->getVariablePosition(name)-start->getVariablePosition(name))>.002)
+        {unchanged=false;break;}
+      }
+      const double image_age=(now().nanoseconds()-image_stamp)*1e-9;
+      double age=near_path_max_age_s_,limit=near_path_max_travel_m_;
+      const double charged=std::max(near_reviewed_camera_travel_m_,near_camera_travel_m_);
+      if (!unchanged || cancel_requested_ || image_age<0 || image_age>target_timeout_s_ ||
+        !frozen_checkpoint::ReconcileReviewedRemainingBudget(near_path_allowance_ready_,
+          near_path_max_age_s_,near_path_max_travel_m_,(now().nanoseconds()-near_seed_stamp_ns_)*1e-9,
+          charged,seconds,near_depth::ReviewedCameraArc(cameras),age,limit)) {continue;}
+      const double old_limit=near_path_max_travel_m_,old_resume=checkpoint_resume_max_travel_m_;
+      near_path_max_travel_m_=limit;checkpoint_resume_max_travel_m_=limit;
+      if (!PersistFrozenModel()) {
+        near_path_max_travel_m_=old_limit;checkpoint_resume_max_travel_m_=old_resume;return false;
+      }
+      waypoints.swap(candidate);
+      RCLCPP_INFO(get_logger(),"%s ACCEPTED entry_points=%zu tail_points=%zu retreat_points=%zu "
+        "SAME_FROZEN_CENTER_SAME_TIP_LEVEL_JAWS_ORIGINAL_LIMITS_REPLAN_BEFORE_OUTPUT",
+        label.c_str(),entry.joint_trajectory.points.size(),tail.joint_trajectory.points.size(),
+        withdrawal.joint_trajectory.points.size());
+      PublishDiagnostic("FROZEN_LEVEL_ATTITUDE_PATH_REVIEW_ACCEPTED");return true;
+    }
+    return false;
+  }
+
+  bool ReviewFrozenRemainingTravel(const std::vector<geometry_msgs::msg::Pose> & waypoints,
+    std::size_t cursor,std::size_t pre_count,const Eigen::Isometry3d & tool_to_camera)
+  {
+    if (!checkpoint_resume_active_ || !checkpoint_model_committed_ || !terminal_target_frozen_ ||
+      coarse_depth_tracking_ || !locked_center_valid_ || waypoints.empty() ||
+      cursor>waypoints.size() || pre_count>waypoints.size() || !arm_ ||
+      !tool_to_camera.matrix().allFinite()) {return false;}
+    const auto first_index=std::min(cursor,waypoints.size()-1);
+    PublishState("FROZEN_TRAVEL_REVIEW_HOLDING");
+    while (rclcpp::ok() && !cancel_requested_) {
+      geometry_msgs::msg::PointStamped reference;
+      rclcpp::Time stamp(0,0,get_clock()->get_clock_type());bool predicted=false,observed=false;
+      LockedRgbView view;
+      {
+        struct ReviewScope {bool & flag;~ReviewScope(){flag=false;}} scope{frozen_travel_review_only_};
+        frozen_travel_review_only_=true;
+        observed=ObserveLockedTarget(reference,stamp,predicted,nullptr,nullptr,nullptr,&view,true,false);
+      }
+      observed=observed && view.valid && view.correction.allFinite() &&
+        near_rgb_association_bad_frames_seen_==0;
+      // Review the SAME bounded RGB translation used by AutomaticRgbApproach,
+      // not an uncorrected nominal tail that cannot authorize its next step.
+      std::vector<geometry_msgs::msg::Pose> remaining(waypoints.begin()+first_index,waypoints.end());
+      const double scale=view.correction.norm()>near_depth_prediction_max_travel_m_ ?
+        near_depth_prediction_max_travel_m_/view.correction.norm() : 1.;
+      for (std::size_t i=0;i<remaining.size();++i) {
+        if (LevelTopDownActive() && first_index+i<pre_count) {continue;}
+        remaining[i].position.x+=view.correction.x()*scale;
+        remaining[i].position.y+=view.correction.y()*scale;
+        remaining[i].position.z+=view.correction.z()*scale;
+      }
+      const auto start=observed ? FreshMeasuredState("FROZEN_TRAVEL_REVIEW_START") : nullptr;
+      moveit_msgs::msg::RobotTrajectory plan;std::string rejection;
+      if (start && PlanArmCartesianWaypointsFromState(remaining,lift_reference_frame_,
+          "FROZEN_TRAVEL_REVIEW_REMAINING",start,plan) &&
+        RealTrajectoryWithinLimits(plan.joint_trajectory,rejection)) {
+        moveit::core::RobotState sampled(*start);
+        std::vector<grasp_geometry::Point> cameras;
+        const auto append_camera=[&]() {
+            const Eigen::Vector3d p=(sampled.getGlobalLinkTransform(end_effector_link_)*tool_to_camera).translation();
+            cameras.push_back({p.x(),p.y(),p.z()});
+          };
+        append_camera();
+        for (const auto & point:plan.joint_trajectory.points) {
+          for (std::size_t i=0;i<plan.joint_trajectory.joint_names.size();++i) {
+            sampled.setVariablePosition(plan.joint_trajectory.joint_names[i],point.positions.at(i));
+          }
+          sampled.update();append_camera();
+        }
+        const double arc=near_depth::ReviewedCameraArc(cameras);
+        const auto after=FreshMeasuredState("FROZEN_TRAVEL_REVIEW_END");
+        bool same_start=bool(after);
+        for (const auto & name:plan.joint_trajectory.joint_names) {
+          if (!after || std::abs(after->getVariablePosition(name)-start->getVariablePosition(name))>.002)
+          {same_start=false;break;}
+        }
+        const auto & duration=plan.joint_trajectory.points.back().time_from_start;
+        double age=near_path_max_age_s_,limit=near_path_max_travel_m_;
+        const double charged=std::max(near_reviewed_camera_travel_m_,near_camera_travel_m_);
+        if (same_start && frozen_checkpoint::ReconcileReviewedRemainingBudget(near_path_allowance_ready_,
+          near_path_max_age_s_,near_path_max_travel_m_,(now().nanoseconds()-near_seed_stamp_ns_)*1e-9,
+          charged,duration.sec+duration.nanosec*1e-9,arc,age,limit)) {
+          const double old_limit=near_path_max_travel_m_;
+          near_path_max_travel_m_=limit;checkpoint_resume_max_travel_m_=limit;
+          if (!PersistFrozenModel()) {return false;}
+          frozen_travel_review_requested_=false;
+          RCLCPP_INFO(get_logger(),"FROZEN_REMAINING_TRAVEL_REVIEW_ACCEPTED old_limit=%.9f "
+            "charged=%.9f measured=%.9f remaining_arc=%.9f new_limit=%.9f "
+            "source_stamp=%ld NO_NEW_DEPTH_NO_ADDED_SLACK_NO_TRAJECTORY_REPLAY",old_limit,
+            charged,near_camera_travel_m_,arc,limit,near_seed_stamp_ns_);
+          PublishDiagnostic("FROZEN_REMAINING_TRAVEL_REVIEW_ACCEPTED_REPLAN_FROM_ACTUAL");
+          return true;
+        }
+      }
+      RCLCPP_WARN_THROTTLE(get_logger(),*get_clock(),2000,
+        "FROZEN_REMAINING_TRAVEL_REVIEW_WAIT observed=%d reason=%s NO_MOTION_OUTPUT",
+        observed,rejection.c_str());
+      std::this_thread::sleep_for(std::chrono::milliseconds(250));
+    }
+    return false;
+  }
+
+  bool WaitCoarseDepthView(geometry_msgs::msg::PointStamped & reference, LockedRgbView & view,
+    bool * frozen_handoff = nullptr)
+  {
+    if (frozen_handoff) {*frozen_handoff = false;}
     coarse_depth_quality_declined_ = false;
-    const auto deadline = std::chrono::steady_clock::now() +
-      std::chrono::duration<double>(target_timeout_s_);
-    while (rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now() < deadline) {
+    const auto try_handoff = [&]() {
+        if (!frozen_handoff || !geometric_center_grasp_enabled_ ||
+          !quality_driven_depth_stage_enabled_ || !coarse_depth_tracking_ ||
+          coarse_motion_in_progress_ || terminal_target_frozen_ ||
+          !ReliableDepthCentersConsistent()) {return false;}
+        // Consistency alone is not a close-range acquisition: three far
+        // measurements can share the same bias. Reuse the successful route's
+        // quality decline or measured pregrasp boundary, without a new range
+        // threshold. At either handoff keep the existing model available even
+        // when close-range depth can no longer produce a new center.
+        if (!coarse_depth_quality_declined_ && !collecting_terminal_center_) {return false;}
+        // An attempted freeze ends this acquisition even if rejected. Never
+        // spend another rough step to work around a failed original gate.
+        *frozen_handoff = FreezeReliableDepthModel(coarse_depth_quality_declined_ ?
+          "DEPTH_QUALITY_DECLINED" : "PREGRASP_CENTER_READY");
+        return true;
+      };
+    // A frame's unchanged freshness budget is not the whole acquisition
+    // deadline. One image can expire while its exact TF/RGB-D arrives; hold
+    // without output and try a NEW snapshot within the existing scene wait.
+    // ObserveLockedTarget still pins/checks each individual image at 0.6 s.
+    auto deadline = std::chrono::steady_clock::now() +
+      std::chrono::duration<double>(scene_wait_s_);
+    while (rclcpp::ok() && !cancel_requested_) {
+      if (try_handoff()) {return false;}
+      if (std::chrono::steady_clock::now() >= deadline) {
+        if (frozen_handoff || !coarse_history_repair_waiting_) {break;}
+        // A single acquisition window is not a failed task. Before retaining
+        // this repair wait, use the original cancel ACK and measured settling
+        // protocol; the existing parent already recognizes its waiting state.
+        if (!BeginMatchedObservationWait()) {return false;}
+        PublishDiagnostic("COARSE_HISTORY_REPAIR_KEEP_TASK_WAIT_NEW_INPUT_NO_OUTPUT");
+        deadline = std::chrono::steady_clock::now() + std::chrono::duration<double>(scene_wait_s_);
+      }
+      bool feedback_valid=false;
+      double feedback_age=0,feedback_receipt_age=-1;
+      {
+        std::lock_guard<std::mutex> lock(feedback_mutex_);
+        feedback_age = (now()-rclcpp::Time(latest_joint_state_.header.stamp,
+          get_clock()->get_clock_type())).seconds();
+        if (joint_state_received_time_ != std::chrono::steady_clock::time_point{}) {
+          feedback_receipt_age=std::chrono::duration<double>(std::chrono::steady_clock::now()-
+            joint_state_received_time_).count();
+        }
+        feedback_valid=feedback_age>=0 && feedback_age<=target_timeout_s_ &&
+          feedback_receipt_age>=0 && feedback_receipt_age<=target_timeout_s_;
+        for (int axis=1; axis<=6; ++axis) {
+          if (!std::isfinite(JointPosition(latest_joint_state_,
+            "joint"+std::to_string(axis)))) {feedback_valid=false;}
+        }
+      }
+      if (!feedback_valid) {
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 1000,
+          "COARSE_ACQUISITION_WAIT_FRESH_FEEDBACK source_age_s=%.6f receipt_age_s=%.6f "
+          "fresh_limit_s=%.6f NO_MOTION_OUTPUT", feedback_age,feedback_receipt_age,target_timeout_s_);
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        continue;  // Bounded no-output acquisition, never stale-feedback motion.
+      }
       bool predicted = false;
       rclcpp::Time stamp(0, 0, get_clock()->get_clock_type());
-      if (ObserveLockedTarget(reference, stamp, predicted, nullptr, nullptr, nullptr, &view, true) &&
+      const bool observed = ObserveLockedTarget(reference, stamp, predicted, nullptr, nullptr,
+        nullptr, &view, true, frozen_handoff == nullptr);
+      if (try_handoff()) {return false;}
+      if (observed &&
         view.measured_rgbd && !predicted && !view.recovering &&
-        view.stamp_ns > near_last_command_image_stamp_ns_) {return true;}
+        view.stamp_ns > near_last_command_image_stamp_ns_) {
+        // Give a newly forming exact-frame group the unused original image
+        // pairing margin before moving out of this view. This is opportunistic,
+        // NOT a new prerequisite for a rough step: once that margin or the
+        // acquisition window is nearly spent, return the admitted rough view.
+        // No adjacent-frame donation, age renewal or extra task timeout.
+        const double center_group_image_age = (now().nanoseconds()-view.stamp_ns)*1e-9;
+        if (geometric_center_grasp_enabled_ && quality_driven_depth_stage_enabled_ &&
+          coarse_depth_tracking_ && !coarse_motion_in_progress_ && !terminal_target_frozen_ &&
+          view.geometric_center_valid && !reliable_depth_models_.empty() &&
+          reliable_depth_models_.size() < 3 && center_group_image_age >= 0 &&
+          center_group_image_age < .75*target_timeout_s_ &&
+          std::chrono::steady_clock::now()+std::chrono::milliseconds(20) < deadline) {
+          RCLCPP_INFO_THROTTLE(get_logger(), *get_clock(), 1000,
+            "COARSE_CENTER_GROUP_OPPORTUNITY history=%zu/3 ORIGINAL_PAIR_MARGIN_NO_OUTPUT",
+            reliable_depth_models_.size());
+          std::this_thread::sleep_for(std::chrono::milliseconds(20));
+          continue;
+        }
+        return rclcpp::ok() && !cancel_requested_;
+      }
       if (coarse_depth_quality_declined_) {return false;}
       std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
+    RCLCPP_WARN(get_logger(),"COARSE_ACQUISITION_ENDED reason=%s NO_MOTION_OUTPUT",
+      !rclcpp::ok() || cancel_requested_ ? "CANCELLED" : "SCENE_WAIT_EXPIRED");
+    if (frozen_handoff) {
+      PublishDiagnostic("COARSE_FREEZE_UNAVAILABLE_NO_NEW_CENTER_NO_MOTION");
+      RCLCPP_WARN(get_logger(), "COARSE_FREEZE_UNAVAILABLE history=%zu consistent=%d "
+        "last_observation_rejection=%s NO_INFINITE_CENTER_WAIT_NO_ROUGH_ADVANCE",
+        reliable_depth_models_.size(), ReliableDepthCentersConsistent(),
+        near_observation_rejection_reason_.c_str());
+    }
+    return false;
+  }
+
+  bool RejectTerminalFreeze(const std::string & reason)
+  {
+    terminal_freeze_rejection_reason_ = reason;
+    PublishDiagnostic("TERMINAL_FREEZE_REJECTED:"+reason);
+    RCLCPP_WARN(get_logger(), "TERMINAL_FREEZE_REJECTED reason=%s NO_SAFETY_BYPASS_NO_ROUGH_ADVANCE",
+      reason.c_str());
     return false;
   }
 
   bool CommitTerminalDepthLock(const geometry_msgs::msg::PointStamped & reference,
     const LockedRgbView & view, bool quality_handoff = false)
   {
-    if (!automatic_rgb_approach_enabled_ || !coarse_depth_tracking_ || terminal_target_frozen_ ||
-      !view.valid || !view.measured_rgbd || view.recovering ||
-      !visual_grasp::FullView(view.box) || reference.header.frame_id != lift_reference_frame_ ||
-      !std::isfinite(reference.point.x) || !std::isfinite(reference.point.y) ||
-      !std::isfinite(reference.point.z) || view.stamp_ns <= 0 ||
-      !std::isfinite(view.measured_color_range_m) || view.measured_color_range_m <= .001 ||
-      (!quality_handoff &&
-      view.measured_color_range_m > terminal_depth_lock_range_m_ + grasp_landing_tolerance_m_) ||
-      (quality_handoff && (!quality_driven_depth_stage_enabled_ || reliable_depth_models_.size() < 3 ||
-      reference != reliable_depth_models_.back().reference ||
-      view.stamp_ns != reliable_depth_models_.back().view.stamp_ns)) ||
-      !std::isfinite(view.measured_size_m) || !std::isfinite(view.measured_min_size_m) ||
+    if (!automatic_rgb_approach_enabled_ || !coarse_depth_tracking_ || terminal_target_frozen_)
+    {return RejectTerminalFreeze("COMMIT_STAGE_NOT_COARSE_OR_ALREADY_FROZEN");}
+    if (!view.valid || !view.measured_rgbd || view.recovering)
+    {return RejectTerminalFreeze("COMMIT_VIEW_NOT_COMPLETE_MEASURED_RGBD");}
+    if (!visual_grasp::FullView(view.box)) {return RejectTerminalFreeze("COMMIT_RGB_NOT_FULL_VIEW");}
+    if (reference.header.frame_id != lift_reference_frame_)
+    {return RejectTerminalFreeze("COMMIT_REFERENCE_FRAME_MISMATCH");}
+    if (!std::isfinite(reference.point.x) || !std::isfinite(reference.point.y) ||
+      !std::isfinite(reference.point.z)) {return RejectTerminalFreeze("COMMIT_NONFINITE_REFERENCE");}
+    if (view.stamp_ns <= 0 || !std::isfinite(view.measured_color_range_m) ||
+      view.measured_color_range_m <= .001) {return RejectTerminalFreeze("COMMIT_INVALID_STAMP_OR_RANGE");}
+    if (!quality_handoff &&
+      view.measured_color_range_m > terminal_depth_lock_range_m_ + grasp_landing_tolerance_m_)
+    {return RejectTerminalFreeze("COMMIT_LEGACY_RANGE_NOT_REACHED");}
+    if (quality_handoff && (!quality_driven_depth_stage_enabled_ || reliable_depth_models_.size() < 3))
+    {return RejectTerminalFreeze("COMMIT_RELIABLE_HISTORY_UNAVAILABLE");}
+    if (quality_handoff && (reference != reliable_depth_models_.back().reference ||
+      view.stamp_ns != reliable_depth_models_.back().view.stamp_ns))
+    {return RejectTerminalFreeze("COMMIT_HISTORY_SOURCE_MISMATCH");}
+    if (!std::isfinite(view.measured_size_m) || !std::isfinite(view.measured_min_size_m) ||
       view.measured_size_m < min_object_size_m_ || view.measured_size_m > max_object_size_m_ ||
-      view.measured_min_size_m < min_object_size_m_) {return false;}
+      view.measured_min_size_m < min_object_size_m_) {return RejectTerminalFreeze("COMMIT_OBJECT_SIZE_REJECTED");}
     {
       std::lock_guard<std::mutex> lock(target_mutex_);
       if (geometric_center_grasp_enabled_) {
-        if (!CenterReferenceReady() || !view.geometric_center_valid ||
+        if (!CenterReferenceReady()) {return RejectTerminalFreeze("COMMIT_CAPTURE_REFERENCE_NOT_READY");}
+        if (!view.geometric_center_valid ||
           view.geometric_center.source.header.frame_id != lift_reference_frame_ ||
           rclcpp::Time(view.geometric_center.source.header.stamp).nanoseconds() != view.stamp_ns ||
-          !SameCenterSurface(reference, view.geometric_center.source)) {return false;}
+          !SameCenterSurface(reference, view.geometric_center.source))
+        {return RejectTerminalFreeze("COMMIT_GEOMETRIC_CENTER_PROVENANCE_MISMATCH");}
         locked_center_ = view.geometric_center;
         locked_center_valid_ = true;
       }
@@ -3212,25 +4836,39 @@ private:
     near_last_image_stamp_ns_ = near_last_command_image_stamp_ns_ = view.stamp_ns;
     near_last_camera_origin_ = tf2::Vector3(view.camera_origin_reference.x(),
       view.camera_origin_reference.y(), view.camera_origin_reference.z());
+    checkpoint_seed_camera_origin_={view.camera_origin_reference.x(),view.camera_origin_reference.y(),view.camera_origin_reference.z()};
     near_camera_travel_m_ = 0;
     near_path_allowance_ready_ = false;
     near_rgb_association_bad_frames_seen_ = 0;
     near_last_bad_association_stamp_ns_ = 0;
     coarse_depth_tracking_ = false;
     terminal_target_frozen_ = true;
+    coarse_localization_active_ = false;
+    checkpoint_model_committed_=true;
+    checkpoint_final_center_ready_=!quality_driven_depth_stage_enabled_ ||
+      view.measured_color_range_m<=terminal_depth_lock_range_m_+grasp_landing_tolerance_m_;
+    RCLCPP_INFO(get_logger(),"CENTER_MODEL_PURPOSE final_center_ready=%d range=%.6f "
+      "existing_near_range=%.6f TEMPORARY_GUIDANCE_NEVER_AUTHORIZES_CLOSE",
+      checkpoint_final_center_ready_,view.measured_color_range_m,
+      terminal_depth_lock_range_m_+grasp_landing_tolerance_m_);
     PublishDiagnostic("TERMINAL_RGBD_TARGET_FROZEN_RGB_CORRECTION_ONLY");
     RCLCPP_INFO(get_logger(),
       "TERMINAL_RGBD_TARGET_FROZEN image_stamp=%ld range=%.6f "
       "base=(%.9f,%.9f,%.9f) size=%.6f NO_LATER_DEPTH_RELOCK",
       view.stamp_ns, view.measured_color_range_m, reference.point.x, reference.point.y,
       reference.point.z, view.measured_size_m);
+    if (!PersistFrozenModel()) {return RejectTerminalFreeze("COMMIT_CHECKPOINT_PERSIST_FAILED");}
     return true;
   }
 
   bool FreezeReliableDepthModel(const std::string & reason)
   {
+    terminal_freeze_rejection_reason_.clear();
     if (!quality_driven_depth_stage_enabled_ || reliable_depth_models_.size() < 3 ||
-      !coarse_depth_tracking_ || terminal_target_frozen_) {return false;}
+      !ReliableDepthCentersConsistent() ||
+      !coarse_depth_tracking_ || terminal_target_frozen_)
+    {return RejectTerminalFreeze("STAGE_OR_RELIABLE_CENTER_GROUP_NOT_READY");}
+    if (cancel_requested_ || !rclcpp::ok()) {return RejectTerminalFreeze("CANCELLED_OR_SHUTDOWN");}
     const auto model = reliable_depth_models_.back();  // No invented fresh measurement or timestamp.
     // The last accepted step has settled. Validate TODAY's RGB identity and
     // exact image-time ego-motion/fresh physical feedback before any next output.
@@ -3238,11 +4876,16 @@ private:
     geometry_msgs::msg::PointStamped visible;
     rclcpp::Time stamp(0, 0, get_clock()->get_clock_type());
     bool predicted = false; LockedRgbView live;
+    near_observation_rejection_reason_.clear();
     const bool observed = ObserveLockedTarget(visible, stamp, predicted, nullptr, nullptr,
-      nullptr, &live, true);
+      nullptr, &live, true, false);
     coarse_depth_tracking_ = true; terminal_target_frozen_ = false;
-    if (!observed || !live.valid || live.recovering || !visual_grasp::FullView(live.box) ||
-      !visual_grasp::Associated(model.view.box, live.box, .12+1e-6)) {return false;}
+    if (!observed) {return RejectTerminalFreeze("LIVE_OBSERVATION:"+
+        (near_observation_rejection_reason_.empty() ? std::string("UNAVAILABLE") : near_observation_rejection_reason_));}
+    if (!live.valid || live.recovering || !visual_grasp::FullView(live.box))
+    {return RejectTerminalFreeze("LIVE_RGB_NOT_FULL_VIEW");}
+    if (!visual_grasp::Associated(model.view.box, live.box, .12+1e-6))
+    {return RejectTerminalFreeze("LIVE_RGB_HISTORY_ASSOCIATION_MISMATCH");}
     if (!CommitTerminalDepthLock(model.reference, model.view, true)) {return false;}
     PublishDiagnostic("QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN:"+reason);
     RCLCPP_INFO(get_logger(), "QUALITY_DRIVEN_TERMINAL_MODEL_FROZEN reason=%s "
@@ -3250,8 +4893,36 @@ private:
       "range_at_measurement=%.6f NOT_NEW_DEPTH_NO_FIXED_SWITCH_RANGE",
       reason.c_str(), model.view.stamp_ns, stamp.nanoseconds(),
       (now().nanoseconds()-model.view.stamp_ns)*1e-9, model.view.measured_color_range_m);
-    // Count camera travel since the genuine old measurement; do not erase it.
-    return ObserveLockedTarget(visible, stamp, predicted, nullptr, nullptr, nullptr, nullptr, true);
+    if (!p4_open_loop_enabled_ && target_directed_grasp_enabled_ &&
+      !visual_microsteps_enabled_ && LevelTopDownActive())
+    {
+      // This handoff authorizes PLANNING ONLY. The original AUTO1 caller first
+      // checks both complete paths; AutomaticRgbApproach then derives their
+      // finite allowance and rechecks live RGB/TF/feedback before any output.
+      // Charge the same genuine measurement-to-live displacement here, rather
+      // than rejecting it against the pre-plan 30mm extra-correction budget.
+      // Only the observed camera/RGB bookkeeping advances, NEVER the depth
+      // seed, frozen target, measurement age or reviewed-allowance-ready flag.
+      if (live.stamp_ns < model.view.stamp_ns ||
+        !live.camera_origin_reference.allFinite() ||
+        !model.view.camera_origin_reference.allFinite())
+      {return RejectTerminalFreeze("HANDOFF_CAMERA_OR_STAMP_INVALID");}
+      near_camera_travel_m_ =
+        (live.camera_origin_reference-model.view.camera_origin_reference).norm();
+      near_last_camera_origin_ = tf2::Vector3(live.camera_origin_reference.x(),
+        live.camera_origin_reference.y(), live.camera_origin_reference.z());
+      near_last_image_stamp_ns_ = live.stamp_ns;
+      if (!PersistFrozenModel()) {return RejectTerminalFreeze("HANDOFF_CHECKPOINT_PERSIST_FAILED");}
+      PublishDiagnostic("FROZEN_HANDOFF_PLANNING_ONLY_LIVE_CHECK_AFTER_FULL_PATH_REVIEW");
+      RCLCPP_INFO(get_logger(), "FROZEN_HANDOFF_PLANNING_ONLY measurement_stamp=%ld "
+        "live_rgb_stamp=%ld consumed_camera_travel_m=%.9f NO_OUTPUT_NO_ALLOWANCE_REFRESH",
+        model.view.stamp_ns, live.stamp_ns, near_camera_travel_m_);
+      return true;
+    }
+    // Other modes retain the original immediate prediction admission.
+    if (!ObserveLockedTarget(visible, stamp, predicted, nullptr, nullptr, nullptr, nullptr, true, false))
+    {return RejectTerminalFreeze("POST_COMMIT_OBSERVATION:"+near_observation_rejection_reason_);}
+    return true;
   }
 
   bool RemeasureTerminalTarget()
@@ -3311,6 +4982,23 @@ private:
     return false;
   }
 
+  bool CollectTerminalCenterWhileHolding()
+  {
+    PublishState("TERMINAL_CENTER_ACQUISITION_HOLDING");
+    PublishDiagnostic("COARSE_PREGRASP_BOUNDARY_REACHED_NO_MORE_ROUGH_ADVANCE");
+    collecting_terminal_center_ = true;
+    struct Scope {bool & active; ~Scope() {active = false;}} scope{collecting_terminal_center_};
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(2500);
+    while (rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now() < deadline) {
+      geometry_msgs::msg::PointStamped reference; LockedRgbView view;
+      bool frozen = false;
+      if (!WaitCoarseDepthView(reference, view, &frozen)) {return frozen;}
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    PublishDiagnostic("TERMINAL_CENTER_UNAVAILABLE_HOLD_NO_FINE_APPROACH_NO_CLOSE");
+    return false;
+  }
+
   bool DepthApproachAndFreezeTerminal()
   {
     if ((!quality_driven_depth_stage_enabled_ && (!std::isfinite(terminal_depth_lock_range_m_) ||
@@ -3321,7 +5009,8 @@ private:
     PublishState("DEPTH_GUIDED_COARSE_APPROACH");
     geometry_msgs::msg::PointStamped reference;
     LockedRgbView view;
-    if (!WaitCoarseDepthView(reference, view)) {return false;}
+    bool frozen = false;
+    if (!WaitCoarseDepthView(reference, view, &frozen)) {return frozen;}
     const double initial_gap = std::max(0.0, view.measured_color_range_m-terminal_depth_lock_range_m_);
     const auto max_steps = static_cast<std::size_t>(32 + 8*std::ceil(initial_gap/approach_microstep_m_));
     const auto mount = tf_buffer_->lookupTransform(end_effector_link_, camera_optical_frame_, tf2::TimePointZero);
@@ -3331,10 +5020,19 @@ private:
       for (int col = 0; col < 3; ++col) {tool_to_camera.linear()(row, col) = mount_tf.getBasis()[row][col];}
       tool_to_camera.translation()[row] = mount_tf.getOrigin()[row];
     }
-    for (std::size_t step = 0; rclcpp::ok() && !cancel_requested_ && step < max_steps; ++step) {
-      if (step != 0 && !WaitCoarseDepthView(reference, view)) {
-        return FreezeReliableDepthModel(coarse_depth_quality_declined_ ?
-          "DEPTH_QUALITY_DECLINED" : "QUALIFIED_DEPTH_UNAVAILABLE");
+    std::size_t no_forward_steps = 0;
+    bool require_forward_progress=false;
+    for (std::size_t step = 0; rclcpp::ok() && !cancel_requested_ && step < max_steps;) {
+      // Also reacquire for a rejected first step: its step index stays zero,
+      // but the previous observation/plan must never be reused on retry.
+      if (!WaitCoarseDepthView(reference, view, &frozen)) {
+        if (frozen) {return true;}
+        if (!terminal_freeze_rejection_reason_.empty()) {return false;}
+        if (coarse_depth_quality_declined_) {
+          return FreezeReliableDepthModel("DEPTH_QUALITY_DECLINED");
+        }
+        PublishDiagnostic("COARSE_ACQUISITION_UNAVAILABLE_NO_TERMINAL_FREEZE");
+        return false;
       }
       RCLCPP_INFO(get_logger(), "COARSE_DEPTH_STEP=%zu measured_color_range=%.6f target_range=%.3f",
         step, view.measured_color_range_m, terminal_depth_lock_range_m_);
@@ -3344,16 +5042,22 @@ private:
       }
       const auto state = FreshMeasuredState("COARSE_DEPTH_APPROACH");
       if (!state) {return false;}
-      const auto & fk = state->getGlobalLinkTransform(end_effector_link_);
-      const auto target_point = geometric_center_grasp_enabled_ ?
+      Eigen::Isometry3d fk;
+      if (!MeasuredToolPoseInReference(*state, fk)) {
+        PublishDiagnostic("COARSE_DEPTH_REFERENCE_FRAME_UNAVAILABLE"); return false;
+      }
+      const auto target_point = geometric_center_grasp_enabled_ && !coarse_localization_active_ ?
         view.geometric_center.center : reference.point;
-      if (geometric_center_grasp_enabled_ && !view.geometric_center_valid) {return false;}
+      if (geometric_center_grasp_enabled_ && !coarse_localization_active_ &&
+        !view.geometric_center_valid) {return false;}
       const double wrist_gap = (Eigen::Vector3d(target_point.x, target_point.y,
         target_point.z)-fk.translation()).norm();
-      if (quality_driven_depth_stage_enabled_ && reliable_depth_models_.size() >= 3 &&
+      if (quality_driven_depth_stage_enabled_ &&
+        (coarse_localization_active_ || reliable_depth_models_.size() >= 3) &&
         wrist_gap <= std::sqrt(grasp_geometry::Dot(ApproachAnchor(), ApproachAnchor())) +
         top_down_pregrasp_clearance_m_ +
         grasp_height_offset_m_ + 2*approach_microstep_m_) {
+        if (coarse_localization_active_) {return CollectTerminalCenterWhileHolding();}
         return FreezeReliableDepthModel("MEASURED_PREGRASP_GEOMETRY_REACHED");
       }
       const Eigen::Quaterniond q(fk.rotation());
@@ -3384,8 +5088,132 @@ private:
       coarse_motion_in_progress_ = true;
       struct MotionScope {bool & active; ~MotionScope() {active = false;}}
         motion_scope{coarse_motion_in_progress_};
+      bool planning_blocked=false,pre_output_replan=false,observation_replan=false;
       if (!ExecuteVisualPose(target, state, "AUTOMATIC_RGB_STEP_COARSE_"+std::to_string(step),
-          approach_microstep_m_, .01745329252, &completed)) {return false;}
+          approach_microstep_m_, .01745329252, &completed,nullptr,nullptr,false,
+          require_forward_progress,&planning_blocked,&pre_output_replan,&observation_replan)) {
+        if (observation_replan && !cancel_requested_ && rclcpp::ok()) {
+          // Charge the interrupted prefix; never replay/refund its old path.
+          ++step;
+          PublishDiagnostic("RGB_TF_COARSE_INTERRUPTED_PREFIX_CHARGED_REPLAN_NO_REPLAY");
+          continue;
+        }
+        if (!cancel_requested_ && pre_output_replan && rclcpp::ok()) {
+          // No trajectory was published. Discard this plan and leave the
+          // completed-step budget untouched. The next iteration reacquires
+          // a new same-image depth/TF/feedback snapshot and replans from it.
+          PublishState("DEPTH_GUIDED_COARSE_APPROACH");
+          PublishDiagnostic("COARSE_PREFLIGHT_WAIT_FRESH_OBSERVATION_DISCARD_PLAN_NO_OUTPUT");
+          std::this_thread::sleep_for(std::chrono::milliseconds(250));
+          continue;
+        }
+        if (cancel_requested_ || !planning_blocked ||
+          !FreshMeasuredState("COARSE_ATTITUDE_SEARCH_HOLD")) {return false;}
+        require_forward_progress=true;
+        PublishState("COARSE_ATTITUDE_SEARCH_HOLDING");
+        PublishDiagnostic("COARSE_CONTINUE_MODEL_ATTITUDE_SEARCH_NO_JOINT_OUTPUT");
+        // Model-only searching consumes no executed-step budget. Re-read RGB/depth and
+        // feedback next iteration; cancel/fault gates remain authoritative.
+        std::this_thread::sleep_for(std::chrono::milliseconds(250));
+        continue;
+      }
+      PublishState("DEPTH_GUIDED_COARSE_APPROACH");
+      // ExecuteVisualPose has already confirmed this segment settled. Wait
+      // here without issuing/replaying motion or reacquiring the target model.
+      const auto measured=WaitForCoarseProgressFeedback();
+      Eigen::Isometry3d finish;
+      if (!measured || !MeasuredToolPoseInReference(*measured,finish)) {return false;}
+      const auto capture=ApproachAnchor();
+      const Eigen::Vector3d local_capture(capture[0],capture[1],capture[2]);
+      const Eigen::Vector3d advance=finish*local_capture-fk*local_capture;
+      const double forward=advance.dot(ray.normalized());
+      no_forward_steps=forward>=.00025 ? 0 : no_forward_steps+1;
+      RCLCPP_INFO(get_logger(),"COARSE_MEASURED_FORWARD_PROGRESS step=%zu forward=%.9f no_forward_steps=%zu",
+        step,forward,no_forward_steps);
+      if (no_forward_steps>=4) {
+        require_forward_progress=true;
+        PublishState("COARSE_ATTITUDE_SEARCH_HOLDING");
+        PublishDiagnostic("COARSE_NO_FORWARD_PROGRESS_SEARCH_IN_MODEL_NOT_EXIT");
+      }
+      ++step;
+    }
+    return false;
+  }
+
+  [[gnu::noinline]] bool PlanLevelCenterApproach(
+    const geometry_msgs::msg::PoseStamped & start,
+    const std::shared_ptr<moveit::core::RobotState> & state,
+    std::vector<geometry_msgs::msg::Pose> & pre,
+    std::vector<geometry_msgs::msg::Pose> & descent,
+    moveit_msgs::msg::RobotTrajectory & pre_plan,
+    moveit_msgs::msg::RobotTrajectory & descent_plan)
+  {
+    if (!locked_center_valid_ || !CenterReferenceReady()) {return false;}
+    const auto convert=[](const auto& source) {
+        std::vector<geometry_msgs::msg::Pose> result;
+        for (const auto& p:source) {
+          geometry_msgs::msg::Pose pose;
+          pose.position.x=p.origin[0]; pose.position.y=p.origin[1]; pose.position.z=p.origin[2];
+          pose.orientation.x=p.orientation[0]; pose.orientation.y=p.orientation[1];
+          pose.orientation.z=p.orientation[2]; pose.orientation.w=p.orientation[3];
+          result.push_back(pose);
+        }
+        return result;
+      };
+    if (checkpoint_resume_active_) {
+      grasp_geometry::DirectedApproach tail;
+      if (frozen_checkpoint::LevelRemainingTail(
+        {{start.pose.position.x,start.pose.position.y,start.pose.position.z},
+          {start.pose.orientation.x,start.pose.orientation.y,start.pose.orientation.z,start.pose.orientation.w}},
+        {locked_center_.center.x,locked_center_.center.y,locked_center_.center.z},ApproachAnchor(),
+        top_down_pregrasp_clearance_m_,grasp_landing_tolerance_m_,grasp_landing_orientation_tolerance_rad_,tail))
+      {
+        auto a=convert(tail.pregrasp),b=convert(tail.descent);
+        moveit_msgs::msg::RobotTrajectory pa,pb;std::string rejection;
+        if (PlanArmCartesianWaypointsFromState(a,lift_reference_frame_,"FROZEN_REMAINING_PRE",state,pa) &&
+          RealTrajectoryWithinLimits(pa.joint_trajectory,rejection))
+        {
+          const auto after=StateAtTrajectoryEnd(pa.joint_trajectory,"FROZEN_REMAINING_DESCENT_START");
+          if (after && PlanArmCartesianWaypointsFromState(b,lift_reference_frame_,"FROZEN_REMAINING_DESCENT",after,pb) &&
+            RealTrajectoryWithinLimits(pb.joint_trajectory,rejection))
+          {
+            pre=std::move(a);descent=std::move(b);pre_plan=std::move(pa);descent_plan=std::move(pb);
+            PublishDiagnostic("FROZEN_RESUME_CONSTANT_ATTITUDE_REMAINING_TAIL_FULLY_REVIEWED");return true;
+          }
+        }
+      }
+    }
+    // Bounded, smallest-pitch-first search. Never change a joint limit, the
+    // measured center, the original 24mm clearance, or a failed partial path.
+    for (const double pitch_degrees:{0.,5.,10.,15.}) {
+      for (const double yaw_degrees:{0.,45.,-45.}) {
+        if (cancel_requested_ || !rclcpp::ok()) {return false;}
+        const double radians=std::acos(-1.)/180.;
+        const auto geometry=grasp_geometry::LevelNearDownApproach(
+          {start.pose.position.x,start.pose.position.y,start.pose.position.z},
+          {start.pose.orientation.x,start.pose.orientation.y,start.pose.orientation.z,start.pose.orientation.w},
+          {locked_center_.center.x,locked_center_.center.y,locked_center_.center.z},
+          ApproachAnchor(),top_down_pregrasp_clearance_m_+grasp_height_offset_m_,
+          cartesian_eef_step_m_,pitch_degrees*radians,yaw_degrees*radians);
+        auto candidate_pre=convert(geometry.pregrasp),candidate_descent=convert(geometry.descent);
+        const auto stage="LEVEL_CENTER_P"+std::to_string(int(pitch_degrees))+"_Y"+
+          std::to_string(int(yaw_degrees));
+        moveit_msgs::msg::RobotTrajectory candidate_pre_plan,candidate_descent_plan;
+        std::string rejection;
+        if (!PlanArmCartesianWaypointsFromState(candidate_pre,lift_reference_frame_,stage,
+            state,candidate_pre_plan) ||
+          !RealTrajectoryWithinLimits(candidate_pre_plan.joint_trajectory,rejection)) {continue;}
+        const auto predicted=StateAtTrajectoryEnd(candidate_pre_plan.joint_trajectory,stage+"_DESCENT_START");
+        if (!predicted || !PlanArmCartesianWaypointsFromState(candidate_descent,
+            lift_reference_frame_,stage+"_DESCENT",predicted,candidate_descent_plan) ||
+          !RealTrajectoryWithinLimits(candidate_descent_plan.joint_trajectory,rejection)) {continue;}
+        pre=std::move(candidate_pre);descent=std::move(candidate_descent);
+        pre_plan=std::move(candidate_pre_plan);descent_plan=std::move(candidate_descent_plan);
+        RCLCPP_INFO(get_logger(),"LEVEL_CENTER_SELECTED pitch_deg=%.1f bearing_yaw_deg=%.1f "
+          "C=(%.9f,%.9f,%.9f) LEVEL_JAWS_FIXED_ATTITUDE_VERTICAL_DESCENT_BOTH_FULL_PLANS",
+          pitch_degrees,yaw_degrees,locked_center_.center.x,locked_center_.center.y,locked_center_.center.z);
+        return true;
+      }
     }
     return false;
   }
@@ -3419,6 +5247,20 @@ private:
     }
     std::vector<geometry_msgs::msg::Pose> pre_waypoints;
     std::vector<geometry_msgs::msg::Pose> descent_waypoints;
+    if (LevelTopDownActive()) {
+      moveit_msgs::msg::RobotTrajectory pre_plan,descent_plan;
+      try {
+        if (!PlanLevelCenterApproach(start,state,pre_waypoints,descent_waypoints,pre_plan,descent_plan)) {
+          Fail("LEVEL_CENTER_FULL_PATH_UNAVAILABLE_NO_SLANTED_FALLBACK");return;
+        }
+      } catch (const std::invalid_argument& error) {
+        RCLCPP_ERROR(get_logger(),"Level-center geometry rejected: %s",error.what());
+        Fail("LEVEL_CENTER_GEOMETRY_INVALID");return;
+      }
+      if (visual_microsteps_enabled_) {VisualMicrostepPreview();return;}
+      AutomaticRgbApproach(pre_waypoints,descent_waypoints,pre_plan,descent_plan,state);
+      return;
+    }
     try {
       const bool synchronized_turn = !simulation_only_ && automatic_rgb_approach_enabled_ &&
         terminal_target_frozen_;
@@ -3479,7 +5321,7 @@ private:
     bool paired_descent_ready = false;
     bool pre_planned = PlanArmCartesianWaypointsFromState(
         pre_waypoints, lift_reference_frame_, "TARGET_DIRECTED_PREGRASP", state, pre_plan);
-    if (!pre_planned && !simulation_only_ && automatic_rgb_approach_enabled_ &&
+    if (!pre_planned && !LevelTopDownActive() && !simulation_only_ && automatic_rgb_approach_enabled_ &&
       terminal_target_frozen_ && !pre_waypoints.empty() && !descent_waypoints.empty())
     {
       namespace gg = grasp_geometry;
@@ -3541,7 +5383,7 @@ private:
     bool descent_planned = paired_descent_ready || PlanArmCartesianWaypointsFromState(
         descent_waypoints, lift_reference_frame_, "TARGET_DIRECTED_DESCENT",
         predicted_pre, descent_plan);
-    if (!descent_planned && !simulation_only_ && automatic_rgb_approach_enabled_ &&
+    if (!descent_planned && !LevelTopDownActive() && !simulation_only_ && automatic_rgb_approach_enabled_ &&
       terminal_target_frozen_ && predicted_pre && !descent_waypoints.empty())
     {
       namespace gg = grasp_geometry;
@@ -3968,6 +5810,9 @@ private:
       fresh_jaw_capture_required_ && !FreshFaceInsideJaws()) {
       Fail("FRESH_TARGET_OUTSIDE_JAWS_NO_CLOSE");
       return;
+    }
+    if (!simulation_only_ && !p4_open_loop_enabled_ && fresh_jaw_capture_required_) {
+      PublishState("GRASP_READY");  // Final jaw gate passed, not initial visual alignment.
     }
     near_depth_tracking_active_ = false;  // Tabletop association ends before closing/lifting.
     geometry_msgs::msg::PoseStamped grasp_pose;
@@ -4538,10 +6383,14 @@ private:
 
   bool WaitForTargetModel()
   {
-    PublishState("WAITING_FOR_FRESH_TARGET_TF");
+    PublishState(coarse_localization_active_ ? "WAITING_FOR_COARSE_TARGET_TF" :
+      "WAITING_FOR_FRESH_TARGET_TF");
     PublishDiagnostic("WAITING_FOR_FRESH_TARGET_TF_HOLDING");
+    const auto deadline = std::chrono::steady_clock::now() +
+      std::chrono::duration<double>(scene_wait_s_);
     const bool locked = WaitForFreshTargetModel(
-      [this]() {return rclcpp::ok() && !cancel_requested_;},
+      [this, deadline]() {return rclcpp::ok() && !cancel_requested_ &&
+        (!coarse_localization_active_ || std::chrono::steady_clock::now() < deadline);},
       [this]() {
         RetryFreshTargetTransform();
         return CaptureTargetModel(false);
@@ -4549,6 +6398,9 @@ private:
       []() {std::this_thread::sleep_for(std::chrono::milliseconds(20));});
     if (!locked) {
       RCLCPP_INFO(get_logger(), "Target-model wait cancelled; no gripper/arm command issued.");
+      if (coarse_localization_active_ && rclcpp::ok() && !cancel_requested_) {
+        Fail("COARSE_TARGET_UNAVAILABLE_HOLD_NO_OUTPUT");
+      }
     }
     return locked;
   }
@@ -4588,7 +6440,7 @@ private:
       locked_object_min_size_m_ = face_edge_m;
     }
     locked_target_reference_ = target_point_reference_;
-    if (geometric_center_grasp_enabled_) {
+    if (geometric_center_grasp_enabled_ && !coarse_localization_active_) {
       center_observation::Snapshot center;
       if (!CenterReferenceReady() || !CenterForSurfaceLocked(locked_target_reference_, center)) {
         return false;  // No gripper/pregrasp output and no nominal-TCP fallback.
@@ -4596,7 +6448,8 @@ private:
       locked_center_ = center; locked_center_valid_ = true;
     }
     target_model_locked_ = true;
-    PublishDiagnostic("GRASP_TARGET_MODEL_LOCKED_BASE_FRAME");
+    PublishDiagnostic(coarse_localization_active_ ? "COARSE_TARGET_LOCKED_NOT_FINAL_CENTER" :
+      "GRASP_TARGET_MODEL_LOCKED_BASE_FRAME");
     RCLCPP_INFO(
       get_logger(), "Locked base-frame target model: (%.3f, %.3f, %.3f).",
       locked_target_reference_.point.x, locked_target_reference_.point.y,
@@ -4681,7 +6534,10 @@ private:
   {
     if (empty) {*empty = false;}
     const double initial = LatestGripperPosition();
-    if (!std::isfinite(initial) || initial < 0 || initial > .103) {return false;}
+    if (!std::isfinite(initial) || initial < 0 || initial > .103) {
+      RCLCPP_ERROR(get_logger(), "GENTLE_CLOSE_INITIAL_POSITION_REJECT opening_m=%.9f", initial);
+      return false;
+    }
     GentleGripper policy(p4_cube_edge_m_, initial);
     const auto deadline = std::chrono::steady_clock::now() +
       std::chrono::duration<double>(policy.Timeout(initial));
@@ -4706,6 +6562,11 @@ private:
       if (age > .5 || source_age < -.05 || source_age > .5 ||
         status < 0 || (status & 0x3F) || !(status & 0x40))
       {
+        RCLCPP_ERROR(get_logger(), "GENTLE_CLOSE_FEEDBACK_REJECT "
+          "receipt_age_s=%.9f source_age_s=%.9f source_stamp_s=%.9f "
+          "status=%d last_accepted_stamp_s=%.9f last_opening_m=%.9f reference_m=%.9f "
+          "UNCHANGED_HALF_SECOND_AND_STATUS_GATE",
+          age, source_age, stamp, status, last_stamp, last_opening, policy.Reference());
         PublishDiagnostic("P4_GRIPPER_FEEDBACK_STALE_HOLD"); break;
       }
       if (stamp != last_stamp) {
@@ -4715,18 +6576,32 @@ private:
         const double effort = index < feedback.effort.size() ? feedback.effort[index] :
           std::numeric_limits<double>::quiet_NaN();
         const auto result = policy.Update(stamp, opening, effort);
-        if (result == GentleGripper::Result::INVALID) {break;}
+        if (result == GentleGripper::Result::INVALID) {
+          RCLCPP_ERROR(get_logger(), "GENTLE_CLOSE_POLICY_INPUT_REJECT "
+            "source_stamp_s=%.9f last_accepted_stamp_s=%.9f opening_m=%.9f "
+            "reference_m=%.9f receipt_age_s=%.9f source_age_s=%.9f status=%d",
+            stamp, last_stamp, opening, policy.Reference(), age, source_age, status);
+          break;
+        }
         processed_fresh_feedback = true;
         last_stamp = stamp; last_opening = opening;
         CommandGripperOpening(policy.Reference());
         if (result == GentleGripper::Result::CONTACT_CANDIDATE) {contact = true; break;}
         if (result == GentleGripper::Result::EMPTY) {
+          RCLCPP_WARN(get_logger(), "GENTLE_CLOSE_EMPTY_NO_LIFT "
+            "opening_m=%.9f reference_m=%.9f source_stamp_s=%.9f",
+            opening, policy.Reference(), stamp);
           if (empty) {*empty = true;}
           PublishDiagnostic("P4_GRIPPER_EMPTY_NO_LIFT"); break;
         }
       }
       std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
+    RCLCPP_INFO(get_logger(), "GENTLE_CLOSE_EXIT contact=%d cancelled=%d "
+      "deadline_reached=%d processed_fresh_feedback=%d last_source_stamp_s=%.9f "
+      "last_opening_m=%.9f reference_m=%.9f",
+      contact, bool(cancel_requested_), std::chrono::steady_clock::now() >= deadline,
+      processed_fresh_feedback, last_stamp, last_opening, policy.Reference());
     // A stopped publisher does not revoke the position latched by firmware.
     // Replace it with a near-measured hold, never a remote zero endpoint.
     if (!cancel_requested_ && processed_fresh_feedback && std::isfinite(last_opening)) {
@@ -4756,9 +6631,14 @@ private:
     return true;
   }
 
-  bool ExecuteArmTrajectory(const trajectory_msgs::msg::JointTrajectory & trajectory)
+  bool ExecuteArmTrajectory(const trajectory_msgs::msg::JointTrajectory & trajectory,
+    bool * observation_unavailable_before_output = nullptr,
+    bool * observation_interrupted = nullptr)
   {
-    if (simulation_only_) {
+    if (observation_interrupted) {*observation_interrupted=false;}
+    const auto generation = matched_observation_generation_;
+    if (observation_unavailable_before_output) {*observation_unavailable_before_output=false;}
+    if (simulation_only_ || cancel_requested_ || !rclcpp::ok()) {
       return false;
     }
     if (trajectory.joint_names.empty() || trajectory.points.empty()) {
@@ -4772,7 +6652,11 @@ private:
         return ObserveLockedTarget(target, stamp, predicted, nullptr, nullptr, nullptr,
           nullptr, automatic_rgb_approach_enabled_);
       };
-    if (!observation_ok()) {
+    const bool initial_observation_ok = observation_ok();
+    if (!initial_observation_ok || matched_observation_generation_ != generation) {
+      if (observation_unavailable_before_output && !cancel_requested_ && rclcpp::ok()) {
+        *observation_unavailable_before_output=true;
+      }
       PublishDiagnostic("LOCKED_RGB_OBSERVATION_UNAVAILABLE_BEFORE_ARM_OUTPUT"); return false;
     }
     const auto & final_point = trajectory.points.back();
@@ -4788,6 +6672,12 @@ private:
     RCLCPP_INFO(
       get_logger(), "Real arm trajectory endpoint: %s.", endpoint.str().c_str());
     arm_trajectory_publisher_->publish(trajectory);
+    real_trajectory_observation_active_ = true;
+    real_trajectory_paused_for_observation_ = false;
+    struct TrajectoryObservationScope {
+      bool & active;
+      ~TrajectoryObservationScope() {active=false;}
+    } observation_scope{real_trajectory_observation_active_};
     PublishDiagnostic("REAL_ARM_TRAJECTORY_PUBLISHED");
     const auto earliest_feedback_time = std::chrono::steady_clock::now() +
       std::chrono::duration_cast<std::chrono::steady_clock::duration>(
@@ -4796,7 +6686,13 @@ private:
       std::chrono::duration_cast<std::chrono::steady_clock::duration>(
       std::chrono::duration<double>(trajectory_feedback_timeout_s_));
     while (rclcpp::ok() && !cancel_requested_ && std::chrono::steady_clock::now() < deadline) {
-      if (!observation_ok()) {
+      const bool current_observation_ok = observation_ok();
+      if (current_observation_ok && real_trajectory_paused_for_observation_) {
+        if (observation_interrupted) {*observation_interrupted=true;}
+        PublishDiagnostic("RGB_TF_INTERRUPTED_TRAJECTORY_DISCARDED_REPLAN_REQUIRED");
+        return false;
+      }
+      if (!current_observation_ok) {
         // Stop the ORIGINAL adapter's output and hold enabled. MoveGroup::stop()
         // alone cannot cancel a trajectory published to this separate adapter.
         std_msgs::msg::Bool stop;
@@ -5143,7 +7039,8 @@ private:
     }
   }
 
-  bool FrozenCenterInsideJaws(const rclcpp::Time & image_stamp, double opening)
+  bool FrozenCenterInsideJaws(const rclcpp::Time & image_stamp, double opening,
+    const LockedRgbView * capture_view = nullptr)
   {
     center_observation::Snapshot frozen;
     {
@@ -5158,16 +7055,52 @@ private:
       const auto transform = tf_buffer_->lookupTransform(end_effector_link_,
         frozen.source.header.frame_id, image_stamp);  // Current exact RGB-time physical pose.
       const auto local = TransformCenter(frozen, transform);
-      const bool inside = center_observation::InsideJaws(
-        local, ApproachAnchor(), opening, grasp_landing_tolerance_m_);
+      const auto anchor = ApproachAnchor();
+      const double depth_error = local.center.z-anchor[2];
+      const bool inside = center_observation::InsideJawsAtCenterDepth(
+        local, anchor, opening, grasp_landing_tolerance_m_, center_capture_depth_tolerance_m_);
+      bool capture_inside = inside;
+      if (automatic_rgb_approach_enabled_ && near_depth_rgb_tracking_enabled_ &&
+        !p4_open_loop_enabled_ && !coarse_depth_tracking_)
+      {
+        if (!capture_view || !capture_view->valid ||
+          capture_view->stamp_ns != image_stamp.nanoseconds() ||
+          !capture_view->correction.allFinite() ||
+          frozen.source.header.frame_id != lift_reference_frame_)
+        {
+          PublishDiagnostic("AUTO1_CENTER_CAPTURE_RGB_POSE_UNAVAILABLE_NO_CLOSE"); return false;
+        }
+        // correction is a vector in lift_reference_frame_, not a point: rotate
+        // with the exact image-time tool TF, without adding TF translation.
+        tf2::Transform tool_from_reference;
+        tf2::fromMsg(transform.transform, tool_from_reference);
+        const auto & delta = capture_view->correction;
+        const auto correction_tool = tool_from_reference.getBasis() *
+          tf2::Vector3(delta.x(), delta.y(), delta.z());
+        capture_inside = center_observation::InsideJawsWithRgbPoseConsistency(
+          local, anchor, opening, grasp_landing_tolerance_m_, center_capture_depth_tolerance_m_,
+          {correction_tool.x(), correction_tool.y(), correction_tool.z()},
+          near_depth_prediction_max_travel_m_);
+        RCLCPP_INFO(get_logger(), "AUTO1_CENTER_CAPTURE_RGB_POSE image_stamp=%ld "
+          "correction_tool=(%.9f,%.9f,%.9f) original_depth_error_m=%.9f "
+          "rgb_depth_error_m=%.9f original_inside=%d rgb_pose_inside=%d "
+          "FROZEN_MEASUREMENT_UNCHANGED",
+          image_stamp.nanoseconds(), correction_tool.x(), correction_tool.y(), correction_tool.z(),
+          depth_error, depth_error+correction_tool.z(), inside, capture_inside);
+        if (!capture_inside) {
+          PublishDiagnostic("AUTO1_CENTER_CAPTURE_RGB_POSE_INCONSISTENT_NO_CLOSE");
+        }
+      }
       RCLCPP_INFO(get_logger(), "AUTO1_CENTER_CAPTURE measurement_stamp=%ld image_stamp=%ld "
         "center_tool=(%.9f,%.9f,%.9f) c_G=(%.9f,%.9f,%.9f) inside=%d "
+        "depth_error_m=%.9f depth_tolerance_m=%.9f "
         "SAME_FROZEN_CENTER_NOT_NEW_DEPTH mode=%s calibrated=%d",
         rclcpp::Time(frozen.source.header.stamp).nanoseconds(), image_stamp.nanoseconds(),
         local.center.x, local.center.y, local.center.z, ApproachAnchor()[0],
         ApproachAnchor()[1], ApproachAnchor()[2], inside,
+        depth_error, center_capture_depth_tolerance_m_,
         grasp_capture_reference_mode_.c_str(), grasp_capture_reference_approved_);
-      return inside;
+      return capture_inside;
     } catch (const tf2::TransformException &) {
       PublishDiagnostic("AUTO1_CENTER_EXACT_IMAGE_TF_UNAVAILABLE_NO_CLOSE"); return false;
     }
@@ -5279,7 +7212,7 @@ private:
       // Model jaw geometry/opening checks are identical in both modes. A
       // prediction is not a fresh depth measurement or external calibration.
       return inside && (!geometric_center_grasp_enabled_ ||
-        FrozenCenterInsideJaws(capture_stamp, opening));
+        FrozenCenterInsideJaws(capture_stamp, opening, &capture_view));
     } catch (const tf2::TransformException & error) {
       RCLCPP_ERROR(get_logger(),
         "Fresh jaw-capture transform unavailable: gripper_base<- %s at image_stamp=%.9f; "
@@ -5797,6 +7730,57 @@ private:
     return false;
   }
 
+  std::shared_ptr<moveit::core::RobotState> WaitForCoarseProgressFeedback()
+  {
+    const auto started = std::chrono::steady_clock::now();
+    bool waited = false;
+    while (rclcpp::ok() && !cancel_requested_) {
+      bool fresh;
+      double receipt_age_s;
+      {
+        std::lock_guard<std::mutex> lock(feedback_mutex_);
+        receipt_age_s = std::chrono::duration<double>(
+          std::chrono::steady_clock::now()-joint_state_received_time_).count();
+        fresh = joint_state_received_time_ != std::chrono::steady_clock::time_point{} &&
+          receipt_age_s <= 1.0;
+      }
+      if (fresh) {
+        // Preserve the original measured-state conversion and its rejection
+        // of missing joints/model. Only a temporarily missing receipt waits.
+        const auto measured = FreshMeasuredState("COARSE_MEASURED_FORWARD_PROGRESS");
+        if (cancel_requested_ || !rclcpp::ok()) {return nullptr;}
+        if (!measured) {
+          // Scheduling can cross the unchanged 1.0-second boundary between
+          // the two reads. Retry only that timing case, not an invalid model.
+          std::lock_guard<std::mutex> lock(feedback_mutex_);
+          if (joint_state_received_time_ == std::chrono::steady_clock::time_point{} ||
+            std::chrono::duration<double>(std::chrono::steady_clock::now()-
+              joint_state_received_time_).count() > 1.0) {continue;}
+          return nullptr;
+        }
+        if (waited && measured) {
+          RCLCPP_INFO(get_logger(), "COARSE_PROGRESS_FEEDBACK_RECOVERED waited_s=%.6f "
+            "SAME_TARGET_SAME_COMPLETED_SEGMENT_NO_REPLAY",
+            std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count());
+          PublishDiagnostic("COARSE_PROGRESS_FEEDBACK_RECOVERED_SAME_TARGET_NO_REPLAY");
+        }
+        return measured;
+      }
+      if (!waited) {
+        waited = true;
+        PublishDiagnostic("COARSE_PROGRESS_WAIT_FRESH_FEEDBACK_KEEP_TARGET_AND_STAGE_NO_OUTPUT");
+      }
+      RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 2000,
+        "COARSE_PROGRESS_WAIT_FRESH_FEEDBACK receipt_age_s=%.6f "
+        "UNCHANGED_ONE_SECOND_GATE KEEP_TARGET_AND_STAGE NO_OUTPUT", receipt_age_s);
+      // Cancellation/CAN stop remains authoritative. No new motion, cached
+      // endpoint substitution, target observation, or source restamping here.
+      std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    }
+    if (waited) {PublishDiagnostic("COARSE_PROGRESS_FEEDBACK_WAIT_CANCELLED_NO_OUTPUT");}
+    return nullptr;
+  }
+
   std::shared_ptr<moveit::core::RobotState> FreshMeasuredState(const std::string & stage)
   {
     sensor_msgs::msg::JointState measured;
@@ -5862,14 +7846,38 @@ private:
     return future.get()->success;
   }
 
-  bool StopServo()
+  bool StopServo(bool wait_for_reply = false)
   {
-    if (!servo_stop_client_->wait_for_service(std::chrono::seconds(3))) {
+    // Opt-in is ONLY the AUTO1 worker above, not a service/timer callback.
+    // Keep those callers bounded: waiting in the client's own mutually
+    // exclusive callback group would prevent its reply from being processed.
+    if (wait_for_reply) {
+      PublishDiagnostic("WAITING_FOR_SERVO_STOP_ACK_NO_OUTPUT");
+      while (rclcpp::ok() && !cancel_requested_ &&
+        !servo_stop_client_->wait_for_service(std::chrono::milliseconds(100)))
+      {
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 5000,
+          "WAITING_FOR_SERVO_STOP_SERVICE_NO_OUTPUT");
+      }
+      if (!rclcpp::ok() || cancel_requested_) {return false;}
+    } else if (!servo_stop_client_->wait_for_service(std::chrono::seconds(3))) {
       return false;
     }
     auto future = servo_stop_client_->async_send_request(
       std::make_shared<std_srvs::srv::Trigger::Request>());
-    if (future.wait_for(std::chrono::seconds(3)) != std::future_status::ready) {
+    if (wait_for_reply) {
+      // One pending stop request, no retries, no assumed success on expiry.
+      while (future.wait_for(std::chrono::milliseconds(50)) != std::future_status::ready) {
+        if (!rclcpp::ok() || cancel_requested_) {
+          servo_stop_client_->remove_pending_request(future);
+          return false;
+        }
+        RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 5000,
+          "WAITING_FOR_SERVO_STOP_REPLY_NO_OUTPUT");
+      }
+      if (!rclcpp::ok() || cancel_requested_) {return false;}
+    } else if (future.wait_for(std::chrono::seconds(3)) != std::future_status::ready) {
+      servo_stop_client_->remove_pending_request(future);
       return false;
     }
     const auto response = future.get();
@@ -5931,8 +7939,22 @@ private:
     scene_ready_publisher_->publish(message);
   }
 
+  void RecordRecoveryEvent(const std::string & event)
+  {
+    std::lock_guard<std::mutex> lock(recovery_journal_mutex_);
+    if (!AppendRuntimeRecoveryEvent(event)) {
+      cancel_requested_ = true;
+      throw std::runtime_error("Runtime recovery journal unavailable; refusing further actions");
+    }
+  }
+
   void PublishState(const std::string & state)
   {
+    {
+      std::lock_guard<std::mutex> lock(published_state_mutex_);
+      last_published_state_ = state;
+    }
+    RecordRecoveryEvent("STATE\t" + state);
     std_msgs::msg::String message;
     message.data = state;
     state_publisher_->publish(message);
@@ -6002,10 +8024,15 @@ private:
   bool terminal_depth_stage_enabled_{true};
   bool quality_driven_depth_stage_enabled_{true};
   bool coarse_depth_quality_declined_{false};
+  rgbd_observation::ConfirmedDecline coarse_handoff_evidence_;
+  bool coarse_history_repair_waiting_{false};
+  std::string terminal_freeze_rejection_reason_, near_observation_rejection_reason_;
   std::vector<ReliableDepthModel> reliable_depth_models_;
   std::map<int64_t, std::pair<rgbd_observation::Snapshot, std::chrono::steady_clock::time_point>>
     rgbd_observations_;
   bool geometric_center_grasp_enabled_{false}, grasp_capture_reference_approved_{false};
+  bool coarse_localization_active_{false}, collecting_terminal_center_{false};
+  bool alignment_handoff_consumed_{false};
   std::string grasp_capture_reference_mode_{"calibrated"};
   std::string grasp_capture_reference_id_;
   std::vector<double> grasp_capture_reference_tool_m_;
@@ -6028,6 +8055,34 @@ private:
   double near_depth_prediction_max_age_s_{30.0};
   double near_depth_prediction_max_travel_m_{.030};
   near_depth::Seed near_seed_{};
+  std::array<double,3> checkpoint_seed_camera_origin_{};
+  std::string checkpoint_session_,checkpoint_geometry_,checkpoint_output_;
+  std::string checkpoint_input_,checkpoint_permit_,checkpoint_veto_;
+  std::string checkpoint_last_saved_path_,checkpoint_last_saved_payload_;
+  bool checkpoint_resume_consumed_{false},checkpoint_resume_active_{false};
+  bool checkpoint_original_retreat_ready_{false};
+  geometry_msgs::msg::PoseStamped checkpoint_original_retreat_;
+  double checkpoint_resume_max_travel_m_{0};
+  bool frozen_travel_review_requested_{false};
+  bool frozen_travel_reservation_refused_{false};
+  bool frozen_travel_review_only_{false};
+  std::atomic_bool checkpoint_resume_requested_{false};
+  std::shared_ptr<PendingFrozenReply> pending_frozen_reply_;
+  rclcpp::TimerBase::SharedPtr frozen_reply_timer_;
+  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr frozen_resume_service_;
+  bool checkpoint_model_committed_{false};
+  bool checkpoint_final_center_ready_{true};
+  std::vector<ReliableDepthModel> guidance_near_models_;
+  int64_t guidance_last_center_attempt_stamp_{0};
+  bool near_observation_timing_unavailable_{false};
+  bool near_observation_feedback_unavailable_{false};
+  bool matched_observation_waiting_{false};
+  bool real_trajectory_observation_active_{false};
+  bool real_trajectory_paused_for_observation_{false};
+  std::vector<double> observation_pause_target_;
+  std::size_t matched_observation_generation_{0};
+  std::mutex published_state_mutex_;
+  std::string last_published_state_, matched_observation_resume_state_;
   LockedRgbView near_last_full_rgb_view_{};
   visual_grasp::Box near_last_visible_rgb_box_{};
   bool near_view_recovery_{false};
@@ -6043,6 +8098,15 @@ private:
   near_depth::Calibration near_calibration_{};
   bool near_calibration_ready_{false};
   std::atomic_bool calibration_request_pending_{false};
+  rclcpp::CallbackGroup::SharedPtr feedback_observation_group_;
+  std::unique_ptr<rclcpp::executors::SingleThreadedExecutor> feedback_observation_executor_;
+  std::thread feedback_observation_thread_;
+  rclcpp::CallbackGroup::SharedPtr observation_pause_callback_group_;
+  std::unique_ptr<rclcpp::executors::SingleThreadedExecutor> observation_pause_executor_;
+  std::thread observation_pause_thread_;
+  unsigned calibration_request_generation_{0}, calibration_request_count_{0};
+  std::chrono::steady_clock::time_point calibration_request_started_{};
+  rclcpp::CallbackGroup::SharedPtr calibration_callback_group_;
   std::shared_ptr<rclcpp::AsyncParametersClient> detector_parameters_;
   rclcpp::TimerBase::SharedPtr calibration_timer_;
   bool visual_microsteps_enabled_{false};
@@ -6058,6 +8122,7 @@ private:
   int64_t near_seed_image_stamp_ns_{0};  // Metadata; terminal seed age is immutable.
   std::vector<double> visual_jaw_image_roi_;
   bool visual_jaw_image_roi_confirmed_{false};
+  rclcpp::CallbackGroup::SharedPtr rgb_observation_group_;
   std::mutex visual_mutex_;
   visual_grasp::Box raw_box_{};
   geometry_msgs::msg::PointStamped raw_target_projection_;
@@ -6080,6 +8145,7 @@ private:
   double surface_insertion_fraction_{0.4};
   double surface_insertion_max_m_{0.012};
   double grasp_landing_tolerance_m_{0.008};
+  double center_capture_depth_tolerance_m_{0.002};
   double grasp_landing_orientation_tolerance_rad_{0.05};
   double grasp_landing_max_correction_m_{0.020};
   double grasp_landing_feedback_tolerance_rad_{0.010};
@@ -6208,9 +8274,12 @@ private:
   rclcpp::Subscription<std_msgs::msg::UInt8>::SharedPtr p4_gripper_status_subscription_;
   int p4_gripper_status_{-1};
   rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr emergency_stop_subscription_;
+  rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr can_fault_stop_subscription_;
+  std::mutex recovery_journal_mutex_;
   rclcpp::Client<std_srvs::srv::SetBool>::SharedPtr cup_follow_client_;
   rclcpp::Client<std_srvs::srv::Trigger>::SharedPtr servo_stop_client_;
   rclcpp::Client<std_srvs::srv::Trigger>::SharedPtr adapter_disarm_client_;
+  rclcpp::Client<std_srvs::srv::Trigger>::SharedPtr adapter_observation_pause_client_;
   rclcpp::Client<moveit_msgs::srv::GetPositionIK>::SharedPtr compute_ik_client_;
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr execute_service_;
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr gripper_test_service_;

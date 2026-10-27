@@ -56,6 +56,71 @@ TEST(GentleGripper, OnlyPersistentLoadedStopWithinSizeWindowIsContactCandidate)
   EXPECT_NEAR(policy.Reference(), .0368, 1e-9);
 }
 
+TEST(GentleGripper, PositionStopWithoutTorqueRiseDoesNotConfirmContact)
+{
+  const double efforts[] = {0., .02, -.02};
+  for (const double effort : efforts) {
+    Policy policy(.029, .1);
+    auto result = Policy::Result::MOVING;
+    double measured = .1;
+    for (int i = 0; i < 2000 && result == Policy::Result::MOVING; ++i) {
+      measured = std::max(.029, policy.Reference());
+      result = policy.Update(1+i*.02, measured, effort);
+    }
+    EXPECT_EQ(result, Policy::Result::MOVING);
+    EXPECT_NEAR(measured, .029, 1e-12);
+    EXPECT_GE(policy.Reference(), measured-Policy::ReferenceLeadLimit()-1e-12);
+  }
+}
+
+TEST(GentleGripper, InitialOpeningAlreadyNearObjectDoesNotInventTorqueBaseline)
+{
+  Policy policy(.029, .04);
+  auto result = Policy::Result::MOVING;
+  for (int i = 0; i < 1000 && result == Policy::Result::MOVING; ++i) {
+    result = policy.Update(1+i*.02, std::max(.029, policy.Reference()), .3);
+  }
+  EXPECT_EQ(result, Policy::Result::MOVING);
+}
+
+TEST(GentleGripper, MovingPositionLagAloneIsNotContact)
+{
+  Policy policy(.029, .04);
+  auto result = Policy::Result::MOVING;
+  double opening = .04;
+  for (int i = 0; i < 150; ++i) {
+    result = policy.Update(1+i*.02, opening, 0.);
+    EXPECT_EQ(result, Policy::Result::MOVING);
+    // 2mm/s actual closing with a positive target gap, not a stopped jaw.
+    opening -= .002*.02;
+  }
+  EXPECT_GT(opening-policy.Reference(), .0003);
+}
+
+TEST(GentleGripper, SmallSteadyPositionRoundingIsNotContact)
+{
+  Policy policy(.029, .04);
+  auto result = Policy::Result::MOVING;
+  for (int i = 0; i < 1200 && result == Policy::Result::MOVING; ++i) {
+    result = policy.Update(1+i*.02, policy.Reference()+.0001, 0.);
+    EXPECT_NE(result, Policy::Result::CONTACT_CANDIDATE);
+  }
+  EXPECT_EQ(result, Policy::Result::EMPTY);
+}
+
+TEST(GentleGripper, TransientPositionStopDoesNotConfirmContact)
+{
+  Policy policy(.029, .04);
+  auto result = Policy::Result::MOVING;
+  double opening = .04;
+  for (int i = 0; i < 1200 && result == Policy::Result::MOVING; ++i) {
+    if (i < 40 || i > 48) {opening = policy.Reference();}
+    result = policy.Update(1+i*.02, opening, 0.);
+    EXPECT_NE(result, Policy::Result::CONTACT_CANDIDATE);
+  }
+  EXPECT_EQ(result, Policy::Result::EMPTY);
+}
+
 TEST(GentleGripper, FreeMotionTorquePeaksDoNotProveContact)
 {
   Policy policy(.029, .1);
@@ -129,4 +194,34 @@ TEST(GentleGripper, DuplicateOrNonfiniteFeedbackDoesNotAdvance)
   EXPECT_EQ(policy.Update(1, .1, .02), Policy::Result::MOVING);
   EXPECT_EQ(policy.Update(1, .09, .5), Policy::Result::INVALID);
   EXPECT_EQ(policy.Update(2, NAN, .5), Policy::Result::INVALID);
+  EXPECT_EQ(policy.Update(INFINITY, .04, 0.), Policy::Result::INVALID);
+  EXPECT_EQ(policy.Update(3, -.001, 0.), Policy::Result::INVALID);
+  EXPECT_EQ(policy.Update(3, .104, 0.), Policy::Result::INVALID);
+  EXPECT_EQ(policy.Update(3, .04, NAN), Policy::Result::INVALID);
+  EXPECT_EQ(policy.Update(3, .04, INFINITY), Policy::Result::INVALID);
+}
+
+TEST(GentleGripper, RecordedWideStopDoesNotProve29mmCubeContact)
+{
+  for (double stall : {.0559, .0561, .053, .051}) {
+    Policy policy(.029, .0985);
+    for (int i=0; i<1500; ++i) {
+      const double measured=std::max(stall,policy.Reference());
+      ASSERT_EQ(policy.Update(1.+i*.02,measured,0.),Policy::Result::MOVING);
+      EXPECT_GE(policy.Reference(),measured-Policy::ReferenceLeadLimit()-1e-12);
+    }
+  }
+}
+
+TEST(GentleGripper, QuarterSecondRampLagDoesNotConfirmContact)
+{
+  Policy policy(.029,.045);
+  double actual=.045;
+  for (int i=0; i<1500; ++i) {
+    if (i<30 || i>46) {actual=policy.Reference();}
+    const auto result=policy.Update(1.+i*.02,actual,0.);
+    ASSERT_NE(result,Policy::Result::CONTACT_CANDIDATE);
+    if (result==Policy::Result::EMPTY) {SUCCEED();return;}
+  }
+  FAIL()<<"No-object travel did not reach existing minimum";
 }

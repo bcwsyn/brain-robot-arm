@@ -250,6 +250,9 @@ class OBCameraNode {
   std::optional<OBCameraParams> camera_params_;
   double depth_ir_x_offset_ = 0.0;
   double depth_ir_y_offset_ = 0.0;
+  bool calibrated_extrinsics_enabled_ = false;
+  std::vector<double> calibrated_depth_to_color_rotation_;
+  std::vector<double> calibrated_depth_to_color_translation_m_;
   bool color_depth_synchronization_ = false;
   ImageROI color_roi_;
   ImageROI depth_roi_;

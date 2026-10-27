@@ -227,6 +227,11 @@ TEST(NearDepth, OriginalJawGeometryNeedsPlausibleActualOpening)
   EXPECT_FALSE(nd::PlausibleOpening(NAN));
   EXPECT_TRUE(nd::PlausibleOpening(.05));
   EXPECT_TRUE(nd::PlausibleOpening(.100));
-  EXPECT_FALSE(nd::PlausibleOpening(.100001));
+  EXPECT_TRUE(nd::PlausibleOpening(.1002));
+  EXPECT_TRUE(nd::PlausibleOpening(.1003));
+  EXPECT_FALSE(nd::PlausibleOpening(.100300001));
+  EXPECT_FALSE(nd::PlausibleOpening(0.));
+  EXPECT_FALSE(nd::PlausibleOpening(-.001));
+  EXPECT_FALSE(nd::PlausibleOpening(INFINITY));
   EXPECT_TRUE(gg::FaceInsideJawCapture({0, 0, .1238}, .1358, .04, .05));
 }

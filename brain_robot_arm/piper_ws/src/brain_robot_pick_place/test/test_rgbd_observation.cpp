@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include <limits>
 #include "brain_robot_pick_place/rgbd_observation.hpp"
 namespace ro = brain_robot_pick_place::rgbd_observation;
 
@@ -100,4 +101,51 @@ TEST(RgbdObservation, DecoderRejectsIncompleteContradictoryOrNonfiniteRecords)
   EXPECT_FALSE(ro::Decode(message, parsed));
   message = ro::Encode(Good()); message.header.stamp.sec = 0;
   EXPECT_FALSE(ro::Decode(message, parsed));
+}
+
+TEST(RgbdObservation, UnqualifiedFrameAndAcquisitionFailureNeverAuthorizeFreeze)
+{
+  ro::ConfirmedDecline gate;
+  auto bad = Good(); bad.qualified = false;
+  for (int i = 0; i < 20; ++i) {
+    bad.header.stamp.nanosec = i*20000000;
+    EXPECT_FALSE(gate.Observe(bad, true, true, .6));
+  }
+}
+
+TEST(RgbdObservation, ThreeDistinctQualifiedDeclinesNeedConsistentModel)
+{
+  ro::ConfirmedDecline gate; auto s = Good();
+  EXPECT_FALSE(gate.Observe(s, true, true, .6));
+  EXPECT_FALSE(gate.Observe(s, true, true, .6));  // Same image is not a second vote.
+  s.header.stamp.nanosec = 200000000;
+  EXPECT_FALSE(gate.Observe(s, true, true, .6));
+  s.header.stamp.nanosec = 400000000;
+  EXPECT_TRUE(gate.Observe(s, true, true, .6));
+  gate.Reset();
+  EXPECT_FALSE(gate.Observe(s, true, false, .6));
+}
+
+TEST(RgbdObservation, RecoveryInvalidFrameAndLongGapResetDeclineConfirmation)
+{
+  for (int interruption = 0; interruption < 3; ++interruption) {
+    ro::ConfirmedDecline gate; auto s = Good();
+    EXPECT_FALSE(gate.Observe(s, true, true, .6));
+    s.header.stamp.nanosec = 200000000;
+    EXPECT_FALSE(gate.Observe(s, interruption != 0, interruption != 1, .6));
+    if (interruption == 2) {s.header.stamp.sec = 2;}
+    s.header.stamp.nanosec = 400000000;
+    EXPECT_FALSE(gate.Observe(s, true, true, .6));
+  }
+}
+
+TEST(RgbdObservation, WorldCenterConsistencyUsesOriginalToleranceNotDesiredHeight)
+{
+  std::array<geometry_msgs::msg::Point, 3> points;
+  for (auto & p : points) {p.x = .5; p.z = .037;}
+  EXPECT_TRUE(ro::ConsistentCenters(points, .010));  // Does NOT prove absolute accuracy.
+  points[2].z += .011;
+  EXPECT_FALSE(ro::ConsistentCenters(points, .010));
+  points[2].z = std::numeric_limits<double>::quiet_NaN();
+  EXPECT_FALSE(ro::ConsistentCenters(points, .010));
 }

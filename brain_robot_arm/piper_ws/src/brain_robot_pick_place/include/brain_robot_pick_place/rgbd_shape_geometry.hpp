@@ -3,6 +3,7 @@
 #include <cmath>
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
+#include "brain_robot_pick_place/color_lens_model.hpp"
 
 namespace brain_robot_pick_place
 {
@@ -58,7 +59,8 @@ inline bool color_center_at_depth_z(
   cv::Point2d pixel, cv::Size image_size, cv::Size calibration_size,
   double fx, double fy, double cx, double cy, bool mirror,
   const cv::Matx33d & depth_to_color, const cv::Vec3d & translation,
-  double measured_depth_z, cv::Vec3d & depth_point, double & color_z)
+  double measured_depth_z, cv::Vec3d & depth_point, double & color_z,
+  const color_lens::Distortion & distortion = {})
 {
   if (image_size.width <= 1 || image_size.height <= 1 ||
     calibration_size.width <= 1 || calibration_size.height <= 1 ||
@@ -78,7 +80,11 @@ inline bool color_center_at_depth_z(
   if (!std::isfinite(determinant) || std::abs(determinant) < 1e-9) {return false;}
   // Exact inverse also handles the rounding of the published factory rotation.
   const cv::Matx33d inverse = depth_to_color.inv();
-  const cv::Vec3d ray = inverse * cv::Vec3d((pixel.x - cx) / fx, (pixel.y - cy) / fy, 1);
+  double x, y;
+  if (!color_lens::Undistort((pixel.x-cx)/fx, (pixel.y-cy)/fy, distortion, x, y)) {
+    return false;
+  }
+  const cv::Vec3d ray = inverse * cv::Vec3d(x, y, 1);
   const cv::Vec3d offset = -(inverse * translation);
   if (!std::isfinite(ray[2]) || std::abs(ray[2]) < 1e-9) {return false;}
   color_z = (measured_depth_z - offset[2]) / ray[2];

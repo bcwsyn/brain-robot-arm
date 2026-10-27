@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 #include "brain_robot_pick_place/visual_grasp_feedback.hpp"
+#include "brain_robot_pick_place/color_lens_model.hpp"
 
 namespace brain_robot_pick_place::near_depth
 {
@@ -61,10 +62,12 @@ struct Calibration
   bool mirror{};
   std::array<double, 9> rotation{};
   std::array<double, 3> translation{};
+  color_lens::Distortion distortion{};
 };
 
 inline bool Valid(const Calibration & c)
 {
+  if (!color_lens::Valid(c.distortion)) {return false;}
   for (double x : {c.width, c.height, c.fx, c.fy, c.cx, c.cy}) {
     if (!std::isfinite(x)) {return false;}
   }
@@ -79,11 +82,12 @@ inline bool Valid(const Calibration & c)
 
 struct Projection {double x{}, y{}, z{};};
 
-// Current device 0x47E and adapter command interval is 0..100 mm. An out-of-range
-// cache (e.g. 101.9 mm) cannot be evidence of a physical jaw opening.
+// Commands remain within the original 0..100 mm interval. The user approved
+// only a measured-opening acceptance ceiling of 100.3 mm, accommodating the
+// observed 100.2 mm feedback. Never use this bound to authorize wider commands.
 inline bool PlausibleOpening(double opening)
 {
-  return std::isfinite(opening) && opening > 0 && opening <= .100;
+  return std::isfinite(opening) && opening > 0 && opening <= .1003;
 }
 
 inline bool Project(
@@ -100,8 +104,12 @@ inline bool Project(
     }
   }
   if (!std::isfinite(color[2]) || color[2] <= .001) {return false;}
-  double u = c.fx * color[0] / color[2] + c.cx;
-  const double v = c.fy * color[1] / color[2] + c.cy;
+  double xd, yd;
+  if (!color_lens::Distort(color[0]/color[2], color[1]/color[2], c.distortion, xd, yd)) {
+    return false;
+  }
+  double u = c.fx * xd + c.cx;
+  const double v = c.fy * yd + c.cy;
   if (c.mirror) {u = c.width - 1 - u;}
   result = {u / (c.width - 1) * (image_width - 1) / image_width,
     v / (c.height - 1) * (image_height - 1) / image_height, color[2]};
@@ -124,8 +132,12 @@ inline bool RgbResidual(
   double u = (box.left + box.right) * .5 * width * (c.width - 1) / (width - 1);
   const double v = (box.top + box.bottom) * .5 * height * (c.height - 1) / (height - 1);
   if (c.mirror) {u = c.width - 1 - u;}
-  std::array<double, 3> difference{(u - c.cx) * p.z / c.fx - c.translation[0],
-    (v - c.cy) * p.z / c.fy - c.translation[1], p.z - c.translation[2]};
+  double x, y;
+  if (!color_lens::Undistort((u-c.cx)/c.fx, (v-c.cy)/c.fy, c.distortion, x, y)) {
+    return false;
+  }
+  std::array<double, 3> difference{x * p.z - c.translation[0],
+    y * p.z - c.translation[1], p.z - c.translation[2]};
   const auto & r = c.rotation;
   const std::array<double, 9> adj{r[4]*r[8]-r[5]*r[7], r[2]*r[7]-r[1]*r[8],
     r[1]*r[5]-r[2]*r[4], r[5]*r[6]-r[3]*r[8], r[0]*r[8]-r[2]*r[6],

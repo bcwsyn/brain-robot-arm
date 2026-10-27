@@ -92,6 +92,12 @@ public:
     color_fy_ = declare_parameter<double>("color_fy", 0.0);
     color_cx_ = declare_parameter<double>("color_cx", 0.0);
     color_cy_ = declare_parameter<double>("color_cy", 0.0);
+    const auto color_distortion = declare_parameter<std::vector<double>>(
+      "color_distortion", std::vector<double>(5, 0.0));
+    if (color_distortion.size() != color_distortion_.size()) {
+      throw std::invalid_argument("color_distortion requires OpenCV k1,k2,p1,p2,k3");
+    }
+    std::copy(color_distortion.begin(), color_distortion.end(), color_distortion_.begin());
     color_mirror_horizontal_ = declare_parameter<bool>("color_mirror_horizontal", false);
     depth_to_color_rotation_ = declare_parameter<std::vector<double>>(
       "depth_to_color_rotation", std::vector<double>{1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0});
@@ -163,6 +169,25 @@ public:
     }
     rgb_subscription_.subscribe(this, rgb_topic_, input_qos.get_rmw_qos_profile());
     depth_subscription_.subscribe(this, depth_topic_, input_qos.get_rmw_qos_profile());
+    // Colour continuation must not wait for a depth partner or registration.
+    // Keep its original algorithm/stamps; only the RGB-D callback below owns
+    // depth qualification, metric geometry and target_valid/depth_valid.
+    raw_rgb_group_ = create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    rclcpp::SubscriptionOptions raw_rgb_options;
+    raw_rgb_options.callback_group = raw_rgb_group_;
+    auto raw_rgb_qos = input_qos;
+    raw_rgb_qos.keep_last(1);  // Superseded colour frames are not a work backlog.
+    raw_rgb_subscription_ = create_subscription<sensor_msgs::msg::Image>(
+      rgb_topic_, raw_rgb_qos,
+      [this](const sensor_msgs::msg::Image::ConstSharedPtr message) {
+        try {
+          const auto image = cv_bridge::toCvShare(message, sensor_msgs::image_encodings::BGR8);
+          PublishRawColorObservation(image->image, message->header);
+        } catch (const cv_bridge::Exception & error) {
+          RCLCPP_ERROR_THROTTLE(get_logger(), *get_clock(), 2000,
+            "Independent RGB conversion failed: %s", error.what());
+        }
+      }, raw_rgb_options);
     camera_info_subscription_ = create_subscription<sensor_msgs::msg::CameraInfo>(
       camera_info_topic_, input_qos,
       [this](const sensor_msgs::msg::CameraInfo::SharedPtr message) {
@@ -244,7 +269,8 @@ private:
     color_image_width_ = std::max(1, color_image_width_);
     color_image_height_ = std::max(1, color_image_height_);
     if (software_registration_enabled_ &&
-      (color_fx_ <= 0.0 || color_fy_ <= 0.0 ||
+      (!brain_robot_pick_place::color_lens::Valid(color_distortion_) ||
+      color_fx_ <= 0.0 || color_fy_ <= 0.0 ||
       depth_to_color_rotation_.size() != 9 || depth_to_color_translation_m_.size() != 3))
     {
       RCLCPP_ERROR(
@@ -479,6 +505,34 @@ private:
     return "DEPTH_GRASP_ALLOWED";
   }
 
+  // Original raw RGB pixels. Registration, diagnostics and near-RGB control
+  // use the same lens coefficients, mirror and endpoint scaling convention.
+  bool color_pixel(double x, double y, double z, cv::Size image, cv::Point2d & pixel) const
+  {
+    if (!std::isfinite(z) || z <= .001 || image.width <= 1 || image.height <= 1) {
+      return false;
+    }
+    double xd, yd;
+    if (!brain_robot_pick_place::color_lens::Distort(
+        x/z, y/z, color_distortion_, xd, yd)) {return false;}
+    double u = color_fx_*xd+color_cx_;
+    if (color_mirror_horizontal_) {u = color_image_width_-1-u;}
+    pixel.x = u*double(image.width-1)/(color_image_width_-1);
+    pixel.y = (color_fy_*yd+color_cy_)*double(image.height-1)/(color_image_height_-1);
+    return std::isfinite(pixel.x) && std::isfinite(pixel.y);
+  }
+
+  bool color_normalized_ray(cv::Point2d pixel, cv::Size image, cv::Point2d & ray) const
+  {
+    if (image.width <= 1 || image.height <= 1) {return false;}
+    pixel.x *= double(color_image_width_-1)/(image.width-1);
+    pixel.y *= double(color_image_height_-1)/(image.height-1);
+    if (color_mirror_horizontal_) {pixel.x = color_image_width_-1-pixel.x;}
+    return brain_robot_pick_place::color_lens::Undistort(
+      (pixel.x-color_cx_)/color_fx_, (pixel.y-color_cy_)/color_fy_,
+      color_distortion_, ray.x, ray.y);
+  }
+
   bool software_register_color_to_depth(
     const sensor_msgs::msg::Image::ConstSharedPtr & depth_message,
     const cv::Mat & source_image, cv::Mat & registered_image, cv::Mat & source_pixels)
@@ -543,17 +597,12 @@ private:
         if (!std::isfinite(color_z) || color_z <= 0.001) {
           continue;
         }
-        double full_color_x = color_fx_ * color_x / color_z + color_cx_;
-        const double full_color_y = color_fy_ * color_y / color_z + color_cy_;
-        if (color_mirror_horizontal_) {
-          full_color_x = static_cast<double>(color_image_width_ - 1) - full_color_x;
-        }
-        const int source_x = static_cast<int>(std::lround(
-          full_color_x * static_cast<double>(source_image.cols - 1) /
-          static_cast<double>(std::max(1, color_image_width_ - 1))));
-        const int source_y = static_cast<int>(std::lround(
-          full_color_y * static_cast<double>(source_image.rows - 1) /
-          static_cast<double>(std::max(1, color_image_height_ - 1))));
+        cv::Point2d source;
+        if (!color_pixel(color_x, color_y, color_z, source_image.size(), source) ||
+          source.x <= -1 || source.x >= source_image.cols ||
+          source.y <= -1 || source.y >= source_image.rows) {continue;}
+        const int source_x = static_cast<int>(std::lround(source.x));
+        const int source_y = static_cast<int>(std::lround(source.y));
         if (source_x < 0 || source_x >= source_image.cols ||
           source_y < 0 || source_y >= source_image.rows)
         {
@@ -602,9 +651,8 @@ private:
       return;
     }
 
-    // Observe original RGB BEFORE depth registration. Missing depth pixels must
-    // not turn visible colour into a black occlusion or hide a cropped candidate.
-    PublishRawColorObservation(bridge_image->image, rgb_message->header);
+    // Raw/qualified colour-only observations have their own RGB callback.
+    // A delayed synchronized pair must never republish an older colour stamp.
     cv::Mat processing_image;
     cv::Mat source_pixels;
     if (software_registration_enabled_) {
@@ -863,7 +911,8 @@ private:
         depth.valid = brain_robot_pick_place::color_center_at_depth_z(
           shape_center, bridge_image->image.size(), cv::Size(color_image_width_, color_image_height_),
           color_fx_, color_fy_, color_cx_, color_cy_, color_mirror_horizontal_,
-          rotation, cv::Vec3d(t[0], t[1], t[2]), depth.meters, aim_point, color_z);
+          rotation, cv::Vec3d(t[0], t[1], t[2]), depth.meters, aim_point, color_z,
+          color_distortion_);
         if (depth.valid) {
           target_center = cv::Point(
             static_cast<int>(std::lround(camera_fx_ * aim_point[0] / aim_point[2] + camera_cx_)),
@@ -895,10 +944,20 @@ private:
       target_width_m = static_cast<double>(target_box.width) * depth.meters / camera_fx_;
       target_height_m = static_cast<double>(target_box.height) * depth.meters / camera_fy_;
       if (software_registration_enabled_) {
-        target_width_m = target_box.width * color_z / color_fx_ *
-          double(color_image_width_ - 1) / (bridge_image->image.cols - 1);
-        target_height_m = target_box.height * color_z / color_fy_ *
-          double(color_image_height_ - 1) / (bridge_image->image.rows - 1);
+        cv::Point2d left, right, top, bottom;
+        const double x = target_box.x, y = target_box.y;
+        const double w = target_box.width, h = target_box.height;
+        const auto size = bridge_image->image.size();
+        if (color_normalized_ray({x, y+h*.5}, size, left) &&
+          color_normalized_ray({x+w, y+h*.5}, size, right) &&
+          color_normalized_ray({x+w*.5, y}, size, top) &&
+          color_normalized_ray({x+w*.5, y+h}, size, bottom))
+        {
+          target_width_m = cv::norm(right-left)*color_z;
+          target_height_m = cv::norm(bottom-top)*color_z;
+        } else {
+          target_width_m = target_height_m = std::numeric_limits<double>::quiet_NaN();
+        }
       }
       const double largest_size_m = std::max(target_width_m, target_height_m);
       const double smallest_size_m = std::max(1e-6, std::min(target_width_m, target_height_m));
@@ -976,16 +1035,14 @@ private:
         if (std::isfinite(z) && z > .001) {
           geometry_msgs::msg::PointStamped projection;
           projection.header = rgb_message->header;
-          double u = color_fx_ * x / z + color_cx_;
-          if (color_mirror_horizontal_) {u = static_cast<double>(color_image_width_ - 1) - u;}
-          projection.point.x = u * static_cast<double>(bridge_image->image.cols - 1) /
-            static_cast<double>(std::max(1, color_image_width_ - 1)) / bridge_image->image.cols;
-          projection.point.y = (color_fy_ * y / z + color_cy_) *
-            static_cast<double>(bridge_image->image.rows - 1) /
-            static_cast<double>(std::max(1, color_image_height_ - 1)) / bridge_image->image.rows;
-          projection.point.z = z;
-          // Observation only: ties the chosen RGB-D point to original RGB pixels.
-          raw_target_projection_publisher_->publish(projection);
+          cv::Point2d pixel;
+          if (color_pixel(x, y, z, bridge_image->image.size(), pixel)) {
+            projection.point.x = pixel.x/bridge_image->image.cols;
+            projection.point.y = pixel.y/bridge_image->image.rows;
+            projection.point.z = z;
+            // Observation only: same measured point in original distorted RGB.
+            raw_target_projection_publisher_->publish(projection);
+          }
         }
       }
 
@@ -1194,6 +1251,12 @@ private:
       const double sy = double(image.rows - 1) / (color_image_height_ - 1);
       info.k = {color_fx_ * sx, 0, color_cx_ * sx,
         0, color_fy_ * sy, color_cy_ * sy, 0, 0, 1};
+      if (color_mirror_horizontal_) {
+        info.k[0] = -info.k[0];
+        info.k[2] = image.cols-1-info.k[2];
+      }
+      info.distortion_model = "plumb_bob";
+      info.d.assign(color_distortion_.begin(), color_distortion_.end());
     }
     raw_info_publisher_->publish(info);  // Original grid; D->C is read via detector parameters.
     // Exact filled ORIGINAL-RGB contour used for this frame's qualified box.
@@ -1239,6 +1302,7 @@ private:
   double color_fy_;
   double color_cx_;
   double color_cy_;
+  brain_robot_pick_place::color_lens::Distortion color_distortion_{};
   bool color_mirror_horizontal_;
   std::vector<double> depth_to_color_rotation_;
   std::vector<double> depth_to_color_translation_m_;
@@ -1293,6 +1357,8 @@ private:
 
   message_filters::Subscriber<sensor_msgs::msg::Image> rgb_subscription_;
   message_filters::Subscriber<sensor_msgs::msg::Image> depth_subscription_;
+  rclcpp::CallbackGroup::SharedPtr raw_rgb_group_;
+  rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr raw_rgb_subscription_;
   rclcpp::Subscription<sensor_msgs::msg::CameraInfo>::SharedPtr camera_info_subscription_;
   std::shared_ptr<Synchronizer> synchronizer_;
   rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr debug_publisher_;
@@ -1313,7 +1379,12 @@ private:
 int main(int argc, char * argv[])
 {
   rclcpp::init(argc, argv);
-  rclcpp::spin(std::make_shared<CupDetectorNode>());
+  // RGB-D and CameraInfo remain serialized in their original default group.
+  // The independent, read-only-parameter RGB group can run while they work.
+  rclcpp::executors::MultiThreadedExecutor executor(rclcpp::ExecutorOptions(), 2);
+  const auto node = std::make_shared<CupDetectorNode>();
+  executor.add_node(node);
+  executor.spin();
   rclcpp::shutdown();
   return 0;
 }

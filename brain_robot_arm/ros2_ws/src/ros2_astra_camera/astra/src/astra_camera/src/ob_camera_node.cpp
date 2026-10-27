@@ -13,6 +13,11 @@
 #include "astra_camera/ob_camera_node.h"
 #include "astra_camera/utils.h"
 #include <cv_bridge/cv_bridge.h>
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <stdexcept>
+#include <Eigen/Dense>
 namespace astra_camera {
 
 void OBCameraNode::init() {
@@ -321,6 +326,43 @@ void OBCameraNode::getParameters() {
   setAndGetNodeParameter(parameters_, depth_roi_.width, "depth_roi.width", -1);
   setAndGetNodeParameter(parameters_, depth_roi_.height, "depth_roi.height", -1);
   setAndGetNodeParameter(parameters_, depth_scale_, "depth_scale", 1);
+  // Native-640 pixel principal-point difference; defaults preserve legacy K.
+  setAndGetNodeParameter(parameters_, depth_ir_x_offset_, "depth_ir_x_offset", 0.0);
+  setAndGetNodeParameter(parameters_, depth_ir_y_offset_, "depth_ir_y_offset", 0.0);
+  setAndGetNodeParameter(parameters_, calibrated_extrinsics_enabled_,
+                         "calibrated_extrinsics_enabled", false);
+  setAndGetNodeParameter(parameters_, calibrated_depth_to_color_rotation_,
+                         "calibrated_depth_to_color_rotation",
+                         std::vector<double>{1., 0., 0., 0., 1., 0., 0., 0., 1.});
+  setAndGetNodeParameter(parameters_, calibrated_depth_to_color_translation_m_,
+                         "calibrated_depth_to_color_translation_m",
+                         std::vector<double>{0., 0., 0.});
+  if (!std::isfinite(depth_ir_x_offset_) || !std::isfinite(depth_ir_y_offset_)) {
+    throw std::invalid_argument("Depth/IR principal-point offsets must be finite");
+  }
+  if (calibrated_extrinsics_enabled_) {
+    if (depth_align_ || depth_scale_ != 1 ||
+        calibrated_depth_to_color_rotation_.size() != 9 ||
+        calibrated_depth_to_color_translation_m_.size() != 3 ||
+        !std::all_of(calibrated_depth_to_color_rotation_.begin(),
+                     calibrated_depth_to_color_rotation_.end(),
+                     [](double value) { return std::isfinite(value); }) ||
+        !std::all_of(calibrated_depth_to_color_translation_m_.begin(),
+                     calibrated_depth_to_color_translation_m_.end(),
+                     [](double value) { return std::isfinite(value); })) {
+      throw std::invalid_argument("Calibrated raw-depth extrinsics require valid R/t and unscaled, unregistered depth");
+    }
+    Eigen::Matrix3d rotation;
+    for (int row = 0; row < 3; ++row) {
+      for (int col = 0; col < 3; ++col) {
+        rotation(row, col) = calibrated_depth_to_color_rotation_[row * 3 + col];
+      }
+    }
+    if ((rotation.transpose() * rotation - Eigen::Matrix3d::Identity()).norm() > 1e-4 ||
+        std::abs(rotation.determinant() - 1.) > 1e-4) {
+      throw std::invalid_argument("Calibrated depth-to-color rotation must be proper SO(3)");
+    }
+  }
 }
 
 void OBCameraNode::setupTopics() {
@@ -373,8 +415,22 @@ void OBCameraNode::calcAndPublishStaticTransform() {
   quaternion_optical.setRPY(-M_PI / 2, 0.0, -M_PI / 2);
   std::vector<float> zero_trans = {0, 0, 0};
 
-  auto rotation = camera_params_->r2l_r;
-  auto transition = camera_params_->r2l_t;
+  // Do not overwrite the device's factory getters. Only the active TF and
+  // extrinsics publication use the explicitly enabled paired calibration.
+  std::array<float, 9> effective_rotation;
+  std::array<float, 3> effective_transition;
+  std::copy_n(camera_params_->r2l_r, 9, effective_rotation.begin());
+  std::copy_n(camera_params_->r2l_t, 3, effective_transition.begin());
+  if (calibrated_extrinsics_enabled_) {
+    for (size_t i = 0; i < effective_rotation.size(); ++i) {
+      effective_rotation[i] = static_cast<float>(calibrated_depth_to_color_rotation_[i]);
+    }
+    for (size_t i = 0; i < effective_transition.size(); ++i) {
+      effective_transition[i] = static_cast<float>(calibrated_depth_to_color_translation_m_[i] * 1000.);
+    }
+  }
+  auto rotation = effective_rotation.data();
+  auto transition = effective_transition.data();
   auto Q = rotationMatrixToQuaternion(rotation);
   for (int i = 0; i < 9; i++) {
     if (std::isnan(rotation[i])) {
@@ -480,7 +536,8 @@ void OBCameraNode::onNewFrameCallback(const openni::VideoFrameRef& frame,
   image_msg->step = image_msg->width * unit_step_size_[stream_index];
   image_msg->is_bigendian = false;
   image_publisher->publish(*image_msg);
-  auto camera_info = stream_index == COLOR ? getColorCameraInfo() : getDepthCameraInfo();
+  auto camera_info = stream_index == COLOR ? getColorCameraInfo() :
+                     (stream_index == DEPTH ? getDepthCameraInfo() : getIRCameraInfo());
   if (camera_info->width != static_cast<uint32_t>(image_msg->width) ||
       camera_info->height != static_cast<uint32_t>(image_msg->height)) {
     camera_info->width = image_msg->width;

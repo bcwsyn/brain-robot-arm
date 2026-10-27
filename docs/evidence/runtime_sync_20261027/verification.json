@@ -1,0 +1,45 @@
+{
+  "files": 440,
+  "copied": 72,
+  "exact_matches": 439,
+  "expected_exceptions": [
+    {
+      "path": "brain_robot_arm/piper_ws/src/brain_robot_pick_place/CMakeLists.txt",
+      "reason": "Preserved canonical-only cup perception program and test registration"
+    }
+  ],
+  "errors": [],
+  "syntax": {
+    "python": 154,
+    "shell": 5,
+    "yaml": 36,
+    "json": 2,
+    "package_xml": 12
+  },
+  "regression": {
+    "command": "source /opt/ros/humble/setup.bash; PYTHONNOUSERSITE=1 BRAIN_ROBOT_RETURN_TEST_ROOT=/mnt/hgfs/ub/brain_robot_arm/scripts /usr/bin/python3 -m pytest -q brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/test_return_zero_resume.py brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/test_motion_reply_delivery.py brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/test_reset_completion_wait.py brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/test_coarse_progress_feedback_wait.py brain_robot_arm/piper_ws/src/brain_robot_pick_place/test/test_cup_yolo_node.py",
+    "passed": 106,
+    "failed": 1,
+    "elapsed_s": 8.06,
+    "failure": "test_reset_completion_wait.py::test_only_outer_reset_completion_wait_changed",
+    "failure_is_historical_scope_snapshot": true,
+    "reason": "Test compares the current /home/johnwick startup script with an Oct24 before snapshot after replacing only one function. Later approved return-zero recovery changes necessarily differ. The test reads the actual runtime script directly; synchronization did not cause the mismatch. Source baseline candidate_verification.json already records historical_snapshot_test_already_failed_before_change=true.",
+    "tests_do_not_start_devices": true,
+    "pytest_cache_writes_failed_in_readonly_sandbox": true
+  },
+  "new_hardware_trial": false,
+  "baseline_acceptance_fingerprints_matched": 10,
+  "git_diff_check": {
+    "returncode": 2,
+    "diagnostic_lines": 122,
+    "findings": 61,
+    "reason": "Inherited whitespace in byte-preserved vendor/camera source snapshots; not reformatted because synchronization preserves runtime source hashes.",
+    "raw_diagnostics_local": "/home/johnwick/brain_robot_logs/canonical_sync_20261027.mbd1fxw3/whitespace_check.txt"
+  },
+  "git_stage_scope": {
+    "files": 290,
+    "selected_paths": 503,
+    "outside_mapping_staged": false,
+    "large_runtime_artifacts_ignored": 3
+  }
+}

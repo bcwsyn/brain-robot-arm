@@ -40,5 +40,25 @@ depth_roi.height: -1
 # 深度放大倍数 | depth scale times 
 depth_scale : 1
 publish_tf: true
-tf_publish_rate: 10.0
+# Rigid camera-internal extrinsics belong on /tf_static. Arm FK stays dynamic.
+tf_publish_rate: 0.0
 reconnect_timeout: 6.0
+
+# Paired measured-camera model; native IR K and raw depth pixels/units stay unchanged.
+depth_ir_x_offset: 8.368181504632346
+depth_ir_y_offset: -0.782954251659636
+calibrated_extrinsics_enabled: true
+calibrated_depth_to_color_rotation:
+- 0.9998469024485583
+- 0.01724548577820808
+- 0.0029605547278580974
+- -0.017204013762311367
+- 0.999760796933312
+- -0.013504474285783608
+- -0.0031927377733257725
+- 0.013451473359554988
+- 0.99990442757794
+calibrated_depth_to_color_translation_m:
+- -0.029857132142083014
+- 0.010001304071436845
+- 0.012349440060432513

@@ -4,6 +4,26 @@
 namespace vg = brain_robot_pick_place::visual_grasp;
 namespace gg = brain_robot_pick_place::grasp_geometry;
 
+TEST(VisualGrasp, ContinuedSearchRequiresForwardNotSidewaysOrCancelledWristMotion)
+{
+  EXPECT_TRUE(vg::CoarseForwardProgress({0,0,0},{.001,0,0},{.008,0,0}));
+  EXPECT_FALSE(vg::CoarseForwardProgress({0,0,0},{0,.008,0},{.008,0,0}));
+  EXPECT_FALSE(vg::CoarseForwardProgress({0,0,0},{-.001,0,0},{.008,0,0}));
+  EXPECT_FALSE(vg::CoarseForwardProgress({0,0,0},{.00002,0,0},{.008,0,0}));
+  EXPECT_FALSE(vg::CoarseForwardProgress({0,0,0},{.001,0,0},{0,0,0}));
+  EXPECT_FALSE(vg::CoarseForwardProgress({0,0,0},{.001,0,0},{NAN,0,0}));
+}
+
+TEST(VisualGrasp, OppositeWristJointTravelIsNotObservableTaskProgress)
+{
+  EXPECT_FALSE(vg::ObservableCoarseStep({.2,0,.2},{.2,0,.2},0.));
+  EXPECT_FALSE(vg::ObservableCoarseStep({.2,0,.2},{.20002,0,.2},.0001));
+  EXPECT_TRUE(vg::ObservableCoarseStep({.2,0,.2},{.2005,0,.2},0.));
+  EXPECT_TRUE(vg::ObservableCoarseStep({.2,0,.2},{.2,0,.2},.003));
+  EXPECT_FALSE(vg::ObservableCoarseStep({NAN,0,0},{0,0,0},.003));
+  EXPECT_FALSE(vg::ObservableCoarseStep({0,0,0},{1,0,0},NAN));
+}
+
 TEST(VisualGrasp, ApproachReferenceTransitionsByWaypointNotCorrectionCount)
 {
   const std::array<double, 2> capture{.5375, .825};

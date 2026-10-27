@@ -19,6 +19,8 @@
 
 #include "brain_robot_pick_place/center_search.hpp"
 #include "brain_robot_pick_place/start_acknowledgement.hpp"
+#include "brain_robot_pick_place/deferred_start_reply.hpp"
+#include "brain_robot_pick_place/start_response_transport.hpp"
 
 #include <builtin_interfaces/msg/duration.hpp>
 #include <control_msgs/msg/joint_jog.hpp>
@@ -55,9 +57,11 @@ enum class ControlState
   LAST_PATH_REACQUIRE,
   LOCAL_SEARCH,
   ALIGN,
+  NEAR_ALIGN_REFRAME,
   LEVEL_ALIGN,
   LEVEL_RECOVERY,
   FINAL_ALIGN,
+  ALIGN_COMPLETE,
   GRASP_READY,
   STOPPED,
   FAULT,
@@ -80,9 +84,11 @@ const char * StateName(ControlState state)
     case ControlState::LAST_PATH_REACQUIRE: return "LAST_PATH_REACQUIRE";
     case ControlState::LOCAL_SEARCH: return "LOCAL_SEARCH";
     case ControlState::ALIGN: return "ALIGN";
+    case ControlState::NEAR_ALIGN_REFRAME: return "NEAR_ALIGN_REFRAME";
     case ControlState::LEVEL_ALIGN: return "LEVEL_ALIGN";
     case ControlState::LEVEL_RECOVERY: return "LEVEL_RECOVERY";
     case ControlState::FINAL_ALIGN: return "FINAL_ALIGN";
+    case ControlState::ALIGN_COMPLETE: return "ALIGN_COMPLETE";
     case ControlState::GRASP_READY: return "GRASP_READY";
     case ControlState::STOPPED: return "STOPPED";
     case ControlState::FAULT: return "FAULT";
@@ -123,6 +129,9 @@ public:
   ~VisualSearchController() override
   {
     cancel_requested_ = true;
+    if (start_ack_timer_) {
+      start_ack_timer_->cancel();
+    }
     search_plan_cancel_ = true;
     if (move_group_) {
       move_group_->stop();
@@ -226,6 +235,9 @@ private:
     local_vertical_range_ = ParameterOr<double>("local_vertical_range", 0.06);
     initial_search_center_first_ = ParameterOr<bool>("initial_search_center_first", false);
     initial_search_hold_s_ = ParameterOr<double>("initial_search_hold_s", 2.0);
+    near_search_enabled_ = ParameterOr<bool>("near_search_enabled", false);
+    near_search_joint2_target_ = ParameterOr<double>("near_search_joint2_target", 0.0);
+    near_search_joint3_target_ = ParameterOr<double>("near_search_joint3_target", 0.0);
     last_path_prediction_horizon_s_ = ParameterOr<double>(
       "last_path_prediction_horizon_s", 0.25);
     last_path_prediction_max_speed_m_s_ = ParameterOr<double>(
@@ -279,6 +291,8 @@ private:
     prepare_planning_time_s_ = ParameterOr<double>("prepare_planning_time_s", 10.0);
     prepare_execution_timeout_s_ = ParameterOr<double>("prepare_execution_timeout_s", 45.0);
     prepare_max_joint_step_rad_ = ParameterOr<double>("prepare_max_joint_step_rad", 0.08);
+    observe_prepare_speed_multiplier_ = ParameterOr<double>(
+      "observe_prepare_speed_multiplier", 1.0);
 
     error_topic_ = ParameterOr<std::string>(
       "error_topic", "/brain_robot_vision/pixel_error");
@@ -532,7 +546,8 @@ private:
           return;
         }
         std::lock_guard<std::mutex> lock(mutex_);
-        if (state_ != ControlState::GRASP_READY && state_ != ControlState::FAULT) {
+        if (state_ != ControlState::GRASP_READY && state_ != ControlState::ALIGN_COMPLETE &&
+          state_ != ControlState::FAULT) {
           return;
         }
         aligned_frames_ = 0;
@@ -568,40 +583,19 @@ private:
         const std::shared_ptr<rmw_request_id_t> request_header,
         const std_srvs::srv::Trigger::Request::SharedPtr)
       {
-        // Humble's default Service::send_response logs TIMEOUT and returns
-        // without cancelling the accepted request. Own this one response so
-        // PREPARE cannot start before its response reader is ready.
         auto response = std::make_shared<std_srvs::srv::Trigger::Response>();
+        if (pending_start_ack_) {
+          // A second request must not repeat HandleStart or replace the
+          // pending transaction. It cannot authorize another worker.
+          response->success = false;
+          response->message = "Start response pending; no additional start accepted.";
+          SendStartReply(service, request_header, response);
+          return;
+        }
         HandleStart(response, false, true);
-        brain_robot_pick_place::startup::AcknowledgeStart(
-          response->success,
-          [&]() {
-            auto response_header = *request_header;
-            const auto ret = rcl_send_response(
-              service->get_service_handle().get(), &response_header, response.get());
-            if (ret == RCL_RET_OK) {
-              return brain_robot_pick_place::startup::ReplyStatus::SENT;
-            }
-            RCLCPP_WARN(get_logger(), "START_REPLY_FAILED code=%d: %s",
-              static_cast<int>(ret), rcl_get_error_string().str);
-            rcl_reset_error();
-            return ret == RCL_RET_TIMEOUT ?
-              brain_robot_pick_place::startup::ReplyStatus::READER_NOT_READY :
-              brain_robot_pick_place::startup::ReplyStatus::ERROR;
-          },
-          [this]() {LaunchPrepareWorker();},
-          [this]() {
-            cancel_requested_ = true;
-            {
-              std::lock_guard<std::mutex> lock(mutex_);
-              reset_requested_ = false;
-              resume_prepare_requested_ = false;
-              StopLocked(ControlState::FAULT, "START_ACK_FAILED");
-            }
-            if (move_group_) {
-              move_group_->stop();
-            }
-          });
+        pending_start_ack_ = std::make_shared<PendingStartReply>(
+          service, request_header, response, SteadyClock::now() + std::chrono::seconds(2));
+        PollStartReply();
       });
     resume_service_ = create_service<std_srvs::srv::Trigger>(
       "~/resume_current_pose",
@@ -635,6 +629,11 @@ private:
         const std_srvs::srv::Trigger::Request::SharedPtr,
         std_srvs::srv::Trigger::Response::SharedPtr response)
       {
+        if (pending_start_ack_) {
+          response->success = false;
+          response->message = "Start response pending; no reset trajectory requested.";
+          return;
+        }
         {
           std::lock_guard<std::mutex> lock(mutex_);
           if (!configuration_ok_ || !move_group_ || !real_motion_enabled_ ||
@@ -659,6 +658,87 @@ private:
     timer_ = create_wall_timer(
       std::chrono::duration_cast<std::chrono::nanoseconds>(control_period),
       [this]() {ControlTick();});
+    // Same mutually-exclusive callback group as start/stop. Only one
+    // transport send can block (~100ms); no multi-second sleep/loop hides
+    // a stop request while waiting for service discovery to settle.
+    start_ack_timer_ = create_wall_timer(
+      std::chrono::milliseconds(50), [this]() {PollStartReply();});
+  }
+
+  struct PendingStartReply
+  {
+    rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr service;
+    std::shared_ptr<rmw_request_id_t> header;
+    std_srvs::srv::Trigger::Response::SharedPtr response;
+    brain_robot_pick_place::startup::DeferredStartReply reply;
+
+    PendingStartReply(
+      rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr service_arg,
+      std::shared_ptr<rmw_request_id_t> header_arg,
+      std_srvs::srv::Trigger::Response::SharedPtr response_arg, SteadyTime deadline)
+    : service(std::move(service_arg)), header(std::move(header_arg)),
+      response(std::move(response_arg)), reply(response->success, deadline) {}
+  };
+
+  brain_robot_pick_place::startup::ReplyStatus SendStartReply(
+    const rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr & service,
+    const std::shared_ptr<rmw_request_id_t> & header,
+    const std_srvs::srv::Trigger::Response::SharedPtr & response)
+  {
+    rcl_ret_t ret = RCL_RET_OK;
+    const char * detail = "";
+    const auto status = brain_robot_pick_place::startup::SendCheckedStartResponse(
+      service->get_service_handle().get(), *header, response.get(), ret, detail);
+    if (status == brain_robot_pick_place::startup::ReplyStatus::SENT) {
+      return status;
+    }
+    RCLCPP_WARN(get_logger(), "START_REPLY_FAILED sequence=%ld code=%d: %s; %s",
+      static_cast<long>(header->sequence_number), static_cast<int>(ret),
+      detail, rcl_get_error_string().str);
+    rcl_reset_error();
+    return status;
+  }
+
+  void PollStartReply()
+  {
+    const auto pending = pending_start_ack_;
+    if (!pending) {
+      return;
+    }
+    const auto progress = pending->reply.Poll(
+      []() {return SteadyClock::now();},
+      [this]() {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return !cancel_requested_ && state_ == ControlState::PREPARE &&
+          JointStateFreshLocked() &&
+          (backend_ != "piper" || (real_motion_enabled_ && observe_pose_calibrated_));
+      },
+      [&]() {return SendStartReply(pending->service, pending->header, pending->response);},
+      [this]() {LaunchPrepareWorker();},
+      [this]() {
+        bool cancelled_prepare = false;
+        {
+          std::lock_guard<std::mutex> lock(mutex_);
+          // A previous stop/emergency owns its terminal state. Do not turn
+          // STOPPED into FAULT or publish another hold after that stop.
+          if (state_ == ControlState::PREPARE) {
+            cancel_requested_ = true;
+            reset_requested_ = false;
+            resume_prepare_requested_ = false;
+            StopLocked(ControlState::FAULT, "START_ACK_FAILED");
+            cancelled_prepare = true;
+          }
+        }
+        if (cancelled_prepare && move_group_) {
+          move_group_->stop();
+        }
+      });
+    if (progress != brain_robot_pick_place::startup::ReplyProgress::PENDING) {
+      RCLCPP_INFO(get_logger(), "START_REPLY_FINISHED sequence=%ld attempts=%zu result=%d",
+        static_cast<long>(pending->header->sequence_number), pending->reply.attempts(),
+        static_cast<int>(progress));
+      pending_start_ack_.reset();
+    }
   }
 
   void ValidateParameters()
@@ -731,9 +811,12 @@ private:
       vertical_search_min_ >= vertical_search_max_ ||
       local_horizontal_range_ <= 0.0 || local_vertical_range_ <= 0.0 ||
       !std::isfinite(initial_search_hold_s_) || initial_search_hold_s_ < 0.0 ||
+      !std::isfinite(near_search_joint2_target_) || !std::isfinite(near_search_joint3_target_) ||
       full_search_horizontal_range_ <= 0.0 || full_search_vertical_range_ <= 0.0 ||
       horizontal_search_speed_ <= 0.0 || vertical_search_speed_ <= 0.0 ||
       prepare_execution_timeout_s_ <= 0.0 || prepare_max_joint_step_rad_ <= 0.0 ||
+      !std::isfinite(observe_prepare_speed_multiplier_) ||
+      observe_prepare_speed_multiplier_ < 1.0 || observe_prepare_speed_multiplier_ > 5.0 ||
       target_acquire_error_ratio_ <= 0.0 || target_acquire_error_ratio_ > 1.0 ||
       align_stable_frames_ < 1 || target_history_window_s_ <= 0.0 ||
       last_path_prediction_horizon_s_ < 0.0 ||
@@ -752,6 +835,13 @@ private:
     {
       RCLCPP_ERROR(
         get_logger(), "Search bounds, speeds, target history, rate or target-acquisition ratio are invalid.");
+      configuration_ok_ = false;
+    }
+    if (near_search_enabled_ && (!initial_search_center_first_ ||
+      horizontal_joint_ != "joint1" || vertical_joint_ != "joint5" ||
+      !contains_joint("joint2") || !contains_joint("joint3")))
+    {
+      RCLCPP_ERROR(get_logger(), "Near search requires center-first and stock J1/J5 mapping.");
       configuration_ok_ = false;
     }
     if (backend_ != "simulation" && backend_ != "piper") {
@@ -790,6 +880,7 @@ private:
       }
       if (state_ == ControlState::PREPARE || state_ == ControlState::SEARCH ||
         state_ == ControlState::LOCAL_SEARCH || state_ == ControlState::ALIGN ||
+        state_ == ControlState::NEAR_ALIGN_REFRAME ||
         state_ == ControlState::LEVEL_ALIGN || state_ == ControlState::FINAL_ALIGN)
       {
         response->success = false;
@@ -815,6 +906,8 @@ private:
       full_search_retries_ = 0;
       target_valid_frames_ = 0;
       aligned_frames_ = 0;
+      near_align_reframe_used_ = false;
+      near_align_blocked_since_ = SteadyTime{};
       SetStateLocked(ControlState::PREPARE,
         resume_current_pose ? "CURRENT_POSE_RESUME_AUTHORIZED" : "START_AUTHORIZED");
     }
@@ -918,7 +1011,10 @@ private:
         FailPrepare("PREPARE_JOINT_STATE_MISSING");
         return;
       }
-      const double duration_s = std::max(20.0, max_delta / 0.02);
+      // The original empty return to zero is now five times faster too.
+      // Preserve geometric points, interpolation and the adapter rate limit.
+      const double prepare_speed_multiplier = zero_reset ? 5.0 : observe_prepare_speed_multiplier_;
+      const double duration_s = std::max(20.0, max_delta / 0.02) / prepare_speed_multiplier;
       auto make_duration = [](double seconds) {
         builtin_interfaces::msg::Duration duration;
         duration.sec = static_cast<int32_t>(std::floor(seconds));
@@ -945,6 +1041,7 @@ private:
         point.time_from_start = make_duration(duration_s * ratio);
       }
 
+      trajectory.header.stamp = now();
       arm_trajectory_publisher_->publish(trajectory);
       PublishTrajectoryDiagnostic(
         zero_reset ? "ZERO_RESET_TRAJECTORY" : "OBSERVE_PREPARE_TRAJECTORY", trajectory);
@@ -1082,6 +1179,11 @@ private:
         PublishHoldTrajectoryLocked();
         PublishControlDetailLocked("PHASE=CENTER_HOLD NO_SEARCH_SWEEP UNTIL_DETECTION_WINDOW");
       }
+      if (near_search_enabled_ && backend_ == "piper" && real_motion_enabled_) {
+        near_search_.Reset({near_search_joint2_target_, near_search_joint3_target_},
+          initial_search_hold_s_,
+          std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count());
+      }
       SetStateLocked(ControlState::SEARCH, "OBSERVE_POSE_REACHED");
     }
   }
@@ -1152,6 +1254,10 @@ private:
         case ControlState::ALIGN:
           HandleAlignLocked();
           break;
+        case ControlState::NEAR_ALIGN_REFRAME:
+          HandleSearchLocked(false);
+          break;
+        case ControlState::ALIGN_COMPLETE:
         case ControlState::GRASP_READY:
           HandleGraspReadyLocked();
           break;
@@ -1182,7 +1288,8 @@ private:
   }
 
   bool RequestPlannedSearchLocked(
-    double desired_horizontal, double desired_vertical, const std::string & source)
+    double desired_horizontal, double desired_vertical, const std::string & source,
+    bool near_segment = false)
   {
     if (backend_ != "piper" || !real_motion_enabled_) {
       return false;
@@ -1190,6 +1297,9 @@ private:
     if (!search_plan_done_.load()) {
       return true;
     }
+    // A worker may finish between ControlTick's join check and this call.
+    // Defer one tick rather than replace a still-joinable std::thread.
+    if (search_plan_thread_.joinable()) {return true;}
     if (require_fresh_planning_scene_ &&
       (point_cloud_count_ == 0U || !Fresh(point_cloud_received_time_, planning_scene_timeout_s_))) {
       PublishZeroLocked();
@@ -1220,7 +1330,7 @@ private:
       *horizontal, bounded_goal.horizontal, search_planning_step_rad_);
     const double target_vertical = search::BoundedStep(
       *vertical, bounded_goal.vertical, search_planning_step_rad_);
-    if (Reached(*horizontal, target_horizontal) && Reached(*vertical, target_vertical)) {
+    if (!near_segment && Reached(*horizontal, target_horizontal) && Reached(*vertical, target_vertical)) {
       return true;
     }
 
@@ -1237,14 +1347,26 @@ private:
         start_positions[held.first] = held.second;
       }
     }
+    if (near_segment) {
+      const auto joint2 = CurrentJointLocked("joint2");
+      const auto joint3 = CurrentJointLocked("joint3");
+      if (!joint2 || !joint3) {
+        StopLocked(ControlState::FAULT, "NEAR_SEARCH_JOINT_STATE_MISSING");
+        return true;
+      }
+      const auto next = search::PairedStep({*joint2, *joint3},
+        {near_search_joint2_target_, near_search_joint3_target_}, search_planning_step_rad_);
+      start_positions["joint2"] = next.horizontal;
+      start_positions["joint3"] = next.vertical;
+    }
     search_plan_active_ = true;
     search_plan_done_ = false;
     search_plan_cancel_ = false;
     const std::string plan_source = source;
     search_plan_thread_ = std::thread(
-      [this, move_group, start_positions, target_horizontal, target_vertical, plan_source]() {
+      [this, move_group, start_positions, target_horizontal, target_vertical, plan_source, near_segment]() {
         PlanSearchSegment(
-          move_group, start_positions, target_horizontal, target_vertical, plan_source);
+          move_group, start_positions, target_horizontal, target_vertical, plan_source, near_segment);
       });
     return true;
   }
@@ -1252,12 +1374,14 @@ private:
   void PlanSearchSegment(
     const std::shared_ptr<MoveGroupInterface> & move_group,
     const std::unordered_map<std::string, double> & start_positions,
-    double target_horizontal, double target_vertical, const std::string & source)
+    double target_horizontal, double target_vertical, const std::string & source,
+    bool near_segment)
   {
     bool success = false;
     bool scene_fresh = false;
     trajectory_msgs::msg::JointTrajectory trajectory;
     std::string failure_reason = "SEARCH_PLAN_FAILED";
+    std::map<std::string, double> segment_positions;
     if (!search_plan_cancel_ && move_group) {
       std::map<std::string, double> target;
       bool complete_start = true;
@@ -1272,12 +1396,16 @@ private:
       if (complete_start) {
         target[horizontal_joint_] = target_horizontal;
         target[vertical_joint_] = target_vertical;
+        segment_positions = target;
         const auto measured_state = move_group->getCurrentState(1.0);
         moveit_msgs::msg::Constraints hold_constraints;
         bool hold_start_valid = static_cast<bool>(measured_state);
         if (measured_state) {
           for (const auto & joint_name : joint_names_) {
-            if (joint_name == horizontal_joint_ || joint_name == vertical_joint_) {
+            const bool free_axis = near_segment ?
+              (joint_name == "joint2" || joint_name == "joint3") :
+              (joint_name == horizontal_joint_ || joint_name == vertical_joint_);
+            if (free_axis) {
               continue;
             }
             const double anchor = target.at(joint_name);
@@ -1363,21 +1491,52 @@ private:
         Fresh(point_cloud_received_time_, planning_scene_timeout_s_);
     }
     const bool scene_usable = !require_fresh_planning_scene_ || scene_fresh;
-    if (success && !search_plan_cancel_ && scene_usable) {
-      arm_trajectory_publisher_->publish(trajectory);
-      const std::string diagnostic_source = require_fresh_planning_scene_ ?
-        "COLLISION_CHECKED_" + source : "COLLISION_CHECKED_STATIC_SCENE_" + source;
-      PublishTrajectoryDiagnostic(diagnostic_source, trajectory);
-    } else if (success && require_fresh_planning_scene_ && !scene_fresh) {
+    if (success && require_fresh_planning_scene_ && !scene_fresh) {
       success = false;
       failure_reason = "SEARCH_PLAN_PLANNING_SCENE_STALE";
     }
     {
       std::lock_guard<std::mutex> lock(mutex_);
       search_plan_active_ = false;
-      if (success && !search_plan_cancel_ && IsSearchState(state_)) {
+      // Segment planning and actual feedback are asynchronous. In particular,
+      // MoveIt's bounds adapter can prepend the OLD slightly outside start.
+      // Do not publish that prefix after actual feedback has moved inside.
+      // No waypoint editing or widened bounds: use the existing bounded retry
+      // path to compute a new collision-checked plan from the current pose.
+      if (success && !search_plan_cancel_ && !cancel_requested_ &&
+        IsSearchState(state_) && JointStateFreshLocked())
+      {
+        const auto model = move_group->getRobotModel();
+        const auto & first = trajectory.points.front();
+        for (std::size_t i = 0; i < trajectory.joint_names.size(); ++i) {
+          const auto & name = trajectory.joint_names[i];
+          const auto measured = CurrentJointLocked(name);
+          const auto & bounds = model->getVariableBounds(name);
+          if (!measured || i >= first.positions.size() ||
+            (bounds.position_bounded_ && !search::StartStillMatchesFeedback(
+              first.positions[i], *measured, bounds.min_position_, bounds.max_position_,
+              joint_position_tolerance_)))
+          {
+            success = false;
+            failure_reason = "SEARCH_START_CHANGED_REPLAN_" + name;
+            PublishHoldTrajectoryLocked();
+            break;
+          }
+        }
+      }
+      // Serialize final publication with target acquisition/stop cancellation.
+      // A completed plan must not publish AFTER the search has been cancelled.
+      if (success && !search_plan_cancel_ && !cancel_requested_ &&
+        IsSearchState(state_) && JointStateFreshLocked() && scene_usable)
+      {
+        trajectory.header.stamp = now();
+        arm_trajectory_publisher_->publish(trajectory);
+        const std::string diagnostic_source = require_fresh_planning_scene_ ?
+          "COLLISION_CHECKED_" + source : "COLLISION_CHECKED_STATIC_SCENE_" + source;
+        PublishTrajectoryDiagnostic(diagnostic_source, trajectory);
         search_segment_horizontal_target_ = target_horizontal;
         search_segment_vertical_target_ = target_vertical;
+        search_segment_positions_ = segment_positions;
         search_trajectory_active_ = true;
         const double duration_s = trajectory.points.empty() ? 0.0 :
           static_cast<double>(trajectory.points.back().time_from_start.sec) +
@@ -1393,10 +1552,11 @@ private:
                << " target_J5_rad=" << target_vertical;
         PublishControlDetailLocked(detail.str());
       } else if (!success && !search_plan_cancel_ && IsSearchState(state_)) {
-        if (center_first_search_.Active()) {
+        if (center_first_search_.Active() || near_search_.Active()) {
           PublishControlDetailLocked(failure_reason);
           if (++center_search_plan_failures_ >= search_planning_attempts_) {
-            StopLocked(ControlState::FAULT, "CENTER_SEARCH_PLAN_FAILED_NO_FULL_SWEEP");
+            StopLocked(ControlState::FAULT, state_ == ControlState::NEAR_ALIGN_REFRAME ?
+              "NEAR_ALIGN_REFRAME_PLAN_FAILED" : "CENTER_SEARCH_PLAN_FAILED_NO_FULL_SWEEP");
           } else {
             search_plan_retry_time_ = SteadyClock::now() + std::chrono::milliseconds(500);
             PublishControlDetailLocked(failure_reason);
@@ -1415,7 +1575,7 @@ private:
   bool IsSearchState(ControlState state) const
   {
     return state == ControlState::SEARCH || state == ControlState::LOCAL_SEARCH ||
-           state == ControlState::LAST_PATH_REACQUIRE;
+           state == ControlState::LAST_PATH_REACQUIRE || state == ControlState::NEAR_ALIGN_REFRAME;
   }
 
   void PublishHoldTrajectoryLocked()
@@ -1424,24 +1584,19 @@ private:
       return;
     }
     trajectory_msgs::msg::JointTrajectory trajectory;
+    // A cancellation is not a position request. In particular, do not turn
+    // a measured tracking residual outside a soft bound into an invalid
+    // two-point endpoint, and do not silently move it inward to the limit.
+    trajectory.header.stamp = now();
+    trajectory.header.frame_id = "piper_cancel_and_hold";
     trajectory.joint_names = joint_names_;
-    trajectory.points.resize(2);
-    for (const auto & joint_name : joint_names_) {
-      const auto current = CurrentJointLocked(joint_name);
-      if (!current) {
-        return;
-      }
-      trajectory.points[0].positions.push_back(*current);
-      trajectory.points[1].positions.push_back(*current);
-    }
-    trajectory.points[1].time_from_start.sec = 0;
-    trajectory.points[1].time_from_start.nanosec = 100000000U;
     arm_trajectory_publisher_->publish(trajectory);
-    PublishTrajectoryDiagnostic("SEARCH_HOLD", trajectory);
+    PublishControlDetailLocked("SEARCH_CANCEL_AND_HOLD NO_NEW_POSITION_TARGET");
   }
 
   void CancelPlannedSearchLocked()
   {
+    near_search_.Cancel();
     center_first_search_.Cancel();
     search_plan_cancel_ = true;
     search_plan_active_ = false;
@@ -1451,7 +1606,8 @@ private:
 
   void HandleSearchLocked(bool local)
   {
-    if (TargetFreshLocked() && target_valid_frames_ >= target_acquire_frames_) {
+    if (state_ != ControlState::NEAR_ALIGN_REFRAME &&
+      TargetFreshLocked() && target_valid_frames_ >= target_acquire_frames_) {
       if (ParameterOr<bool>("stop_after_target_acquired", false)) {
         PublishControlDetailLocked("PHASE=SEARCH_TARGET_ACQUIRED_STOPPED_BEFORE_ALIGN");
         StopLocked(ControlState::STOPPED, "TARGET_ACQUIRED_STOPPED_BEFORE_ALIGN");
@@ -1484,17 +1640,27 @@ private:
       if (search_trajectory_active_) {
         const auto horizontal = CurrentJointLocked(horizontal_joint_);
         const auto vertical = CurrentJointLocked(vertical_joint_);
-        if (horizontal && vertical &&
-          Reached(*horizontal, search_segment_horizontal_target_) &&
-          Reached(*vertical, search_segment_vertical_target_))
+        bool all_reached = !search_segment_positions_.empty();
+        for (const auto & target : search_segment_positions_) {
+          const auto measured = CurrentJointLocked(target.first);
+          all_reached = all_reached && measured && Reached(*measured, target.second);
+        }
+        if (horizontal && vertical && all_reached)
         {
+          // Our measured arrival tolerance is intentionally not the adapter's
+          // exact endpoint criterion. Cancel its remaining old interpolation
+          // BEFORE another planning snapshot; do not plan while the old path
+          // is still changing a nominally held axis near its soft bound.
+          PublishHoldTrajectoryLocked();
           search_trajectory_active_ = false;
+          search_plan_retry_time_ = SteadyClock::now() + std::chrono::milliseconds(100);
           center_search_plan_failures_ = 0;
           std::ostringstream detail;
           detail << std::fixed << std::setprecision(4)
                  << "SEARCH_SEGMENT_REACHED measured_J1_rad=" << *horizontal
                  << " measured_J5_rad=" << *vertical;
           PublishControlDetailLocked(detail.str());
+          return;
         } else if (SteadyClock::now() >= search_segment_deadline_) {
           // A reachable target that stalls must not leave the real arm parked
           // at one search angle.  Continue the bounded sweep only while the
@@ -1505,8 +1671,9 @@ private:
             StopLocked(ControlState::FAULT, "SEARCH_SEGMENT_FEEDBACK_TIMEOUT");
             return;
           }
-          if (center_first_search_.Active()) {
-            StopLocked(ControlState::FAULT, "CENTER_SEARCH_NOT_REACHED_NO_FULL_SWEEP");
+          if (center_first_search_.Active() || near_search_.Active()) {
+            StopLocked(ControlState::FAULT, state_ == ControlState::NEAR_ALIGN_REFRAME ?
+              "NEAR_ALIGN_REFRAME_NOT_REACHED" : "CENTER_SEARCH_NOT_REACHED_NO_FULL_SWEEP");
             return;
           }
           search_trajectory_active_ = false;
@@ -1518,6 +1685,10 @@ private:
           return;
         }
       }
+    }
+    if (!local && near_search_.Active()) {
+      StepNearSearchLocked();
+      return;
     }
     if (!local && center_first_search_.Active()) {
       StepCenterFirstSearchLocked();
@@ -1688,6 +1859,52 @@ private:
       VelocityToward(*vertical, action.target.vertical, vertical_search_speed_));
   }
 
+  void StepNearSearchLocked()
+  {
+    const auto joint2 = CurrentJointLocked("joint2");
+    const auto joint3 = CurrentJointLocked("joint3");
+    const auto horizontal = CurrentJointLocked(horizontal_joint_);
+    const auto vertical = CurrentJointLocked(vertical_joint_);
+    if (!joint2 || !joint3 || !horizontal || !vertical) {
+      StopLocked(ControlState::FAULT, "NEAR_SEARCH_JOINT_STATE_MISSING");
+      return;
+    }
+    const auto phase = near_search_.Tick(
+      std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count(),
+      {*joint2, *joint3}, joint_position_tolerance_);
+    if (phase == search::NearPhase::HOLD) {return;}
+    if (phase == search::NearPhase::SETTLE) {
+      if (center_search_detail_ != "NEAR_BASE_EDGE_VIEW_HOLD") {
+        center_search_detail_ = "NEAR_BASE_EDGE_VIEW_HOLD";
+        PublishControlDetailLocked("PHASE=NEAR_BASE_EDGE_VIEW_HOLD MODEL_REFERENCE_NOT_CAMERA_ACCEPTANCE");
+      }
+      return;
+    }
+    if (phase == search::NearPhase::COMPLETE) {
+      if (state_ == ControlState::NEAR_ALIGN_REFRAME) {
+        CancelPlannedSearchLocked();
+        aligned_frames_ = 0;
+        near_align_blocked_since_ = SteadyTime{};
+        PublishControlDetailLocked("NEAR_ALIGN_REFRAME_REACHED_RECHECK_FRESH_TARGET_NO_COARSE_OR_CLOSE_BYPASS");
+        SetStateLocked(ControlState::ALIGN, "NEAR_ALIGN_REFRAME_COMPLETE");
+        return;
+      }
+      InitializeSearchLocked(false, *horizontal, *vertical, false);
+      center_first_search_.Reset({*horizontal, *vertical},
+        {search_horizontal_limit_min_, search_horizontal_limit_max_,
+          search_vertical_limit_min_, search_vertical_limit_max_},
+        local_horizontal_range_, local_vertical_range_, 0.0,
+        std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count());
+      PublishControlDetailLocked("NEAR_VIEW_COMPLETE_BEGIN_LOCAL_SCAN_FROM_MEASURED_POSE");
+      return;
+    }
+    // Do not roll J5 back to the old far-looking bound; it remains at the
+    // current scan anchor. Other non-J2/J3 axes receive path hold constraints.
+    RequestPlannedSearchLocked(search_hold_positions_.at(horizontal_joint_),
+      search_hold_positions_.at(vertical_joint_),
+      state_ == ControlState::NEAR_ALIGN_REFRAME ? "NEAR_ALIGN_REFRAME" : "NEAR_BASE_EDGE_VIEW", true);
+  }
+
   void StepLocalSearchLocked(double horizontal, double vertical)
   {
     double horizontal_target = search_horizontal_direction_ > 0 ?
@@ -1840,6 +2057,7 @@ private:
   {
     const bool confirmed = TargetFreshLocked();
     if (!confirmed) {
+      near_align_blocked_since_ = SteadyTime{};
       if (align_target_lost_since_ == SteadyTime{}) {
         align_target_lost_since_ = SteadyClock::now();
       }
@@ -1864,6 +2082,49 @@ private:
     const double vertical_velocity = std::clamp(
       vertical_error_sign_ * vertical_kp_ * error_y,
       -align_joint_speed_limit_, align_joint_speed_limit_);
+    const auto vertical = CurrentJointLocked(vertical_joint_);
+    if (near_search_enabled_ && backend_ == "piper" && real_motion_enabled_ && vertical &&
+      aligned_frames_ < align_stable_frames_ &&
+      search::UpperLimitBlocksAlignment(*vertical, vertical_search_max_,
+        vertical_velocity, joint_position_tolerance_))
+    {
+      // Stop asking the saturated wrist to move farther. Use the already
+      // reviewed, collision-planned near view once; do not widen J5, declare
+      // GRASP_READY, freeze a coarse surface point, or bypass center quality.
+      PublishAlignmentJointLocked(horizontal_velocity, 0.0);
+      if (near_align_blocked_since_ == SteadyTime{}) {
+        near_align_blocked_since_ = SteadyClock::now();
+      }
+      if (std::chrono::duration<double>(SteadyClock::now()-near_align_blocked_since_).count() < .5) {
+        return;
+      }
+      const auto joint2 = CurrentJointLocked("joint2");
+      const auto joint3 = CurrentJointLocked("joint3");
+      const auto horizontal = CurrentJointLocked(horizontal_joint_);
+      if (!joint2 || !joint3 || !horizontal) {
+        StopLocked(ControlState::FAULT, "NEAR_ALIGN_REFRAME_JOINT_STATE_MISSING");
+        return;
+      }
+      if (near_align_reframe_used_ ||
+        (Reached(*joint2, near_search_joint2_target_) && Reached(*joint3, near_search_joint3_target_)))
+      {
+        StopLocked(ControlState::FAULT, "ALIGN_J5_LIMIT_NEAR_REFRAME_EXHAUSTED");
+        return;
+      }
+      near_align_reframe_used_ = true;
+      PublishZeroLocked();
+      PublishHoldTrajectoryLocked();
+      InitializeSearchLocked(false, *horizontal, *vertical, false);
+      // No extra initial wait. Arrival still requires a fresh measured pose
+      // followed by the original two-second image settling window.
+      near_search_.Reset({near_search_joint2_target_, near_search_joint3_target_},
+        initial_search_hold_s_,
+        std::chrono::duration<double>(SteadyClock::now().time_since_epoch()).count()-initial_search_hold_s_);
+      PublishControlDetailLocked("PHASE=NEAR_ALIGN_REFRAME J5_UPPER_LIMIT ORIGINAL_LIMITS_AND_CENTER_GATES");
+      SetStateLocked(ControlState::NEAR_ALIGN_REFRAME, "ALIGN_J5_UPPER_LIMIT_REFRAME_ONCE");
+      return;
+    }
+    near_align_blocked_since_ = SteadyTime{};
     PublishAlignmentJointLocked(horizontal_velocity, vertical_velocity);
 
     if (aligned_frames_ >= align_stable_frames_) {
@@ -1871,8 +2132,8 @@ private:
         aligned_frames_ = 0;
         PublishZeroLocked();
         RequestServoStopLocked();
-        PublishControlDetailLocked("PHASE=GRASP_READY DIRECT_VISUAL_ALIGN");
-        SetStateLocked(ControlState::GRASP_READY, "DIRECT_VISUAL_ALIGN_ACQUIRED");
+        PublishControlDetailLocked("PHASE=ALIGN_COMPLETE COARSE_APPROACH_NEXT_NOT_CLOSE_READY");
+        SetStateLocked(ControlState::ALIGN_COMPLETE, "DIRECT_VISUAL_ALIGN_ACQUIRED");
         return;
       }
       if (!level_align_enabled_) {
@@ -2177,6 +2438,7 @@ private:
   void InitializeSearchLocked(
     bool local, double horizontal_center, double vertical_center, bool publish_direction = true)
   {
+    near_search_.Cancel();
     center_first_search_.Cancel();
     center_search_plan_failures_ = 0;
     search_hold_positions_ = joint_positions_;
@@ -2488,8 +2750,10 @@ private:
     return state == ControlState::PREPARE || state == ControlState::SEARCH ||
            state == ControlState::LAST_PATH_REACQUIRE ||
            state == ControlState::LOCAL_SEARCH || state == ControlState::ALIGN ||
+           state == ControlState::NEAR_ALIGN_REFRAME ||
            state == ControlState::LEVEL_ALIGN || state == ControlState::LEVEL_RECOVERY ||
-           state == ControlState::FINAL_ALIGN || state == ControlState::GRASP_READY;
+           state == ControlState::FINAL_ALIGN || state == ControlState::ALIGN_COMPLETE ||
+           state == ControlState::GRASP_READY;
   }
 
   void ResumeServoLocked()
@@ -2655,6 +2919,12 @@ private:
   double local_vertical_range_{0.06};
   bool initial_search_center_first_{false};
   double initial_search_hold_s_{2.0};
+  bool near_search_enabled_{false};
+  double near_search_joint2_target_{0.0};
+  double near_search_joint3_target_{0.0};
+  search::NearLook near_search_;
+  bool near_align_reframe_used_{false};
+  SteadyTime near_align_blocked_since_{};
   search::CenterFirstSearch center_first_search_;
   std::string center_search_detail_;
   int center_search_plan_failures_{0};
@@ -2679,6 +2949,7 @@ private:
   bool search_trajectory_active_{false};
   double search_segment_horizontal_target_{0.0};
   double search_segment_vertical_target_{0.0};
+  std::map<std::string, double> search_segment_positions_;
   SteadyTime search_segment_deadline_{};
   SteadyTime search_plan_retry_time_{};
   double last_path_horizontal_target_{0.0};
@@ -2711,6 +2982,7 @@ private:
   double prepare_planning_time_s_{10.0};
   double prepare_execution_timeout_s_{45.0};
   double prepare_max_joint_step_rad_{0.08};
+  double observe_prepare_speed_multiplier_{1.0};
 
   std::string error_topic_;
   std::string target_valid_topic_;
@@ -2802,6 +3074,8 @@ private:
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr stop_service_;
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr reset_service_;
   rclcpp::TimerBase::SharedPtr timer_;
+  rclcpp::TimerBase::SharedPtr start_ack_timer_;
+  std::shared_ptr<PendingStartReply> pending_start_ack_;
   std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
   std::shared_ptr<tf2_ros::TransformListener> tf_listener_;
 };

@@ -125,3 +125,90 @@ TEST(CenterSearch, NonFiniteParametersAndFeedbackAreRejected)
   plan.Reset({0.0, 0.30}, bounds, 0.08, 0.12, 2.0, 0.0);
   EXPECT_THROW(plan.Tick(0.0, {nan, 0.30}, 0.01), std::invalid_argument);
 }
+
+TEST(NearLook, HoldsOriginalViewBeforeMovingAndRequiresMeasuredArrival)
+{
+  s::NearLook look;
+  look.Reset({1.1344640137963142, -.6981317007977318}, 2., 10.);
+  EXPECT_EQ(look.Tick(11.99, {.942464432, -1.269242884}, .01), s::NearPhase::HOLD);
+  EXPECT_EQ(look.Tick(12., {.942464432, -1.269242884}, .01), s::NearPhase::MOVE);
+  EXPECT_EQ(look.Tick(9999., {.942464432, -1.269242884}, .01), s::NearPhase::MOVE);
+}
+
+TEST(NearLook, SettlesAtMeasuredNearViewBeforeLocalScan)
+{
+  s::NearLook look;
+  look.Reset({1.1, -.7}, 2., 0.);
+  EXPECT_EQ(look.Tick(3., {1.1, -.7}, .01), s::NearPhase::SETTLE);
+  EXPECT_EQ(look.Tick(4.99, {1.1, -.7}, .01), s::NearPhase::SETTLE);
+  EXPECT_EQ(look.Tick(5., {1.1, -.7}, .01), s::NearPhase::COMPLETE);
+  EXPECT_FALSE(look.Active());
+}
+
+TEST(NearLook, DriftRestartsSettlingAndTargetOrStopCancellationIsFinal)
+{
+  s::NearLook look;
+  look.Reset({1.1, -.7}, 2., 0.);
+  EXPECT_EQ(look.Tick(3., {1.1, -.7}, .01), s::NearPhase::SETTLE);
+  EXPECT_EQ(look.Tick(4., {1.1, -.72}, .01), s::NearPhase::MOVE);
+  EXPECT_EQ(look.Tick(5., {1.1, -.7}, .01), s::NearPhase::SETTLE);
+  EXPECT_EQ(look.Tick(6.99, {1.1, -.7}, .01), s::NearPhase::SETTLE);
+  look.Cancel();
+  EXPECT_FALSE(look.Active());
+  EXPECT_EQ(look.Tick(9999., {1.1, -.7}, .01), s::NearPhase::INACTIVE);
+}
+
+TEST(NearLook, J2J3SegmentKeepsOneCommonRatioAndNeverOvershoots)
+{
+  s::Point current{.942464432, -1.269242884};
+  const s::Point target{1.1344640137963142, -.6981317007977318};
+  for (int i = 0; i < 4; ++i) {
+    const auto next = s::PairedStep(current, target, .20);
+    EXPECT_LE(std::abs(next.horizontal-current.horizontal), .200000001);
+    EXPECT_LE(std::abs(next.vertical-current.vertical), .200000001);
+    if (current.horizontal != target.horizontal && current.vertical != target.vertical) {
+      EXPECT_NEAR((next.horizontal-current.horizontal)/(target.horizontal-current.horizontal),
+        (next.vertical-current.vertical)/(target.vertical-current.vertical), 1e-10);
+    }
+    current = next;
+  }
+  EXPECT_DOUBLE_EQ(current.horizontal, target.horizontal);
+  EXPECT_DOUBLE_EQ(current.vertical, target.vertical);
+  EXPECT_THROW(s::PairedStep(current, target, 0.), std::invalid_argument);
+  s::NearLook look;
+  EXPECT_THROW(look.Reset(target, -1., 0.), std::invalid_argument);
+  EXPECT_THROW(look.Tick(0., {NAN, 0.}, .01), std::invalid_argument);
+}
+
+TEST(NearLook, RecordedUpperLimitStallSelectsReframeNotAnotherPositiveWristJog)
+{
+  EXPECT_TRUE(s::UpperLimitBlocksAlignment(1.222266192, 1.22108, .135, .01));
+  EXPECT_TRUE(s::UpperLimitBlocksAlignment(1.214, 1.22108, .135, .01));
+  EXPECT_FALSE(s::UpperLimitBlocksAlignment(1.10, 1.22108, .135, .01));
+  EXPECT_FALSE(s::UpperLimitBlocksAlignment(1.222266192, 1.22108, -.135, .01));
+  EXPECT_FALSE(s::UpperLimitBlocksAlignment(1.222266192, 1.22108, 0., .01));
+  EXPECT_FALSE(s::UpperLimitBlocksAlignment(NAN, 1.22108, .135, .01));
+}
+
+TEST(SearchHandoff, RecordedThirdSegmentCannotReplayOutsideStartAfterFeedbackMovedInward)
+{
+  EXPECT_FALSE(s::StartStillMatchesFeedback(1.221812648, 1.219963584,
+    -1.22108, 1.22108, .01));
+  EXPECT_TRUE(s::StartStillMatchesFeedback(1.219963584, 1.219963584,
+    -1.22108, 1.22108, .01));
+  EXPECT_FALSE(s::StartStillMatchesFeedback(1.221812648, 1.2215,
+    -1.22108, 1.22108, .01));
+}
+
+TEST(SearchHandoff, OriginalMeasuredInwardPrefixAllowedButNotMoreOutwardOrLargeDrift)
+{
+  EXPECT_TRUE(s::StartStillMatchesFeedback(1.222266192, 1.222266192,
+    -1.22108, 1.22108, .01));
+  EXPECT_TRUE(s::StartStillMatchesFeedback(-1.222, -1.223,
+    -1.22108, 1.22108, .01));
+  EXPECT_FALSE(s::StartStillMatchesFeedback(-1.223, -1.222,
+    -1.22108, 1.22108, .01));
+  EXPECT_FALSE(s::StartStillMatchesFeedback(.2, .22, -1., 1., .01));
+  EXPECT_FALSE(s::StartStillMatchesFeedback(NAN, 0., -1., 1., .01));
+  EXPECT_FALSE(s::StartStillMatchesFeedback(0., 0., -1., 1., 0.));
+}

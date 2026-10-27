@@ -1,0 +1,56 @@
+{
+  "schema": "piper_support_scene_v1",
+  "frame_id": "base_link",
+  "deployment_permitted": true,
+  "provenance": "Operator reports external10mm mounting beneath base. Coordinates are in base_link: white tabletop Z=-10mm, board Z=-1mm. Fixed world<-base_link is +10mm; world table and board tops remain0mm and9mm. Original conservative extents and5mm margin unchanged; not surveyed table edges or formal calibration.",
+  "reference_scope": "existing_model_reference_experiment_not_metrology_certification",
+  "base_mount_height_above_white_table_m": 0.010,
+  "nominal_white_table_top_m": -0.010,
+  "nominal_board_top_m": -0.001,
+  "upper_and_xy_padding_m": 0.005,
+  "padding_is_declared_model_margin_not_measured_height": true,
+  "table_footprint_is_full_reachable_no_go_envelope": true,
+  "board_footprint_covers_all_unlabelled_grid_offsets": true,
+  "board_footprint_source_sha256": "8e48ec91bd5f26f34cb559e682ce2f69f9c36ed0f54b679dafd69a74086997d9",
+  "geometry_does_not_change_target_center_TF_or_limits": true,
+  "objects": [
+    {
+      "id": "piper_support_white_table",
+      "center_m": [
+        0.0,
+        0.0,
+        -0.5165000000000001
+      ],
+      "dimensions_m": [
+        2.036,
+        2.036,
+        1.023
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "id": "piper_support_checkerboard",
+      "center_m": [
+        0.3521972347199559,
+        -0.00243930675255849,
+        -0.512
+      ],
+      "dimensions_m": [
+        0.6735952461565762,
+        0.644859581600623,
+        1.032
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ]
+}

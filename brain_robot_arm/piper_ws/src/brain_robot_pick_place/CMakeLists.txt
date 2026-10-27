@@ -21,6 +21,8 @@ find_package(moveit_core REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
 find_package(moveit_msgs REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(rmw_fastrtps_shared_cpp REQUIRED)
+find_package(fastrtps REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
@@ -30,6 +32,10 @@ find_package(tf2_geometry_msgs REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(OpenCV REQUIRED)
+
+add_executable(can_stop_observer src/can_stop_observer.cpp)
+ament_target_dependencies(can_stop_observer rclcpp std_msgs)
+install(TARGETS can_stop_observer DESTINATION lib/${PROJECT_NAME})
 
 link_directories(${gazebo_dev_LIBRARY_DIRS})
 
@@ -68,6 +74,7 @@ target_link_libraries(cup_detector_node ${OpenCV_LIBRARIES})
 
 add_executable(visual_search_controller src/visual_search_controller.cpp)
 target_include_directories(visual_search_controller PRIVATE include)
+target_link_libraries(visual_search_controller fastrtps)
 ament_target_dependencies(visual_search_controller
   control_msgs
   geometry_msgs
@@ -75,6 +82,7 @@ ament_target_dependencies(visual_search_controller
   moveit_ros_planning_interface
   moveit_msgs
   rclcpp
+  rmw_fastrtps_shared_cpp
   sensor_msgs
   std_msgs
   std_srvs
@@ -85,6 +93,7 @@ ament_target_dependencies(visual_search_controller
 )
 
 add_executable(grasp_lift_executor src/grasp_lift_executor.cpp)
+target_link_libraries(grasp_lift_executor fastrtps)
 target_include_directories(grasp_lift_executor PRIVATE include)
 ament_target_dependencies(grasp_lift_executor
   diagnostic_msgs
@@ -93,6 +102,7 @@ ament_target_dependencies(grasp_lift_executor
   moveit_msgs
   moveit_ros_planning_interface
   rclcpp
+  rmw_fastrtps_shared_cpp
   sensor_msgs
   std_msgs
   std_srvs
@@ -122,6 +132,11 @@ ament_target_dependencies(pointcloud_tf_gate
   tf2_ros
 )
 
+add_executable(measured_joint_state_relay src/measured_joint_state_relay.cpp)
+target_include_directories(measured_joint_state_relay PRIVATE include)
+ament_target_dependencies(measured_joint_state_relay rclcpp sensor_msgs)
+install(TARGETS measured_joint_state_relay DESTINATION lib/${PROJECT_NAME})
+
 install(TARGETS cup_pose_plugin
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
@@ -133,6 +148,8 @@ install(TARGETS pick_place_node cup_detector_node visual_search_controller grasp
 )
 
 install(PROGRAMS
+  scripts/cup_yolo_node.py
+  scripts/apply_support_scene.py
   scripts/cube_center_node.py
   scripts/scene_manager_node.py
   scripts/cup_follow_node.py
@@ -144,7 +161,7 @@ install(PROGRAMS
   scripts/prepare_p4_center_target.py
   DESTINATION lib/${PROJECT_NAME}
 )
-install(FILES scripts/cube_center_geometry.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/cube_center_geometry.py scripts/checked_path.py DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY config launch models urdf
   DESTINATION share/${PROJECT_NAME}
@@ -156,7 +173,15 @@ ament_environment_hooks(
 
 if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
+  ament_add_pytest_test(cup_yolo_runtime_test test/test_cup_yolo_node.py)
   find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(measured_state_filter_test test/test_measured_state_filter.cpp)
+  target_include_directories(measured_state_filter_test PRIVATE include)
+  ament_target_dependencies(measured_state_filter_test sensor_msgs)
+  ament_add_gtest(matched_observation_wait_test test/test_matched_observation_wait.cpp)
+  target_include_directories(matched_observation_wait_test PRIVATE include)
+  ament_add_gtest(deferred_start_reply_test test/test_deferred_start_reply.cpp)
+  target_include_directories(deferred_start_reply_test PRIVATE include)
   ament_add_gtest(rgbd_shape_geometry_test test/test_rgbd_shape_geometry.cpp)
   target_include_directories(rgbd_shape_geometry_test PRIVATE include ${OpenCV_INCLUDE_DIRS})
   target_link_libraries(rgbd_shape_geometry_test ${OpenCV_LIBRARIES})
@@ -166,10 +191,11 @@ if(BUILD_TESTING)
   target_include_directories(center_gentle_test PRIVATE include)
   ament_add_gtest(visual_grasp_feedback_test test/test_visual_grasp_feedback.cpp)
   target_include_directories(visual_grasp_feedback_test PRIVATE include)
-  ament_add_gtest(start_acknowledgement_test test/test_start_acknowledgement.cpp)
-  target_include_directories(start_acknowledgement_test PRIVATE include)
   ament_add_gtest(near_depth_tracking_test test/test_near_depth_tracking.cpp)
   target_include_directories(near_depth_tracking_test PRIVATE include)
+  ament_add_gtest(color_lens_model_test test/test_color_lens_model.cpp)
+  target_include_directories(color_lens_model_test PRIVATE include ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(color_lens_model_test ${OpenCV_LIBRARIES})
   add_executable(review_near_depth_policy test/review_near_depth_policy.cpp)
   target_include_directories(review_near_depth_policy PRIVATE include ${OpenCV_INCLUDE_DIRS})
   target_link_libraries(review_near_depth_policy ${OpenCV_LIBRARIES})
@@ -177,7 +203,8 @@ if(BUILD_TESTING)
   target_include_directories(near_depth_executor_test PRIVATE include)
   ament_target_dependencies(near_depth_executor_test
     diagnostic_msgs geometry_msgs moveit_core moveit_msgs moveit_ros_planning_interface rclcpp
-    sensor_msgs std_msgs std_srvs trajectory_msgs tf2 tf2_geometry_msgs tf2_ros)
+    sensor_msgs std_msgs std_srvs trajectory_msgs tf2 tf2_geometry_msgs tf2_ros rmw_fastrtps_shared_cpp)
+  target_link_libraries(near_depth_executor_test fastrtps)
   set_tests_properties(near_depth_executor_test PROPERTIES ENVIRONMENT "ROS_DOMAIN_ID=78")
   ament_add_gtest(rgbd_observation_test test/test_rgbd_observation.cpp)
   target_include_directories(rgbd_observation_test PRIVATE include)
@@ -185,6 +212,9 @@ if(BUILD_TESTING)
   ament_add_gtest(center_observation_test test/test_center_observation.cpp)
   target_include_directories(center_observation_test PRIVATE include)
   ament_target_dependencies(center_observation_test diagnostic_msgs geometry_msgs)
+  ament_add_gtest(frozen_model_checkpoint_test test/test_frozen_model_checkpoint.cpp)
+  target_include_directories(frozen_model_checkpoint_test PRIVATE include)
+  ament_target_dependencies(frozen_model_checkpoint_test diagnostic_msgs geometry_msgs)
   add_executable(review_center_pipeline test/review_center_pipeline.cpp)
   target_include_directories(review_center_pipeline PRIVATE include)
   ament_target_dependencies(review_center_pipeline diagnostic_msgs geometry_msgs)
@@ -195,17 +225,39 @@ if(BUILD_TESTING)
   target_include_directories(review_target_directed_geometry PRIVATE include)
   ament_add_gtest(center_search_test test/test_center_search.cpp)
   target_include_directories(center_search_test PRIVATE include)
+  ament_add_pytest_test(near_search_wiring_test test/test_near_search_wiring.py)
   ament_add_gtest(target_model_wait_test test/test_target_model_wait.cpp)
   target_include_directories(target_model_wait_test PRIVATE include)
   ament_add_pytest_test(
     piper_jog_adapter_test
     test/test_piper_jog_adapter.py
   )
+  ament_add_pytest_test(motion_reply_delivery_test test/test_motion_reply_delivery.py)
+  ament_add_pytest_test(motion_reply_delivery_dds_test test/test_motion_reply_delivery_dds.py)
+  ament_add_pytest_test(checked_path_test test/test_checked_path.py)
+  ament_add_pytest_test(adapter_output_pacing_test test/test_adapter_output_pacing.py)
+  ament_add_pytest_test(feedback_isolation_test test/test_feedback_isolation.py)
+  ament_add_pytest_test(path_handoff_audit_test test/test_path_handoff_audit.py)
+  ament_add_gtest(pause_target_receipt_test test/test_pause_target.cpp)
+  target_include_directories(pause_target_receipt_test PRIVATE include)
   ament_add_pytest_test(
     real_grasp_replay_test
     test/test_real_grasp_replay.py
   )
   ament_add_pytest_test(startup_script_test test/test_startup_script.py)
+  ament_add_pytest_test(joint_feedback_check_test test/test_joint_feedback_check.py
+    ENV "PYTHONNOUSERSITE=1")
+  ament_add_pytest_test(image_frame_check_test test/test_image_frame_check.py
+    ENV "PYTHONNOUSERSITE=1")
+  ament_add_pytest_test(move_group_plugin_lifetime_test test/test_move_group_plugin_lifetime.py
+    ENV "PYTHONNOUSERSITE=1")
+  ament_add_pytest_test(can_stop_delivery_test test/test_can_stop_delivery.py)
+  ament_add_pytest_test(runtime_resume_policy_test test/test_runtime_resume_policy.py
+    ENV "PYTHONNOUSERSITE=1")
+  ament_add_pytest_test(runtime_supervisor_integration_test test/test_runtime_supervisor_integration.py
+    ENV "PYTHONNOUSERSITE=1")
+  ament_add_pytest_test(display_instance_lock_test test/test_display_instance_lock.py)
+  ament_add_pytest_test(support_scene_test test/test_support_scene.py)
   ament_add_pytest_test(camera_mount_geometry_test test/test_camera_mount_geometry.py)
   # Use system OpenCV/SciPy rather than the VM's incompatible user NumPy 2.
   ament_add_pytest_test(jaw_scene_review_test test/test_jaw_scene_review.py

@@ -1,0 +1,14 @@
+diff --git a/moveit_ros/planning/planning_scene_monitor/src/planning_scene_monitor.cpp b/moveit_ros/planning/planning_scene_monitor/src/planning_scene_monitor.cpp
+index 8625652..a8eed5b 100644
+--- a/moveit_ros/planning/planning_scene_monitor/src/planning_scene_monitor.cpp
++++ b/moveit_ros/planning/planning_scene_monitor/src/planning_scene_monitor.cpp
+@@ -416,6 +416,9 @@ void PlanningSceneMonitor::scenePublishingThread()
+   {
+     moveit_msgs::msg::PlanningScene msg;
+     {
++      // Match the subsequent publishing loop: scene messages/ACM can be
++      // replaced by the scene subscriber while this first snapshot is read.
++      std::unique_lock<std::shared_mutex> scene_lock(scene_update_mutex_);
+       collision_detection::OccMapTree::ReadLock lock;
+       if (octomap_monitor_)
+         lock = octomap_monitor_->getOcTreePtr()->reading();

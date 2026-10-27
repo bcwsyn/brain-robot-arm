@@ -1,0 +1,241 @@
+{
+  "model": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/pilot_train_v2/weights/best.pt",
+  "sha256": "bc4461cde5b60c363a1b65178207023ff2b7a3a50f05c5a6e484ce0556a9c094",
+  "cup_classes": [
+    0
+  ],
+  "confidence": 0.25,
+  "imgsz": 320,
+  "match_iou": 0.5,
+  "limitations": [
+    "Six correlated frames from an unseen recording of same cup/setup/near-repeated pose; not six independent scenes",
+    "One original train image retained for manifest validation only",
+    "No unseen negative test scene",
+    "No production acceptance or 3D validation from this test"
+  ],
+  "summary": {
+    "train": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "images": 1,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "test": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "images": 6,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "records": [
+    {
+      "path": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/cycle1_review/000.png",
+      "source_sha256": "3a91f9a7825c53e28e70a86f0f9c531f9e95b345d605359c5b693a9d21160a26",
+      "split": "train",
+      "group": "upper_oblique",
+      "ground_truth": [
+        [
+          178,
+          56,
+          261,
+          153
+        ]
+      ],
+      "predicted": [
+        [
+          174.5103759765625,
+          51.35252380371094,
+          265.5205078125,
+          160.68948364257812
+        ]
+      ],
+      "confidences": [
+        0.9172148108482361
+      ],
+      "seconds": 8.786275276001106,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/cycle3_review/000.png",
+      "source_sha256": "62435f3c03f2c8aae2ee162481e241ba43605434f9fc8d721822b9a19af6d2f8",
+      "split": "test",
+      "group": "cycle3_same_lower_front_pose",
+      "ground_truth": [
+        [
+          48,
+          119,
+          126,
+          205
+        ]
+      ],
+      "predicted": [
+        [
+          47.474151611328125,
+          115.05072784423828,
+          128.79135131835938,
+          206.32232666015625
+        ]
+      ],
+      "confidences": [
+        0.9467885494232178
+      ],
+      "seconds": 2.958962942000653,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/cycle3_review/001.png",
+      "source_sha256": "809493cc02176e71e48ddef6b74bfc0c05b48a7d6d47f8eb08419ed46d1b55e7",
+      "split": "test",
+      "group": "cycle3_same_lower_front_pose",
+      "ground_truth": [
+        [
+          48,
+          119,
+          126,
+          205
+        ]
+      ],
+      "predicted": [
+        [
+          47.08650588989258,
+          115.05499267578125,
+          128.7394256591797,
+          206.615234375
+        ]
+      ],
+      "confidences": [
+        0.9343576431274414
+      ],
+      "seconds": 3.3448767289992247,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/cycle3_review/002.png",
+      "source_sha256": "d9957e5e6a71a18b0542757ab5e18e67b968031b2ad8447ecd488424bfe0558b",
+      "split": "test",
+      "group": "cycle3_same_lower_front_pose",
+      "ground_truth": [
+        [
+          48,
+          119,
+          126,
+          205
+        ]
+      ],
+      "predicted": [
+        [
+          46.964385986328125,
+          115.11881256103516,
+          128.4445343017578,
+          206.48239135742188
+        ]
+      ],
+      "confidences": [
+        0.9407758712768555
+      ],
+      "seconds": 4.124381812000138,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/cycle3_review/003.png",
+      "source_sha256": "1d9107e55366cf458e4bed8ed4a088103bebaf5696ad3ea08520ce97062acab3",
+      "split": "test",
+      "group": "cycle3_same_lower_front_pose",
+      "ground_truth": [
+        [
+          48,
+          119,
+          126,
+          205
+        ]
+      ],
+      "predicted": [
+        [
+          47.22975540161133,
+          115.20167541503906,
+          128.5173797607422,
+          206.2517852783203
+        ]
+      ],
+      "confidences": [
+        0.9362660646438599
+      ],
+      "seconds": 1.8490494590005255,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/cycle3_review/004.png",
+      "source_sha256": "f6291413c060fc0ac66015c86061f45cac718ff1791138fc3cc8008ef1d4a380",
+      "split": "test",
+      "group": "cycle3_same_lower_front_pose",
+      "ground_truth": [
+        [
+          48,
+          119,
+          126,
+          205
+        ]
+      ],
+      "predicted": [
+        [
+          46.96241760253906,
+          115.22371673583984,
+          128.36314392089844,
+          206.43753051757812
+        ]
+      ],
+      "confidences": [
+        0.9427370429039001
+      ],
+      "seconds": 1.3277584509996814,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "path": "/home/johnwick/brain_robot_logs/cup_baseline_20261023.JDqC39/cycle3_review/005.png",
+      "source_sha256": "9483e714dc61b8065aa233870dadee25c88c877570ecab51c6e73e3aec3502e8",
+      "split": "test",
+      "group": "cycle3_same_lower_front_pose",
+      "ground_truth": [
+        [
+          48,
+          119,
+          126,
+          205
+        ]
+      ],
+      "predicted": [
+        [
+          47.19184494018555,
+          115.12893676757812,
+          128.49436950683594,
+          206.66281127929688
+        ]
+      ],
+      "confidences": [
+        0.9448429942131042
+      ],
+      "seconds": 1.8584132380001392,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  ],
+  "production_changed": false,
+  "hardware_access": false
+}

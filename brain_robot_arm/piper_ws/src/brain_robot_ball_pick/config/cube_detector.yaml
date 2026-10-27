@@ -19,24 +19,28 @@ cube_detector:
     depth_valid_topic: /brain_robot_vision/depth_valid
     depth_diagnostic_topic: /brain_robot_vision/depth_diagnostic
     input_reliability: reliable
-    # Factory calibration read on 2026-10-13 from current serial CC1365304DG
-    # via /camera/get_device_info, /camera/get_camera_info,
-    # /camera/get_camera_params and /camera/extrinsic/depth_to_color.
-    # Translation is converted from millimetres to metres; see the numeric
-    # evidence in docs/evidence/piper_camera_factory_20261013.json.
-    # This is lens-to-lens registration, not the robot mounting TF/TCP.
+    # 2026-10-20 matched RGB K / optical registration and depth/IR K model.
+    # Endpoint-scaled from the measured native 320x240 RGB model; keep these
+    # parameters paired with the Astra active extrinsics and robot mount.
+    # Translation below is metres. Factory getter services remain factory data.
+    # Evidence/rollback: camera_model_stage_20261020.gxiaDw/deployment_manifest.json.
     software_registration_enabled: true
     color_calibration_width: 640
     color_calibration_height: 480
-    color_fx: 488.80865478515625
-    color_fy: 488.80865478515625
-    color_cx: 315.5068054199219
-    color_cy: 214.38182067871094
+    color_fx: 503.3532287259206
+    color_fy: 507.18485655021414
+    color_cx: 315.0396090224744
+    color_cy: 210.58077260582803
     color_mirror_horizontal: false
-    depth_to_color_rotation: [0.9998412728309631, 0.011080970056355, 0.01395333744585514,
-      -0.011040600016713142, 0.9999346137046814, -0.0029670665971934795,
-      -0.013985303230583668, 0.0028125427197664976, 0.9998982548713684]
-    depth_to_color_translation_m: [-0.029824851989746094, 0.0002287428230047226, 0.0001407688856124878]
+    # Raw color lens D, OpenCV order [k1,k2,p1,p2,k3], mapped by the vendor
+    # implementation from factory r_k indices [0,1,3,4,2]. D remains unchanged;
+    # K, optical registration and mount are the paired 2026-10-20 estimate.
+    # Raw depth pixels/units remain unchanged; no post-hoc target-height shift.
+    color_distortion: [0.0744049921631813, -0.09923768788576126, -0.00005459555904963054, 0.0, 0.00045431629405356944]
+    depth_to_color_rotation: [0.9998469024485583, 0.01724548577820808, 0.0029605547278580974, -0.017204013762311367,
+  0.999760796933312, -0.013504474285783608, -0.0031927377733257725, 0.013451473359554988,
+  0.99990442757794]
+    depth_to_color_translation_m: [-0.029857132142083014, 0.010001304071436845, 0.012349440060432513]
 
     # OpenCV HSV hue is 0..179. These bounds are deliberately parameters:
     # purple depends on illumination and the material finish.
