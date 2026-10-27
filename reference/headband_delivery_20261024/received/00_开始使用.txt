@@ -1,0 +1,62 @@
+﻿头环与 PiPER 机械臂通信联调交付包
+整理日期：2026-10-24
+
+一、先看什么
+  本文件：交付内容与操作顺序。
+  README.md：完整通信接口、运行命令、Ubuntu 配置与限制说明。
+
+二、目录说明
+  communication/          结果中转、任务网关、指令发送、TCP采集与测试。
+    hybridbci_proxy.py    Windows：中转平台与自带终端，提取在线识别编号。
+    gateway.py            Ubuntu/Windows：接收任务；默认只模拟，--ros 才调用 ROS。
+    send_command.py       手动测试任务收发。
+    result_mapping.example.json
+                         编号映射模板，当前为空，实测编号后再填写。
+    test_*.py             自动测试。
+    smoke_test.py         独立进程 TCP 冒烟测试。
+    capture_tcp.py        原始报文采集备用工具。
+  scripts/                平台启动、端口检查、静态接口检查、ROS安装、打包脚本。
+  upstream/               GitHub 机械臂源码快照（保留原有目录及许可证）。
+  installers/             微软签名 WSL 3.0.3 x64 安装包及本机安装日志。
+  captures/               静态接口分析和检查记录；没有真实在线脑电识别记录。
+  references/             用户参考图片、平台配置副本、原始源码ZIP、平台位置。
+  verification.json       本机模拟任务通信验证结果。
+  文件清单.json           文件路径、大小及 SHA256 校验值。
+
+三、目前完成到哪里
+  已定位 P300/SSVEP 字符拼写器终端的 TCP 帧格式和在线结果字段。
+  已完成中转程序与任务网关，9项测试通过。
+  已用模拟平台验证：结果报文 -> 编号映射 -> TCP任务网关。
+  本机 WSL 组件已安装，虚拟机功能需重启生效。
+  尚未验收：真实头环在线报文、Windows到WSL、ROS调用和机械臂实机。
+  Ubuntu发行版、ROS、PiPER工作空间、USB-CAN尚未完成安装/验证。
+
+四、下一步顺序
+  1. 打开原平台，连接头环，进入P300或SSVEP字符拼写器的在线终端。
+  2. 启动 communication/hybridbci_proxy.py。
+     默认中转：终端127.0.0.1:8001 -> 平台127.0.0.1:8000。
+     8000是自带终端默认值，必须与平台当前实际端口一致。
+  3. 将自带终端的连接端口改为8001，重新连接并运行在线识别。
+  4. 核对 captures/online-results.jsonl 中编号与目标的对应关系。
+  5. 填写映射副本，先连接 dry-run 网关验证。
+  6. 重启电脑，继续Ubuntu 22.04 / ROS 2 Humble配置，再做跨系统测试。
+  7. 机械臂、相机接入并完成现场验证后，再接真实ROS任务。
+
+五、运行环境
+  通信程序仅使用Python标准库，需要Python 3.9或更高版本。
+  本机可用Python（不包含在交付ZIP内）：
+  C:\Users\Administrator\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe
+  原平台也有 py39_stip/python.exe；实际依赖兼容性应先运行测试确认。
+  新电脑需要自行安装Python；Ubuntu使用系统Python并source ROS环境。
+  README中含本机绝对路径，移到新电脑后应换成实际解压位置。
+  scripts/package_delivery.py 是本机归档脚本，引用原始文件位置，不是安装入口。
+
+六、原平台位置
+  D:\Desktop\HNNKTechPlatform\package20260824151614
+  原平台约6.1GB，保留在上述位置，本交付包没有复制平台程序。
+  不要将 references/platform_config 中的参考副本直接覆盖原平台配置。
+  软件停止信号不能替代物理急停。网关不会自动使能机械臂。
+
+七、校验文件
+  文件清单.json 包含除清单自身以外的全部交付文件及SHA256。
+  ZIP外的同名.sha256文件用于校验整个交付ZIP。
