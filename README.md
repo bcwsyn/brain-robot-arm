@@ -1,6 +1,10 @@
 # ub Workspace
 
-## Latest: Stage 3 physical simulation / 最新：第三阶段物理仿真
+## 项目进度入口
+
+项目当前状态、实机结果和接力断点统一维护在 [总进度与总实验记录](docs/PIper_PROGRESS.md)，先读文件顶部当前摘要；接力规则见 [AGENTS.md](AGENTS.md)。下面的阶段介绍为历史模块说明，不代表最新整机验收状态。
+
+## Stage 3 physical simulation / 第三阶段物理仿真
 
 The independent [simulation/](simulation/README.md) workspace contains the latest camera-guided ball/cylinder physical grasp implementation. Start with the [English installation and reproduction guide](docs/simulation/README.en.md) and [English acceptance report](docs/stage3_physical_grasp_report.en.md).
 

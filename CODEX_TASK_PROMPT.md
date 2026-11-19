@@ -1,5 +1,11 @@
 # PiPER 一键视觉抓取接力任务固定提示词
 
+## 唯一总记录固定路径（2026-11-19起优先）
+
+总进度、当前断点和总实验记录统一在 `docs/PIper_PROGRESS.md`，即 Windows `C:/ub/docs/PIper_PROGRESS.md` / Ubuntu `/mnt/hgfs/ub/docs/PIper_PROGRESS.md`。每次接力先读其 `CANONICAL_CURRENT_BEGIN` 至 `CANONICAL_CURRENT_END`，再按任务读历史依据；每轮在同一文件更新当前摘要及必要实验条目。11月3日至10日协作总记录已完整迁入，旧 `log/CODEX_COLLAB_CURRENT.md` 仅保留导航。历史中要求“只维护本总记录”时，指向现在的固定路径，不再转移总记录位置。
+
+本规则覆盖下文及旧归档中不一致的记录入口、旧“下一步”和读取命令，不改历史试验的事实、代码授权或安全边界。`CODEX_HANDOFF.md` 只作导航，决策理由写 `docs/PIper_DECISIONS.md`，原始证据留其日志目录。收尾必须核对总记录已跟踪、未忽略，并定向提交；不要依靠被忽略的工作文件保存唯一上下文。当前状态以总记录顶部为准，不能从旧 checkpoint 或旧10月27日快照推断11月之后未做过实机。
+
 ## 结题资料与仓库进度同步规则（2026-10-27新增）
 
 每次编写或更新结题资料，必须在同一轮把用户新提供的文件、截图、实验反馈及澄清同步到本仓库，不能只写到聊天或 Windows 结题文件夹。先读 `docs/PIper_PROGRESS.md` 及关联的 `docs/evidence/` 记录，检查哪些资料尚未登记；沿用既有记录和来源编号，不重复建立另一套进度。

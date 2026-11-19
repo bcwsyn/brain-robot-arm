@@ -1,4 +1,8 @@
-# 当前交接：2026-10-27 已验收运行版完整同步
+# 接力导航：唯一当前进度固定在 docs/PIper_PROGRESS.md
+
+2026-11-19 已将11月3日至10日协作总记录与原主进度完整合并。请先读 `docs/PIper_PROGRESS.md` 的 `CANONICAL_CURRENT_BEGIN` 至 `CANONICAL_CURRENT_END`；Windows `C:/ub/docs/PIper_PROGRESS.md`，Ubuntu `/mnt/hgfs/ub/docs/PIper_PROGRESS.md`。当前事实、阻断、证据入口和下一步只在该文件维护，本文件下方全部保留为历史交接依据。旧 `log/CODEX_COLLAB_CURRENT.md` 是导航，不再追加实验状态。长期规则见根目录 `AGENTS.md` 与 `CODEX_TASK_PROMPT.md` 顶部。
+
+# 历史交接：2026-10-27 已验收运行版完整同步
 
 当前规范入口为 `docs/evidence/runtime_sync_20261027/README.md`；完整运行审查 `brain_robot_arm/piper_ws/CONTINUOUS_OPERATION_ARCHITECTURE_REVIEW.md` v0.65 已同步。方块完整抓起/放回/撤离/回零失能有两轮验收记录，最新五倍回零版整轮339.353秒/exit0、回零24.381秒；运行基线10项SHA均已核对。源/配置/旁置依赖/驱动/相机/局部补丁、关键原图与验收清单已回规范仓库，旧规范文件有回退副本。保留仓库独有杯子工具；当前下一步为空水杯目标适配，不新增整套标定或稳定性前置任务。杯子未部署/实体未验收、长期可靠率未证明；本轮仅同步和离线核验，无新运动，不推送。大制品见本地忽略目录及清单，新机器部署仍须构建和验证。
 
